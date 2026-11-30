@@ -2175,8 +2175,8 @@
     "semantic_hash": "3c4ad348578816913d51c6492f969206"
   },
   "lib/db/proxy.ts": {
-    "mtime": 1788898076.6978295,
-    "ast_hash": "f52a0468fd26a5c13b8e9e096905ac3d",
+    "mtime": 1796046047.4149692,
+    "ast_hash": "bf7f4ba8795a59f55af811cb5633b7b8",
     "semantic_hash": ""
   },
   "lib/mcp/auth.ts": {
@@ -2990,8 +2990,8 @@
     "semantic_hash": "65d786a1615ad3042938ed3cce229160"
   },
   "proxy-server/server.js": {
-    "mtime": 1788897728.8764188,
-    "ast_hash": "794cf9267afe7b9eede3f7d10c41d5cb",
+    "mtime": 1796046047.4169793,
+    "ast_hash": "d0bb0098bc59514d18d018a87e060372",
     "semantic_hash": ""
   },
   "relatorio_entradas_vendas_estoque.py": {

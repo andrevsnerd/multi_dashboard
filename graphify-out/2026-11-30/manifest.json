@@ -1305,8 +1305,8 @@
     "semantic_hash": ""
   },
   "components/dashboard/CompanyDashboard.tsx": {
-    "mtime": 1795110894.3462682,
-    "ast_hash": "493447e60f97611f34125aeb16024ac5",
+    "mtime": 1796042259.3503227,
+    "ast_hash": "d5b0e83ae48f60a7985fcf0f3395b92e",
     "semantic_hash": ""
   },
   "components/dashboard/CompanyRevenueLists.tsx": {
@@ -5827,6 +5827,26 @@
   "scripts/migrar-permissoes-grupo.ts": {
     "mtime": 1795538507.7571824,
     "ast_hash": "f5f062f8dcd90c028c3ee84e26453349",
+    "semantic_hash": ""
+  },
+  "app/api/shopify/conciliacao/route.ts": {
+    "mtime": 1796042196.631577,
+    "ast_hash": "262b40cb644bc0bd835af3864090f915",
+    "semantic_hash": ""
+  },
+  "components/dashboard/ShopifyConciliacao.tsx": {
+    "mtime": 1796042412.5381713,
+    "ast_hash": "0010c8f4e026ad6825e1dc99b57860b0",
+    "semantic_hash": ""
+  },
+  "lib/shopify/conciliacao.ts": {
+    "mtime": 1796042412.5375297,
+    "ast_hash": "00de53393a6a32b5fc00d100df90c532",
+    "semantic_hash": ""
+  },
+  "scripts/_tmp-v4.mjs": {
+    "mtime": 1795716571.2612188,
+    "ast_hash": "f8887b34cb5aba8b0b68ab77bde0067f",
     "semantic_hash": ""
   }
 }
