@@ -23,6 +23,7 @@ import DailyRevenueChart from "@/components/dashboard/DailyRevenueChart";
 import GoalCard from "@/components/dashboard/GoalCard";
 import GoalsModal from "@/components/dashboard/GoalsModal";
 import CompanyRevenueLists from "@/components/dashboard/CompanyRevenueLists";
+import ShopifyConciliacao from "@/components/dashboard/ShopifyConciliacao";
 import type {
   MetricSummary,
   SalesSummary,
@@ -374,6 +375,17 @@ export default function CompanyDashboard({
                 <input type="checkbox" checked={comFrete} onChange={(e) => setComFrete(e.target.checked)} />
                 Incluir frete
               </label>
+            )}
+            {/* Conferência com o site do Shopify: fica vermelho quando não bate (30/11/2026). */}
+            {shopifyOption && !isSomenteVarejo && !semEcommerce && (effectiveFilial === null || effectiveFilial === SHOPIFY_VALUE) && (
+              <ShopifyConciliacao
+                companyKey={companyKey}
+                lojaLabel={shopifyOption.label}
+                startDate={range.startDate}
+                endDate={range.endDate}
+                username={username}
+                reloadKey={retryKey}
+              />
             )}
             {companyKey === "nerd" && (
               <label className={styles.checkboxLabel} title="Filtra apenas produtos da linha Eletrônicos">
