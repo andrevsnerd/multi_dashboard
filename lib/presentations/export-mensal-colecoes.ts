@@ -16,6 +16,7 @@ export const EXPORT_MENSAL_COLECOES: ExportMensalColecao[] = [
   { slug: "astrid", code: "X15" },
   { slug: "caiman", code: "V9" },
   { slug: "chemise", code: "X8" },
+  { slug: "consuelo", code: "Z2" },
   { slug: "galisteu-carnaval", code: "U5" },
   { slug: "galisteu-copa", code: "Y3" },
   { slug: "galisteu", code: "T6" },

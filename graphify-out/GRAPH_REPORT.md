@@ -1,16 +1,16 @@
 # Graph Report - multi_dashboard  (2026-12-01)
 
 ## Corpus Check
-- 1169 files · ~1,459,315 words
+- 1169 files · ~1,459,321 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 10307 nodes · 28079 edges · 578 communities (405 shown, 173 thin omitted)
+- 10307 nodes · 28079 edges · 579 communities (406 shown, 173 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 573 edges (avg confidence: 0.74)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `023e343d`
+- Built from commit: `7b2b6cd7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -571,6 +571,7 @@
 - page.tsx
 - page.tsx
 - page.tsx
+- RomaneioDeleteModal.tsx
 - ProdutoDescontinuadoPage.tsx
 
 ## God Nodes (most connected - your core abstractions)
@@ -603,7 +604,7 @@
 ## Hyperedges (group relationships)
 - **Narrativa diagnóstica do relatório Poliéster** — tmp_scarfme_poliester_pages_curva_abc, tmp_scarfme_poliester_pages_ruptura_estoque, tmp_scarfme_poliester_pages_gargalos_reposicao, tmp_scarfme_poliester_pages_drift_curva [EXTRACTED 0.85]
 
-## Communities (578 total, 173 thin omitted)
+## Communities (579 total, 173 thin omitted)
 
 ### Community 0 - "Dashboard Page Routes"
 Cohesion: 0.11
@@ -806,8 +807,8 @@ Cohesion: 0.07
 Nodes (48): Aba, arred2(), BlackFridayPage(), brl, brl0, calcularItem(), chaveObs(), comFretePainel() (+40 more)
 
 ### Community 50 - "Transfer Calculation & Allocation"
-Cohesion: 0.14
-Nodes (25): avaliarAjusteLinha(), janelaLonga(), realizadoFechado(), serieDaCategoria(), SinaisLinha, somar(), AnoCategoria, AnoDaCurva (+17 more)
+Cohesion: 0.13
+Nodes (28): avaliarAjusteLinha(), janelaLonga(), realizadoFechado(), serieDaCategoria(), SinaisLinha, somar(), AnoCategoria, AnoDaCurva (+20 more)
 
 ### Community 51 - "Product Projection Export Script"
 Cohesion: 0.12
@@ -879,7 +880,7 @@ Nodes (38): DELETE(), GET(), PUT(), formatDefaultTitle(), GET(), POST(), ensureC
 
 ### Community 69 - "Compras em Trânsito Page"
 Cohesion: 0.10
-Nodes (47): acharCabecalho(), arred(), Celula, converter(), ERROS_EXCEL, Grade, lerCelula(), lerDre() (+39 more)
+Nodes (45): acharCabecalho(), arred(), Celula, converter(), ERROS_EXCEL, Grade, lerCelula(), lerDre() (+37 more)
 
 ### Community 70 - "Report Enrichment Pipeline"
 Cohesion: 0.13
@@ -930,8 +931,8 @@ Cohesion: 0.13
 Nodes (14): 1. Onde e como o Linx cria o pedido, 2. Gatilhos (triggers) — por que inserir é seguro, 3. Cabeçalho `VENDAS` — o que é padronizável (constante em 25.314 pedidos), 4. Itens `VENDAS_PRODUTO` — grade VO/VE, 5. Estado atual do código (o que já existe), 6. Fluxo proposto, 7. Decisões do dono (fechadas), Campos decididos no momento do pedido (não vêm do cadastro) (+6 more)
 
 ### Community 82 - "Report Generator Column Sources"
-Cohesion: 0.05
-Nodes (75): isAdmin(), POST(), GET(), anoValido(), GET(), POST(), GET(), POST() (+67 more)
+Cohesion: 0.04
+Nodes (90): AdminPage(), buildGroupedPermissions(), ClienteBusca, Filial, _filialLabelOverrides, filialOptionLabel(), getFilialLabel(), PERMISSION_GROUPS (+82 more)
 
 ### Community 83 - "Transfer Executor & Server"
 Cohesion: 0.12
@@ -1030,12 +1031,12 @@ Cohesion: 0.18
 Nodes (17): buscar_empresa_filial(), conectar_banco(), corrigir_entrada(), corrigir_saida(), determinar_cm_operacao(), determinar_tipo_entrada(), main(), obter_cm_desc_operacao() (+9 more)
 
 ### Community 107 - "Notification Lock Settings Store"
-Cohesion: 0.08
-Nodes (74): ehCampo(), GET(), POST(), CampoNormalizado, CAMPOS_NORMALIZADOS, chaveTexto(), montarDicionario(), regrasEmbutidas() (+66 more)
+Cohesion: 0.10
+Nodes (48): AbaMeta, AbaInfo, AcaoAlteracao, AlteracaoRegistro, analisarImportacao(), aplicarImportacao(), calcularPareamento(), carregarParaComparar() (+40 more)
 
 ### Community 108 - "Saida Group Planning Routes"
-Cohesion: 0.12
-Nodes (21): ACENTOS, ajustarFrases(), ALIASES, capitalizar(), CONECTIVOS, CORRECOES, Dicionario, DICIONARIO_PADRAO (+13 more)
+Cohesion: 0.09
+Nodes (47): ehCampo(), GET(), POST(), ACENTOS, ajustarFrases(), ALIASES, CampoNormalizado, CAMPOS_NORMALIZADOS (+39 more)
 
 ### Community 109 - "Controle de Movimento Feature"
 Cohesion: 0.14
@@ -1102,8 +1103,8 @@ Cohesion: 0.18
 Nodes (15): conectar_banco(), main(), Verifica transferências que têm saída mas não têm entrada correspondente, Verifica registros órfãos (itens sem cabeçalho ou vice-versa), Verifica consistência entre LOJA_SAIDAS/LOJA_ENTRADAS e ESTOQUE_PROD_SAI/ENT, Verifica se o estoque está inconsistente (soma de movimentações não bate), Verifica transferências criadas recentemente (últimas 24 horas), Conecta ao SQL Server com timeout e fallback (+7 more)
 
 ### Community 125 - "Relatórios Processing Pipeline"
-Cohesion: 0.30
-Nodes (20): GET(), GET(), Ctx, DELETE(), GET(), POST(), GET(), POST() (+12 more)
+Cohesion: 0.27
+Nodes (22): GET(), GET(), Ctx, DELETE(), GET(), POST(), GET(), POST() (+14 more)
 
 ### Community 126 - "Romaneio Confirmation Store"
 Cohesion: 0.33
@@ -1226,8 +1227,8 @@ Cohesion: 0.31
 Nodes (10): comparar_com_padroes_historicos(), conectar_banco(), dump_registro_completo(), investigar_loja_saidas(), listar_colunas_tabela(), main(), Investiga LOJA_SAIDAS para o romaneio., Lista todas as colunas de uma tabela. (+2 more)
 
 ### Community 156 - "Panneaux Validation Script"
-Cohesion: 0.05
-Nodes (87): GET(), PUT(), GET(), GET(), normalizarItens(), POST(), GET(), cleanDestino() (+79 more)
+Cohesion: 0.06
+Nodes (79): GET(), PUT(), GET(), GET(), normalizarItens(), POST(), GET(), cleanDestino() (+71 more)
 
 ### Community 157 - "Estoque Giro NERD Analysis"
 Cohesion: 0.31
@@ -1558,8 +1559,8 @@ Cohesion: 0.20
 Nodes (9): 1. **Padrão de Romaneios de SAÍDA (ESTOQUE_PROD_SAI)**, 2. **Padrão de Romaneios de ENTRADA (ESTOQUE_PROD_ENT)**, 3. **Tabela SEQUENCIAIS - Controle de Numeração**, 📊 DESCOBERTAS, INVESTIGAÇÃO: PADRÃO DE ROMANEIOS NO LINX, Possíveis causas:, ⚠️ PROBLEMA IDENTIFICADO, 🔍 PRÓXIMOS PASSOS (+1 more)
 
 ### Community 251 - "page.tsx"
-Cohesion: 0.11
-Nodes (32): ComparativoAno(), diasNoMes(), EmbalagemSerie, fmt(), fmtPct(), LinhaEmbalagem, MES_NOME, MesCelula (+24 more)
+Cohesion: 0.14
+Nodes (27): ComparativoAno(), diasNoMes(), EmbalagemSerie, fmt(), fmtPct(), LinhaEmbalagem, MES_NOME, MesCelula (+19 more)
 
 ### Community 289 - "fetchFilialProdutoSales"
 Cohesion: 0.43
@@ -1642,12 +1643,12 @@ Cohesion: 0.27
 Nodes (16): DELETE(), GET(), getCompany(), POST(), deleteProdutoDescontinuado(), ensureDataDir(), ensureTable(), listProdutosDescontinuados() (+8 more)
 
 ### Community 450 - "page.tsx"
-Cohesion: 0.18
-Nodes (21): chave(), chaveFrouxa(), diasNoMes(), DicaCompra(), fmt(), fmtDec(), fmtPct(), LinhaItem (+13 more)
+Cohesion: 0.15
+Nodes (23): chave(), chaveFrouxa(), diasNoMes(), DicaCompra(), fmt(), fmtDec(), fmtPct(), LinhaItem (+15 more)
 
 ### Community 451 - "fetchUltimasEntradasPorFilial"
 Cohesion: 0.10
-Nodes (44): UserRow, DELETE(), GET(), isAdmin(), PATCH(), GET(), isAdmin(), POST() (+36 more)
+Nodes (42): DELETE(), GET(), isAdmin(), PATCH(), GET(), isAdmin(), POST(), POST() (+34 more)
 
 ### Community 452 - "ClienteCorporativoForm.tsx"
 Cohesion: 0.25
@@ -1662,8 +1663,8 @@ Cohesion: 0.24
 Nodes (17): GET(), mesValido(), POST(), GET(), isShopifyCompany(), brtDateString(), brtMidnight(), fetchKpis() (+9 more)
 
 ### Community 455 - "company-live.ts"
-Cohesion: 0.05
-Nodes (55): AlterarSenhaPage(), BuscaResult, CatalogoAdminPage(), CatalogoItem, CorProduto, ProdutoImagem, CorporativoLayout(), cicloInitScript() (+47 more)
+Cohesion: 0.06
+Nodes (48): AlterarSenhaPage(), BuscaResult, CatalogoAdminPage(), CatalogoItem, CorProduto, ProdutoImagem, CorporativoLayout(), cicloInitScript() (+40 more)
 
 ### Community 456 - "route.ts"
 Cohesion: 0.22
@@ -1826,8 +1827,8 @@ Cohesion: 0.19
 Nodes (15): diasColorClass(), diasLabel(), fetchParados(), formatDate(), MIN_DIAS_OPTIONS, ProdutosParadosPage(), ProdutosParadosPageProps, SortDir (+7 more)
 
 ### Community 498 - "page.tsx"
-Cohesion: 0.19
-Nodes (13): AdminPage(), buildGroupedPermissions(), ClienteBusca, Filial, _filialLabelOverrides, filialOptionLabel(), getFilialLabel(), PERMISSION_GROUPS (+5 more)
+Cohesion: 0.29
+Nodes (8): parseDias(), POST(), fetchTransferenciasExternasLinx(), TransferenciaExternaDetectada, coletarEscopoFiliais(), detectarERegistrarTransferenciasExternas(), DetectarResultado, TransferenciaDetectadaRegistro
 
 ### Community 499 - "page.tsx"
 Cohesion: 0.30
@@ -2137,6 +2138,10 @@ Nodes (3): generateMetadata(), SaidasEntradasProdutosPageProps, SaidasEntradasPr
 Cohesion: 0.50
 Nodes (3): generateMetadata(), SincronizacaoRoute(), SincronizacaoRouteProps
 
+### Community 577 - "RomaneioDeleteModal.tsx"
+Cohesion: 0.29
+Nodes (7): buildUrl(), Modo, PreviewItem, PreviewResponse, RomaneioDeleteModal(), RomaneioDeleteModalProps, Tipo
+
 ### Community 578 - "ProdutoDescontinuadoPage.tsx"
 Cohesion: 0.26
 Nodes (11): formatCurrency(), formatInput(), GoalData, GoalRow, GoalsModal(), GoalsModalProps, loadGoals(), parseMoney() (+3 more)
@@ -2149,11 +2154,11 @@ Nodes (11): formatCurrency(), formatInput(), GoalData, GoalRow, GoalsModal(), Go
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `CompanyKey` connect `Collection Comparison Presentation` to `Lista Loja Page & Estoque/Curva Utilities`, `xlsx`, `page.tsx`, `Curva ABC Page & Purchase Suggestions`, `Clientes API Routes`, `compra-transito-analytics.ts`, `Report Registry & Presets`, `App Shell: Auth, Layout & Admin Pages`, `page.tsx`, `Curva por Produto Page & Export`, `Product Detail & Stock Fetching`, `page.tsx`, `Faturamento & Notas Fiscais`, `Estoque Detalhado Pages`, `StockByFilialPage.tsx`, `Filial Registry & Resolver`, `Saidas/Entradas Products Page`, `Lista de Compra Sugerida Page`, `compra-transito-analytics.ts`, `page.tsx`, `Extrato de Produto Feature`, `page.tsx`, `MCP Tools Registry Setup`, `Claude Sales Report Page`, `Compras Salvas (Saved Purchases)`, `Collection Sales Report`, `Ajuste de Estoque por Contagem`, `Sales & Entries Filter Builders`, `Loja Corporativa E-commerce`, `Report Generator Modules`, `Report Presets Management`, `ProdutoDescontinuadoPage.tsx`, `Barcode & DB Connection Utilities`, `Report Enrichment Pipeline`, `Romaneio Adjustment & Admin Routes`, `Coleções Panel & Export`, `Report Generator Column Sources`, `Compra em Trânsito Store`, `Coleções Panel & Sales Totals`, `Collection Presentation Data`, `Filial Options & Active Rules`, `Estoque Consulta Item Page`, `Clientes Pages & Types`, `Revenue Chart & Theme Context`, `Compra Ideal UI Cells`, `Curva ABC Observations Store`, `Stagnant Products Page & Export`, `s`, `Presentation Generator & Filters`, `Comparativo Resumido Report`, `Stock Entry/Exit History Page`, `Colecao Presentation Deck`, `Brazil Map Component`, `page.tsx`, `FilialConsultaClient.tsx`, `ClientesPage.tsx`, `discovery.ts`, `ComprasTransitoPickerModal.tsx`, `executeQueryWithParams`, `discovery.ts`, `AjusteEstoquePage.tsx`, `page.tsx`, `page.tsx`, `giroCache.ts`, `distribuicaoMatriz.ts`, `fetchUltimasEntradasPorFilial`, `company-live.ts`, `ColecaoDeck.tsx`, `filial-resolver.ts`, `page.tsx`, `fetchProdutoDetalhesPorFilial`, `produto-labels-store.ts`, `ComprasTransitoPickerModal.tsx`, `compra-gasto.ts`, `Lancamentos.tsx`, `transferencias-realizadas-storage.ts`, `GoalsModal.tsx`, `registroDefaults.ts`, `ProjecaoComoFunciona.tsx`, `registroDefaults.ts`, `projecaoAviamentos.ts`, `trava-entrada-direta-repetida.ts`, `filiais.ts`, `page.tsx`, `giroCache.ts`, `RealizadasPanel.tsx`, `page.tsx`?**
+- **Why does `CompanyKey` connect `Collection Comparison Presentation` to `Lista Loja Page & Estoque/Curva Utilities`, `xlsx`, `page.tsx`, `Curva ABC Page & Purchase Suggestions`, `Clientes API Routes`, `compra-transito-analytics.ts`, `Report Registry & Presets`, `App Shell: Auth, Layout & Admin Pages`, `page.tsx`, `Curva por Produto Page & Export`, `Product Detail & Stock Fetching`, `page.tsx`, `Faturamento & Notas Fiscais`, `Estoque Detalhado Pages`, `StockByFilialPage.tsx`, `Filial Registry & Resolver`, `Saidas/Entradas Products Page`, `Lista de Compra Sugerida Page`, `compra-transito-analytics.ts`, `page.tsx`, `Extrato de Produto Feature`, `page.tsx`, `MCP Tools Registry Setup`, `Claude Sales Report Page`, `Compras Salvas (Saved Purchases)`, `Collection Sales Report`, `Ajuste de Estoque por Contagem`, `Sales & Entries Filter Builders`, `Loja Corporativa E-commerce`, `Report Generator Modules`, `Report Presets Management`, `ProdutoDescontinuadoPage.tsx`, `Barcode & DB Connection Utilities`, `Report Enrichment Pipeline`, `Romaneio Adjustment & Admin Routes`, `Coleções Panel & Export`, `Report Generator Column Sources`, `Compra em Trânsito Store`, `Coleções Panel & Sales Totals`, `Collection Presentation Data`, `Filial Options & Active Rules`, `Estoque Consulta Item Page`, `Clientes Pages & Types`, `Revenue Chart & Theme Context`, `Compra Ideal UI Cells`, `Curva ABC Observations Store`, `Stagnant Products Page & Export`, `s`, `Presentation Generator & Filters`, `Comparativo Resumido Report`, `Stock Entry/Exit History Page`, `Colecao Presentation Deck`, `Brazil Map Component`, `page.tsx`, `FilialConsultaClient.tsx`, `ClientesPage.tsx`, `discovery.ts`, `ComprasTransitoPickerModal.tsx`, `executeQueryWithParams`, `discovery.ts`, `AjusteEstoquePage.tsx`, `page.tsx`, `page.tsx`, `giroCache.ts`, `distribuicaoMatriz.ts`, `fetchUltimasEntradasPorFilial`, `company-live.ts`, `ColecaoDeck.tsx`, `filial-resolver.ts`, `page.tsx`, `fetchProdutoDetalhesPorFilial`, `produto-labels-store.ts`, `ComprasTransitoPickerModal.tsx`, `compra-gasto.ts`, `Lancamentos.tsx`, `transferencias-realizadas-storage.ts`, `GoalsModal.tsx`, `registroDefaults.ts`, `ProjecaoComoFunciona.tsx`, `registroDefaults.ts`, `projecaoAviamentos.ts`, `trava-entrada-direta-repetida.ts`, `filiais.ts`, `giroCache.ts`, `RealizadasPanel.tsx`, `page.tsx`?**
   _High betweenness centrality (0.068) - this node is a cross-community bridge._
 - **Why does `resolveCompany()` connect `active-filial-detector.ts` to `Lista Loja Page & Estoque/Curva Utilities`, `Estoque Control API & Filters`, `Revenue Dashboard Routes & Components`, `Curva ABC Page & Purchase Suggestions`, `Clientes API Routes`, `Presentation Generator & Filters`, `Comparativo Resumido Report`, `Controle Estoque Métricas Cache`, `Lancamentos.tsx`, `Colecao Presentation Deck`, `fetchProdutosCadastro`, `ColecaoDeck.tsx`, `ProductsNewPage.tsx`, `RomaneiosDuplicadosPanel.tsx`, `Filial Registry & Resolver`, `Saidas/Entradas Products Page`, `Lista de Compra Sugerida Page`, `compra-transito-analytics.ts`, `page.tsx`, `page.tsx`, `page.tsx`, `Claude Sales Report Page`, `MCP Product Filter Tools`, `RomaneioDeleteModal.tsx`, `page.tsx`, `Collection Sales Report`, `ProductSaleHistoryTable.tsx`, `ColecaoDetalhePanel.tsx`, `resolve`, `giroCache.ts`, `Ajuste de Estoque por Contagem`, `page.tsx`, `page.tsx`, `Notifications & Romaneio Duplicates`, `ProductPerformanceTable.tsx`, `resolveFilialExata`, `FilialConsultaClient.tsx`, `Transferência Pendente Storage`, `Loja Corporativa E-commerce`, `transferencias-quantidade-real-storage.ts`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `Report Presets Management`, `ProdutoDescontinuadoPage.tsx`, `Report Generator Modules`, `Report Enrichment Pipeline`, `company-live.ts`, `Romaneio Adjustment & Admin Routes`, `page.tsx`, `filial-resolver.ts`, `Collection Comparison Presentation`, `Compra em Trânsito Store`, `Estoque Consulta Item Page`, `Clientes Pages & Types`, `Revenue Chart & Theme Context`, `Lancamentos.tsx`, `Compra Ideal UI Cells`, `GoalsModal.tsx`, `registroDefaults.ts`, `Performance Export to Excel`, `discovery.ts`, `Stagnant Products Page & Export`, `s`, `HistoricoSaidasEntradasPage.tsx`, `RealizadasPanel.tsx`, `Relatórios Processing Pipeline`, `page.tsx`?**
   _High betweenness centrality (0.063) - this node is a cross-community bridge._
-- **Why does `withRequest()` connect `Projeção de Estoque & Compra em Trânsito` to `page.tsx`, `xlsx`, `Estoque Control API & Filters`, `Compra Trânsito Reconciliation`, `planejamento-receita.ts`, `embalagens-estoque-store.ts`, `reportClientesFilial.ts`, `Corporativo Products & Orders`, `Claude Report Generation`, `Report Export Page`, `Admin User Management API`, `Giro/Parados Control Page`, `Product Detail & Stock Fetching`, `Products Listing Pages`, `Faturamento & Notas Fiscais`, `Admin Users & Permissions`, `grade-tamanhos.ts`, `Panneaux Validation Script`, `Extrato de Produto Feature`, `Performance Control & Curva Categories`, `Vendedor Produto Detalhe Page`, `page.tsx`, `MCP Tools Registry Setup`, `MCP Product Filter Tools`, `MiniAreaChart.tsx`, `Product Performance & Coverage`, `Notifications & Confirmation Lock`, `FilialConsultaClient.tsx`, `GoalsModal.tsx`, `Grouped Product Management`, `Data Pipeline & Transformation`, `Product Detail KPIs & Page`, `Report Generator Modules`, `Curva Por Produto Picker`, `Report Presets Management`, `exportProjecaoVendasXlsx.ts`, `giroCache.ts`, `fetchUltimasEntradasPorFilial`, `Vendedores Filters & Table`, `distribuicao-minimos.ts`, `Grouped Product Aggregation`, `page.tsx`, `filial-resolver.ts`, `route.ts`, `Coleções Panel & Export`, `devDependencies`, `Report Generator Column Sources`, `produto-labels-store.ts`, `Coleções Panel & Sales Totals`, `produtosNovos.ts`, `precos.ts`, `Collection Presentation Data`, `Compra Final Store (CRUD)`, `Compra Ideal UI Cells`, `Performance Export to Excel`, `page.tsx`, `registroDefaults.ts`, `compra-transito-analytics.ts`, `report-preset-store.ts`, `page.tsx`, `Compra Trânsito Reconciliation`, `Company/Filial Resolution`, `Customer Map & Date Utilities`, `giroCache.ts`?**
+- **Why does `withRequest()` connect `Projeção de Estoque & Compra em Trânsito` to `page.tsx`, `xlsx`, `Estoque Control API & Filters`, `Compra Trânsito Reconciliation`, `planejamento-receita.ts`, `embalagens-estoque-store.ts`, `reportClientesFilial.ts`, `Corporativo Products & Orders`, `Claude Report Generation`, `Report Export Page`, `Admin User Management API`, `Giro/Parados Control Page`, `Product Detail & Stock Fetching`, `Products Listing Pages`, `Faturamento & Notas Fiscais`, `Admin Users & Permissions`, `grade-tamanhos.ts`, `Panneaux Validation Script`, `Extrato de Produto Feature`, `Performance Control & Curva Categories`, `Vendedor Produto Detalhe Page`, `page.tsx`, `MCP Tools Registry Setup`, `MCP Product Filter Tools`, `MiniAreaChart.tsx`, `Product Performance & Coverage`, `Notifications & Confirmation Lock`, `FilialConsultaClient.tsx`, `GoalsModal.tsx`, `Grouped Product Management`, `Data Pipeline & Transformation`, `Product Detail KPIs & Page`, `Report Generator Modules`, `Curva Por Produto Picker`, `Report Presets Management`, `exportProjecaoVendasXlsx.ts`, `giroCache.ts`, `fetchUltimasEntradasPorFilial`, `Vendedores Filters & Table`, `distribuicao-minimos.ts`, `Grouped Product Aggregation`, `page.tsx`, `filial-resolver.ts`, `route.ts`, `Coleções Panel & Export`, `devDependencies`, `Report Generator Column Sources`, `produto-labels-store.ts`, `Coleções Panel & Sales Totals`, `produtosNovos.ts`, `precos.ts`, `Collection Presentation Data`, `Compra Final Store (CRUD)`, `Compra Ideal UI Cells`, `Performance Export to Excel`, `page.tsx`, `registroDefaults.ts`, `compra-transito-analytics.ts`, `report-preset-store.ts`, `page.tsx`, `page.tsx`, `Compra Trânsito Reconciliation`, `Company/Filial Resolution`, `Customer Map & Date Utilities`, `giroCache.ts`?**
   _High betweenness centrality (0.058) - this node is a cross-community bridge._
 - **What connects `Busca responsáveis já utilizados em ESTOQUE_PROD_ENT (Nerd / Scarfme).`, `Permite escolher um responsável real, mostrando o valor atual.`, `Busca combinações (TIPO_ENTRADA, CM_OPERACAO) usadas para um TIPO_ROMANEIO.` to the rest of the system?**
   _2741 weakly-connected nodes found - possible documentation gaps or missing edges._

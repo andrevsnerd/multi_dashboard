@@ -4087,7 +4087,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_admin_page",
-      "community": 498,
+      "community": 82,
       "norm_label": "page.tsx"
     },
     {
@@ -4097,7 +4097,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_admin_page_filiallabeloverrides",
-      "community": 498,
+      "community": 82,
       "norm_label": "_filiallabeloverrides"
     },
     {
@@ -4107,7 +4107,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "app_admin_page_getfiliallabel",
-      "community": 498,
+      "community": 82,
       "norm_label": "getfiliallabel()"
     },
     {
@@ -4117,7 +4117,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "app_admin_page_permission_groups",
-      "community": 498,
+      "community": 82,
       "norm_label": "permission_groups"
     },
     {
@@ -4127,7 +4127,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "app_admin_page_buildgroupedpermissions",
-      "community": 498,
+      "community": 82,
       "norm_label": "buildgroupedpermissions()"
     },
     {
@@ -4137,7 +4137,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "app_admin_page_userrow",
-      "community": 451,
+      "community": 82,
       "norm_label": "userrow"
     },
     {
@@ -4147,7 +4147,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "app_admin_page_clientebusca",
-      "community": 498,
+      "community": 82,
       "norm_label": "clientebusca"
     },
     {
@@ -4157,7 +4157,7 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "app_admin_page_transfperm",
-      "community": 498,
+      "community": 82,
       "norm_label": "transfperm"
     },
     {
@@ -4167,7 +4167,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "app_admin_page_filial",
-      "community": 498,
+      "community": 82,
       "norm_label": "filial"
     },
     {
@@ -4177,7 +4177,7 @@
       "source_location": "L126",
       "_origin": "ast",
       "id": "app_admin_page_filialoptionlabel",
-      "community": 498,
+      "community": 82,
       "norm_label": "filialoptionlabel()"
     },
     {
@@ -4187,7 +4187,7 @@
       "source_location": "L135",
       "_origin": "ast",
       "id": "app_admin_page_adminpage",
-      "community": 498,
+      "community": 82,
       "norm_label": "adminpage()"
     },
     {
@@ -8917,7 +8917,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_financeiro_normalizacao_route",
-      "community": 107,
+      "community": 108,
       "norm_label": "route.ts"
     },
     {
@@ -8927,7 +8927,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "app_api_financeiro_normalizacao_route_ehcampo",
-      "community": 107,
+      "community": 108,
       "norm_label": "ehcampo()"
     },
     {
@@ -8937,7 +8937,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "app_api_financeiro_normalizacao_route_get",
-      "community": 107,
+      "community": 108,
       "norm_label": "get()"
     },
     {
@@ -8947,7 +8947,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "app_api_financeiro_normalizacao_route_post",
-      "community": 107,
+      "community": 108,
       "norm_label": "post()"
     },
     {
@@ -13867,7 +13867,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_transferencias_pendentes_detectar_route",
-      "community": 156,
+      "community": 498,
       "norm_label": "route.ts"
     },
     {
@@ -13877,7 +13877,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_api_transferencias_pendentes_detectar_route_parsedias",
-      "community": 156,
+      "community": 498,
       "norm_label": "parsedias()"
     },
     {
@@ -13887,7 +13887,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_api_transferencias_pendentes_detectar_route_post",
-      "community": 156,
+      "community": 498,
       "norm_label": "post()"
     },
     {
@@ -32329,7 +32329,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_romaneios_romaneiodeletemodal",
-      "community": 455,
+      "community": 577,
       "norm_label": "romaneiodeletemodal.tsx"
     },
     {
@@ -32339,7 +32339,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "components_romaneios_romaneiodeletemodal_tipo",
-      "community": 455,
+      "community": 577,
       "norm_label": "tipo"
     },
     {
@@ -32349,7 +32349,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "components_romaneios_romaneiodeletemodal_modo",
-      "community": 455,
+      "community": 577,
       "norm_label": "modo"
     },
     {
@@ -32359,7 +32359,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "components_romaneios_romaneiodeletemodal_previewitem",
-      "community": 455,
+      "community": 577,
       "norm_label": "previewitem"
     },
     {
@@ -32369,7 +32369,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "components_romaneios_romaneiodeletemodal_previewresponse",
-      "community": 455,
+      "community": 577,
       "norm_label": "previewresponse"
     },
     {
@@ -32379,7 +32379,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "components_romaneios_romaneiodeletemodal_romaneiodeletemodalprops",
-      "community": 455,
+      "community": 577,
       "norm_label": "romaneiodeletemodalprops"
     },
     {
@@ -32389,7 +32389,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "components_romaneios_romaneiodeletemodal_buildurl",
-      "community": 455,
+      "community": 577,
       "norm_label": "buildurl()"
     },
     {
@@ -32399,7 +32399,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "components_romaneios_romaneiodeletemodal_romaneiodeletemodal",
-      "community": 455,
+      "community": 577,
       "norm_label": "romaneiodeletemodal()"
     },
     {
@@ -45029,7 +45029,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "lib_auth_permissions_financeiro_permissoes_padrao",
-      "community": 498,
+      "community": 82,
       "norm_label": "financeiro_permissoes_padrao"
     },
     {
@@ -48049,7 +48049,7 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "lib_config_filiais_especiais_filiaisespeciaisoptions",
-      "community": 498,
+      "community": 82,
       "norm_label": "filiaisespeciaisoptions()"
     },
     {
@@ -51489,7 +51489,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store",
-      "community": 107,
+      "community": 108,
       "norm_label": "normalizacao-store.ts"
     },
     {
@@ -51499,7 +51499,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_renormalizar",
-      "community": 107,
+      "community": 108,
       "norm_label": "renormalizar()"
     },
     {
@@ -51509,7 +51509,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_resumocampo",
-      "community": 107,
+      "community": 108,
       "norm_label": "resumocampo"
     },
     {
@@ -51519,7 +51519,7 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_resumonormalizacao",
-      "community": 107,
+      "community": 108,
       "norm_label": "resumonormalizacao()"
     },
     {
@@ -51529,7 +51529,7 @@
       "source_location": "L100",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_grupounificado",
-      "community": 107,
+      "community": 108,
       "norm_label": "grupounificado"
     },
     {
@@ -51539,7 +51539,7 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_unificacoes",
-      "community": 107,
+      "community": 108,
       "norm_label": "unificacoes()"
     },
     {
@@ -51549,7 +51549,7 @@
       "source_location": "L144",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_distancia",
-      "community": 107,
+      "community": 108,
       "norm_label": "distancia()"
     },
     {
@@ -51559,7 +51559,7 @@
       "source_location": "L165",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_digitos",
-      "community": 107,
+      "community": 108,
       "norm_label": "digitos()"
     },
     {
@@ -51569,7 +51569,7 @@
       "source_location": "L167",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_meses",
-      "community": 107,
+      "community": 108,
       "norm_label": "meses"
     },
     {
@@ -51579,7 +51579,7 @@
       "source_location": "L175",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_ehplural",
-      "community": 107,
+      "community": 108,
       "norm_label": "ehplural()"
     },
     {
@@ -51589,7 +51589,7 @@
       "source_location": "L184",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_diferencasignificativa",
-      "community": 107,
+      "community": 108,
       "norm_label": "diferencasignificativa()"
     },
     {
@@ -51599,7 +51599,7 @@
       "source_location": "L192",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_sugestaopalavra",
-      "community": 107,
+      "community": 108,
       "norm_label": "sugestaopalavra"
     },
     {
@@ -51609,7 +51609,7 @@
       "source_location": "L200",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_sugestaovalor",
-      "community": 107,
+      "community": 108,
       "norm_label": "sugestaovalor"
     },
     {
@@ -51619,7 +51619,7 @@
       "source_location": "L208",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_sugestoes",
-      "community": 107,
+      "community": 108,
       "norm_label": "sugestoes()"
     },
     {
@@ -51629,7 +51629,7 @@
       "source_location": "L293",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_salvarregra",
-      "community": 107,
+      "community": 108,
       "norm_label": "salvarregra()"
     },
     {
@@ -51639,7 +51639,7 @@
       "source_location": "L312",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_removerregra",
-      "community": 107,
+      "community": 108,
       "norm_label": "removerregra()"
     },
     {
@@ -51659,7 +51659,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_campos_normalizados",
-      "community": 107,
+      "community": 108,
       "norm_label": "campos_normalizados"
     },
     {
@@ -51669,7 +51669,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_camponormalizado",
-      "community": 107,
+      "community": 108,
       "norm_label": "camponormalizado"
     },
     {
@@ -51689,7 +51689,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_chavetexto",
-      "community": 107,
+      "community": 108,
       "norm_label": "chavetexto()"
     },
     {
@@ -51809,7 +51809,7 @@
       "source_location": "L276",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_montardicionario",
-      "community": 107,
+      "community": 108,
       "norm_label": "montardicionario()"
     },
     {
@@ -51829,7 +51829,7 @@
       "source_location": "L294",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_regrasembutidas",
-      "community": 107,
+      "community": 108,
       "norm_label": "regrasembutidas()"
     },
     {
@@ -52149,7 +52149,7 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "lib_financeiro_planilha_abameta",
-      "community": 69,
+      "community": 107,
       "norm_label": "abameta"
     },
     {
@@ -52379,7 +52379,7 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "lib_financeiro_store_ensuretables",
-      "community": 107,
+      "community": 108,
       "norm_label": "ensuretables()"
     },
     {
@@ -52399,7 +52399,7 @@
       "source_location": "L270",
       "_origin": "ast",
       "id": "lib_financeiro_store_carregarregras",
-      "community": 107,
+      "community": 108,
       "norm_label": "carregarregras()"
     },
     {
@@ -52409,7 +52409,7 @@
       "source_location": "L288",
       "_origin": "ast",
       "id": "lib_financeiro_store_carregardicionario",
-      "community": 107,
+      "community": 108,
       "norm_label": "carregardicionario()"
     },
     {
@@ -52549,7 +52549,7 @@
       "source_location": "L413",
       "_origin": "ast",
       "id": "lib_financeiro_store_obterimportacao",
-      "community": 107,
+      "community": 125,
       "norm_label": "obterimportacao()"
     },
     {
@@ -52659,7 +52659,7 @@
       "source_location": "L728",
       "_origin": "ast",
       "id": "lib_financeiro_store_listarimportacoes",
-      "community": 107,
+      "community": 125,
       "norm_label": "listarimportacoes()"
     },
     {
@@ -52689,7 +52689,7 @@
       "source_location": "L793",
       "_origin": "ast",
       "id": "lib_financeiro_store_abainfo",
-      "community": 69,
+      "community": 107,
       "norm_label": "abainfo"
     },
     {
@@ -54836,7 +54836,7 @@
       "label": "MESES",
       "file_type": "code",
       "source_file": "lib/presentations/export-mensal-colecoes.ts",
-      "source_location": "L31",
+      "source_location": "L32",
       "_origin": "ast",
       "id": "lib_presentations_export_mensal_colecoes_meses",
       "community": 199,
@@ -54846,7 +54846,7 @@
       "label": "exportMensalPeriodoSlug()",
       "file_type": "code",
       "source_file": "lib/presentations/export-mensal-colecoes.ts",
-      "source_location": "L50",
+      "source_location": "L51",
       "_origin": "ast",
       "id": "lib_presentations_export_mensal_colecoes_exportmensalperiodoslug",
       "community": 199,
@@ -54856,7 +54856,7 @@
       "label": "exportMensalFileName()",
       "file_type": "code",
       "source_file": "lib/presentations/export-mensal-colecoes.ts",
-      "source_location": "L59",
+      "source_location": "L60",
       "_origin": "ast",
       "id": "lib_presentations_export_mensal_colecoes_exportmensalfilename",
       "community": 199,
@@ -62309,7 +62309,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_repositories_detecttransferenciasexternas",
-      "community": 156,
+      "community": 498,
       "norm_label": "detecttransferenciasexternas.ts"
     },
     {
@@ -62319,7 +62319,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "lib_repositories_detecttransferenciasexternas_transferenciaexternadetectada",
-      "community": 156,
+      "community": 498,
       "norm_label": "transferenciaexternadetectada"
     },
     {
@@ -62329,7 +62329,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "lib_repositories_detecttransferenciasexternas_fetchtransferenciasexternaslinx",
-      "community": 156,
+      "community": 498,
       "norm_label": "fetchtransferenciasexternaslinx()"
     },
     {
@@ -72759,7 +72759,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_server_detectar_transferencias_externas",
-      "community": 156,
+      "community": 498,
       "norm_label": "detectar-transferencias-externas.ts"
     },
     {
@@ -72769,7 +72769,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "lib_server_detectar_transferencias_externas_coletarescopofiliais",
-      "community": 156,
+      "community": 498,
       "norm_label": "coletarescopofiliais()"
     },
     {
@@ -72779,7 +72779,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "lib_server_detectar_transferencias_externas_detectarresultado",
-      "community": 156,
+      "community": 498,
       "norm_label": "detectarresultado"
     },
     {
@@ -72789,7 +72789,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "lib_server_detectar_transferencias_externas_detectareregistrartransferenciasexternas",
-      "community": 156,
+      "community": 498,
       "norm_label": "detectareregistrartransferenciasexternas()"
     },
     {
@@ -87689,7 +87689,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_utils_projecao_regras",
-      "community": 251,
+      "community": 450,
       "norm_label": "projecao-regras.ts"
     },
     {
@@ -87709,7 +87709,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "lib_utils_projecao_regras_regras_curva",
-      "community": 251,
+      "community": 450,
       "norm_label": "regras_curva"
     },
     {
@@ -87739,7 +87739,7 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "lib_utils_projecao_regras_regras",
-      "community": 251,
+      "community": 450,
       "norm_label": "regras"
     },
     {
@@ -87749,7 +87749,7 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "lib_utils_projecao_regras_regras_outras_abas",
-      "community": 251,
+      "community": 450,
       "norm_label": "regras_outras_abas"
     },
     {
@@ -87759,7 +87759,7 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "lib_utils_projecao_regras_regra_label",
-      "community": 251,
+      "community": 450,
       "norm_label": "regra_label"
     },
     {
@@ -87769,7 +87769,7 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "lib_utils_projecao_regras_criterio_texto",
-      "community": 251,
+      "community": 450,
       "norm_label": "criterio_texto"
     },
     {
@@ -87889,7 +87889,7 @@
       "source_location": "L284",
       "_origin": "ast",
       "id": "lib_utils_projecao_sazonal_projetarmessazonal",
-      "community": 450,
+      "community": 50,
       "norm_label": "projetarmessazonal()"
     },
     {
@@ -87899,7 +87899,7 @@
       "source_location": "L295",
       "_origin": "ast",
       "id": "lib_utils_projecao_sazonal_diasnomes",
-      "community": 450,
+      "community": 50,
       "norm_label": "diasnomes()"
     },
     {
@@ -87919,7 +87919,7 @@
       "source_location": "L322",
       "_origin": "ast",
       "id": "lib_utils_projecao_sazonal_detalharhorizontesazonal",
-      "community": 450,
+      "community": 50,
       "norm_label": "detalharhorizontesazonal()"
     },
     {
@@ -89819,7 +89819,7 @@
       "source_location": "L143",
       "_origin": "ast",
       "id": "lib_utils_transferencia_pendente_store_transferenciadetectadaregistro",
-      "community": 156,
+      "community": 498,
       "norm_label": "transferenciadetectadaregistro"
     },
     {
@@ -96449,7 +96449,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "types_auth_permissionkey",
-      "community": 451,
+      "community": 82,
       "norm_label": "permissionkey"
     },
     {
@@ -96479,7 +96479,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "types_auth_role_labels",
-      "community": 498,
+      "community": 82,
       "norm_label": "role_labels"
     },
     {
@@ -101395,7 +101395,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "types_auth_all_permission_keys",
-      "community": 498,
+      "community": 82,
       "norm_label": "all_permission_keys"
     },
     {
@@ -298064,7 +298064,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/presentations/export-mensal-colecoes.ts",
-      "source_location": "L59",
+      "source_location": "L60",
       "weight": 1.0,
       "source": "lib_presentations_export_mensal_colecoes",
       "target": "lib_presentations_export_mensal_colecoes_exportmensalfilename",
@@ -298074,7 +298074,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/presentations/export-mensal-colecoes.ts",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "source": "lib_presentations_export_mensal_colecoes",
       "target": "lib_presentations_export_mensal_colecoes_exportmensalperiodoslug",
@@ -298084,7 +298084,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/presentations/export-mensal-colecoes.ts",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0,
       "source": "lib_presentations_export_mensal_colecoes",
       "target": "lib_presentations_export_mensal_colecoes_meses",
@@ -298095,7 +298095,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/presentations/export-mensal-colecoes.ts",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "source": "lib_presentations_export_mensal_colecoes_exportmensalfilename",
       "target": "lib_presentations_export_mensal_colecoes_exportmensalperiodoslug",
@@ -403548,5 +403548,5 @@
       "source_file": "tmp_scarfme_poliester_pages.txt"
     }
   ],
-  "built_at_commit": "023e343d1b08920b779401af169a9c429cc16008"
+  "built_at_commit": "7b2b6cd7c56f290be1296ece4690b7b73efeaa11"
 }

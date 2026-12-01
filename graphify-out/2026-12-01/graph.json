@@ -897,7 +897,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_ajuste_estoque_page",
-      "community": 536,
+      "community": 524,
       "norm_label": "page.tsx"
     },
     {
@@ -907,7 +907,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_ajuste_estoque_page_ajusteestoquepageprops",
-      "community": 536,
+      "community": 524,
       "norm_label": "ajusteestoquepageprops"
     },
     {
@@ -917,7 +917,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_ajuste_estoque_page_generatemetadata",
-      "community": 536,
+      "community": 524,
       "norm_label": "generatemetadata()"
     },
     {
@@ -927,7 +927,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "app_companies_company_ajuste_estoque_page_ajusteestoquepageroute",
-      "community": 536,
+      "community": 524,
       "norm_label": "ajusteestoquepageroute()"
     },
     {
@@ -1017,7 +1017,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_alterar_produtos_massa_page",
-      "community": 535,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -1027,7 +1027,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_alterar_produtos_massa_page_alterarprodutosmassapageprops",
-      "community": 535,
+      "community": 536,
       "norm_label": "alterarprodutosmassapageprops"
     },
     {
@@ -1037,7 +1037,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_alterar_produtos_massa_page_generatemetadata",
-      "community": 535,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -1047,7 +1047,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "app_companies_company_alterar_produtos_massa_page_alterarprodutosmassapageroute",
-      "community": 535,
+      "community": 536,
       "norm_label": "alterarprodutosmassapageroute()"
     },
     {
@@ -1097,7 +1097,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_aumentos_descontos_page",
-      "community": 3,
+      "community": 535,
       "norm_label": "page.tsx"
     },
     {
@@ -1107,7 +1107,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_aumentos_descontos_page_aumentosdescontospageprops",
-      "community": 3,
+      "community": 535,
       "norm_label": "aumentosdescontospageprops"
     },
     {
@@ -1117,7 +1117,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_aumentos_descontos_page_generatemetadata",
-      "community": 3,
+      "community": 535,
       "norm_label": "generatemetadata()"
     },
     {
@@ -1127,7 +1127,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "app_companies_company_aumentos_descontos_page_aumentosdescontosroute",
-      "community": 3,
+      "community": 535,
       "norm_label": "aumentosdescontosroute()"
     },
     {
@@ -1137,7 +1137,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_blackfriday_page",
-      "community": 545,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -1147,7 +1147,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_companies_company_blackfriday_page_props",
-      "community": 545,
+      "community": 536,
       "norm_label": "props"
     },
     {
@@ -1157,7 +1157,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_companies_company_blackfriday_page_generatemetadata",
-      "community": 545,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -1167,7 +1167,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_companies_company_blackfriday_page_blackfridayroute",
-      "community": 545,
+      "community": 536,
       "norm_label": "blackfridayroute()"
     },
     {
@@ -1257,7 +1257,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_clientes_page",
-      "community": 536,
+      "community": 3,
       "norm_label": "page.tsx"
     },
     {
@@ -1267,7 +1267,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_clientes_page_clientespageprops",
-      "community": 536,
+      "community": 3,
       "norm_label": "clientespageprops"
     },
     {
@@ -1277,7 +1277,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_clientes_page_generatemetadata",
-      "community": 536,
+      "community": 3,
       "norm_label": "generatemetadata()"
     },
     {
@@ -1287,7 +1287,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "app_companies_company_clientes_page_clientespageroute",
-      "community": 536,
+      "community": 3,
       "norm_label": "clientespageroute()"
     },
     {
@@ -1407,7 +1407,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_compras_transito_page",
-      "community": 554,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -1417,7 +1417,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_compras_transito_page_props",
-      "community": 554,
+      "community": 536,
       "norm_label": "props"
     },
     {
@@ -1427,7 +1427,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_compras_transito_page_generatemetadata",
-      "community": 554,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -1437,7 +1437,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_companies_company_compras_transito_page_comprastransitoroute",
-      "community": 554,
+      "community": 536,
       "norm_label": "comprastransitoroute()"
     },
     {
@@ -1997,7 +1997,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_editar_produto_page",
-      "community": 536,
+      "community": 543,
       "norm_label": "page.tsx"
     },
     {
@@ -2007,7 +2007,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_editar_produto_page_editarprodutopageprops",
-      "community": 536,
+      "community": 543,
       "norm_label": "editarprodutopageprops"
     },
     {
@@ -2017,7 +2017,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_editar_produto_page_generatemetadata",
-      "community": 536,
+      "community": 543,
       "norm_label": "generatemetadata()"
     },
     {
@@ -2027,7 +2027,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "app_companies_company_editar_produto_page_editarprodutopageroute",
-      "community": 536,
+      "community": 543,
       "norm_label": "editarprodutopageroute()"
     },
     {
@@ -2077,7 +2077,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_estoque_consulta_page",
-      "community": 563,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -2087,7 +2087,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_companies_company_estoque_consulta_page_props",
-      "community": 563,
+      "community": 536,
       "norm_label": "props"
     },
     {
@@ -2097,7 +2097,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_companies_company_estoque_consulta_page_generatemetadata",
-      "community": 563,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -2107,7 +2107,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "app_companies_company_estoque_consulta_page_estoqueconsultaroute",
-      "community": 563,
+      "community": 536,
       "norm_label": "estoqueconsultaroute()"
     },
     {
@@ -2277,7 +2277,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_faturamento_page",
-      "community": 536,
+      "community": 545,
       "norm_label": "page.tsx"
     },
     {
@@ -2287,7 +2287,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_faturamento_page_faturamentopageprops",
-      "community": 536,
+      "community": 545,
       "norm_label": "faturamentopageprops"
     },
     {
@@ -2297,7 +2297,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_faturamento_page_generatemetadata",
-      "community": 536,
+      "community": 545,
       "norm_label": "generatemetadata()"
     },
     {
@@ -2307,7 +2307,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "app_companies_company_faturamento_page_faturamentopageroute",
-      "community": 536,
+      "community": 545,
       "norm_label": "faturamentopageroute()"
     },
     {
@@ -2497,7 +2497,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_gastos_compra_page",
-      "community": 536,
+      "community": 554,
       "norm_label": "page.tsx"
     },
     {
@@ -2507,7 +2507,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_gastos_compra_page_props",
-      "community": 536,
+      "community": 554,
       "norm_label": "props"
     },
     {
@@ -2517,7 +2517,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_gastos_compra_page_generatemetadata",
-      "community": 536,
+      "community": 554,
       "norm_label": "generatemetadata()"
     },
     {
@@ -2527,7 +2527,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_companies_company_gastos_compra_page_gastoscompraroute",
-      "community": 536,
+      "community": 554,
       "norm_label": "gastoscompraroute()"
     },
     {
@@ -2537,7 +2537,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_gerador_apresentacoes_page",
-      "community": 523,
+      "community": 3,
       "norm_label": "page.tsx"
     },
     {
@@ -2547,7 +2547,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_companies_company_gerador_apresentacoes_page_allowed_companies",
-      "community": 523,
+      "community": 3,
       "norm_label": "allowed_companies"
     },
     {
@@ -2557,7 +2557,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_companies_company_gerador_apresentacoes_page_geradorapresentacoespageprops",
-      "community": 523,
+      "community": 3,
       "norm_label": "geradorapresentacoespageprops"
     },
     {
@@ -2567,7 +2567,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "app_companies_company_gerador_apresentacoes_page_generatemetadata",
-      "community": 523,
+      "community": 3,
       "norm_label": "generatemetadata()"
     },
     {
@@ -2577,7 +2577,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "app_companies_company_gerador_apresentacoes_page_geradorapresentacoespageroute",
-      "community": 523,
+      "community": 3,
       "norm_label": "geradorapresentacoespageroute()"
     },
     {
@@ -2587,7 +2587,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_gerador_relatorios_page",
-      "community": 536,
+      "community": 558,
       "norm_label": "page.tsx"
     },
     {
@@ -2597,7 +2597,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_companies_company_gerador_relatorios_page_geradorrelatoriospageprops",
-      "community": 536,
+      "community": 558,
       "norm_label": "geradorrelatoriospageprops"
     },
     {
@@ -2607,7 +2607,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_companies_company_gerador_relatorios_page_generatemetadata",
-      "community": 536,
+      "community": 558,
       "norm_label": "generatemetadata()"
     },
     {
@@ -2617,7 +2617,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "app_companies_company_gerador_relatorios_page_geradorrelatoriospageroute",
-      "community": 536,
+      "community": 558,
       "norm_label": "geradorrelatoriospageroute()"
     },
     {
@@ -2627,7 +2627,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_historico_transferencias_page",
-      "community": 543,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -2637,7 +2637,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_historico_transferencias_page_historicotransferenciaspageprops",
-      "community": 543,
+      "community": 536,
       "norm_label": "historicotransferenciaspageprops"
     },
     {
@@ -2647,7 +2647,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_historico_transferencias_page_generatemetadata",
-      "community": 543,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -2657,7 +2657,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "app_companies_company_historico_transferencias_page_historicotransferenciaspageroute",
-      "community": 543,
+      "community": 536,
       "norm_label": "historicotransferenciaspageroute()"
     },
     {
@@ -2777,7 +2777,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_lista_loja_page",
-      "community": 3,
+      "community": 563,
       "norm_label": "page.tsx"
     },
     {
@@ -2787,7 +2787,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_lista_loja_page_listalojapageprops",
-      "community": 3,
+      "community": 563,
       "norm_label": "listalojapageprops"
     },
     {
@@ -2797,7 +2797,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_lista_loja_page_generatemetadata",
-      "community": 3,
+      "community": 563,
       "norm_label": "generatemetadata()"
     },
     {
@@ -2807,7 +2807,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "app_companies_company_lista_loja_page_listalojaroute",
-      "community": 3,
+      "community": 563,
       "norm_label": "listalojaroute()"
     },
     {
@@ -2857,7 +2857,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_mapa_clientes_page",
-      "community": 568,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -2867,7 +2867,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_mapa_clientes_page_mapaclientespageprops",
-      "community": 568,
+      "community": 536,
       "norm_label": "mapaclientespageprops"
     },
     {
@@ -2877,7 +2877,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_mapa_clientes_page_generatemetadata",
-      "community": 568,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -2887,7 +2887,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "app_companies_company_mapa_clientes_page_mapaclientespageroute",
-      "community": 568,
+      "community": 536,
       "norm_label": "mapaclientespageroute()"
     },
     {
@@ -2927,7 +2927,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_page",
-      "community": 570,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -2937,7 +2937,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_page_companypageprops",
-      "community": 570,
+      "community": 536,
       "norm_label": "companypageprops"
     },
     {
@@ -2947,7 +2947,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_page_generatemetadata",
-      "community": 570,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -2957,7 +2957,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "app_companies_company_page_companydashboardpage",
-      "community": 570,
+      "community": 536,
       "norm_label": "companydashboardpage()"
     },
     {
@@ -3047,7 +3047,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_produto_agrupado_page",
-      "community": 3,
+      "community": 568,
       "norm_label": "page.tsx"
     },
     {
@@ -3057,7 +3057,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_produto_agrupado_page_produtoagrupadorouteprops",
-      "community": 3,
+      "community": 568,
       "norm_label": "produtoagrupadorouteprops"
     },
     {
@@ -3067,7 +3067,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_produto_agrupado_page_generatemetadata",
-      "community": 3,
+      "community": 568,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3077,7 +3077,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "app_companies_company_produto_agrupado_page_produtoagrupadoroute",
-      "community": 3,
+      "community": 568,
       "norm_label": "produtoagrupadoroute()"
     },
     {
@@ -3087,7 +3087,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_produto_aposta_page",
-      "community": 571,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -3097,7 +3097,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_produto_aposta_page_produtoapostarouteprops",
-      "community": 571,
+      "community": 536,
       "norm_label": "produtoapostarouteprops"
     },
     {
@@ -3107,7 +3107,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_produto_aposta_page_generatemetadata",
-      "community": 571,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3117,7 +3117,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "app_companies_company_produto_aposta_page_produtoapostaroute",
-      "community": 571,
+      "community": 536,
       "norm_label": "produtoapostaroute()"
     },
     {
@@ -3167,7 +3167,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_produto_detalhado_page",
-      "community": 536,
+      "community": 570,
       "norm_label": "page.tsx"
     },
     {
@@ -3177,7 +3177,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_produto_detalhado_page_productdetailpagerouteprops",
-      "community": 536,
+      "community": 570,
       "norm_label": "productdetailpagerouteprops"
     },
     {
@@ -3187,7 +3187,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_produto_detalhado_page_generatemetadata",
-      "community": 536,
+      "community": 570,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3197,7 +3197,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "app_companies_company_produto_detalhado_page_productdetailpageroute",
-      "community": 536,
+      "community": 570,
       "norm_label": "productdetailpageroute()"
     },
     {
@@ -3237,7 +3237,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_produto_performance_page",
-      "community": 536,
+      "community": 571,
       "norm_label": "page.tsx"
     },
     {
@@ -3247,7 +3247,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_produto_performance_page_productperformancepagerouteprops",
-      "community": 536,
+      "community": 571,
       "norm_label": "productperformancepagerouteprops"
     },
     {
@@ -3257,7 +3257,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_produto_performance_page_generatemetadata",
-      "community": 536,
+      "community": 571,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3267,7 +3267,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "app_companies_company_produto_performance_page_productperformancepageroute",
-      "community": 536,
+      "community": 571,
       "norm_label": "productperformancepageroute()"
     },
     {
@@ -3357,7 +3357,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_produtos_recentes_page",
-      "community": 536,
+      "community": 572,
       "norm_label": "page.tsx"
     },
     {
@@ -3367,7 +3367,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_produtos_recentes_page_productsrecentpageprops",
-      "community": 536,
+      "community": 572,
       "norm_label": "productsrecentpageprops"
     },
     {
@@ -3377,7 +3377,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_produtos_recentes_page_generatemetadata",
-      "community": 536,
+      "community": 572,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3387,7 +3387,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "app_companies_company_produtos_recentes_page_productsrecentpageroute",
-      "community": 536,
+      "community": 572,
       "norm_label": "productsrecentpageroute()"
     },
     {
@@ -3397,7 +3397,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_produtos_page",
-      "community": 536,
+      "community": 3,
       "norm_label": "page.tsx"
     },
     {
@@ -3407,7 +3407,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_produtos_page_productspageprops",
-      "community": 536,
+      "community": 3,
       "norm_label": "productspageprops"
     },
     {
@@ -3417,7 +3417,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_produtos_page_generatemetadata",
-      "community": 536,
+      "community": 3,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3427,7 +3427,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "app_companies_company_produtos_page_productspageroute",
-      "community": 536,
+      "community": 3,
       "norm_label": "productspageroute()"
     },
     {
@@ -3437,7 +3437,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_programar_precos_page",
-      "community": 524,
+      "community": 3,
       "norm_label": "page.tsx"
     },
     {
@@ -3447,7 +3447,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_programar_precos_page_programarprecospageprops",
-      "community": 524,
+      "community": 3,
       "norm_label": "programarprecospageprops"
     },
     {
@@ -3457,7 +3457,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_programar_precos_page_generatemetadata",
-      "community": 524,
+      "community": 3,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3467,7 +3467,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "app_companies_company_programar_precos_page_programarprecospageroute",
-      "community": 524,
+      "community": 3,
       "norm_label": "programarprecospageroute()"
     },
     {
@@ -3507,7 +3507,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_relatorio_claude_page",
-      "community": 3,
+      "community": 573,
       "norm_label": "page.tsx"
     },
     {
@@ -3517,7 +3517,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_relatorio_claude_page_relatorioclaudepageprops",
-      "community": 3,
+      "community": 573,
       "norm_label": "relatorioclaudepageprops"
     },
     {
@@ -3527,7 +3527,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_relatorio_claude_page_generatemetadata",
-      "community": 3,
+      "community": 573,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3537,7 +3537,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "app_companies_company_relatorio_claude_page_relatorioclauderoute",
-      "community": 3,
+      "community": 573,
       "norm_label": "relatorioclauderoute()"
     },
     {
@@ -3547,7 +3547,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_romaneios_romaneio_page",
-      "community": 3,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -3557,7 +3557,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_romaneios_romaneio_page_romaneiodetalherouteprops",
-      "community": 3,
+      "community": 536,
       "norm_label": "romaneiodetalherouteprops"
     },
     {
@@ -3567,7 +3567,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "app_companies_company_romaneios_romaneio_page_generatemetadata",
-      "community": 3,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3577,7 +3577,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "app_companies_company_romaneios_romaneio_page_romaneiodetalheroute",
-      "community": 3,
+      "community": 536,
       "norm_label": "romaneiodetalheroute()"
     },
     {
@@ -3587,7 +3587,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_romaneios_page",
-      "community": 572,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -3597,7 +3597,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_romaneios_page_romaneiospagerouteprops",
-      "community": 572,
+      "community": 536,
       "norm_label": "romaneiospagerouteprops"
     },
     {
@@ -3607,7 +3607,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_romaneios_page_generatemetadata",
-      "community": 572,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3617,7 +3617,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "app_companies_company_romaneios_page_romaneiosroute",
-      "community": 572,
+      "community": 536,
       "norm_label": "romaneiosroute()"
     },
     {
@@ -3627,7 +3627,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_saidas_entradas_produtos_historico_page",
-      "community": 536,
+      "community": 3,
       "norm_label": "page.tsx"
     },
     {
@@ -3637,7 +3637,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_saidas_entradas_produtos_historico_page_pageprops",
-      "community": 536,
+      "community": 3,
       "norm_label": "pageprops"
     },
     {
@@ -3647,7 +3647,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_saidas_entradas_produtos_historico_page_generatemetadata",
-      "community": 536,
+      "community": 3,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3657,7 +3657,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_companies_company_saidas_entradas_produtos_historico_page_historicosaidasentradasroute",
-      "community": 536,
+      "community": 3,
       "norm_label": "historicosaidasentradasroute()"
     },
     {
@@ -3667,7 +3667,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_saidas_entradas_produtos_page",
-      "community": 536,
+      "community": 575,
       "norm_label": "page.tsx"
     },
     {
@@ -3677,7 +3677,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_saidas_entradas_produtos_page_saidasentradasprodutospageprops",
-      "community": 536,
+      "community": 575,
       "norm_label": "saidasentradasprodutospageprops"
     },
     {
@@ -3687,7 +3687,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_saidas_entradas_produtos_page_generatemetadata",
-      "community": 536,
+      "community": 575,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3697,7 +3697,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "app_companies_company_saidas_entradas_produtos_page_saidasentradasprodutospageroute",
-      "community": 536,
+      "community": 575,
       "norm_label": "saidasentradasprodutospageroute()"
     },
     {
@@ -3707,7 +3707,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_shopify_page",
-      "community": 573,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -3717,7 +3717,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_shopify_page_shopifyrouteprops",
-      "community": 573,
+      "community": 536,
       "norm_label": "shopifyrouteprops"
     },
     {
@@ -3727,7 +3727,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_shopify_page_generatemetadata",
-      "community": 573,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3737,7 +3737,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "app_companies_company_shopify_page_shopifyroute",
-      "community": 573,
+      "community": 536,
       "norm_label": "shopifyroute()"
     },
     {
@@ -3747,7 +3747,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_sincronizacao_page",
-      "community": 536,
+      "community": 576,
       "norm_label": "page.tsx"
     },
     {
@@ -3757,7 +3757,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_companies_company_sincronizacao_page_sincronizacaorouteprops",
-      "community": 536,
+      "community": 576,
       "norm_label": "sincronizacaorouteprops"
     },
     {
@@ -3767,7 +3767,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_companies_company_sincronizacao_page_generatemetadata",
-      "community": 536,
+      "community": 576,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3777,7 +3777,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_companies_company_sincronizacao_page_sincronizacaoroute",
-      "community": 536,
+      "community": 576,
       "norm_label": "sincronizacaoroute()"
     },
     {
@@ -3907,7 +3907,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_companies_company_vendedores_detalhe_produto_page",
-      "community": 575,
+      "community": 536,
       "norm_label": "page.tsx"
     },
     {
@@ -3917,7 +3917,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_companies_company_vendedores_detalhe_produto_page_props",
-      "community": 575,
+      "community": 536,
       "norm_label": "props"
     },
     {
@@ -3927,7 +3927,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_companies_company_vendedores_detalhe_produto_page_generatemetadata",
-      "community": 575,
+      "community": 536,
       "norm_label": "generatemetadata()"
     },
     {
@@ -3937,7 +3937,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "app_companies_company_vendedores_detalhe_produto_page_vendedorprodutodetalhepageroute",
-      "community": 575,
+      "community": 536,
       "norm_label": "vendedorprodutodetalhepageroute()"
     },
     {
@@ -4087,7 +4087,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_admin_page",
-      "community": 82,
+      "community": 498,
       "norm_label": "page.tsx"
     },
     {
@@ -4097,7 +4097,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_admin_page_filiallabeloverrides",
-      "community": 82,
+      "community": 498,
       "norm_label": "_filiallabeloverrides"
     },
     {
@@ -4107,7 +4107,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "app_admin_page_getfiliallabel",
-      "community": 82,
+      "community": 498,
       "norm_label": "getfiliallabel()"
     },
     {
@@ -4117,7 +4117,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "app_admin_page_permission_groups",
-      "community": 82,
+      "community": 498,
       "norm_label": "permission_groups"
     },
     {
@@ -4127,7 +4127,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "app_admin_page_buildgroupedpermissions",
-      "community": 82,
+      "community": 498,
       "norm_label": "buildgroupedpermissions()"
     },
     {
@@ -4137,7 +4137,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "app_admin_page_userrow",
-      "community": 82,
+      "community": 451,
       "norm_label": "userrow"
     },
     {
@@ -4147,7 +4147,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "app_admin_page_clientebusca",
-      "community": 82,
+      "community": 498,
       "norm_label": "clientebusca"
     },
     {
@@ -4157,7 +4157,7 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "app_admin_page_transfperm",
-      "community": 82,
+      "community": 498,
       "norm_label": "transfperm"
     },
     {
@@ -4167,7 +4167,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "app_admin_page_filial",
-      "community": 82,
+      "community": 498,
       "norm_label": "filial"
     },
     {
@@ -4177,7 +4177,7 @@
       "source_location": "L126",
       "_origin": "ast",
       "id": "app_admin_page_filialoptionlabel",
-      "community": 82,
+      "community": 498,
       "norm_label": "filialoptionlabel()"
     },
     {
@@ -4187,7 +4187,7 @@
       "source_location": "L135",
       "_origin": "ast",
       "id": "app_admin_page_adminpage",
-      "community": 82,
+      "community": 498,
       "norm_label": "adminpage()"
     },
     {
@@ -4687,7 +4687,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_admin_users_id_route",
-      "community": 82,
+      "community": 451,
       "norm_label": "route.ts"
     },
     {
@@ -4697,7 +4697,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_api_admin_users_id_route_isadmin",
-      "community": 82,
+      "community": 451,
       "norm_label": "isadmin()"
     },
     {
@@ -4707,7 +4707,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "app_api_admin_users_id_route_get",
-      "community": 82,
+      "community": 451,
       "norm_label": "get()"
     },
     {
@@ -4717,7 +4717,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "app_api_admin_users_id_route_patch",
-      "community": 82,
+      "community": 451,
       "norm_label": "patch()"
     },
     {
@@ -4727,7 +4727,7 @@
       "source_location": "L111",
       "_origin": "ast",
       "id": "app_api_admin_users_id_route_delete",
-      "community": 82,
+      "community": 451,
       "norm_label": "delete()"
     },
     {
@@ -4737,7 +4737,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_admin_users_route",
-      "community": 82,
+      "community": 451,
       "norm_label": "route.ts"
     },
     {
@@ -4747,7 +4747,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_api_admin_users_route_isadmin",
-      "community": 82,
+      "community": 451,
       "norm_label": "isadmin()"
     },
     {
@@ -4757,7 +4757,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "app_api_admin_users_route_get",
-      "community": 82,
+      "community": 451,
       "norm_label": "get()"
     },
     {
@@ -4767,7 +4767,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "app_api_admin_users_route_post",
-      "community": 82,
+      "community": 451,
       "norm_label": "post()"
     },
     {
@@ -5147,7 +5147,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_auth_alterar_senha_route",
-      "community": 82,
+      "community": 451,
       "norm_label": "route.ts"
     },
     {
@@ -5157,7 +5157,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "app_api_auth_alterar_senha_route_post",
-      "community": 82,
+      "community": 451,
       "norm_label": "post()"
     },
     {
@@ -5167,7 +5167,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_auth_login_route",
-      "community": 82,
+      "community": 451,
       "norm_label": "route.ts"
     },
     {
@@ -5177,7 +5177,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "app_api_auth_login_route_post",
-      "community": 82,
+      "community": 451,
       "norm_label": "post()"
     },
     {
@@ -7517,7 +7517,7 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "app_api_defeitos_item_route_guardar",
-      "community": 37,
+      "community": 20,
       "norm_label": "guardar()"
     },
     {
@@ -7607,7 +7607,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_destino_romaneio_route",
-      "community": 37,
+      "community": 156,
       "norm_label": "route.ts"
     },
     {
@@ -7617,7 +7617,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_api_destino_romaneio_route_get",
-      "community": 37,
+      "community": 156,
       "norm_label": "get()"
     },
     {
@@ -7627,7 +7627,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "app_api_destino_romaneio_route_put",
-      "community": 37,
+      "community": 156,
       "norm_label": "put()"
     },
     {
@@ -8917,7 +8917,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_financeiro_normalizacao_route",
-      "community": 108,
+      "community": 107,
       "norm_label": "route.ts"
     },
     {
@@ -8927,7 +8927,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "app_api_financeiro_normalizacao_route_ehcampo",
-      "community": 108,
+      "community": 107,
       "norm_label": "ehcampo()"
     },
     {
@@ -8937,7 +8937,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "app_api_financeiro_normalizacao_route_get",
-      "community": 108,
+      "community": 107,
       "norm_label": "get()"
     },
     {
@@ -8947,7 +8947,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "app_api_financeiro_normalizacao_route_post",
-      "community": 108,
+      "community": 107,
       "norm_label": "post()"
     },
     {
@@ -10527,7 +10527,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_product_detail_color_route",
-      "community": 82,
+      "community": 451,
       "norm_label": "route.ts"
     },
     {
@@ -10537,7 +10537,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "app_api_product_detail_color_route_isadmin",
-      "community": 82,
+      "community": 451,
       "norm_label": "isadmin()"
     },
     {
@@ -10547,7 +10547,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_api_product_detail_color_route_patch",
-      "community": 82,
+      "community": 451,
       "norm_label": "patch()"
     },
     {
@@ -12127,7 +12127,7 @@
       "source_location": "L169",
       "_origin": "ast",
       "id": "app_api_romaneio_confirmar_entrada_route_get",
-      "community": 37,
+      "community": 156,
       "norm_label": "get()"
     },
     {
@@ -12697,7 +12697,7 @@
       "source_location": "L158",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_executar_route_getactivefilialforrequest",
-      "community": 20,
+      "community": 156,
       "norm_label": "getactivefilialforrequest()"
     },
     {
@@ -12717,7 +12717,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_historico_route",
-      "community": 37,
+      "community": 156,
       "norm_label": "route.ts"
     },
     {
@@ -12727,7 +12727,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_historico_route_tipooperacao",
-      "community": 37,
+      "community": 156,
       "norm_label": "tipooperacao"
     },
     {
@@ -12737,7 +12737,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_historico_route_normalizefilialvalue",
-      "community": 37,
+      "community": 156,
       "norm_label": "normalizefilialvalue()"
     },
     {
@@ -12747,7 +12747,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_historico_route_normalizedigits",
-      "community": 37,
+      "community": 156,
       "norm_label": "normalizedigits()"
     },
     {
@@ -12757,7 +12757,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_historico_route_matchfilial",
-      "community": 37,
+      "community": 156,
       "norm_label": "matchfilial()"
     },
     {
@@ -12767,7 +12767,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_historico_route_cleandestino",
-      "community": 37,
+      "community": 156,
       "norm_label": "cleandestino()"
     },
     {
@@ -12777,7 +12777,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_historico_route_getdestinosalvo",
-      "community": 37,
+      "community": 156,
       "norm_label": "getdestinosalvo()"
     },
     {
@@ -12787,7 +12787,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_historico_route_get",
-      "community": 37,
+      "community": 156,
       "norm_label": "get()"
     },
     {
@@ -13087,7 +13087,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_tamanhos_route",
-      "community": 20,
+      "community": 156,
       "norm_label": "route.ts"
     },
     {
@@ -13097,7 +13097,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_tamanhos_route_get",
-      "community": 20,
+      "community": 156,
       "norm_label": "get()"
     },
     {
@@ -13127,7 +13127,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_shopify_conciliacao_route",
-      "community": 454,
+      "community": 167,
       "norm_label": "route.ts"
     },
     {
@@ -13137,7 +13137,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "app_api_shopify_conciliacao_route_get",
-      "community": 454,
+      "community": 167,
       "norm_label": "get()"
     },
     {
@@ -13297,7 +13297,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_shopify_sync_route",
-      "community": 31,
+      "community": 171,
       "norm_label": "route.ts"
     },
     {
@@ -13307,7 +13307,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "app_api_shopify_sync_route_companiesfrom",
-      "community": 31,
+      "community": 171,
       "norm_label": "companiesfrom()"
     },
     {
@@ -13317,7 +13317,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "app_api_shopify_sync_route_post",
-      "community": 31,
+      "community": 171,
       "norm_label": "post()"
     },
     {
@@ -13327,7 +13327,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "app_api_shopify_sync_route_get",
-      "community": 31,
+      "community": 171,
       "norm_label": "get()"
     },
     {
@@ -13337,7 +13337,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_shopify_webhook_route",
-      "community": 454,
+      "community": 31,
       "norm_label": "route.ts"
     },
     {
@@ -13347,7 +13347,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "app_api_shopify_webhook_route_post",
-      "community": 454,
+      "community": 31,
       "norm_label": "post()"
     },
     {
@@ -13437,7 +13437,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_bipar_route",
-      "community": 20,
+      "community": 156,
       "norm_label": "route.ts"
     },
     {
@@ -13447,7 +13447,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_bipar_route_get",
-      "community": 20,
+      "community": 156,
       "norm_label": "get()"
     },
     {
@@ -13477,7 +13477,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_executar_route_getactivefilialforrequest",
-      "community": 20,
+      "community": 156,
       "norm_label": "getactivefilialforrequest()"
     },
     {
@@ -13497,7 +13497,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_filiais_route",
-      "community": 37,
+      "community": 156,
       "norm_label": "route.ts"
     },
     {
@@ -13507,7 +13507,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_filiais_route_getfiliaiscanonicas",
-      "community": 37,
+      "community": 156,
       "norm_label": "getfiliaiscanonicas()"
     },
     {
@@ -13517,7 +13517,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_filiais_route_filialoption",
-      "community": 37,
+      "community": 156,
       "norm_label": "filialoption"
     },
     {
@@ -13527,7 +13527,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_filiais_route_normfilialkey",
-      "community": 37,
+      "community": 156,
       "norm_label": "normfilialkey()"
     },
     {
@@ -13537,7 +13537,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_filiais_route_getgroupmembers",
-      "community": 37,
+      "community": 156,
       "norm_label": "getgroupmembers()"
     },
     {
@@ -13547,7 +13547,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_filiais_route_getfilialaliases",
-      "community": 37,
+      "community": 156,
       "norm_label": "getfilialaliases()"
     },
     {
@@ -13557,7 +13557,7 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_filiais_route_tofilialoption",
-      "community": 37,
+      "community": 156,
       "norm_label": "tofilialoption()"
     },
     {
@@ -13567,7 +13567,7 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_filiais_route_get",
-      "community": 37,
+      "community": 156,
       "norm_label": "get()"
     },
     {
@@ -13727,7 +13727,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_produtos_route",
-      "community": 37,
+      "community": 156,
       "norm_label": "route.ts"
     },
     {
@@ -13737,7 +13737,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_produtos_route_normalizebarcode",
-      "community": 37,
+      "community": 156,
       "norm_label": "normalizebarcode()"
     },
     {
@@ -13747,7 +13747,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_produtos_route_comparebarcodepreference",
-      "community": 37,
+      "community": 156,
       "norm_label": "comparebarcodepreference()"
     },
     {
@@ -13757,7 +13757,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_produtos_route_choosepreferredbarcode",
-      "community": 37,
+      "community": 156,
       "norm_label": "choosepreferredbarcode()"
     },
     {
@@ -13767,7 +13767,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_produtos_route_get",
-      "community": 37,
+      "community": 156,
       "norm_label": "get()"
     },
     {
@@ -13867,7 +13867,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_transferencias_pendentes_detectar_route",
-      "community": 38,
+      "community": 156,
       "norm_label": "route.ts"
     },
     {
@@ -13877,7 +13877,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_api_transferencias_pendentes_detectar_route_parsedias",
-      "community": 38,
+      "community": 156,
       "norm_label": "parsedias()"
     },
     {
@@ -13887,7 +13887,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_api_transferencias_pendentes_detectar_route_post",
-      "community": 38,
+      "community": 156,
       "norm_label": "post()"
     },
     {
@@ -15017,7 +15017,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_corporativo_pedidos_page",
-      "community": 455,
+      "community": 523,
       "norm_label": "page.tsx"
     },
     {
@@ -15027,7 +15027,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_corporativo_pedidos_page_pedidoitem",
-      "community": 455,
+      "community": 523,
       "norm_label": "pedidoitem"
     },
     {
@@ -15037,7 +15037,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_corporativo_pedidos_page_endereco",
-      "community": 455,
+      "community": 523,
       "norm_label": "endereco"
     },
     {
@@ -15047,7 +15047,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "app_corporativo_pedidos_page_pedido",
-      "community": 455,
+      "community": 523,
       "norm_label": "pedido"
     },
     {
@@ -15057,7 +15057,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "app_corporativo_pedidos_page_status",
-      "community": 455,
+      "community": 523,
       "norm_label": "status"
     },
     {
@@ -15067,7 +15067,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "app_corporativo_pedidos_page_status_label",
-      "community": 455,
+      "community": 523,
       "norm_label": "status_label"
     },
     {
@@ -15077,7 +15077,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "app_corporativo_pedidos_page_approve_roles",
-      "community": 455,
+      "community": 523,
       "norm_label": "approve_roles"
     },
     {
@@ -15087,7 +15087,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "app_corporativo_pedidos_page_brl",
-      "community": 455,
+      "community": 523,
       "norm_label": "brl()"
     },
     {
@@ -15097,7 +15097,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "app_corporativo_pedidos_page_pedidosadminpage",
-      "community": 455,
+      "community": 523,
       "norm_label": "pedidosadminpage()"
     },
     {
@@ -18159,7 +18159,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_controle_financeiro_orcamentomes",
-      "community": 461,
+      "community": 33,
       "norm_label": "orcamentomes.tsx"
     },
     {
@@ -18169,7 +18169,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "components_controle_financeiro_orcamentomes_props",
-      "community": 461,
+      "community": 33,
       "norm_label": "props"
     },
     {
@@ -18179,7 +18179,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "components_controle_financeiro_orcamentomes_pad",
-      "community": 461,
+      "community": 33,
       "norm_label": "pad()"
     },
     {
@@ -18189,7 +18189,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "components_controle_financeiro_orcamentomes_nomemes",
-      "community": 461,
+      "community": 33,
       "norm_label": "nomemes()"
     },
     {
@@ -18199,7 +18199,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "components_controle_financeiro_orcamentomes_diames",
-      "community": 461,
+      "community": 33,
       "norm_label": "diames()"
     },
     {
@@ -18209,7 +18209,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "components_controle_financeiro_orcamentomes_totais",
-      "community": 461,
+      "community": 33,
       "norm_label": "totais"
     },
     {
@@ -18219,7 +18219,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "components_controle_financeiro_orcamentomes_somar",
-      "community": 461,
+      "community": 33,
       "norm_label": "somar()"
     },
     {
@@ -18239,7 +18239,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "components_controle_financeiro_orcamentomes_orcamentomes",
-      "community": 461,
+      "community": 33,
       "norm_label": "orcamentomes()"
     },
     {
@@ -21716,7 +21716,7 @@
       "label": "Sel()",
       "file_type": "code",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L786",
+      "source_location": "L789",
       "_origin": "ast",
       "id": "components_faturamento_ecommerce_faturamentoaba_sel",
       "community": 116,
@@ -21726,7 +21726,7 @@
       "label": "Num()",
       "file_type": "code",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L818",
+      "source_location": "L821",
       "_origin": "ast",
       "id": "components_faturamento_ecommerce_faturamentoaba_num",
       "community": 116,
@@ -21736,7 +21736,7 @@
       "label": "ItensCard()",
       "file_type": "code",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L829",
+      "source_location": "L832",
       "_origin": "ast",
       "id": "components_faturamento_ecommerce_faturamentoaba_itenscard",
       "community": 116,
@@ -21746,7 +21746,7 @@
       "label": "PreviaView()",
       "file_type": "code",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1051",
+      "source_location": "L1053",
       "_origin": "ast",
       "id": "components_faturamento_ecommerce_faturamentoaba_previaview",
       "community": 116,
@@ -21756,7 +21756,7 @@
       "label": "Total()",
       "file_type": "code",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1150",
+      "source_location": "L1152",
       "_origin": "ast",
       "id": "components_faturamento_ecommerce_faturamentoaba_total",
       "community": 116,
@@ -21766,7 +21766,7 @@
       "label": "BuscarNotas()",
       "file_type": "code",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1161",
+      "source_location": "L1163",
       "_origin": "ast",
       "id": "components_faturamento_ecommerce_faturamentoaba_buscarnotas",
       "community": 116,
@@ -21776,7 +21776,7 @@
       "label": "ListaNotas()",
       "file_type": "code",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1233",
+      "source_location": "L1235",
       "_origin": "ast",
       "id": "components_faturamento_ecommerce_faturamentoaba_listanotas",
       "community": 116,
@@ -22409,7 +22409,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_fornecedores_fornecedorespage",
-      "community": 468,
+      "community": 38,
       "norm_label": "fornecedorespage.tsx"
     },
     {
@@ -22419,7 +22419,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "components_fornecedores_fornecedorespage_props",
-      "community": 468,
+      "community": 38,
       "norm_label": "props"
     },
     {
@@ -22429,7 +22429,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "components_fornecedores_fornecedorespage_searchresult",
-      "community": 468,
+      "community": 38,
       "norm_label": "searchresult"
     },
     {
@@ -22439,7 +22439,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "components_fornecedores_fornecedorespage_empty_form",
-      "community": 468,
+      "community": 38,
       "norm_label": "empty_form"
     },
     {
@@ -22449,7 +22449,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "components_fornecedores_fornecedorespage_fornecedorespage",
-      "community": 468,
+      "community": 38,
       "norm_label": "fornecedorespage()"
     },
     {
@@ -25599,7 +25599,7 @@
       "source_location": "L578",
       "_origin": "ast",
       "id": "components_lista_loja_listalojapage_fetchvendasitemmetricas",
-      "community": 1,
+      "community": 6,
       "norm_label": "fetchvendasitemmetricas()"
     },
     {
@@ -29779,7 +29779,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "components_precos_programarprecosabas_programarprecosabas",
-      "community": 524,
+      "community": 3,
       "norm_label": "programarprecosabas()"
     },
     {
@@ -45029,7 +45029,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "lib_auth_permissions_financeiro_permissoes_padrao",
-      "community": 82,
+      "community": 498,
       "norm_label": "financeiro_permissoes_padrao"
     },
     {
@@ -45059,7 +45059,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "lib_auth_permissions_sem_ecommerce_dashboard_roles",
-      "community": 454,
+      "community": 167,
       "norm_label": "sem_ecommerce_dashboard_roles"
     },
     {
@@ -45069,7 +45069,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "lib_auth_permissions_hidesecommercedashboard",
-      "community": 454,
+      "community": 167,
       "norm_label": "hidesecommercedashboard()"
     },
     {
@@ -45729,7 +45729,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_auth_users_store",
-      "community": 82,
+      "community": 451,
       "norm_label": "users-store.ts"
     },
     {
@@ -45739,7 +45739,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "lib_auth_users_store_users_file",
-      "community": 82,
+      "community": 451,
       "norm_label": "users_file"
     },
     {
@@ -45749,7 +45749,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "lib_auth_users_store_hashpassword",
-      "community": 82,
+      "community": 451,
       "norm_label": "hashpassword()"
     },
     {
@@ -45759,7 +45759,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "lib_auth_users_store_verifypassword",
-      "community": 82,
+      "community": 451,
       "norm_label": "verifypassword()"
     },
     {
@@ -45769,7 +45769,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "lib_auth_users_store_ensuredatadir",
-      "community": 82,
+      "community": 451,
       "norm_label": "ensuredatadir()"
     },
     {
@@ -45779,7 +45779,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "lib_auth_users_store_readusersfile",
-      "community": 82,
+      "community": 451,
       "norm_label": "readusersfile()"
     },
     {
@@ -45789,7 +45789,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "lib_auth_users_store_writeusersfile",
-      "community": 82,
+      "community": 451,
       "norm_label": "writeusersfile()"
     },
     {
@@ -45809,7 +45809,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "lib_auth_users_store_finduserbyid",
-      "community": 82,
+      "community": 451,
       "norm_label": "finduserbyid()"
     },
     {
@@ -45819,7 +45819,7 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "lib_auth_users_store_authenticate",
-      "community": 82,
+      "community": 451,
       "norm_label": "authenticate()"
     },
     {
@@ -45829,7 +45829,7 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "lib_auth_users_store_createuser",
-      "community": 82,
+      "community": 451,
       "norm_label": "createuser()"
     },
     {
@@ -45839,7 +45839,7 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "lib_auth_users_store_updateuser",
-      "community": 82,
+      "community": 451,
       "norm_label": "updateuser()"
     },
     {
@@ -45849,7 +45849,7 @@
       "source_location": "L174",
       "_origin": "ast",
       "id": "lib_auth_users_store_deleteuser",
-      "community": 82,
+      "community": 451,
       "norm_label": "deleteuser()"
     },
     {
@@ -45859,7 +45859,7 @@
       "source_location": "L182",
       "_origin": "ast",
       "id": "lib_auth_users_store_listusers",
-      "community": 82,
+      "community": 451,
       "norm_label": "listusers()"
     },
     {
@@ -45869,7 +45869,7 @@
       "source_location": "L187",
       "_origin": "ast",
       "id": "lib_auth_users_store_seedinitialusersifempty",
-      "community": 82,
+      "community": 451,
       "norm_label": "seedinitialusersifempty()"
     },
     {
@@ -46679,7 +46679,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_config_company_server",
-      "community": 37,
+      "community": 156,
       "norm_label": "company-server.ts"
     },
     {
@@ -46699,7 +46699,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "lib_config_company_server_resolvecompanydynamic",
-      "community": 37,
+      "community": 156,
       "norm_label": "resolvecompanydynamic()"
     },
     {
@@ -46889,7 +46889,7 @@
       "source_location": "L268",
       "_origin": "ast",
       "id": "lib_config_company_normalizefiliallookupkey",
-      "community": 1,
+      "community": 6,
       "norm_label": "normalizefiliallookupkey()"
     },
     {
@@ -46989,7 +46989,7 @@
       "source_location": "L482",
       "_origin": "ast",
       "id": "lib_config_company_aggregateestoqueporfilialbydisplaylabel",
-      "community": 1,
+      "community": 6,
       "norm_label": "aggregateestoqueporfilialbydisplaylabel()"
     },
     {
@@ -48049,7 +48049,7 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "lib_config_filiais_especiais_filiaisespeciaisoptions",
-      "community": 82,
+      "community": 498,
       "norm_label": "filiaisespeciaisoptions()"
     },
     {
@@ -49149,7 +49149,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "lib_db_connection_geterrorcodes",
-      "community": 37,
+      "community": 156,
       "norm_label": "geterrorcodes()"
     },
     {
@@ -49159,7 +49159,7 @@
       "source_location": "L88",
       "_origin": "ast",
       "id": "lib_db_connection_isdatabaseconnectionerror",
-      "community": 37,
+      "community": 156,
       "norm_label": "isdatabaseconnectionerror()"
     },
     {
@@ -49169,7 +49169,7 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "lib_db_connection_getpublicdatabaseerrormessage",
-      "community": 37,
+      "community": 156,
       "norm_label": "getpublicdatabaseerrormessage()"
     },
     {
@@ -51489,7 +51489,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store",
-      "community": 108,
+      "community": 107,
       "norm_label": "normalizacao-store.ts"
     },
     {
@@ -51499,7 +51499,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_renormalizar",
-      "community": 108,
+      "community": 107,
       "norm_label": "renormalizar()"
     },
     {
@@ -51509,7 +51509,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_resumocampo",
-      "community": 108,
+      "community": 107,
       "norm_label": "resumocampo"
     },
     {
@@ -51519,7 +51519,7 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_resumonormalizacao",
-      "community": 108,
+      "community": 107,
       "norm_label": "resumonormalizacao()"
     },
     {
@@ -51529,7 +51529,7 @@
       "source_location": "L100",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_grupounificado",
-      "community": 108,
+      "community": 107,
       "norm_label": "grupounificado"
     },
     {
@@ -51539,7 +51539,7 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_unificacoes",
-      "community": 108,
+      "community": 107,
       "norm_label": "unificacoes()"
     },
     {
@@ -51549,7 +51549,7 @@
       "source_location": "L144",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_distancia",
-      "community": 108,
+      "community": 107,
       "norm_label": "distancia()"
     },
     {
@@ -51559,7 +51559,7 @@
       "source_location": "L165",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_digitos",
-      "community": 108,
+      "community": 107,
       "norm_label": "digitos()"
     },
     {
@@ -51569,7 +51569,7 @@
       "source_location": "L167",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_meses",
-      "community": 108,
+      "community": 107,
       "norm_label": "meses"
     },
     {
@@ -51579,7 +51579,7 @@
       "source_location": "L175",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_ehplural",
-      "community": 108,
+      "community": 107,
       "norm_label": "ehplural()"
     },
     {
@@ -51589,7 +51589,7 @@
       "source_location": "L184",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_diferencasignificativa",
-      "community": 108,
+      "community": 107,
       "norm_label": "diferencasignificativa()"
     },
     {
@@ -51599,7 +51599,7 @@
       "source_location": "L192",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_sugestaopalavra",
-      "community": 108,
+      "community": 107,
       "norm_label": "sugestaopalavra"
     },
     {
@@ -51609,7 +51609,7 @@
       "source_location": "L200",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_sugestaovalor",
-      "community": 108,
+      "community": 107,
       "norm_label": "sugestaovalor"
     },
     {
@@ -51619,7 +51619,7 @@
       "source_location": "L208",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_sugestoes",
-      "community": 108,
+      "community": 107,
       "norm_label": "sugestoes()"
     },
     {
@@ -51629,7 +51629,7 @@
       "source_location": "L293",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_salvarregra",
-      "community": 108,
+      "community": 107,
       "norm_label": "salvarregra()"
     },
     {
@@ -51639,7 +51639,7 @@
       "source_location": "L312",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_store_removerregra",
-      "community": 108,
+      "community": 107,
       "norm_label": "removerregra()"
     },
     {
@@ -51659,7 +51659,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_campos_normalizados",
-      "community": 108,
+      "community": 107,
       "norm_label": "campos_normalizados"
     },
     {
@@ -51669,7 +51669,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_camponormalizado",
-      "community": 108,
+      "community": 107,
       "norm_label": "camponormalizado"
     },
     {
@@ -51689,7 +51689,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_chavetexto",
-      "community": 108,
+      "community": 107,
       "norm_label": "chavetexto()"
     },
     {
@@ -51809,7 +51809,7 @@
       "source_location": "L276",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_montardicionario",
-      "community": 108,
+      "community": 107,
       "norm_label": "montardicionario()"
     },
     {
@@ -51829,7 +51829,7 @@
       "source_location": "L294",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_regrasembutidas",
-      "community": 108,
+      "community": 107,
       "norm_label": "regrasembutidas()"
     },
     {
@@ -52149,7 +52149,7 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "lib_financeiro_planilha_abameta",
-      "community": 107,
+      "community": 69,
       "norm_label": "abameta"
     },
     {
@@ -52379,7 +52379,7 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "lib_financeiro_store_ensuretables",
-      "community": 108,
+      "community": 107,
       "norm_label": "ensuretables()"
     },
     {
@@ -52399,7 +52399,7 @@
       "source_location": "L270",
       "_origin": "ast",
       "id": "lib_financeiro_store_carregarregras",
-      "community": 108,
+      "community": 107,
       "norm_label": "carregarregras()"
     },
     {
@@ -52409,7 +52409,7 @@
       "source_location": "L288",
       "_origin": "ast",
       "id": "lib_financeiro_store_carregardicionario",
-      "community": 108,
+      "community": 107,
       "norm_label": "carregardicionario()"
     },
     {
@@ -52549,7 +52549,7 @@
       "source_location": "L413",
       "_origin": "ast",
       "id": "lib_financeiro_store_obterimportacao",
-      "community": 125,
+      "community": 107,
       "norm_label": "obterimportacao()"
     },
     {
@@ -52659,7 +52659,7 @@
       "source_location": "L728",
       "_origin": "ast",
       "id": "lib_financeiro_store_listarimportacoes",
-      "community": 125,
+      "community": 107,
       "norm_label": "listarimportacoes()"
     },
     {
@@ -52689,7 +52689,7 @@
       "source_location": "L793",
       "_origin": "ast",
       "id": "lib_financeiro_store_abainfo",
-      "community": 107,
+      "community": 69,
       "norm_label": "abainfo"
     },
     {
@@ -55189,7 +55189,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_reports_abas",
-      "community": 13,
+      "community": 92,
       "norm_label": "abas.ts"
     },
     {
@@ -55199,7 +55199,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "lib_reports_abas_abadimensaoid",
-      "community": 13,
+      "community": 92,
       "norm_label": "abadimensaoid"
     },
     {
@@ -55209,7 +55209,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "lib_reports_abas_abadimensaodef",
-      "community": 13,
+      "community": 92,
       "norm_label": "abadimensaodef"
     },
     {
@@ -55469,7 +55469,7 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "lib_reports_compra_sugerida_abc_compra_lens_preset_columns",
-      "community": 13,
+      "community": 92,
       "norm_label": "compra_lens_preset_columns"
     },
     {
@@ -55869,7 +55869,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "lib_reports_keys_canonicalcor",
-      "community": 171,
+      "community": 468,
       "norm_label": "canonicalcor()"
     },
     {
@@ -55919,7 +55919,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "lib_reports_keys_encoderowmembros",
-      "community": 468,
+      "community": 38,
       "norm_label": "encoderowmembros()"
     },
     {
@@ -56109,7 +56109,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "lib_reports_projecao_vendas_projecao_janelas_meses",
-      "community": 13,
+      "community": 92,
       "norm_label": "projecao_janelas_meses"
     },
     {
@@ -56239,7 +56239,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "lib_reports_registry_server_reportruncontext",
-      "community": 468,
+      "community": 38,
       "norm_label": "reportruncontext"
     },
     {
@@ -56469,7 +56469,7 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "lib_reports_types_reportfilterkey",
-      "community": 13,
+      "community": 92,
       "norm_label": "reportfilterkey"
     },
     {
@@ -56949,7 +56949,7 @@
       "source_location": "L278",
       "_origin": "ast",
       "id": "lib_repositories_ajusteestoque_filialdacontagem",
-      "community": 47,
+      "community": 502,
       "norm_label": "filialdacontagem()"
     },
     {
@@ -62309,7 +62309,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_repositories_detecttransferenciasexternas",
-      "community": 38,
+      "community": 156,
       "norm_label": "detecttransferenciasexternas.ts"
     },
     {
@@ -62319,7 +62319,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "lib_repositories_detecttransferenciasexternas_transferenciaexternadetectada",
-      "community": 38,
+      "community": 156,
       "norm_label": "transferenciaexternadetectada"
     },
     {
@@ -62329,7 +62329,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "lib_repositories_detecttransferenciasexternas_fetchtransferenciasexternaslinx",
-      "community": 38,
+      "community": 156,
       "norm_label": "fetchtransferenciasexternaslinx()"
     },
     {
@@ -63536,7 +63536,7 @@
       "label": "ratear()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L986",
+      "source_location": "L991",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_ratear",
       "community": 159,
@@ -63546,7 +63546,7 @@
       "label": "NOME_IMPOSTO",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1014",
+      "source_location": "L1019",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_nome_imposto",
       "community": 159,
@@ -63556,7 +63556,7 @@
       "label": "carregarDevolucao()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1016",
+      "source_location": "L1021",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_carregardevolucao",
       "community": 159,
@@ -63566,7 +63566,7 @@
       "label": "impostosDevolucao()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1092",
+      "source_location": "L1097",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_impostosdevolucao",
       "community": 159,
@@ -63576,7 +63576,7 @@
       "label": "sqlDevolucao()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1116",
+      "source_location": "L1121",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_sqldevolucao",
       "community": 159,
@@ -63586,7 +63586,7 @@
       "label": "listarEntradasDevolviveis()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1163",
+      "source_location": "L1168",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_listarentradasdevolviveis",
       "community": 159,
@@ -63596,7 +63596,7 @@
       "label": "paraPreview()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1218",
+      "source_location": "L1223",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_parapreview",
       "community": 159,
@@ -63606,7 +63606,7 @@
       "label": "previaNota()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1275",
+      "source_location": "L1280",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_previanota",
       "community": 159,
@@ -63616,7 +63616,7 @@
       "label": "valorImposto()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1282",
+      "source_location": "L1287",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_valorimposto",
       "community": 159,
@@ -63626,7 +63626,7 @@
       "label": "larguraDoSequencial()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1300",
+      "source_location": "L1305",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_larguradosequencial",
       "community": 159,
@@ -63636,7 +63636,7 @@
       "label": "IMPOSTOS_DIFAL",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1311",
+      "source_location": "L1316",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_impostos_difal",
       "community": 159,
@@ -63646,7 +63646,7 @@
       "label": "IMPOSTOS_REGIME_NORMAL",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1312",
+      "source_location": "L1317",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_impostos_regime_normal",
       "community": 159,
@@ -63656,7 +63656,7 @@
       "label": "IMPOSTOS_REFORMA",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1313",
+      "source_location": "L1318",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_impostos_reforma",
       "community": 159,
@@ -63666,7 +63666,7 @@
       "label": "ImpostoCalculado",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1329",
+      "source_location": "L1334",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_impostocalculado",
       "community": 159,
@@ -63676,7 +63676,7 @@
       "label": "impostosRegimeNormal()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1331",
+      "source_location": "L1336",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_impostosregimenormal",
       "community": 159,
@@ -63686,7 +63686,7 @@
       "label": "montarBatch()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1363",
+      "source_location": "L1368",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_montarbatch",
       "community": 159,
@@ -63696,7 +63696,7 @@
       "label": "bindCabecalho()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1664",
+      "source_location": "L1672",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_bindcabecalho",
       "community": 159,
@@ -63706,7 +63706,7 @@
       "label": "gravarNota()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1710",
+      "source_location": "L1718",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_gravarnota",
       "community": 159,
@@ -63716,7 +63716,7 @@
       "label": "simularXmlNota()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1743",
+      "source_location": "L1751",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_simularxmlnota",
       "community": 159,
@@ -63726,7 +63726,7 @@
       "label": "depurarNota()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1768",
+      "source_location": "L1776",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_depurarnota",
       "community": 159,
@@ -63736,7 +63736,7 @@
       "label": "mapNota()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1783",
+      "source_location": "L1791",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_mapnota",
       "community": 159,
@@ -63746,7 +63746,7 @@
       "label": "listarNotasFat()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1814",
+      "source_location": "L1822",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_listarnotasfat",
       "community": 159,
@@ -63756,7 +63756,7 @@
       "label": "extrairMotivo()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1890",
+      "source_location": "L1898",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_extrairmotivo",
       "community": 159,
@@ -63766,7 +63766,7 @@
       "label": "fetchNotaFat()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1900",
+      "source_location": "L1908",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_fetchnotafat",
       "community": 159,
@@ -63776,7 +63776,7 @@
       "label": "fetchXmlNota()",
       "file_type": "code",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1976",
+      "source_location": "L1984",
       "_origin": "ast",
       "id": "lib_repositories_faturamentoecommerce_notas_fetchxmlnota",
       "community": 159,
@@ -64309,7 +64309,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_repositories_girocache",
-      "community": 558,
+      "community": 6,
       "norm_label": "girocache.ts"
     },
     {
@@ -64319,7 +64319,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "lib_repositories_girocache_girocacheentry",
-      "community": 558,
+      "community": 6,
       "norm_label": "girocacheentry"
     },
     {
@@ -64329,7 +64329,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "lib_repositories_girocache_cache",
-      "community": 558,
+      "community": 6,
       "norm_label": "cache"
     },
     {
@@ -64339,7 +64339,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "lib_repositories_girocache_cachekey",
-      "community": 558,
+      "community": 6,
       "norm_label": "cachekey()"
     },
     {
@@ -64349,7 +64349,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "lib_repositories_girocache_getgirocache",
-      "community": 558,
+      "community": 6,
       "norm_label": "getgirocache()"
     },
     {
@@ -64359,7 +64359,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "lib_repositories_girocache_setgirocache",
-      "community": 558,
+      "community": 6,
       "norm_label": "setgirocache()"
     },
     {
@@ -67129,7 +67129,7 @@
       "source_location": "L600",
       "_origin": "ast",
       "id": "lib_repositories_productdetail_updateproductcolorregistration",
-      "community": 82,
+      "community": 451,
       "norm_label": "updateproductcolorregistration()"
     },
     {
@@ -69719,7 +69719,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_repositories_reportcomprasugeridaabc",
-      "community": 468,
+      "community": 38,
       "norm_label": "reportcomprasugeridaabc.ts"
     },
     {
@@ -69729,7 +69729,7 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "lib_repositories_reportcomprasugeridaabc_matriz_by_company",
-      "community": 468,
+      "community": 38,
       "norm_label": "matriz_by_company"
     },
     {
@@ -69739,7 +69739,7 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "lib_repositories_reportcomprasugeridaabc_mapwithconcurrency",
-      "community": 468,
+      "community": 38,
       "norm_label": "mapwithconcurrency()"
     },
     {
@@ -69749,7 +69749,7 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "lib_repositories_reportcomprasugeridaabc_up",
-      "community": 468,
+      "community": 38,
       "norm_label": "up()"
     },
     {
@@ -69759,7 +69759,7 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "lib_repositories_reportcomprasugeridaabc_normalizeset",
-      "community": 468,
+      "community": 38,
       "norm_label": "normalizeset()"
     },
     {
@@ -69769,7 +69769,7 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "lib_repositories_reportcomprasugeridaabc_joindistinct",
-      "community": 468,
+      "community": 38,
       "norm_label": "joindistinct()"
     },
     {
@@ -69779,7 +69779,7 @@
       "source_location": "L121",
       "_origin": "ast",
       "id": "lib_repositories_reportcomprasugeridaabc_round2",
-      "community": 468,
+      "community": 38,
       "norm_label": "round2()"
     },
     {
@@ -69789,7 +69789,7 @@
       "source_location": "L126",
       "_origin": "ast",
       "id": "lib_repositories_reportcomprasugeridaabc_roundint",
-      "community": 468,
+      "community": 38,
       "norm_label": "roundint()"
     },
     {
@@ -69799,7 +69799,7 @@
       "source_location": "L135",
       "_origin": "ast",
       "id": "lib_repositories_reportcomprasugeridaabc_mergetransferlensentries",
-      "community": 468,
+      "community": 38,
       "norm_label": "mergetransferlensentries()"
     },
     {
@@ -69809,7 +69809,7 @@
       "source_location": "L194",
       "_origin": "ast",
       "id": "lib_repositories_reportcomprasugeridaabc_fetchcomprasugeridaabc",
-      "community": 468,
+      "community": 38,
       "norm_label": "fetchcomprasugeridaabc()"
     },
     {
@@ -70219,7 +70219,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas",
-      "community": 171,
+      "community": 468,
       "norm_label": "reportprojecaovendas.ts"
     },
     {
@@ -70229,7 +70229,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_confianca_label",
-      "community": 171,
+      "community": 468,
       "norm_label": "confianca_label"
     },
     {
@@ -70239,7 +70239,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_origem_label",
-      "community": 171,
+      "community": 468,
       "norm_label": "origem_label"
     },
     {
@@ -70249,7 +70249,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_up",
-      "community": 171,
+      "community": 468,
       "norm_label": "up()"
     },
     {
@@ -70259,7 +70259,7 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_normalizeset",
-      "community": 171,
+      "community": 468,
       "norm_label": "normalizeset()"
     },
     {
@@ -70269,7 +70269,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_round2",
-      "community": 171,
+      "community": 468,
       "norm_label": "round2()"
     },
     {
@@ -70279,7 +70279,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_roundint",
-      "community": 171,
+      "community": 468,
       "norm_label": "roundint()"
     },
     {
@@ -70289,7 +70289,7 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_hojebrasilia",
-      "community": 171,
+      "community": 468,
       "norm_label": "hojebrasilia()"
     },
     {
@@ -70299,7 +70299,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_adddiasymd",
-      "community": 171,
+      "community": 468,
       "norm_label": "adddiasymd()"
     },
     {
@@ -70309,7 +70309,7 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_withretry",
-      "community": 171,
+      "community": 468,
       "norm_label": "withretry()"
     },
     {
@@ -70319,7 +70319,7 @@
       "source_location": "L121",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_mapwithconcurrency",
-      "community": 171,
+      "community": 468,
       "norm_label": "mapwithconcurrency()"
     },
     {
@@ -70329,7 +70329,7 @@
       "source_location": "L141",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_itemacc",
-      "community": 171,
+      "community": 468,
       "norm_label": "itemacc"
     },
     {
@@ -70339,7 +70339,7 @@
       "source_location": "L178",
       "_origin": "ast",
       "id": "lib_repositories_reportprojecaovendas_fetchprojecaovendas",
-      "community": 171,
+      "community": 468,
       "norm_label": "fetchprojecaovendas()"
     },
     {
@@ -72339,7 +72339,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_server_compra_transito_index",
-      "community": 468,
+      "community": 38,
       "norm_label": "compra-transito-index.ts"
     },
     {
@@ -72349,7 +72349,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "lib_server_compra_transito_index_compratransitoserverindex",
-      "community": 468,
+      "community": 38,
       "norm_label": "compratransitoserverindex"
     },
     {
@@ -72359,7 +72359,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "lib_server_compra_transito_index_transitdesckey",
-      "community": 468,
+      "community": 38,
       "norm_label": "transitdesckey()"
     },
     {
@@ -72369,7 +72369,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "lib_server_compra_transito_index_buildcompratransitoserverindex",
-      "community": 468,
+      "community": 38,
       "norm_label": "buildcompratransitoserverindex()"
     },
     {
@@ -72379,7 +72379,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "lib_server_compra_transito_index_transitoitemagregado",
-      "community": 468,
+      "community": 38,
       "norm_label": "transitoitemagregado"
     },
     {
@@ -72399,7 +72399,7 @@
       "source_location": "L147",
       "_origin": "ast",
       "id": "lib_server_compra_transito_index_transitodoitem",
-      "community": 468,
+      "community": 38,
       "norm_label": "transitodoitem()"
     },
     {
@@ -72409,7 +72409,7 @@
       "source_location": "L160",
       "_origin": "ast",
       "id": "lib_server_compra_transito_index_quantidadeemtransito",
-      "community": 468,
+      "community": 38,
       "norm_label": "quantidadeemtransito()"
     },
     {
@@ -72759,7 +72759,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_server_detectar_transferencias_externas",
-      "community": 38,
+      "community": 156,
       "norm_label": "detectar-transferencias-externas.ts"
     },
     {
@@ -72769,7 +72769,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "lib_server_detectar_transferencias_externas_coletarescopofiliais",
-      "community": 38,
+      "community": 156,
       "norm_label": "coletarescopofiliais()"
     },
     {
@@ -72779,7 +72779,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "lib_server_detectar_transferencias_externas_detectarresultado",
-      "community": 38,
+      "community": 156,
       "norm_label": "detectarresultado"
     },
     {
@@ -72789,7 +72789,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "lib_server_detectar_transferencias_externas_detectareregistrartransferenciasexternas",
-      "community": 38,
+      "community": 156,
       "norm_label": "detectareregistrartransferenciasexternas()"
     },
     {
@@ -74329,7 +74329,7 @@
       "source_location": "L143",
       "_origin": "ast",
       "id": "lib_shopify_catalog_store_upsertshopifyvariants",
-      "community": 31,
+      "community": 171,
       "norm_label": "upsertshopifyvariants()"
     },
     {
@@ -74339,7 +74339,7 @@
       "source_location": "L166",
       "_origin": "ast",
       "id": "lib_shopify_catalog_store_pruneshopifyvariants",
-      "community": 31,
+      "community": 171,
       "norm_label": "pruneshopifyvariants()"
     },
     {
@@ -74439,7 +74439,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync",
-      "community": 31,
+      "community": 171,
       "norm_label": "catalog-sync.ts"
     },
     {
@@ -74449,7 +74449,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_gqlvariant",
-      "community": 31,
+      "community": 171,
       "norm_label": "gqlvariant"
     },
     {
@@ -74459,7 +74459,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_numericid",
-      "community": 31,
+      "community": 171,
       "norm_label": "numericid()"
     },
     {
@@ -74469,7 +74469,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_clean",
-      "community": 31,
+      "community": 171,
       "norm_label": "clean()"
     },
     {
@@ -74479,7 +74479,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_mapvariant",
-      "community": 31,
+      "community": 171,
       "norm_label": "mapvariant()"
     },
     {
@@ -74489,7 +74489,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_catalogsyncresult",
-      "community": 31,
+      "community": 171,
       "norm_label": "catalogsyncresult"
     },
     {
@@ -74499,7 +74499,7 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_runshopifycatalogsync",
-      "community": 31,
+      "community": 171,
       "norm_label": "runshopifycatalogsync()"
     },
     {
@@ -74509,7 +74509,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_shopify_client",
-      "community": 498,
+      "community": 31,
       "norm_label": "client.ts"
     },
     {
@@ -74519,7 +74519,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "lib_shopify_client_cachedtoken",
-      "community": 498,
+      "community": 31,
       "norm_label": "cachedtoken"
     },
     {
@@ -74529,7 +74529,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "lib_shopify_client_tokencache",
-      "community": 498,
+      "community": 31,
       "norm_label": "tokencache"
     },
     {
@@ -74539,7 +74539,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "lib_shopify_client_tokeninflight",
-      "community": 498,
+      "community": 31,
       "norm_label": "tokeninflight"
     },
     {
@@ -74549,7 +74549,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "lib_shopify_client_shopifyerror",
-      "community": 498,
+      "community": 31,
       "norm_label": "shopifyerror"
     },
     {
@@ -74559,7 +74559,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "lib_shopify_client_shopifyerror_constructor",
-      "community": 498,
+      "community": 31,
       "norm_label": ".constructor()"
     },
     {
@@ -74569,7 +74569,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "lib_shopify_client_credentialsorthrow",
-      "community": 498,
+      "community": 31,
       "norm_label": "credentialsorthrow()"
     },
     {
@@ -74579,7 +74579,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "lib_shopify_client_requesttoken",
-      "community": 498,
+      "community": 31,
       "norm_label": "requesttoken()"
     },
     {
@@ -74589,7 +74589,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "lib_shopify_client_clearshopifytoken",
-      "community": 498,
+      "community": 31,
       "norm_label": "clearshopifytoken()"
     },
     {
@@ -74599,7 +74599,7 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "lib_shopify_client_getaccesstoken",
-      "community": 498,
+      "community": 31,
       "norm_label": "getaccesstoken()"
     },
     {
@@ -74609,7 +74609,7 @@
       "source_location": "L91",
       "_origin": "ast",
       "id": "lib_shopify_client_graphqlresponse",
-      "community": 498,
+      "community": 31,
       "norm_label": "graphqlresponse"
     },
     {
@@ -74629,7 +74629,7 @@
       "source_location": "L102",
       "_origin": "ast",
       "id": "lib_shopify_client_shopifygraphql",
-      "community": 498,
+      "community": 31,
       "norm_label": "shopifygraphql()"
     },
     {
@@ -74689,7 +74689,7 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "lib_shopify_conciliacao_conciliacaoshopify",
-      "community": 498,
+      "community": 167,
       "norm_label": "conciliacaoshopify"
     },
     {
@@ -74869,7 +74869,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_shopify_config",
-      "community": 454,
+      "community": 31,
       "norm_label": "config.ts"
     },
     {
@@ -74879,7 +74879,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "lib_shopify_config_shopifycompany",
-      "community": 498,
+      "community": 31,
       "norm_label": "shopifycompany"
     },
     {
@@ -74889,7 +74889,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "lib_shopify_config_shopify_companies",
-      "community": 31,
+      "community": 171,
       "norm_label": "shopify_companies"
     },
     {
@@ -74899,7 +74899,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "lib_shopify_config_shopifycredentials",
-      "community": 454,
+      "community": 31,
       "norm_label": "shopifycredentials"
     },
     {
@@ -74909,7 +74909,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "lib_shopify_config_env",
-      "community": 454,
+      "community": 31,
       "norm_label": "env()"
     },
     {
@@ -74929,7 +74929,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "lib_shopify_config_getshopifycredentials",
-      "community": 454,
+      "community": 31,
       "norm_label": "getshopifycredentials()"
     },
     {
@@ -74939,7 +74939,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "lib_shopify_config_companyforshopdomain",
-      "community": 454,
+      "community": 31,
       "norm_label": "companyforshopdomain()"
     },
     {
@@ -75949,7 +75949,7 @@
       "source_location": "L272",
       "_origin": "ast",
       "id": "lib_shopify_orders_store_deleteshopifyorder",
-      "community": 454,
+      "community": 31,
       "norm_label": "deleteshopifyorder()"
     },
     {
@@ -75959,7 +75959,7 @@
       "source_location": "L286",
       "_origin": "ast",
       "id": "lib_shopify_orders_store_getshopifysyncstate",
-      "community": 31,
+      "community": 171,
       "norm_label": "getshopifysyncstate()"
     },
     {
@@ -75969,7 +75969,7 @@
       "source_location": "L302",
       "_origin": "ast",
       "id": "lib_shopify_orders_store_acquireshopifysynclock",
-      "community": 31,
+      "community": 171,
       "norm_label": "acquireshopifysynclock()"
     },
     {
@@ -75979,7 +75979,7 @@
       "source_location": "L325",
       "_origin": "ast",
       "id": "lib_shopify_orders_store_saveshopifysyncstate",
-      "community": 31,
+      "community": 171,
       "norm_label": "saveshopifysyncstate()"
     },
     {
@@ -76139,7 +76139,7 @@
       "source_location": "L240",
       "_origin": "ast",
       "id": "lib_shopify_sync_syncshopifyorderbyid",
-      "community": 454,
+      "community": 31,
       "norm_label": "syncshopifyorderbyid()"
     },
     {
@@ -76149,7 +76149,7 @@
       "source_location": "L258",
       "_origin": "ast",
       "id": "lib_shopify_sync_removeshopifyorder",
-      "community": 454,
+      "community": 31,
       "norm_label": "removeshopifyorder()"
     },
     {
@@ -76169,7 +76169,7 @@
       "source_location": "L274",
       "_origin": "ast",
       "id": "lib_shopify_sync_runshopifyincrementalsync",
-      "community": 31,
+      "community": 171,
       "norm_label": "runshopifyincrementalsync()"
     },
     {
@@ -76179,7 +76179,7 @@
       "source_location": "L361",
       "_origin": "ast",
       "id": "lib_shopify_sync_runshopifybackfill",
-      "community": 31,
+      "community": 171,
       "norm_label": "runshopifybackfill()"
     },
     {
@@ -80389,7 +80389,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_utils_destino_romaneio_store",
-      "community": 37,
+      "community": 156,
       "norm_label": "destino-romaneio-store.ts"
     },
     {
@@ -80399,7 +80399,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "lib_utils_destino_romaneio_store_data_file",
-      "community": 37,
+      "community": 156,
       "norm_label": "data_file"
     },
     {
@@ -80409,7 +80409,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "lib_utils_destino_romaneio_store_filerecord",
-      "community": 37,
+      "community": 156,
       "norm_label": "filerecord"
     },
     {
@@ -80419,7 +80419,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "lib_utils_destino_romaneio_store_ensuredatadir",
-      "community": 37,
+      "community": 156,
       "norm_label": "ensuredatadir()"
     },
     {
@@ -80429,7 +80429,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "lib_utils_destino_romaneio_store_readfile",
-      "community": 37,
+      "community": 156,
       "norm_label": "readfile()"
     },
     {
@@ -80439,7 +80439,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "lib_utils_destino_romaneio_store_writefile",
-      "community": 37,
+      "community": 156,
       "norm_label": "writefile()"
     },
     {
@@ -80459,7 +80459,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "lib_utils_destino_romaneio_store_ensuretable",
-      "community": 37,
+      "community": 156,
       "norm_label": "ensuretable()"
     },
     {
@@ -80469,7 +80469,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "lib_utils_destino_romaneio_store_getdestinoromaneio",
-      "community": 37,
+      "community": 156,
       "norm_label": "getdestinoromaneio()"
     },
     {
@@ -80479,7 +80479,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "lib_utils_destino_romaneio_store_getalldestinosbycompany",
-      "community": 37,
+      "community": 156,
       "norm_label": "getalldestinosbycompany()"
     },
     {
@@ -80489,7 +80489,7 @@
       "source_location": "L166",
       "_origin": "ast",
       "id": "lib_utils_destino_romaneio_store_getromaneiospordestino",
-      "community": 37,
+      "community": 156,
       "norm_label": "getromaneiospordestino()"
     },
     {
@@ -80499,7 +80499,7 @@
       "source_location": "L214",
       "_origin": "ast",
       "id": "lib_utils_destino_romaneio_store_setdestinoromaneio",
-      "community": 37,
+      "community": 156,
       "norm_label": "setdestinoromaneio()"
     },
     {
@@ -83999,7 +83999,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_utils_fornecedor_matcher",
-      "community": 468,
+      "community": 38,
       "norm_label": "fornecedor-matcher.ts"
     },
     {
@@ -84009,7 +84009,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "lib_utils_fornecedor_matcher_fornecedormodo",
-      "community": 468,
+      "community": 38,
       "norm_label": "fornecedormodo"
     },
     {
@@ -84019,7 +84019,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "lib_utils_fornecedor_matcher_fornecedoritem",
-      "community": 468,
+      "community": 38,
       "norm_label": "fornecedoritem"
     },
     {
@@ -84039,7 +84039,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "lib_utils_fornecedor_matcher_produtoinfo",
-      "community": 468,
+      "community": 38,
       "norm_label": "produtoinfo"
     },
     {
@@ -84049,7 +84049,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "lib_utils_fornecedor_matcher_normalizetermo",
-      "community": 468,
+      "community": 38,
       "norm_label": "normalizetermo()"
     },
     {
@@ -84059,7 +84059,7 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "lib_utils_fornecedor_matcher_normalizecorkey",
-      "community": 468,
+      "community": 38,
       "norm_label": "normalizecorkey()"
     },
     {
@@ -84069,7 +84069,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "lib_utils_fornecedor_matcher_normalizeprodutokey",
-      "community": 468,
+      "community": 38,
       "norm_label": "normalizeprodutokey()"
     },
     {
@@ -84079,7 +84079,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "lib_utils_fornecedor_matcher_matchexplicito",
-      "community": 468,
+      "community": 38,
       "norm_label": "matchexplicito()"
     },
     {
@@ -84089,7 +84089,7 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "lib_utils_fornecedor_matcher_productmatchesfornecedor",
-      "community": 468,
+      "community": 38,
       "norm_label": "productmatchesfornecedor()"
     },
     {
@@ -85569,7 +85569,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_utils_necessidade_minima",
-      "community": 28,
+      "community": 6,
       "norm_label": "necessidade-minima.ts"
     },
     {
@@ -85589,7 +85589,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "lib_utils_necessidade_minima_suggestionbasetype",
-      "community": 28,
+      "community": 6,
       "norm_label": "suggestionbasetype"
     },
     {
@@ -85599,7 +85599,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "lib_utils_necessidade_minima_filialnecessidademinimainfo",
-      "community": 28,
+      "community": 6,
       "norm_label": "filialnecessidademinimainfo"
     },
     {
@@ -85609,7 +85609,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "lib_utils_necessidade_minima_calcnecessidademinimaporfilial",
-      "community": 1,
+      "community": 6,
       "norm_label": "calcnecessidademinimaporfilial()"
     },
     {
@@ -85619,7 +85619,7 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "lib_utils_necessidade_minima_calccoberturaporfilial",
-      "community": 1,
+      "community": 6,
       "norm_label": "calccoberturaporfilial()"
     },
     {
@@ -85639,7 +85639,7 @@
       "source_location": "L171",
       "_origin": "ast",
       "id": "lib_utils_necessidade_minima_perfilialinput",
-      "community": 28,
+      "community": 6,
       "norm_label": "perfilialinput"
     },
     {
@@ -85679,7 +85679,7 @@
       "source_location": "L227",
       "_origin": "ast",
       "id": "lib_utils_necessidade_minima_getsuggestionprincipalbadgelabel",
-      "community": 28,
+      "community": 6,
       "norm_label": "getsuggestionprincipalbadgelabel()"
     },
     {
@@ -87969,7 +87969,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas",
-      "community": 171,
+      "community": 468,
       "norm_label": "projecao-vendas.ts"
     },
     {
@@ -87979,7 +87979,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_projecaomesserie",
-      "community": 171,
+      "community": 468,
       "norm_label": "projecaomesserie"
     },
     {
@@ -87989,7 +87989,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_projecaoconfianca",
-      "community": 171,
+      "community": 468,
       "norm_label": "projecaoconfianca"
     },
     {
@@ -87999,7 +87999,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_projecaomotivoritmo",
-      "community": 171,
+      "community": 468,
       "norm_label": "projecaomotivoritmo"
     },
     {
@@ -88009,7 +88009,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_projecaoritmo",
-      "community": 171,
+      "community": 468,
       "norm_label": "projecaoritmo"
     },
     {
@@ -88019,7 +88019,7 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_mestoindex",
-      "community": 171,
+      "community": 468,
       "norm_label": "mestoindex()"
     },
     {
@@ -88029,7 +88029,7 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_indextomes",
-      "community": 171,
+      "community": 468,
       "norm_label": "indextomes()"
     },
     {
@@ -88039,7 +88039,7 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_addmeses",
-      "community": 171,
+      "community": 468,
       "norm_label": "addmeses()"
     },
     {
@@ -88049,7 +88049,7 @@
       "source_location": "L98",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_diasnomes",
-      "community": 171,
+      "community": 468,
       "norm_label": "diasnomes()"
     },
     {
@@ -88059,7 +88059,7 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_meses_curtos",
-      "community": 171,
+      "community": 468,
       "norm_label": "meses_curtos"
     },
     {
@@ -88069,7 +88069,7 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_meslabel",
-      "community": 171,
+      "community": 468,
       "norm_label": "meslabel()"
     },
     {
@@ -88079,7 +88079,7 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_calcritmomensal",
-      "community": 171,
+      "community": 468,
       "norm_label": "calcritmomensal()"
     },
     {
@@ -88089,7 +88089,7 @@
       "source_location": "L221",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_buildindicesazonal",
-      "community": 171,
+      "community": 468,
       "norm_label": "buildindicesazonal()"
     },
     {
@@ -88099,7 +88099,7 @@
       "source_location": "L264",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_projecaomesprojetado",
-      "community": 171,
+      "community": 468,
       "norm_label": "projecaomesprojetado"
     },
     {
@@ -88109,7 +88109,7 @@
       "source_location": "L272",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_projecaoestoqueresultado",
-      "community": 171,
+      "community": 468,
       "norm_label": "projecaoestoqueresultado"
     },
     {
@@ -88119,7 +88119,7 @@
       "source_location": "L310",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_projetarconsumoestoque",
-      "community": 171,
+      "community": 468,
       "norm_label": "projetarconsumoestoque()"
     },
     {
@@ -88129,7 +88129,7 @@
       "source_location": "L400",
       "_origin": "ast",
       "id": "lib_utils_projecao_vendas_arredondarpreservandosoma",
-      "community": 171,
+      "community": 468,
       "norm_label": "arredondarpreservandosoma()"
     },
     {
@@ -89819,7 +89819,7 @@
       "source_location": "L143",
       "_origin": "ast",
       "id": "lib_utils_transferencia_pendente_store_transferenciadetectadaregistro",
-      "community": 38,
+      "community": 156,
       "norm_label": "transferenciadetectadaregistro"
     },
     {
@@ -96449,7 +96449,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "types_auth_permissionkey",
-      "community": 82,
+      "community": 451,
       "norm_label": "permissionkey"
     },
     {
@@ -96479,7 +96479,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "types_auth_role_labels",
-      "community": 82,
+      "community": 498,
       "norm_label": "role_labels"
     },
     {
@@ -101395,7 +101395,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "types_auth_all_permission_keys",
-      "community": 82,
+      "community": 498,
       "norm_label": "all_permission_keys"
     },
     {
@@ -109196,7 +109196,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1856",
+      "source_location": "L1864",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarnotasfat",
       "target": "app_companies_company_filial_filialconsultaclient_digits"
@@ -190069,7 +190069,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L253",
+      "source_location": "L256",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_novanota",
       "target": "components_faturamento_ecommerce_devolucaocard_chaveitementrada"
@@ -190188,7 +190188,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1161",
+      "source_location": "L1163",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba",
       "target": "components_faturamento_ecommerce_faturamentoaba_buscarnotas",
@@ -190218,7 +190218,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L829",
+      "source_location": "L832",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba",
       "target": "components_faturamento_ecommerce_faturamentoaba_itenscard",
@@ -190228,7 +190228,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1233",
+      "source_location": "L1235",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba",
       "target": "components_faturamento_ecommerce_faturamentoaba_listanotas",
@@ -190258,7 +190258,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L818",
+      "source_location": "L821",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba",
       "target": "components_faturamento_ecommerce_faturamentoaba_num",
@@ -190278,7 +190278,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1051",
+      "source_location": "L1053",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba",
       "target": "components_faturamento_ecommerce_faturamentoaba_previaview",
@@ -190298,7 +190298,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L786",
+      "source_location": "L789",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba",
       "target": "components_faturamento_ecommerce_faturamentoaba_sel",
@@ -190308,7 +190308,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1150",
+      "source_location": "L1152",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba",
       "target": "components_faturamento_ecommerce_faturamentoaba_total",
@@ -190616,7 +190616,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L894",
+      "source_location": "L896",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_itenscard",
       "target": "components_faturamento_ecommerce_faturamentoaba_n",
@@ -190627,7 +190627,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L228",
+      "source_location": "L231",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_novanota",
       "target": "components_faturamento_ecommerce_faturamentoaba_n",
@@ -191056,7 +191056,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1003",
+      "source_location": "L1005",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_itenscard",
       "target": "components_faturamento_ecommerce_faturamentoaba_numtxt",
@@ -191079,7 +191079,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L327",
+      "source_location": "L330",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_novanota",
       "target": "components_faturamento_ecommerce_api_fmtbrl"
@@ -191090,7 +191090,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L430",
+      "source_location": "L433",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_novanota",
       "target": "components_faturamento_ecommerce_api_fmtdoc"
@@ -191112,7 +191112,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L243",
+      "source_location": "L246",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_novanota",
       "target": "components_faturamento_ecommerce_materiaiscard_materialnum"
@@ -191123,7 +191123,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L190",
+      "source_location": "L193",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_novanota",
       "target": "lib_faturamento_ecommerce_catalogo_consumidorfinalpadrao"
@@ -191134,7 +191134,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L184",
+      "source_location": "L187",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_novanota",
       "target": "lib_faturamento_ecommerce_catalogo_naturezapadrao"
@@ -191145,7 +191145,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L179",
+      "source_location": "L182",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_novanota",
       "target": "lib_faturamento_ecommerce_catalogo_naturezasdodestino"
@@ -191156,7 +191156,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L302",
+      "source_location": "L305",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_novanota",
       "target": "tmp_test_calculo_6_51_simular"
@@ -191167,7 +191167,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L945",
+      "source_location": "L947",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_itenscard",
       "target": "components_faturamento_ecommerce_api_fmtbrl"
@@ -191178,7 +191178,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L842",
+      "source_location": "L845",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_itenscard",
       "target": "components_faturamento_ecommerce_api_usefatapi"
@@ -191189,7 +191189,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1089",
+      "source_location": "L1091",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_previaview",
       "target": "components_faturamento_ecommerce_api_fmtbrl"
@@ -191200,7 +191200,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1164",
+      "source_location": "L1166",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_buscarnotas",
       "target": "components_faturamento_ecommerce_api_datalocal"
@@ -191211,7 +191211,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1162",
+      "source_location": "L1164",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_buscarnotas",
       "target": "components_faturamento_ecommerce_api_usefatapi"
@@ -191222,7 +191222,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1270",
+      "source_location": "L1272",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_listanotas",
       "target": "components_faturamento_ecommerce_api_fmtbrl"
@@ -191233,7 +191233,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/faturamento-ecommerce/FaturamentoAba.tsx",
-      "source_location": "L1266",
+      "source_location": "L1268",
       "weight": 1.0,
       "source": "components_faturamento_ecommerce_faturamentoaba_listanotas",
       "target": "components_faturamento_ecommerce_api_fmtdata"
@@ -270305,7 +270305,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1769",
+      "source_location": "L1777",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_depurarnota",
       "target": "lib_db_connection_withrequest"
@@ -270316,7 +270316,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1902",
+      "source_location": "L1910",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_fetchnotafat",
       "target": "lib_db_connection_withrequest"
@@ -270327,7 +270327,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1980",
+      "source_location": "L1988",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_fetchxmlnota",
       "target": "lib_db_connection_withrequest"
@@ -270338,7 +270338,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1711",
+      "source_location": "L1719",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_gravarnota",
       "target": "lib_db_connection_withrequest"
@@ -270349,7 +270349,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1167",
+      "source_location": "L1172",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarentradasdevolviveis",
       "target": "lib_db_connection_withrequest"
@@ -270360,7 +270360,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1827",
+      "source_location": "L1835",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarnotasfat",
       "target": "lib_db_connection_withrequest"
@@ -270371,7 +270371,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1276",
+      "source_location": "L1281",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_previanota",
       "target": "lib_db_connection_withrequest"
@@ -270382,7 +270382,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1744",
+      "source_location": "L1752",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_simularxmlnota",
       "target": "lib_db_connection_withrequest"
@@ -280778,7 +280778,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1770",
+      "source_location": "L1778",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_depurarnota",
       "target": "lib_db_proxy_proxypool_request"
@@ -280789,7 +280789,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1712",
+      "source_location": "L1720",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_gravarnota",
       "target": "lib_db_proxy_proxypool_request"
@@ -280800,7 +280800,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1276",
+      "source_location": "L1281",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_previanota",
       "target": "lib_db_proxy_proxypool_request"
@@ -280811,7 +280811,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1745",
+      "source_location": "L1753",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_simularxmlnota",
       "target": "lib_db_proxy_proxypool_request"
@@ -284885,7 +284885,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1786",
+      "source_location": "L1794",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_mapnota",
       "target": "lib_faturamento_ecommerce_config_statusnfelabel",
@@ -284908,7 +284908,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1824",
+      "source_location": "L1832",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarnotasfat",
       "target": "lib_faturamento_ecommerce_config_filtros_status"
@@ -285199,7 +285199,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1111",
+      "source_location": "L1116",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_impostosdevolucao",
       "target": "lib_faturamento_ecommerce_fiscal_flow_base"
@@ -324552,7 +324552,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L859",
+      "source_location": "L864",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarplano",
       "target": "lib_repositories_faturamentoecommerce_catalogo_fetchcostumedescontosobre4",
@@ -325397,7 +325397,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1901",
+      "source_location": "L1909",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_fetchnotafat",
       "target": "lib_repositories_faturamentoecommerce_filiais_nota_filiaisnotadaempresa"
@@ -325408,7 +325408,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1979",
+      "source_location": "L1987",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_fetchxmlnota",
       "target": "lib_repositories_faturamentoecommerce_filiais_nota_filiaisnotadaempresa"
@@ -325419,7 +325419,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1164",
+      "source_location": "L1169",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarentradasdevolviveis",
       "target": "lib_repositories_faturamentoecommerce_filiais_nota_filiaisnotadaempresa"
@@ -325430,7 +325430,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1822",
+      "source_location": "L1830",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarnotasfat",
       "target": "lib_repositories_faturamentoecommerce_filiais_nota_filiaisnotadaempresa"
@@ -325549,7 +325549,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1664",
+      "source_location": "L1672",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_bindcabecalho",
@@ -325579,7 +325579,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1016",
+      "source_location": "L1021",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_carregardevolucao",
@@ -325589,7 +325589,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1768",
+      "source_location": "L1776",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_depurarnota",
@@ -325599,7 +325599,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1890",
+      "source_location": "L1898",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_extrairmotivo",
@@ -325609,7 +325609,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1900",
+      "source_location": "L1908",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_fetchnotafat",
@@ -325619,7 +325619,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1976",
+      "source_location": "L1984",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_fetchxmlnota",
@@ -325629,7 +325629,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1710",
+      "source_location": "L1718",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_gravarnota",
@@ -325639,7 +325639,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1329",
+      "source_location": "L1334",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_impostocalculado",
@@ -325649,7 +325649,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1311",
+      "source_location": "L1316",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_impostos_difal",
@@ -325659,7 +325659,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1313",
+      "source_location": "L1318",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_impostos_reforma",
@@ -325669,7 +325669,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1312",
+      "source_location": "L1317",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_impostos_regime_normal",
@@ -325679,7 +325679,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1092",
+      "source_location": "L1097",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_impostosdevolucao",
@@ -325689,7 +325689,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1331",
+      "source_location": "L1336",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_impostosregimenormal",
@@ -325709,7 +325709,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1300",
+      "source_location": "L1305",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_larguradosequencial",
@@ -325729,7 +325729,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1163",
+      "source_location": "L1168",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_listarentradasdevolviveis",
@@ -325739,7 +325739,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1814",
+      "source_location": "L1822",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_listarnotasfat",
@@ -325759,7 +325759,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1783",
+      "source_location": "L1791",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_mapnota",
@@ -325769,7 +325769,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1363",
+      "source_location": "L1368",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_montarbatch",
@@ -325789,7 +325789,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1014",
+      "source_location": "L1019",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_nome_imposto",
@@ -325809,7 +325809,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1218",
+      "source_location": "L1223",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_parapreview",
@@ -325839,7 +325839,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1275",
+      "source_location": "L1280",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_previanota",
@@ -325859,7 +325859,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L986",
+      "source_location": "L991",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_ratear",
@@ -325889,7 +325889,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1743",
+      "source_location": "L1751",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_simularxmlnota",
@@ -325899,7 +325899,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1116",
+      "source_location": "L1121",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_sqldevolucao",
@@ -325929,7 +325929,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1282",
+      "source_location": "L1287",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas",
       "target": "lib_repositories_faturamentoecommerce_notas_valorimposto",
@@ -325940,7 +325940,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1678",
+      "source_location": "L1686",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_bindcabecalho",
       "target": "lib_repositories_faturamentoecommerce_notas_trim",
@@ -325973,7 +325973,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1024",
+      "source_location": "L1029",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_carregardevolucao",
       "target": "lib_repositories_faturamentoecommerce_notas_trim",
@@ -325984,7 +325984,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1893",
+      "source_location": "L1901",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_extrairmotivo",
       "target": "lib_repositories_faturamentoecommerce_notas_trim",
@@ -325995,7 +325995,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1905",
+      "source_location": "L1913",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_fetchnotafat",
       "target": "lib_repositories_faturamentoecommerce_notas_trim",
@@ -326006,7 +326006,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1977",
+      "source_location": "L1985",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_fetchxmlnota",
       "target": "lib_repositories_faturamentoecommerce_notas_trim",
@@ -326017,7 +326017,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1729",
+      "source_location": "L1737",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_gravarnota",
       "target": "lib_repositories_faturamentoecommerce_notas_trim",
@@ -326028,7 +326028,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1301",
+      "source_location": "L1306",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_larguradosequencial",
       "target": "lib_repositories_faturamentoecommerce_notas_trim",
@@ -326039,7 +326039,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1165",
+      "source_location": "L1170",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarentradasdevolviveis",
       "target": "lib_repositories_faturamentoecommerce_notas_trim",
@@ -326050,7 +326050,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1825",
+      "source_location": "L1833",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarnotasfat",
       "target": "lib_repositories_faturamentoecommerce_notas_trim",
@@ -326061,7 +326061,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1788",
+      "source_location": "L1796",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_mapnota",
       "target": "lib_repositories_faturamentoecommerce_notas_trim",
@@ -326083,7 +326083,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1760",
+      "source_location": "L1768",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_simularxmlnota",
       "target": "lib_repositories_faturamentoecommerce_notas_trim",
@@ -326094,7 +326094,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1072",
+      "source_location": "L1077",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_carregardevolucao",
       "target": "lib_repositories_faturamentoecommerce_notas_round2",
@@ -326105,7 +326105,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1094",
+      "source_location": "L1099",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_impostosdevolucao",
       "target": "lib_repositories_faturamentoecommerce_notas_round2",
@@ -326116,7 +326116,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1340",
+      "source_location": "L1345",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_impostosregimenormal",
       "target": "lib_repositories_faturamentoecommerce_notas_round2",
@@ -326127,7 +326127,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1398",
+      "source_location": "L1406",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarbatch",
       "target": "lib_repositories_faturamentoecommerce_notas_round2",
@@ -326149,7 +326149,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L992",
+      "source_location": "L997",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_ratear",
       "target": "lib_repositories_faturamentoecommerce_notas_round2",
@@ -326160,7 +326160,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1293",
+      "source_location": "L1298",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_valorimposto",
       "target": "lib_repositories_faturamentoecommerce_notas_round2",
@@ -326171,7 +326171,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1105",
+      "source_location": "L1110",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_impostosdevolucao",
       "target": "lib_repositories_faturamentoecommerce_notas_trunc2",
@@ -326182,7 +326182,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1340",
+      "source_location": "L1345",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_impostosregimenormal",
       "target": "lib_repositories_faturamentoecommerce_notas_trunc2",
@@ -326193,7 +326193,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L851",
+      "source_location": "L856",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarplano",
       "target": "lib_repositories_faturamentoecommerce_notas_trunc2",
@@ -326204,7 +326204,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1286",
+      "source_location": "L1291",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_valorimposto",
       "target": "lib_repositories_faturamentoecommerce_notas_trunc2",
@@ -326215,7 +326215,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1200",
+      "source_location": "L1205",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarentradasdevolviveis",
       "target": "lib_repositories_faturamentoecommerce_notas_iso",
@@ -326226,7 +326226,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1791",
+      "source_location": "L1799",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_mapnota",
       "target": "lib_repositories_faturamentoecommerce_notas_iso",
@@ -326237,7 +326237,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1402",
+      "source_location": "L1410",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarbatch",
       "target": "lib_repositories_faturamentoecommerce_notas_lit",
@@ -326248,7 +326248,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1130",
+      "source_location": "L1135",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_sqldevolucao",
       "target": "lib_repositories_faturamentoecommerce_notas_lit",
@@ -326259,7 +326259,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1384",
+      "source_location": "L1389",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarbatch",
       "target": "lib_repositories_faturamentoecommerce_notas_num",
@@ -326270,7 +326270,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1131",
+      "source_location": "L1136",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_sqldevolucao",
       "target": "lib_repositories_faturamentoecommerce_notas_num",
@@ -326281,7 +326281,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1029",
+      "source_location": "L1034",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_carregardevolucao",
       "target": "lib_repositories_faturamentoecommerce_notas_q",
@@ -326292,7 +326292,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1909",
+      "source_location": "L1917",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_fetchnotafat",
       "target": "lib_repositories_faturamentoecommerce_notas_q",
@@ -326303,7 +326303,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1984",
+      "source_location": "L1992",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_fetchxmlnota",
       "target": "lib_repositories_faturamentoecommerce_notas_q",
@@ -326314,7 +326314,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1172",
+      "source_location": "L1177",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarentradasdevolviveis",
       "target": "lib_repositories_faturamentoecommerce_notas_q",
@@ -326380,7 +326380,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1770",
+      "source_location": "L1778",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_depurarnota",
       "target": "lib_repositories_faturamentoecommerce_notas_montarplano",
@@ -326391,7 +326391,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1712",
+      "source_location": "L1720",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_gravarnota",
       "target": "lib_repositories_faturamentoecommerce_notas_montarplano",
@@ -326414,7 +326414,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L665",
+      "source_location": "L667",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarplano",
       "target": "lib_repositories_faturamentoecommerce_notas_impostos_difal"
@@ -326425,7 +326425,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L661",
+      "source_location": "L663",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarplano",
       "target": "lib_repositories_faturamentoecommerce_notas_impostos_regime_normal"
@@ -326435,7 +326435,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L871",
+      "source_location": "L876",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarplano",
       "target": "lib_repositories_faturamentoecommerce_notas_impostosdevolucao",
@@ -326446,7 +326446,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L902",
+      "source_location": "L907",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarplano",
       "target": "lib_repositories_faturamentoecommerce_notas_impostosregimenormal",
@@ -326468,7 +326468,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L862",
+      "source_location": "L867",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarplano",
       "target": "lib_repositories_faturamentoecommerce_notas_ratear",
@@ -326479,7 +326479,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1276",
+      "source_location": "L1281",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_previanota",
       "target": "lib_repositories_faturamentoecommerce_notas_montarplano",
@@ -326490,7 +326490,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1745",
+      "source_location": "L1753",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_simularxmlnota",
       "target": "lib_repositories_faturamentoecommerce_notas_montarplano",
@@ -326502,7 +326502,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1072",
+      "source_location": "L1077",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_carregardevolucao",
       "target": "scripts_pdv_diagnosticar_ticket_linha"
@@ -326512,7 +326512,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1648",
+      "source_location": "L1656",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarbatch",
       "target": "lib_repositories_faturamentoecommerce_notas_sqldevolucao",
@@ -326523,7 +326523,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1276",
+      "source_location": "L1281",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_previanota",
       "target": "lib_repositories_faturamentoecommerce_notas_parapreview",
@@ -326534,7 +326534,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1489",
+      "source_location": "L1497",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarbatch",
       "target": "lib_repositories_faturamentoecommerce_notas_valorimposto",
@@ -326546,7 +326546,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1336",
+      "source_location": "L1341",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_impostosregimenormal",
       "target": "lib_repositories_faturamentoecommerce_notas_impostos_difal"
@@ -326557,7 +326557,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1336",
+      "source_location": "L1341",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_impostosregimenormal",
       "target": "lib_repositories_faturamentoecommerce_notas_impostos_reforma"
@@ -326567,7 +326567,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1498",
+      "source_location": "L1506",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_montarbatch",
       "target": "lib_repositories_faturamentoecommerce_notas_impostosregimenormal",
@@ -326578,7 +326578,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1774",
+      "source_location": "L1782",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_depurarnota",
       "target": "lib_repositories_faturamentoecommerce_notas_montarbatch",
@@ -326589,7 +326589,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1721",
+      "source_location": "L1729",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_gravarnota",
       "target": "lib_repositories_faturamentoecommerce_notas_montarbatch",
@@ -326600,7 +326600,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1752",
+      "source_location": "L1760",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_simularxmlnota",
       "target": "lib_repositories_faturamentoecommerce_notas_montarbatch",
@@ -326611,7 +326611,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1773",
+      "source_location": "L1781",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_depurarnota",
       "target": "lib_repositories_faturamentoecommerce_notas_bindcabecalho",
@@ -326622,7 +326622,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1718",
+      "source_location": "L1726",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_gravarnota",
       "target": "lib_repositories_faturamentoecommerce_notas_bindcabecalho",
@@ -326633,7 +326633,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1749",
+      "source_location": "L1757",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_simularxmlnota",
       "target": "lib_repositories_faturamentoecommerce_notas_bindcabecalho",
@@ -326644,7 +326644,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1939",
+      "source_location": "L1947",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_fetchnotafat",
       "target": "lib_repositories_faturamentoecommerce_notas_mapnota",
@@ -326655,7 +326655,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1879",
+      "source_location": "L1887",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarnotasfat",
       "target": "lib_repositories_faturamentoecommerce_notas_mapnota",
@@ -326666,7 +326666,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1880",
+      "source_location": "L1888",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_listarnotasfat",
       "target": "lib_repositories_faturamentoecommerce_notas_extrairmotivo",
@@ -326677,7 +326677,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/faturamentoEcommerce/notas.ts",
-      "source_location": "L1942",
+      "source_location": "L1950",
       "weight": 1.0,
       "source": "lib_repositories_faturamentoecommerce_notas_fetchnotafat",
       "target": "lib_repositories_faturamentoecommerce_notas_extrairmotivo",
@@ -403548,5 +403548,5 @@
       "source_file": "tmp_scarfme_poliester_pages.txt"
     }
   ],
-  "built_at_commit": "e6d6c519b84786099a16e0124ac839e24fb5a9de"
+  "built_at_commit": "023e343d1b08920b779401af169a9c429cc16008"
 }
