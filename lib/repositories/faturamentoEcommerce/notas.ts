@@ -455,8 +455,10 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
     if (qtde <= 0) bloqueios.push(`Quantidade inválida em ${produto} ${cor}.`);
     if (preco <= 0) bloqueios.push(`Preço inválido em ${produto} ${cor}.`);
     if (!ehMaterial && (tamanho < 1 || tamanho > MAX_GRADE)) bloqueios.push(`Tamanho inválido em ${produto} ${cor}.`);
-    // Linha da NF: a informada (estrutura digitada) ou uma por produto × cor.
-    const linha = it.linha !== undefined && it.linha !== null ? `L${Number(it.linha)}` : `${produto}|${cor}`;
+    // Linha da NF: a informada (estrutura digitada) ou uma por produto × cor × preço — o mesmo
+    // produto × cor em dois preços vira duas linhas, como o operador digita no Linx (AKS 3964,
+    // CMS 1123; pedido #67487: organizador com e sem bordado).
+    const linha = it.linha !== undefined && it.linha !== null ? `L${Number(it.linha)}` : `${produto}|${cor}|${preco}`;
     const k = `${linha}|${tamanho}`;
     const atual = agrupados.get(k);
     if (atual) {
@@ -760,7 +762,10 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
   const base = ehMaterial ? 2 : agrupamento % 3;
   // ITEM_IMPRESSAO: agrupamentos 0/1 numeram os grupos em sequência; no 2 é o nº da 1ª linha do
   // produto × cor — linhas repetidas do mesmo produto × cor apontam para ela (NF 0043673 da Matriz).
-  const chaveNumero = (l: LinhaFiscal) => (ehMaterial ? l.linha : base === 0 ? l.produto : `${l.produto}|${l.cor}`);
+  // Com preço diferente cada linha tem o seu nº e o seu item fiscal (AKS 3964: 13.46.288/10 a
+  // R$ 148 no item 0020 e a R$ 248 no 0025; CMS 1123 idem) — senão qCom × vUnCom ≠ vProd (629).
+  const chaveNumero = (l: LinhaFiscal) =>
+    ehMaterial ? l.linha : base === 0 ? l.produto : base === 1 ? `${l.produto}|${l.cor}` : `${l.produto}|${l.cor}|${l.preco}`;
   const numeroFiscal = new Map<string, string>();
   for (const l of [...linhas].sort((a, b) => a.ordemLinha - b.ordemLinha)) {
     const k = chaveNumero(l);
@@ -772,7 +777,7 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
   // Item fiscal: 0 = produto; 1 = produto × cor; 2 = produto × cor × tamanho — linhas repetidas do
   // mesmo produto × cor × tamanho viram UM item fiscal (0043673: 1 + 4 peças → item de 5).
   const chaveFiscal = (l: LinhaFiscal) =>
-    base === 0 ? l.produto : base === 1 ? `${l.produto}|${l.cor}` : `${l.produto}|${l.cor}|${l.tamanho}`;
+    base === 0 ? l.produto : base === 1 ? `${l.produto}|${l.cor}` : `${l.produto}|${l.cor}|${l.tamanho}|${l.preco}`;
   let fiscais: LinhaFiscal[] = linhas;
   if (agrupamento === 5) for (const l of linhas) l.referenciaItem = `${l.cor}${l.tamanhoLabel}`;
   const repetidos = !ehMaterial && base === 2 && new Set(linhas.map(chaveFiscal)).size !== linhas.length;
@@ -1389,6 +1394,9 @@ function montarBatch(p: Plano, cNF: string, final: "commit" | "rollback" | "debu
   for (const g of prods.values()) {
     const k = `${g.produto}|${g.cor}`;
     const v = pedidoProds.get(k) ?? { produto: g.produto, cor: g.cor, preco: g.preco, qtde: 0, grade: new Map<number, number>() };
+    // Linhas em preços diferentes: o Linx grava o pedido com o preço da ÚLTIMA linha × a soma
+    // (AKS 3964: 148 + 248 → VENDAS_PRODUTO 2 × 248; CMS 1123: 2×1000 + 300 → 3 × 300).
+    v.preco = g.preco;
     v.qtde += g.qtde;
     for (const [t, q] of g.grade) v.grade.set(t, (v.grade.get(t) ?? 0) + q);
     pedidoProds.set(k, v);

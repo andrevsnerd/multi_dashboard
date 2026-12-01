@@ -136,8 +136,11 @@ function NovaNota({
   const [infoPgto, setInfoPgto] = useState(padrao.infoPgto);
   const [obs, setObs] = useState(pedido ? pedido.nome : "#");
   const [itens, setItens] = useState<ItemTela[]>(() =>
-    (pedido?.itens ?? []).map((i) => ({
-      chave: `${i.produto}|${i.cor}|${i.tamanho}`,
+    // Chave por LINHA, não por SKU: o mesmo SKU pode vir em duas linhas do pedido com preços
+    // diferentes (#67487: organizador com e sem bordado, R$ 198 e R$ 298) — com chave por SKU,
+    // editar uma linha gravava o preço nas duas.
+    (pedido?.itens ?? []).map((i, k) => ({
+      chave: `${i.produto}|${i.cor}|${i.tamanho}|${k}`,
       produto: i.produto,
       descricao: i.descricao,
       cor: i.cor,
@@ -868,14 +871,13 @@ function ItensCard({
   };
 
   const incluir = (o: ProdutoFatOpcao) => {
-    const chave = `${o.produto}|${o.cor}|${o.tamanho}`;
     setItens((prev) => {
-      const ja = prev.find((i) => i.chave === chave);
-      if (ja) return prev.map((i) => (i.chave === chave ? { ...i, qtde: i.qtde + 1 } : i));
+      const ja = prev.find((i) => i.produto === o.produto && i.cor === o.cor && i.tamanho === o.tamanho);
+      if (ja) return prev.map((i) => (i.chave === ja.chave ? { ...i, qtde: i.qtde + 1 } : i));
       return [
         ...prev,
         {
-          chave,
+          chave: `${o.produto}|${o.cor}|${o.tamanho}|${Date.now()}`,
           produto: o.produto,
           descricao: o.descricao,
           cor: o.cor,
