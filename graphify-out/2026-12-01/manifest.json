@@ -1395,8 +1395,8 @@
     "semantic_hash": ""
   },
   "components/gerador-apresentacoes/GeradorApresentacoesPage.tsx": {
-    "mtime": 1793791447.4627626,
-    "ast_hash": "d1240eab852181a7fd283e5acb6ec866",
+    "mtime": 1796147561.9711058,
+    "ast_hash": "d43daeb92996e531f27e1ee2aa9c1b71",
     "semantic_hash": ""
   },
   "components/historico-transferencias/HistoricoTransferenciasPage.tsx": {
@@ -2295,8 +2295,8 @@
     "semantic_hash": ""
   },
   "lib/presentations/registry.ts": {
-    "mtime": 1791294546.7575483,
-    "ast_hash": "4d3b774725b7b5c480a72b8ef3abeefe",
+    "mtime": 1796147483.2281005,
+    "ast_hash": "7501cd66e858be4c98de50cc6ae98332",
     "semantic_hash": ""
   },
   "lib/reports/clientes-filial.ts": {
@@ -5040,8 +5040,8 @@
     "semantic_hash": ""
   },
   "lib/repositories/reportRankingVendedores.ts": {
-    "mtime": 1792428165.315058,
-    "ast_hash": "0f5b9043325d9bb86022092e2531a058",
+    "mtime": 1796145329.4058704,
+    "ast_hash": "aa2561fc44ee59fb0c0a8554d1a79ca9",
     "semantic_hash": ""
   },
   "lib/utils/exportRankingVendedoresXlsx.ts": {
@@ -5265,8 +5265,8 @@
     "semantic_hash": ""
   },
   "lib/presentations/export-mensal-colecoes.ts": {
-    "mtime": 1793791365.779254,
-    "ast_hash": "6ae032adeac98bdaa2941b39a31563f8",
+    "mtime": 1796143342.2922082,
+    "ast_hash": "6abff6fc72821da1685686d2271bd7d2",
     "semantic_hash": ""
   },
   "app/api/black-friday/lojas/route.ts": {
@@ -5882,6 +5882,21 @@
   "docs/RUNBOOK_CONFERENCIA_PDV.md": {
     "mtime": 1796129549.530929,
     "ast_hash": "c92a125ecbed0428847467c2bd414989",
+    "semantic_hash": ""
+  },
+  "app/api/gerador-apresentacoes/black-friday/route.ts": {
+    "mtime": 1796147482.5960436,
+    "ast_hash": "0c69167fef58b675ae6b7ed433b4de88",
+    "semantic_hash": ""
+  },
+  "components/gerador-apresentacoes/BlackDescontoDeck.tsx": {
+    "mtime": 1796147980.521495,
+    "ast_hash": "67dd6c97501fe2ee5b737b03bfdcf831",
+    "semantic_hash": ""
+  },
+  "lib/repositories/blackFridayDescontoPresentation.ts": {
+    "mtime": 1796147980.535757,
+    "ast_hash": "fe14b96fa7eb1434911f7b2ad3e39e47",
     "semantic_hash": ""
   }
 }

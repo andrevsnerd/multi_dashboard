@@ -40,6 +40,7 @@ export const COLECAO_COMPLETA_ID = "colecao-completa";
 export const COMPARATIVO_COLECOES_ID = "comparativo-colecoes";
 export const COMPARATIVO_RESUMIDO_ID = "comparativo-resumido";
 export const PRODUTO_GIRO_ID = "produto-giro";
+export const BLACK_DESCONTO_ID = "black-friday-desconto";
 
 export const PRESENTATION_TYPES: PresentationTypeMeta[] = [
   {
@@ -122,6 +123,20 @@ export const PRESENTATION_TYPES: PresentationTypeMeta[] = [
         "Filtra por período, filial e (opcional) pelos próprios grupos — recortando, o " +
         "deck sai só com as páginas dos selecionados. Exporta em PDF A4 paisagem.",
     },
+  },
+  {
+    id: BLACK_DESCONTO_ID,
+    label: "Black Friday · Top com desconto",
+    description:
+      "Mesmo molde do Top Produtos, só com os produtos que estavam COM DESCONTO no período " +
+      "(lotes da Black e demais rebaixas de preço): resumo, top 15 geral, sumário e top 10 dos " +
+      "principais subgrupos, estoque antes × depois, produtos parados que voltaram a vender e os " +
+      "kits de lenços montados pelos clientes no Shopify. Rede inteira; a venda conta só enquanto " +
+      "o produto esteve com desconto. Exporta em PDF A4 paisagem.",
+    supportedFilters: ["periodo"],
+    requiresCover: true,
+    singleCollection: false,
+    companies: ["scarfme"],
   },
 ];
 

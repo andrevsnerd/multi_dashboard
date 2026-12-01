@@ -1395,8 +1395,8 @@
     "semantic_hash": ""
   },
   "components/gerador-apresentacoes/GeradorApresentacoesPage.tsx": {
-    "mtime": 1793791447.4627626,
-    "ast_hash": "d1240eab852181a7fd283e5acb6ec866",
+    "mtime": 1796147561.9711058,
+    "ast_hash": "d43daeb92996e531f27e1ee2aa9c1b71",
     "semantic_hash": ""
   },
   "components/historico-transferencias/HistoricoTransferenciasPage.tsx": {
@@ -2295,8 +2295,8 @@
     "semantic_hash": ""
   },
   "lib/presentations/registry.ts": {
-    "mtime": 1791294546.7575483,
-    "ast_hash": "4d3b774725b7b5c480a72b8ef3abeefe",
+    "mtime": 1796148746.295188,
+    "ast_hash": "1c23e2ee430a3eb39fe0b31265f40361",
     "semantic_hash": ""
   },
   "lib/reports/clientes-filial.ts": {
@@ -5040,8 +5040,8 @@
     "semantic_hash": ""
   },
   "lib/repositories/reportRankingVendedores.ts": {
-    "mtime": 1792428165.315058,
-    "ast_hash": "0f5b9043325d9bb86022092e2531a058",
+    "mtime": 1796145329.4058704,
+    "ast_hash": "aa2561fc44ee59fb0c0a8554d1a79ca9",
     "semantic_hash": ""
   },
   "lib/utils/exportRankingVendedoresXlsx.ts": {
@@ -5882,6 +5882,21 @@
   "docs/RUNBOOK_CONFERENCIA_PDV.md": {
     "mtime": 1796129549.530929,
     "ast_hash": "c92a125ecbed0428847467c2bd414989",
+    "semantic_hash": ""
+  },
+  "app/api/gerador-apresentacoes/black-friday/route.ts": {
+    "mtime": 1796147482.5960436,
+    "ast_hash": "0c69167fef58b675ae6b7ed433b4de88",
+    "semantic_hash": ""
+  },
+  "components/gerador-apresentacoes/BlackDescontoDeck.tsx": {
+    "mtime": 1796148879.320537,
+    "ast_hash": "6b642286a2775173138cc27caedb3a22",
+    "semantic_hash": ""
+  },
+  "lib/repositories/blackFridayDescontoPresentation.ts": {
+    "mtime": 1796148740.6471796,
+    "ast_hash": "aaf2797e40f23050a860734d164cfb03",
     "semantic_hash": ""
   }
 }
