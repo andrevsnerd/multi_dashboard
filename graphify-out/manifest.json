@@ -4545,7 +4545,7 @@
     "semantic_hash": ""
   },
   "scripts/lib/alias-hooks.mjs": {
-    "mtime": 1789389742.1992614,
+    "mtime": 1796129144.2924142,
     "ast_hash": "f343ab798f651359104ce6e029976f32",
     "semantic_hash": ""
   },
@@ -5847,6 +5847,41 @@
   "scripts/_tmp-v4.mjs": {
     "mtime": 1795716571.2612188,
     "ast_hash": "f8887b34cb5aba8b0b68ab77bde0067f",
+    "semantic_hash": ""
+  },
+  "scripts/pdv/_comum.ts": {
+    "mtime": 1796129176.372735,
+    "ast_hash": "1b7616cde3b8092ff90763fcdc25f495",
+    "semantic_hash": ""
+  },
+  "scripts/pdv/_pacote.ts": {
+    "mtime": 1796129313.7980196,
+    "ast_hash": "01d98191c7168676f07c9633571fa152",
+    "semantic_hash": ""
+  },
+  "scripts/pdv/conferir-pdv.ts": {
+    "mtime": 1796129262.4077208,
+    "ast_hash": "5925645c2a864e797f4f6b1efa4a9cf3",
+    "semantic_hash": ""
+  },
+  "scripts/pdv/diagnosticar-ticket.ts": {
+    "mtime": 1796129381.916162,
+    "ast_hash": "98f9b63b7104ef19359188d613de0b61",
+    "semantic_hash": ""
+  },
+  "scripts/pdv/foto-vendas.ts": {
+    "mtime": 1796129421.0180054,
+    "ast_hash": "ce6111ea929f0cc248f1c095e0d00085",
+    "semantic_hash": ""
+  },
+  "scripts/pdv/reprocessar-pacote.ts": {
+    "mtime": 1796129461.9788716,
+    "ast_hash": "2d6deb5257d5f78b4f23bdd094417ae2",
+    "semantic_hash": ""
+  },
+  "docs/RUNBOOK_CONFERENCIA_PDV.md": {
+    "mtime": 1796129549.530929,
+    "ast_hash": "c92a125ecbed0428847467c2bd414989",
     "semantic_hash": ""
   }
 }
