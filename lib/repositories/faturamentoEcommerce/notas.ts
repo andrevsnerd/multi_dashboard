@@ -328,6 +328,7 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
   const [cli] = await q(req, `
     SELECT LTRIM(RTRIM(cf.CLIFOR)) AS codigo, RTRIM(cf.NOME_CLIFOR) AS nome, LTRIM(RTRIM(cf.RAZAO_SOCIAL)) AS razao,
            LTRIM(RTRIM(cf.UF)) AS uf, LTRIM(RTRIM(cf.CIDADE)) AS cidade, cf.INDICADOR_FISCAL_TERCEIRO AS indFiscal,
+           LTRIM(RTRIM(cf.RG_IE)) AS rgIe,
            LTRIM(RTRIM(cf.COD_MUNICIPIO_IBGE)) AS ibge, LTRIM(RTRIM(ca.CODIGO_TAB_PRECO)) AS tab,
            CASE WHEN ca.CLIENTE_ATACADO IS NULL THEN 0 ELSE 1 END AS atacado, ISNULL(ca.INATIVO,0) AS inativo, ISNULL(ca.INDICADOR_VENDA, 'V') AS indicadorVenda, LTRIM(RTRIM(ca.CONDICAO_PGTO)) AS condCli,
            (SELECT TOP 1 RTRIM(CR.REPRESENTANTE) FROM CLIENTE_REPRE CR WITH (NOLOCK)
@@ -344,6 +345,12 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
   const destino: "cliente" | "filial" = Number(cli.ehFilial) ? "filial" : "cliente";
   if (!trim(cli.ibge)) bloqueios.push("O cliente está sem código IBGE do município — atualize o endereço na aba Clientes.");
   const ufCliente = trim(cli.uf);
+  // GO com IE "99…": o Linx manda a IE no XML e a SEFAZ recusa por schema (225) — ver ieDaUf.
+  if (ufCliente === "GO" && /^9+$/.test(trim(cli.rgIe))) {
+    bloqueios.push(
+      "Cliente de GO com Insc. Estadual \"999…\": a SEFAZ recusa (falha de schema). Na aba Clientes, abra o cliente → \"Atualizar endereço / contato\" → \"Salvar no Linx\" — o cadastro passa para ISENTO."
+    );
+  }
 
   // Natureza
   const natureza = trim(input.natureza);

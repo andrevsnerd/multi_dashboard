@@ -410,6 +410,17 @@ const SQL_RESOLVE_MUNICIPIO = `
   IF @cidade IS NULL BEGIN ;THROW 51010, 'Código IBGE do município não encontrado no Linx. Confira o CEP.', 1; END
   IF @ufMun <> @uf BEGIN ;THROW 51011, 'A UF não corresponde ao município do CEP. Confira o CEP/UF.', 1; END`;
 
+/**
+ * IE da pessoa física por UF. O padrão do site é "19 noves", e o Linx tira a IE do XML
+ * (indIEDest 9, sem <IE>) — mas para GO ele manda a IE, e 19 dígitos quebram o schema
+ * (rejeição 225, NF 11114 da LLL em 02/12/2026). As 44 NFs para GO autorizadas desde out/2026
+ * tinham o cliente como ISENTO. Mesma regra no SQL de atualizarClienteFat.
+ */
+export function ieDaUf(rgIe: string, uf: string): string {
+  const ie = String(rgIe ?? "").trim();
+  return String(uf ?? "").trim().toUpperCase() === "GO" && /^9*$/.test(ie) ? "ISENTO" : ie;
+}
+
 // ── Criação ─────────────────────────────────────────────────────────────────
 
 export async function criarClienteFat(
@@ -453,7 +464,7 @@ export async function criarClienteFat(
     bind("nomeBase", sql.VarChar(25), nomeBase);
     bind("doc", sql.VarChar(19), doc);
     bind("pjpf", sql.Bit, 0);
-    bind("rgIe", sql.VarChar(19), cut(input.rgIe, 19) || perfil.rgIe);
+    bind("rgIe", sql.VarChar(19), ieDaUf(cut(input.rgIe, 19) || perfil.rgIe, end.uf));
     bind("indicadorFiscal", sql.Int, perfil.indicadorFiscal);
     bind("indicadorVenda", sql.VarChar(1), perfil.indicadorVenda || " ");
     bind("agrupamento", sql.Int, perfil.agrupamentoItens);
@@ -639,6 +650,10 @@ BEGIN TRY
     COBRANCA_DDD = COALESCE(NULLIF(@ddd,''), COBRANCA_DDD), COBRANCA_TELEFONE = COALESCE(NULLIF(@tel,''), COBRANCA_TELEFONE),
     ENTREGA_DDD = COALESCE(NULLIF(@ddd,''), ENTREGA_DDD), ENTREGA_TELEFONE = COALESCE(NULLIF(@tel,''), ENTREGA_TELEFONE),
     EMAIL = COALESCE(NULLIF(@email,''), EMAIL), EMAIL_NFE = COALESCE(NULLIF(@emailNfe,''), EMAIL_NFE),
+    -- GO: IE "99…" (ou vazia) vira ISENTO — ver ieDaUf.
+    RG_IE = CASE WHEN @uf = 'GO' AND ISNULL(RTRIM(RG_IE), '') NOT LIKE '%[^9]%' THEN 'ISENTO' ELSE RG_IE END,
+    COBRANCA_IE = CASE WHEN @uf = 'GO' AND ISNULL(RTRIM(COBRANCA_IE), '') NOT LIKE '%[^9]%' THEN 'ISENTO' ELSE COBRANCA_IE END,
+    ENTREGA_IE = CASE WHEN @uf = 'GO' AND ISNULL(RTRIM(ENTREGA_IE), '') NOT LIKE '%[^9]%' THEN 'ISENTO' ELSE ENTREGA_IE END,
     DATA_PARA_TRANSFERENCIA = GETDATE()
   WHERE NOME_CLIFOR = @nome;
 

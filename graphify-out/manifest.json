@@ -5670,13 +5670,13 @@
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/clientes.ts": {
-    "mtime": 1795113562.8862476,
-    "ast_hash": "daa44c1f88fa4757753f7beb27250c3f",
+    "mtime": 1796218730.3175159,
+    "ast_hash": "fa480213fa2ef217a7505a79c1aadb2d",
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/notas.ts": {
-    "mtime": 1796134080.7364478,
-    "ast_hash": "99f79f1d0de15d28e6cc7f0c6fc65327",
+    "mtime": 1796218752.429298,
+    "ast_hash": "1752ae108074d870303845bf84e93c42",
     "semantic_hash": ""
   },
   "docs/FATURAMENTO_SHOPIFY_LINX.md": {
