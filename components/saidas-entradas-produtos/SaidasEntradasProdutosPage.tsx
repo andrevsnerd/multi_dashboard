@@ -1363,6 +1363,13 @@ export default function SaidasEntradasProdutosPage({
 
   const isEntradaNerd = tipoOperacao === "entrada" && companyKey === "nerd";
   const tiposRomaneioExibidos = useMemo(() => {
+    // Scarf Me: DEFEITO saiu desta tela, na saída e na entrada (as lojas
+    // seguem outro processo). Na NERD continua igual.
+    if (companyKey === "scarfme") {
+      return tiposRomaneioDisponiveis.filter(
+        (tipo) => !isTipoDefeito(tipo) && (tipoOperacao === "saida" || !isTipoSoSaida(tipo))
+      );
+    }
     if (tipoOperacao === "entrada" && !isEntradaNerd) {
       return tiposRomaneioDisponiveis.filter((tipo) => !isTipoSoSaida(tipo));
     }
@@ -1378,7 +1385,20 @@ export default function SaidasEntradasProdutosPage({
         (tipo) => normalizarTipoRomaneio(tipo) !== "NERD PRODUCAO" && !isTipoSoSaida(tipo)
       ),
     ];
-  }, [tipoOperacao, isEntradaNerd, tiposRomaneio, tiposRomaneioDisponiveis]);
+  }, [tipoOperacao, isEntradaNerd, tiposRomaneio, tiposRomaneioDisponiveis, companyKey]);
+
+  // Tipo selecionado que saiu da lista (DEFEITO na Scarf Me, vindo do tipo
+  // padrão do usuário ou de um rascunho) cai para TRANSFERENCIA ENTRE LOJAS.
+  // Editando romaneio o tipo é o do cabeçalho.
+  useEffect(() => {
+    if (romaneioEditando) return;
+    if (companyKey !== "scarfme") return;
+    if (!isTipoDefeito(tipoRomaneioSelecionado)) return;
+    if (tiposRomaneioExibidos.length === 0) return;
+    setTipoRomaneioSelecionado(
+      tiposRomaneioExibidos.find((tipo) => isTransferenciaEntreLojas(tipo)) || tiposRomaneioExibidos[0]
+    );
+  }, [romaneioEditando, tipoOperacao, companyKey, tipoRomaneioSelecionado, tiposRomaneioExibidos]);
 
   // ── BIPAGEM ────────────────────────────────────────────────────────────────
   // Fluxo alternativo ao modal: o leitor manda o código + Enter e o produto já
