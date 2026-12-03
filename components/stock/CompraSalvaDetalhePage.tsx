@@ -58,7 +58,14 @@ import CompraIdealCell from "@/components/shared/CompraIdealCell";
 import { useCatracaDataCompra, type CatracaFreeze } from "@/lib/client/use-catraca-data-compra";
 import { useAuth } from "@/components/auth/AuthContext";
 import { canSeeCusto } from "@/lib/auth/permissions";
-import { temRegrasMetragem, type MetragemProduto } from "@/lib/config/metragem-produto";
+import {
+  avaliarMinimoFabrica,
+  MINIMO_FABRICA_CHINA_METROS,
+  temRegrasMetragem,
+  type MetragemProduto,
+  type MinimoFabricaStatus,
+  type OrigemProducao,
+} from "@/lib/config/metragem-produto";
 
 import styles from "./ListaCompraSugeridaPage.module.css";
 
@@ -106,6 +113,14 @@ function fmtBRL(n: number) {
 
 function fmtMetros(n: number) {
   return `${n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} m`;
+}
+
+/** Texto curto do mínimo da fábrica (China) — mesmo na tela, XLSX e PDF. "" = fora da regra. */
+function textoMinimoFabrica(status: MinimoFabricaStatus | "semMetragem" | null): string {
+  if (status === null) return "";
+  if (status === "semMetragem") return "sem metragem";
+  if (status.atingiu) return `mín. ${MINIMO_FABRICA_CHINA_METROS} m ok`;
+  return `faltam ${fmtMetros(status.faltamMetros)} (+${fmt(status.faltamPecas)} pç)`;
 }
 
 function fmtBRL2(n: number) {
@@ -806,6 +821,8 @@ export default function CompraSalvaDetalhePage({
   // Metragem de tecido por peça, por produto (regra em lib/config/metragem-produto.ts).
   const mostraMetragem = temRegrasMetragem(companyKey);
   const [metragemByProduto, setMetragemByProduto] = useState<Record<string, MetragemProduto>>({});
+  // Origem (nacional / china / seda) — só "china" tem o mínimo da fábrica por estampa.
+  const [origemByProduto, setOrigemByProduto] = useState<Record<string, OrigemProducao>>({});
   const metragemProdutosKey = useMemo(
     () => [...new Set(items.map((i) => (i.produto ?? "").trim()).filter(Boolean))].sort().join("|"),
     [items]
@@ -820,8 +837,14 @@ export default function CompraSalvaDetalhePage({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ company: companyKey, produtos: metragemProdutosKey.split("|") }),
         });
-        const json = (await res.json()) as { data?: Record<string, MetragemProduto> };
-        if (!cancelled && res.ok) setMetragemByProduto(json.data ?? {});
+        const json = (await res.json()) as {
+          data?: Record<string, MetragemProduto>;
+          origem?: Record<string, OrigemProducao>;
+        };
+        if (!cancelled && res.ok) {
+          setMetragemByProduto(json.data ?? {});
+          setOrigemByProduto(json.origem ?? {});
+        }
       } catch {
         // sem metragem: a coluna mostra "—"
       }
@@ -1432,9 +1455,18 @@ export default function CompraSalvaDetalhePage({
       const metragem = metragemByProduto[produto] ?? null;
       // Metragem necessária = peças da compra × metros por peça (ATACADO incluso: é pano do mesmo jeito).
       const metragemTotal = metragem ? effectiveQtdManual * metragem.metrosPorPeca : null;
-      return { it, match, live, estoque, custoUnit, custoTotal, qtdSugerida, sugestaoAtual, effectiveQtdManual, atacado, qtdParaLojas, metragem, metragemTotal };
+      // Mínimo da fábrica (China): 20 m por estampa = por item. Seda e nacional ficam fora.
+      // "semMetragem" = é China mas não há metros por peça cadastrados, então não dá para conferir.
+      const sujeitoMinimo = origemByProduto[produto] === "china";
+      const passoGrade = Math.max(1, tamanhosCache[cacheKey]?.tamanhos.length ?? 1);
+      const minimoFabrica: MinimoFabricaStatus | "semMetragem" | null = !sujeitoMinimo
+        ? null
+        : metragem
+          ? avaliarMinimoFabrica(effectiveQtdManual, metragem.metrosPorPeca, passoGrade)
+          : "semMetragem";
+      return { it, match, live, estoque, custoUnit, custoTotal, qtdSugerida, sugestaoAtual, effectiveQtdManual, atacado, qtdParaLojas, metragem, metragemTotal, minimoFabrica };
     });
-  }, [items, listaRows, expandirPorCor, liveMetrics, manualDistribuicao, manualDistTamanho, manualState, manualTotalByItemKey, manualDistTamanhoTotalByItemKey, atacadoQtd, comprasTransitoIndex, companyKey, catraca.reconcile, metragemByProduto]);
+  }, [items, listaRows, expandirPorCor, liveMetrics, manualDistribuicao, manualDistTamanho, manualState, manualTotalByItemKey, manualDistTamanhoTotalByItemKey, atacadoQtd, comprasTransitoIndex, companyKey, catraca.reconcile, metragemByProduto, origemByProduto, tamanhosCache]);
 
   // Catraca: junta gravações pendentes e persiste.
   const catracaFreezes = useMemo<CatracaFreeze[]>(() => {
@@ -1464,7 +1496,14 @@ export default function CompraSalvaDetalhePage({
     const totalCusto = rowsComputed.reduce((s, r) => s + (r.custoTotal ?? 0), 0);
     const totalMetragem = rowsComputed.reduce((s, r) => s + (r.metragemTotal ?? 0), 0);
     const itensComMetragem = rowsComputed.filter((r) => r.metragem).length;
-    return { totalItens, totalQtdManual, totalCusto, totalMetragem, itensComMetragem };
+    const minimoChina = { ok: 0, abaixo: 0, semMetragem: 0 };
+    for (const r of rowsComputed) {
+      if (r.minimoFabrica === null) continue;
+      if (r.minimoFabrica === "semMetragem") minimoChina.semMetragem++;
+      else if (r.minimoFabrica.atingiu) minimoChina.ok++;
+      else minimoChina.abaixo++;
+    }
+    return { totalItens, totalQtdManual, totalCusto, totalMetragem, itensComMetragem, minimoChina };
   }, [rowsComputed]);
 
   const existingItemKeys = useMemo(() => new Set(items.map((item) => item.itemKey)), [items]);
@@ -1784,6 +1823,8 @@ export default function CompraSalvaDetalhePage({
     estoque: number | null;
     metrosPorPeca: number | null;
     metragemTotal: number | null;
+    /** Mínimo da fábrica (China, 20 m por estampa): "" para nacional, seda e linha de tamanho. */
+    minimoChina: string;
     custoUnit: number | null;
     custoTotal: number | null;
   };
@@ -1791,7 +1832,7 @@ export default function CompraSalvaDetalhePage({
   const buildExportRows = (): CompraSalvaExportRow[] => {
     const fmt2 = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
 
-    return rowsComputed.flatMap(({ it, match, estoque, custoUnit, custoTotal, effectiveQtdManual, atacado, qtdParaLojas, metragem, metragemTotal }) => {
+    return rowsComputed.flatMap(({ it, match, estoque, custoUnit, custoTotal, effectiveQtdManual, atacado, qtdParaLojas, metragem, metragemTotal, minimoFabrica }) => {
       const produtoK = it.produto.trim();
       const corK = expandirPorCor ? ((it.corProduto ?? "").trim() || undefined) : undefined;
       const vendasKey = `${produtoK}||${corK ?? ""}`;
@@ -1849,6 +1890,7 @@ export default function CompraSalvaDetalhePage({
         estoque: estoque ?? 0,
         metrosPorPeca: metragem?.metrosPorPeca ?? null,
         metragemTotal,
+        minimoChina: textoMinimoFabrica(minimoFabrica),
         custoUnit: custoUnit ?? 0,
         custoTotal: custoTotal ?? 0,
       };
@@ -1878,6 +1920,7 @@ export default function CompraSalvaDetalhePage({
             // Metragem fica só na linha do item, igual ao custo: somar a coluna não conta o pano duas vezes.
             metrosPorPeca: null,
             metragemTotal: null,
+            minimoChina: "",
             custoUnit: null,
             custoTotal: null,
           };
@@ -1905,6 +1948,7 @@ export default function CompraSalvaDetalhePage({
         ? {
             METRAGEM_POR_PECA_M: r.metrosPorPeca ?? "",
             METRAGEM_TOTAL_M: r.metragemTotal != null ? Math.round(r.metragemTotal * 1000) / 1000 : "",
+            [`MINIMO_CHINA_${MINIMO_FABRICA_CHINA_METROS}M`]: r.minimoChina.toUpperCase(),
           }
         : {}),
       ...(podeVerCusto
@@ -1921,7 +1965,12 @@ export default function CompraSalvaDetalhePage({
       { METRICA: "Itens", VALOR: totals.totalItens },
       { METRICA: "Total Qtd Manual", VALOR: totals.totalQtdManual },
       ...(mostraMetragem
-        ? [{ METRICA: "Metragem necessária (m)", VALOR: Math.round(totals.totalMetragem * 1000) / 1000 }]
+        ? [
+            { METRICA: "Metragem necessária (m)", VALOR: Math.round(totals.totalMetragem * 1000) / 1000 },
+            { METRICA: `Estampas China com mínimo de ${MINIMO_FABRICA_CHINA_METROS} m`, VALOR: totals.minimoChina.ok },
+            { METRICA: `Estampas China abaixo de ${MINIMO_FABRICA_CHINA_METROS} m`, VALOR: totals.minimoChina.abaixo },
+            { METRICA: "Estampas China sem metragem cadastrada", VALOR: totals.minimoChina.semMetragem },
+          ]
         : []),
       ...(podeVerCusto ? [{ METRICA: "Custo Total", VALOR: totals.totalCusto }] : []),
     ];
@@ -1988,6 +2037,9 @@ export default function CompraSalvaDetalhePage({
         `${totals.totalItens} item(ns)`,
         `${fmt(totals.totalQtdManual)} peça(s)`,
         ...(mostraMetragem ? [`Metragem ${fmtMetros(totals.totalMetragem)}`] : []),
+        ...(mostraMetragem && totals.minimoChina.abaixo > 0
+          ? [`${totals.minimoChina.abaixo} estampa(s) China abaixo de ${MINIMO_FABRICA_CHINA_METROS} m`]
+          : []),
         ...(podeVerCusto ? [`Custo total ${fmtBRL(totals.totalCusto)}`] : []),
       ].join("  ·  ");
 
@@ -2033,10 +2085,13 @@ export default function CompraSalvaDetalhePage({
           r.destino || "—",
           r.estoque != null ? fmt(r.estoque) : "—",
           ...(mostraMetragem
-            ? [isTamanho ? "" : (r.metragemTotal != null && r.metrosPorPeca != null
-                ? `${fmtMetros(r.metragemTotal)}
+            ? [isTamanho ? "" : [
+                r.metragemTotal != null && r.metrosPorPeca != null
+                  ? `${fmtMetros(r.metragemTotal)}
 ${fmtMetros(r.metrosPorPeca)}/peça`
-                : "—")]
+                  : "—",
+                r.minimoChina,
+              ].filter(Boolean).join("\n")]
             : []),
           ...(podeVerCusto
             ? [
@@ -2069,7 +2124,7 @@ ${fmtMetros(r.metrosPorPeca)}/peça`
         6: { cellWidth: 15, halign: "right" },
       };
       let nextCol = 7;
-      if (mostraMetragem) columnStyles[nextCol++] = { cellWidth: 20, halign: "right" };
+      if (mostraMetragem) columnStyles[nextCol++] = { cellWidth: 24, halign: "right" };
       if (podeVerCusto) {
         columnStyles[nextCol++] = { cellWidth: 17, halign: "right" };
         columnStyles[nextCol++] = { cellWidth: 20, halign: "right" };
@@ -2477,6 +2532,28 @@ ${fmtMetros(r.metrosPorPeca)}/peça`
                     <span className={styles.summaryLabel}>Metragem necessária</span>
                     <span className={styles.summaryValue}>{fmtMetros(totals.totalMetragem)}</span>
                   </div>
+                  {totals.minimoChina.ok + totals.minimoChina.abaixo + totals.minimoChina.semMetragem > 0 && (
+                    <>
+                      <div className={styles.summaryDivider} />
+                      <div
+                        className={styles.summaryItem}
+                        title={`Fábrica da China exige ${MINIMO_FABRICA_CHINA_METROS} m por estampa (cada item = produto × cor). Entra quem não tem o "C" no nome; seda fica fora da regra.`}
+                      >
+                        <span className={styles.summaryLabel}>Mínimo China ({MINIMO_FABRICA_CHINA_METROS} m/estampa)</span>
+                        <span style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 2 }}>
+                          {totals.minimoChina.ok > 0 && (
+                            <span className={styles.minimoChinaOk}>✓ {totals.minimoChina.ok} ok</span>
+                          )}
+                          {totals.minimoChina.abaixo > 0 && (
+                            <span className={styles.minimoChinaFalta}>⚠ {totals.minimoChina.abaixo} abaixo</span>
+                          )}
+                          {totals.minimoChina.semMetragem > 0 && (
+                            <span className={styles.minimoChinaSemMetragem}>{totals.minimoChina.semMetragem} sem metragem</span>
+                          )}
+                        </span>
+                      </div>
+                    </>
+                  )}
                 </>
               )}
               {podeVerCusto && (
@@ -2619,7 +2696,7 @@ ${fmtMetros(r.metrosPorPeca)}/peça`
                   </tr>
                 </thead>
                 <tbody>
-                  {rowsComputed.map(({ it, match, live, estoque, custoUnit, custoTotal, qtdSugerida, sugestaoAtual, effectiveQtdManual, atacado, qtdParaLojas, metragem, metragemTotal }) => {
+                  {rowsComputed.map(({ it, match, live, estoque, custoUnit, custoTotal, qtdSugerida, sugestaoAtual, effectiveQtdManual, atacado, qtdParaLojas, metragem, metragemTotal, minimoFabrica }) => {
                     const itemManualState = manualState[it.itemKey] ?? "auto";
                     const isEditing = itemManualState === "editing";
                     const isConfirmed = itemManualState === "confirmed";
@@ -2977,6 +3054,29 @@ ${fmtMetros(r.metrosPorPeca)}/peça`
                                 </div>
                               </>
                             ) : "—"}
+                            {minimoFabrica !== null && (
+                              <div style={{ marginTop: 3 }}>
+                                <span
+                                  className={
+                                    minimoFabrica === "semMetragem"
+                                      ? styles.minimoChinaSemMetragem
+                                      : minimoFabrica.atingiu
+                                        ? styles.minimoChinaOk
+                                        : styles.minimoChinaFalta
+                                  }
+                                  title={
+                                    minimoFabrica === "semMetragem"
+                                      ? `Estampa China: a fábrica exige ${MINIMO_FABRICA_CHINA_METROS} m por estampa, mas este produto não tem metros por peça cadastrados — não dá para conferir.`
+                                      : minimoFabrica.atingiu
+                                        ? `Estampa China: atingiu o mínimo de ${MINIMO_FABRICA_CHINA_METROS} m da fábrica.`
+                                        : `Estampa China: a fábrica exige ${MINIMO_FABRICA_CHINA_METROS} m por estampa. Faltam ${fmtMetros(minimoFabrica.faltamMetros)} — ${fmt(minimoFabrica.faltamPecas)} peça(s) a mais.`
+                                  }
+                                >
+                                  {minimoFabrica !== "semMetragem" && !minimoFabrica.atingiu ? "⚠ " : minimoFabrica !== "semMetragem" ? "✓ " : ""}
+                                  {textoMinimoFabrica(minimoFabrica)}
+                                </span>
+                              </div>
+                            )}
                           </td>
                         )}
                         {podeVerCusto && (

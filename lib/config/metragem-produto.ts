@@ -45,6 +45,7 @@ export interface MetragemRegra {
 
 /** Cadastro do produto que as regras olham. */
 export interface MetragemClassificacao {
+  descricao?: string | null;
   linha?: string | null;
   grupo?: string | null;
   subgrupo?: string | null;
@@ -154,6 +155,60 @@ function casaCriterio(c: MetragemCriterio, p: MetragemClassificacao): boolean {
     const v = f(valor);
     return v !== "" && v === f(esperado);
   });
+}
+
+// ─── Mínimo da fábrica por estampa (China) ───────────────────────────────────────
+//
+// Decisão do dono (03/12/2026): a fábrica da China exige no mínimo 20 m de tecido por
+// estampa. Estampa = cada item da compra (produto × cor). Quem é China:
+//   - nacional = descrição com a palavra "C" solta ("A CUCA C 11/26"); o C dentro de outra
+//     palavra (CUCA, CAMPESTRE) não conta;
+//   - sem o C = China;
+//   - SEDA (qualquer subgrupo com "SEDA": cetim de seda, mousseline de seda, crepe de seda…)
+//     é sempre China, com ou sem C no nome, mas NÃO entra na regra do mínimo.
+// A conta usa a Qtd inteira do item (ATACADO incluso: é tecido produzido do mesmo jeito).
+
+export const MINIMO_FABRICA_CHINA_METROS = 20;
+
+/**
+ * `china` = sujeito ao mínimo; `seda` = China fora da regra; `nacional` = tem o C.
+ */
+export type OrigemProducao = "nacional" | "china" | "seda";
+
+export function resolveOrigemProducao(produto: {
+  descricao?: string | null;
+  subgrupo?: string | null;
+}): OrigemProducao {
+  if (/\bSEDA\b/.test(norm(produto.subgrupo))) return "seda";
+  const palavras = norm(produto.descricao).split(/[^A-Z0-9]+/);
+  return palavras.includes("C") ? "nacional" : "china";
+}
+
+export interface MinimoFabricaStatus {
+  atingiu: boolean;
+  /** Metros que faltam para o mínimo (0 quando atingiu). */
+  faltamMetros: number;
+  /** Peças a mais para chegar no mínimo, já em múltiplo de `passo` (grade fechada). */
+  faltamPecas: number;
+}
+
+/**
+ * Situação de uma estampa China frente ao mínimo. `passo` = nº de tamanhos da grade
+ * fechada (kaftan P/M/G = 3); 1 para peça de tamanho único.
+ */
+export function avaliarMinimoFabrica(
+  qtd: number,
+  metrosPorPeca: number,
+  passo = 1
+): MinimoFabricaStatus {
+  const metros = Math.max(0, qtd) * metrosPorPeca;
+  // tolerância de arredondamento (ex.: 21 × 0,95 = 19,95 não passa; 20,0000001 passa)
+  const faltamMetros = Math.max(0, MINIMO_FABRICA_CHINA_METROS - metros);
+  if (faltamMetros < 1e-6) return { atingiu: true, faltamMetros: 0, faltamPecas: 0 };
+  const step = Math.max(1, Math.round(passo));
+  let faltamPecas = Math.ceil(faltamMetros / metrosPorPeca - 1e-9);
+  faltamPecas = Math.ceil(faltamPecas / step) * step;
+  return { atingiu: false, faltamMetros, faltamPecas };
 }
 
 export function temRegrasMetragem(companyKey: string): boolean {

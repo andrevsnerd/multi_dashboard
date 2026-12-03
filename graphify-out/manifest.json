@@ -785,7 +785,7 @@
     "semantic_hash": "224ba15740df9520b912b1c293c5b61f"
   },
   "app/api/product-detail/custos/route.ts": {
-    "mtime": 1770147664.0430727,
+    "mtime": 1796235818.254211,
     "ast_hash": "15e59be85d11f3515f8790aece4c2226",
     "semantic_hash": "15e59be85d11f3515f8790aece4c2226"
   },
@@ -795,7 +795,7 @@
     "semantic_hash": "375029dfe9726d996f9527c6b6575430"
   },
   "app/api/product-detail/route.ts": {
-    "mtime": 1782989450.8229303,
+    "mtime": 1796235818.2570107,
     "ast_hash": "5446415e2057712468b9738d1bbc5e39",
     "semantic_hash": "5446415e2057712468b9738d1bbc5e39"
   },
@@ -805,7 +805,7 @@
     "semantic_hash": "75518e330cf41a76e442bd2fe4695a5b"
   },
   "app/api/product-detail/update-price-or-cost/route.ts": {
-    "mtime": 1783538291.6632173,
+    "mtime": 1796235818.2590919,
     "ast_hash": "68030ea0d62c0efd18ccd5af0413bd82",
     "semantic_hash": ""
   },
@@ -1520,7 +1520,7 @@
     "semantic_hash": ""
   },
   "components/products/ProductDetailKPIs.tsx": {
-    "mtime": 1786557260.2276776,
+    "mtime": 1796235818.264319,
     "ast_hash": "cbbddfbb40b67f19a7f29df4ef614245",
     "semantic_hash": ""
   },
@@ -1640,8 +1640,8 @@
     "semantic_hash": "f9f455e79710f72c6b9952301879ebc6"
   },
   "components/stock/CompraSalvaDetalhePage.tsx": {
-    "mtime": 1795436792.8843672,
-    "ast_hash": "9c684a23ac0c17629962ddbb3cd6efa6",
+    "mtime": 1796328031.9784863,
+    "ast_hash": "8b9f64ff2711a30f74bcf9bb7d245384",
     "semantic_hash": ""
   },
   "components/stock/ComprasSalvasListPanel.tsx": {
@@ -2430,8 +2430,8 @@
     "semantic_hash": "8c1d93a8e7b6ea254bb47828f9553e06"
   },
   "lib/repositories/controleEstoque.ts": {
-    "mtime": 1795434503.182417,
-    "ast_hash": "fb7ed3113bf995b8634200ed0037249f",
+    "mtime": 1796328111.9695349,
+    "ast_hash": "541ec0ff481f152f9affe26245a675de",
     "semantic_hash": ""
   },
   "lib/repositories/controleMovimento.ts": {
@@ -4680,13 +4680,13 @@
     "semantic_hash": ""
   },
   "app/api/controle-estoque/metragem-produtos/route.ts": {
-    "mtime": 1791397419.2759361,
-    "ast_hash": "9499276b3c3797f648e056c36052cac7",
+    "mtime": 1796328208.9519637,
+    "ast_hash": "cb9a5268c353f6130ce4969502dcd5af",
     "semantic_hash": ""
   },
   "lib/config/metragem-produto.ts": {
-    "mtime": 1791457134.0968404,
-    "ast_hash": "783f22c9f8caebf2c0580814633a0005",
+    "mtime": 1796327920.8162086,
+    "ast_hash": "352d1ce3a17b7dea87f73e107fe17728",
     "semantic_hash": ""
   },
   "app/(companies)/[company]/editar-produto/page.tsx": {
@@ -5265,8 +5265,8 @@
     "semantic_hash": ""
   },
   "lib/presentations/export-mensal-colecoes.ts": {
-    "mtime": 1796143342.2922082,
-    "ast_hash": "6abff6fc72821da1685686d2271bd7d2",
+    "mtime": 1796320945.7982812,
+    "ast_hash": "f179e84747a519db7adcae5449b91c19",
     "semantic_hash": ""
   },
   "app/api/black-friday/lojas/route.ts": {

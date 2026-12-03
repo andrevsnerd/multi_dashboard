@@ -9010,12 +9010,13 @@ export async function fetchCustosPorProdutos(
 }
 
 /**
- * LINHA / GRUPO / SUBGRUPO / GRADE do cadastro, por produto — base da metragem por peça
+ * DESC_PRODUTO / LINHA / GRUPO / SUBGRUPO / GRADE do cadastro, por produto — base da
+ * metragem por peça e da origem (nacional × China) do mínimo da fábrica
  * (ver lib/config/metragem-produto.ts).
  */
 export async function fetchClassificacaoMetragemPorProdutos(
   produtos: string[]
-): Promise<Map<string, { linha: string; grupo: string; subgrupo: string; grade: string }>> {
+): Promise<Map<string, { descricao: string; linha: string; grupo: string; subgrupo: string; grade: string }>> {
   const normed = [...new Set(produtos.map((p) => p.trim()).filter(Boolean))];
   if (normed.length === 0) return new Map();
   return withRequest(async (request) => {
@@ -9023,12 +9024,14 @@ export async function fetchClassificacaoMetragemPorProdutos(
     const placeholders = normed.map((_, i) => `@gp${i}`).join(', ');
     const result = await request.query<{
       produto: string;
+      descricao: string | null;
       linha: string | null;
       grupo: string | null;
       subgrupo: string | null;
       grade: string | null;
     }>(`
       SELECT LTRIM(RTRIM(PRODUTO)) AS produto,
+             LTRIM(RTRIM(DESC_PRODUTO)) AS descricao,
              LTRIM(RTRIM(LINHA)) AS linha,
              LTRIM(RTRIM(GRUPO_PRODUTO)) AS grupo,
              LTRIM(RTRIM(SUBGRUPO_PRODUTO)) AS subgrupo,
@@ -9036,10 +9039,11 @@ export async function fetchClassificacaoMetragemPorProdutos(
       FROM PRODUTOS WITH (NOLOCK)
       WHERE LTRIM(RTRIM(PRODUTO)) IN (${placeholders})
     `);
-    const map = new Map<string, { linha: string; grupo: string; subgrupo: string; grade: string }>();
+    const map = new Map<string, { descricao: string; linha: string; grupo: string; subgrupo: string; grade: string }>();
     for (const row of result.recordset) {
       if (!row.produto) continue;
       map.set(row.produto.trim(), {
+        descricao: row.descricao ?? '',
         linha: row.linha ?? '',
         grupo: row.grupo ?? '',
         subgrupo: row.subgrupo ?? '',

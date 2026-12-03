@@ -1960,6 +1960,50 @@
   border-color: #94a3b8;
 }
 
+/* Mínimo da fábrica China (20 m por estampa) — Compra Salva, coluna Metragem */
+.minimoChinaOk,
+.minimoChinaFalta,
+.minimoChinaSemMetragem {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: help;
+  white-space: nowrap;
+}
+
+.minimoChinaOk {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
+.minimoChinaFalta {
+  background: rgba(217, 119, 6, 0.13);
+  color: #b45309;
+}
+
+.minimoChinaSemMetragem {
+  background: rgba(100, 116, 139, 0.13);
+  color: #475569;
+  font-weight: 600;
+}
+
+:global(:root[data-theme="dark"]) .minimoChinaOk {
+  background: rgba(74, 222, 128, 0.14);
+  color: #86efac;
+}
+
+:global(:root[data-theme="dark"]) .minimoChinaFalta {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fcd34d;
+}
+
+:global(:root[data-theme="dark"]) .minimoChinaSemMetragem {
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+}
+
 :global(:root[data-theme="dark"]) .gradeAbertaAviso {
   background: rgba(251, 191, 36, 0.14);
   color: #fcd34d;
