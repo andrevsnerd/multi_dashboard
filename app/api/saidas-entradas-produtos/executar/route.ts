@@ -22,7 +22,6 @@ import { mensagemTravaEstoqueNegativo, verificarSaldoSaida } from '@/lib/server/
 import { montarObsOperacao } from '@/lib/server/obs-operacao';
 import { verificarConfirmacaoDentroDoRomaneio } from '@/lib/server/trava-confirmacao-acima-romaneio';
 import { verificarConferenciaIntegral } from '@/lib/server/trava-conferencia-integral';
-import { origemEhMatriz } from '@/lib/utils/romaneio-origem-matriz';
 import { canRevisarConferencia } from '@/lib/auth/permissions';
 import {
   carregarGrades,
@@ -445,17 +444,11 @@ export async function POST(request: Request) {
       }
     }
 
-    // TRAVA — conferência parcial da loja não vira entrada: vai para a revisão da
-    // logística, que aprova uma entrada só. Logística/admin passam (são eles que
-    // aprovam). Só para saída da MATRIZ — entre lojas a loja confirma divergente
-    // direto (lib/utils/romaneio-origem-matriz.ts). Ver lib/server/trava-conferencia-integral.ts.
-    if (
-      tipoOperacao === 'entrada' &&
-      ref?.romaneio &&
-      ref.filialOrigem &&
-      origemEhMatriz(ref.filialOrigem) &&
-      !canRevisarConferencia(user.role)
-    ) {
+    // TRAVA — a loja não altera estoque pela conferência: a entrada de uma saída
+    // é sempre completa, como saiu (regra 04/12/2026, qualquer origem). Diferença
+    // de contagem vira sinalização para a logística (romaneio-revisao-store).
+    // Logística/admin passam. Ver lib/server/trava-conferencia-integral.ts.
+    if (tipoOperacao === 'entrada' && ref?.romaneio && ref.filialOrigem && !canRevisarConferencia(user.role)) {
       let parcial: string | null = null;
       try {
         parcial = await verificarConferenciaIntegral({

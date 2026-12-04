@@ -23,6 +23,11 @@ import styles from "./RomaneioBipagemPanel.module.css";
  *  - Item não bipado fica PENDENTE (não é confirmado com 0); a listagem já mostra
  *    "Parcialmente confirmado" para a logística resolver.
  *
+ * Regra do dono (04/12/2026): na conferência da LOJA (e no trânsito) a bipagem não
+ * decide o que entra — o romaneio entra como saiu e o que faltou/sobrou vira
+ * sinalização para a logística (`apenasSinaliza`). Logística/admin seguem as
+ * regras acima.
+ *
  * Os bipes são eventos no Neon (lib/utils/romaneio-bipagem-store.ts) com fila
  * local: rede caindo não perde leitura, e outro aparelho retoma de onde parou.
  */
@@ -90,13 +95,11 @@ interface Props {
   confirmados: Map<string, number>;
   /** Saída do dashboard: peça P/M/G é conferida tamanho a tamanho. */
   conferePorTamanho: boolean;
-  /** Trânsito do Linx: só libera com tudo integral. */
-  exigeIntegral: boolean;
   /**
-   * Loja conferindo saída: faltando peça, nada é lançado — a conferência vai para
-   * a logística revisar e aprovar (lib/utils/romaneio-revisao-store.ts).
+   * Loja conferindo (e trânsito): o romaneio entra como saiu; a diferença da
+   * bipagem só fica sinalizada para a logística (lib/utils/romaneio-revisao-store.ts).
    */
-  parcialVaiParaLogistica?: boolean;
+  apenasSinaliza?: boolean;
   confirmando: boolean;
   onConfirmar: (dados: QuantidadesBipadas) => Promise<boolean>;
   onSair: () => void;
@@ -186,8 +189,7 @@ export default function RomaneioBipagemPanel({
   itens,
   confirmados,
   conferePorTamanho,
-  exigeIntegral,
-  parcialVaiParaLogistica = false,
+  apenasSinaliza = false,
   confirmando,
   onConfirmar,
   onSair,
@@ -707,7 +709,6 @@ export default function RomaneioBipagemPanel({
   }, [linhas]);
 
   const pecasFaltando = totais.pecasRomaneio - totais.pecasBipadas;
-  const integralOk = !exigeIntegral || pecasFaltando === 0;
 
   const motivoBloqueio =
     totais.pecasBipadas === 0
@@ -718,9 +719,7 @@ export default function RomaneioBipagemPanel({
           ? "Aguarde a verificação do último código."
           : naoSincronizados > 0
             ? "Aguarde salvar os bipes."
-            : !integralOk
-              ? "Romaneio em trânsito do Linx só é liberado com todas as peças bipadas."
-              : null;
+            : null;
 
   const confirmar = useCallback(async () => {
     const quantidades = new Map<string, number>();
@@ -987,10 +986,10 @@ export default function RomaneioBipagemPanel({
               <div className={styles.alertaFalta}>
                 <strong>⚠ Faltam {pecasFaltando} peça(s) em relação ao romaneio</strong>
 
-                {parcialVaiParaLogistica && (
+                {apenasSinaliza && (
                   <p>
-                    <b>Nada entra no estoque agora.</b> A conferência vai para a logística revisar e aprovar a
-                    entrada.
+                    <b>O romaneio entra como saiu</b> ({totais.pecasRomaneio} peças). A diferença fica{" "}
+                    <b>sinalizada para a logística</b> verificar com as lojas — a loja não altera o estoque.
                   </p>
                 )}
 
@@ -998,8 +997,8 @@ export default function RomaneioBipagemPanel({
                   <>
                     <p>
                       <b>Vieram a menos</b> —{" "}
-                      {parcialVaiParaLogistica
-                        ? "a logística confere a diferença:"
+                      {apenasSinaliza
+                        ? "vão na sinalização para a logística:"
                         : "confirma o que foi bipado e a diferença volta para a loja de origem:"}
                     </p>
                     <ul>
@@ -1016,8 +1015,8 @@ export default function RomaneioBipagemPanel({
                   <>
                     <p>
                       <b>Não bipados</b> —{" "}
-                      {parcialVaiParaLogistica
-                        ? "vão para a logística junto com o resto da conferência:"
+                      {apenasSinaliza
+                        ? "vão na sinalização para a logística (entram assim mesmo):"
                         : "NÃO são confirmados: ficam pendentes, o romaneio fica parcialmente confirmado e a logística resolve por ajuste (não dá para confirmar depois):"}
                     </p>
                     <ul>
@@ -1030,8 +1029,8 @@ export default function RomaneioBipagemPanel({
 
                 <label className={styles.ciente}>
                   <input type="checkbox" checked={ciente} onChange={(e) => setCiente(e.target.checked)} />
-                  {parcialVaiParaLogistica
-                    ? `Conferi: faltam ${pecasFaltando} peça(s) e quero confirmar parcialmente.`
+                  {apenasSinaliza
+                    ? `Conferi: faltam ${pecasFaltando} peça(s). Confirmar e sinalizar a divergência.`
                     : `Conferi: faltam ${pecasFaltando} peça(s) e quero confirmar só o que chegou.`}
                 </label>
               </div>
@@ -1049,8 +1048,8 @@ export default function RomaneioBipagemPanel({
               >
                 {confirmando
                   ? "Confirmando…"
-                  : parcialVaiParaLogistica && pecasFaltando > 0
-                    ? "Confirmar parcialmente"
+                  : apenasSinaliza && pecasFaltando > 0
+                    ? "Confirmar e sinalizar"
                     : `Confirmar ${totais.completos.length + totais.parciais.length} item(ns)`}
               </button>
             </div>

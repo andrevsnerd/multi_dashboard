@@ -16,8 +16,8 @@ import type { ItemConfirmado } from '@/lib/server/trava-confirmacao-acima-romane
  * A tela já manda a parcial para a revisão; esta é a garantia no servidor. Só
  * vale para quem NÃO é logística/admin (canRevisarConferencia) — quem chama decide.
  *
- * 04/12/2026: só vale para saída da MATRIZ. Entre lojas a loja confirma divergente
- * direto (lib/utils/romaneio-origem-matriz.ts) — quem chama filtra.
+ * 04/12/2026: a loja não manda mais parcial — confirma completo e sinaliza a
+ * divergência (lib/utils/romaneio-revisao-store.ts). Vale para qualquer origem.
  * Saída sem linhas encontradas → null (fail-open, como as outras travas).
  */
 export async function verificarConferenciaIntegral(params: {
@@ -83,6 +83,6 @@ export async function verificarConferenciaIntegral(params: {
   return (
     `Nada foi lançado: a conferência do romaneio ${romaneio} não bate com o que saiu ` +
     `(${itensDiferentes} item(ns) diferente(s)${pecasFaltando > 0 ? `, ${pecasFaltando} peça(s) a menos` : ''}). ` +
-    'Conferência parcial vai para a revisão da logística — atualize a tela e confirme de novo.'
+    'A loja confirma o romaneio completo e sinaliza a divergência para a logística — atualize a tela e confirme de novo.'
   );
 }

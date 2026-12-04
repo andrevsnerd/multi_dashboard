@@ -265,6 +265,12 @@ export async function POST(request: Request) {
        * (volta para a origem) e a revisão é fechada no mesmo passo.
        */
       aprovacaoRevisao?: boolean;
+      /**
+       * `confirmar-lote` da loja que contou diferente (regra 04/12/2026: entra como
+       * saiu, a divergência é só sinalizada). Vai no OBS — rastro no Linx que não
+       * depende da sinalização no Neon.
+       */
+      contagemLoja?: { pecasConferidas?: number; pecasEnviadas?: number; itensDiferentes?: number };
     };
 
     const { companyKey, romaneioId, filialDestino, produto, corProduto, qtdeConfirmada = 0, acao } = body;
@@ -361,6 +367,19 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "Nenhum item com quantidade para confirmar." }, { status: 400 });
       }
 
+      // A loja não altera estoque pela conferência (regra 04/12/2026): item
+      // "divergente" devolve peça para a origem, então só logística/admin mandam.
+      // A loja confirma como saiu e sinaliza a diferença (conferencia-revisao).
+      if (!canRevisarConferencia(user.role) && itens.some((it) => it.divergente)) {
+        return NextResponse.json(
+          {
+            error:
+              "A loja não altera a quantidade do romaneio: confirme como saiu e a divergência fica sinalizada para a logística. Atualize a tela.",
+          },
+          { status: 403 }
+        );
+      }
+
       // Divergência (faltou / tamanho trocado) vira romaneio NOVO na origem — a
       // saída original fica intacta. Antes das confirmações: se o Linx recusar,
       // nada é confirmado e o operador repete (idempotente por item).
@@ -407,6 +426,13 @@ export async function POST(request: Request) {
       // Documenta a conferência no romaneio conferido (a saída na origem; numa
       // confirmação de trânsito sem origem, o próprio romaneio no destino).
       const pecas = itens.reduce((s, it) => s + it.qtdeConfirmada, 0);
+      const contagem = body.contagemLoja
+        ? {
+            conf: Math.max(0, Math.floor(Number(body.contagemLoja.pecasConferidas) || 0)),
+            env: Math.max(0, Math.floor(Number(body.contagemLoja.pecasEnviadas) || 0)),
+            itens: Math.max(0, Math.floor(Number(body.contagemLoja.itensDiferentes) || 0)),
+          }
+        : null;
       const romEnt = (body.romaneioEntrada ?? "").trim();
       const partesDiv = [
         divergencia?.romaneioDevolucao ? `nao recebidos voltaram no romaneio ${divergencia.romaneioDevolucao}` : "",
@@ -420,6 +446,7 @@ export async function POST(request: Request) {
           `CONFERIDO EM ${fd} | ${itens.length} produto(s), ${pecas} peca(s)` +
           `${romEnt ? ` | entrada ${romEnt}` : ""}` +
           `${divergentes.length > 0 ? ` | ${divergentes.length} com divergencia${partesDiv.length ? `: ${partesDiv.join("; ")}` : ""}` : ""}` +
+          `${contagem ? ` | LOJA CONTOU ${contagem.conf}/${contagem.env} PECAS (${contagem.itens} item(ns) diferente(s)) - DIVERGENCIA SINALIZADA, ENTRADA COMPLETA` : ""}` +
           ` | POR: ${username} | ${agoraBrasil()}`,
       });
 

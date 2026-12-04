@@ -35,6 +35,13 @@ export interface RomaneioListItem {
     pecasConfirmadas: number;
     pecasRomaneio: number;
   };
+  /** A loja contou diferente e sinalizou; entrou como saiu. Aguarda a logística verificar. */
+  divergenciaSinalizada?: {
+    enviadoPor: string;
+    enviadoEm: string;
+    pecasEnviadas: number;
+    pecasConferidas: number;
+  };
   /** Conferência parcial da loja aguardando a revisão da logística (nada entrou ainda). */
   revisaoPendente?: {
     enviadoPor: string;
@@ -287,7 +294,8 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
   const basePath = `/${companySlug}`;
   // Divergências = saídas com o selo "Parcialmente confirmado" (a conferência
   // gravada na confirmação não bateu com o romaneio). A logística resolve por ajuste.
-  const divergencias = saidas.filter((r) => !!r.conferencia);
+  // + divergências sinalizadas pela loja que a logística ainda não verificou.
+  const divergencias = saidas.filter((r) => !!r.conferencia || !!r.divergenciaSinalizada);
   // Conferências parciais das lojas que esperam a logística aprovar a entrada.
   const aguardandoLogistica = saidas.filter((r) => !!r.revisaoPendente);
   const romaneiosBase =
@@ -354,7 +362,7 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
               type="button"
               className={`${styles.tab} ${activeTab === "divergencias" ? styles.tabActiveDivergencias : ""}`}
               onClick={() => setActiveTab("divergencias")}
-              title="Saídas parcialmente confirmadas"
+              title="Saídas parcialmente confirmadas ou com divergência sinalizada pela loja"
             >
               Divergências{!loading && divergencias.length > 0 ? ` (${divergencias.length})` : ""}
             </button>
@@ -451,6 +459,7 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
             const travaInventario = getTravaInventario(rom);
             const conferencia = rom.tipo === "saida" ? rom.conferencia : undefined;
             const revisaoPendente = rom.tipo === "saida" ? rom.revisaoPendente : undefined;
+            const divergenciaSinalizada = rom.tipo === "saida" ? rom.divergenciaSinalizada : undefined;
 
             return (
               <Link
@@ -497,6 +506,14 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
                       title={`Confirmado com alterações: ${conferencia.itensOk} de ${conferencia.itensTotal} itens bateram com o romaneio · ${conferencia.pecasConfirmadas} de ${conferencia.pecasRomaneio} peças confirmadas`}
                     >
                       Parcialmente confirmado {conferencia.itensOk}/{conferencia.itensTotal}
+                    </span>
+                  )}
+                  {divergenciaSinalizada && (
+                    <span
+                      className={styles.badgeAguardandoLogistica}
+                      title={`Divergência sinalizada por ${divergenciaSinalizada.enviadoPor}: a loja contou ${divergenciaSinalizada.pecasConferidas} de ${divergenciaSinalizada.pecasEnviadas} peças. Entrou como saiu — a logística verifica.`}
+                    >
+                      ⚠ Divergência sinalizada {divergenciaSinalizada.pecasConferidas}/{divergenciaSinalizada.pecasEnviadas}
                     </span>
                   )}
                   {revisaoPendente && (

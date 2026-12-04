@@ -8,7 +8,6 @@ import * as XLSX from "xlsx";
 import { useAuth } from "@/components/auth/AuthContext";
 import { canRevisarConferencia, isReadOnlyRole } from "@/lib/auth/permissions";
 import { getDefeitoFilial } from "@/lib/config/filiais-especiais";
-import { origemEhMatriz } from "@/lib/utils/romaneio-origem-matriz";
 import { formatRomaneioDateTimeBrasilia } from "@/lib/utils/romaneios-date";
 import { planejarItensAgrupados } from "@/lib/utils/romaneio-agrupamento";
 import RomaneioDeleteModal from "./RomaneioDeleteModal";
@@ -144,6 +143,11 @@ async function postConfirmacaoLote(
     dataRomaneio?: string;
     /** Logística aprovando a conferência parcial da loja (item em 0 = não chegou). */
     aprovacaoRevisao?: boolean;
+    /**
+     * A loja contou diferente (entrou como saiu). Vai no OBS do romaneio no Linx
+     * junto com a confirmação — rastro que não depende da sinalização no Neon.
+     */
+    contagemLoja?: { pecasConferidas: number; pecasEnviadas: number; itensDiferentes: number };
   }
 ): Promise<{ ok: boolean; error?: string; origens: string[] }> {
   try {
@@ -161,11 +165,13 @@ async function postConfirmacaoLote(
 }
 
 /**
- * Conferência parcial da loja aguardando a logística (ver
- * lib/utils/romaneio-revisao-store.ts). Nada vai ao Linx até a aprovação.
+ * Conferência da loja guardada para a logística (ver lib/utils/romaneio-revisao-store.ts).
+ * `pendente` = fluxo antigo (nada entrou até aprovar). `sinalizada` = regra de
+ * 04/12/2026: entrou como saiu e a divergência ficou só sinalizada; a logística
+ * marca `procede` / `nao_procede`.
  */
 interface RevisaoConferencia {
-  status: "pendente" | "aprovada" | "cancelada";
+  status: "pendente" | "aprovada" | "cancelada" | "sinalizada" | "procede" | "nao_procede";
   itens: Array<{
     produto: string;
     corProduto: string;
@@ -177,6 +183,9 @@ interface RevisaoConferencia {
   pecasConferidas: number;
   enviadoPor: string;
   enviadoEm: string;
+  resolvidoPor?: string;
+  resolvidoEm?: string | null;
+  resolucaoObs?: string;
 }
 
 async function fetchRevisao(
@@ -567,11 +576,27 @@ export default function RomaneioDetalhePage({
   /** Logística/admin: aprova a conferência parcial da loja (e confirma parcial direto). */
   const podeRevisar = canRevisarConferencia(user?.role);
   /**
-   * Conferência parcial vai para a logística só em saída da MATRIZ, conferida
-   * pela loja. Entre lojas a loja confirma divergente direto (regra 04/12/2026,
-   * lib/utils/romaneio-origem-matriz.ts).
+   * Regra do dono (04/12/2026): a loja não altera estoque pela conferência. O
+   * romaneio entra como saiu e o que ela contou diferente vira SINALIZAÇÃO para a
+   * logística verificar com as lojas. Vale para qualquer origem; no trânsito do
+   * Linx vale para todos (a NF é liberada inteira).
    */
-  const parcialExigeLogistica = isSaida && !podeRevisar && origemEhMatriz(filialOrigem);
+  const apenasSinaliza = isTransito || (isSaida && !podeRevisar);
+  /** Divergência sinalizada (aberta ou já verificada pela logística). */
+  const sinalizacao =
+    revisao && (revisao.status === "sinalizada" || revisao.status === "procede" || revisao.status === "nao_procede")
+      ? revisao
+      : null;
+  const [resolvendoSinalizacao, setResolvendoSinalizacao] = useState(false);
+  /**
+   * Sinalização que não chegou ao servidor. A ENTRADA nunca espera por ela (o
+   * gerente não pode achar que confirmou e o romaneio não ter entrado): ela vai
+   * depois, com novas tentativas, e se falhar fica guardada neste aparelho com um
+   * aviso fixo e o botão de reenviar — e é reenviada sozinha ao abrir a tela.
+   */
+  const [sinalizacaoPendente, setSinalizacaoPendente] = useState<{ payload: Record<string, unknown>; erro: string } | null>(null);
+  const [reenviandoSinalizacao, setReenviandoSinalizacao] = useState(false);
+  const [obsSinalizacao, setObsSinalizacao] = useState("");
   // Com item confirmado a revisão já foi resolvida, mesmo que o fechamento tenha falhado.
   const revisaoPendente = isSaida && revisao?.status === "pendente" && confirmados.size === 0;
   /** Logística revisando: os números vêm da loja e a confirmação é a aprovação. */
@@ -702,16 +727,17 @@ export default function RomaneioDetalhePage({
   }, [isSaida, companySlug, romaneioId, destinoSelected]);
 
   useEffect(() => {
-    if (!isSaida || !destinoSelected) {
+    const fdRevisao = isSaida ? destinoSelected : isTransito ? filialDestino : "";
+    if (!fdRevisao) {
       setRevisao(null);
       return;
     }
     let cancelled = false;
-    fetchRevisao(companySlug, romaneioId, destinoSelected).then((r) => {
+    fetchRevisao(companySlug, romaneioId, fdRevisao).then((r) => {
       if (!cancelled) setRevisao(r);
     });
     return () => { cancelled = true; };
-  }, [isSaida, companySlug, romaneioId, destinoSelected]);
+  }, [isSaida, isTransito, companySlug, romaneioId, destinoSelected, filialDestino]);
 
   // Logística revisando: as quantidades começam com o que a loja conferiu.
   useEffect(() => {
@@ -739,6 +765,57 @@ export default function RomaneioDetalhePage({
       .catch(() => { if (!cancelled) setTravaInventario(null); });
     return () => { cancelled = true; };
   }, [companySlug, filialDestino, destinoSelected, isSaida, dataEmissaoProp]);
+
+  const chaveSinalizacaoLocal = useCallback(
+    (fd: string) => `romaneio-sinalizacao-pendente:${companySlug}:${romaneioId}:${fd}`,
+    [companySlug, romaneioId]
+  );
+
+  const enviarSinalizacao = useCallback(
+    async (payload: Record<string, unknown>, tentativas = 3): Promise<boolean> => {
+      if (!user?.username) return false;
+      const chaveLocal = chaveSinalizacaoLocal(String(payload.filialDestino ?? ""));
+      let erro = "";
+      for (let i = 0; i < tentativas; i++) {
+        if (i > 0) await new Promise((res) => setTimeout(res, 1500 * i));
+        const r = await postRevisao(user.username, payload);
+        if (r.ok) {
+          try { window.localStorage.removeItem(chaveLocal); } catch { /* sem storage */ }
+          setSinalizacaoPendente(null);
+          if (r.revisao) setRevisao(r.revisao);
+          return true;
+        }
+        erro = r.error ?? "erro";
+      }
+      try { window.localStorage.setItem(chaveLocal, JSON.stringify(payload)); } catch { /* sem storage */ }
+      setSinalizacaoPendente({ payload, erro });
+      return false;
+    },
+    [user?.username, chaveSinalizacaoLocal]
+  );
+
+  // Sinalização que ficou guardada neste aparelho: mostra o aviso e tenta de novo.
+  useEffect(() => {
+    const fdRevisao = isSaida ? destinoSelected : isTransito ? filialDestino : "";
+    if (!fdRevisao || !user?.username) return;
+    let payload: Record<string, unknown> | null = null;
+    try {
+      const raw = window.localStorage.getItem(chaveSinalizacaoLocal(fdRevisao));
+      payload = raw ? (JSON.parse(raw) as Record<string, unknown>) : null;
+    } catch {
+      payload = null;
+    }
+    if (!payload) return;
+    setSinalizacaoPendente({ payload, erro: "" });
+    void enviarSinalizacao(payload, 1);
+  }, [isSaida, isTransito, destinoSelected, filialDestino, user?.username, chaveSinalizacaoLocal, enviarSinalizacao]);
+
+  const handleReenviarSinalizacao = useCallback(async () => {
+    if (!sinalizacaoPendente) return;
+    setReenviandoSinalizacao(true);
+    await enviarSinalizacao(sinalizacaoPendente.payload, 1);
+    setReenviandoSinalizacao(false);
+  }, [sinalizacaoPendente, enviarSinalizacao]);
 
   // Confirmar tudo de uma vez. `bipadas` = conferência por bipagem: as
   // quantidades vêm do painel. Devolve true quando tudo ficou gravado.
@@ -785,6 +862,10 @@ export default function RomaneioDetalhePage({
           chave,
           porTamanho,
           qtdeEnviada: item.qtde,
+          /** Peça P/M/G: o que saiu em cada tamanho (a entrada da loja é sempre esta). */
+          tamanhosEnviados: porTamanho
+            ? (Object.fromEntries(item.tamanhos!.map((t) => [t.ordinal, t.qtde])) as Record<number, number>)
+            : null,
           tamanhoDivergente,
           // Conferiu menos do que o romaneio diz (ou noutro tamanho) → a saída é
           // acertada e a diferença volta para a loja. Marcado aqui para que só
@@ -805,7 +886,20 @@ export default function RomaneioDetalhePage({
     // Logística aprovando a conferência da loja: item em 0 é decisão ("não chegou")
     // e vai no lote para a falta voltar à origem. Fora disso, 0 = não confirmado.
     const aprovacao = isSaida && emAprovacao;
-    const itensParaConfirmar = conferidos.filter((i) => i.quantidade > 0 || (aprovacao && i.divergente));
+    // O que a loja contou diferente do romaneio (vira sinalização, não movimento).
+    const divergenciasContagem = conferidos.filter((i) => i.quantidade !== i.qtdeEnviada || i.tamanhoDivergente);
+    // Regra 04/12/2026: na conferência da loja (e no trânsito) entra o romaneio
+    // como saiu — a contagem dela só vai para a sinalização.
+    const lancados = apenasSinaliza
+      ? conferidos.map((i) => ({
+          ...i,
+          quantidade: i.qtdeEnviada,
+          porTamanho: i.tamanhosEnviados,
+          divergente: false,
+          acimaDoRomaneio: false,
+        }))
+      : conferidos;
+    const itensParaConfirmar = lancados.filter((i) => i.quantidade > 0 || (aprovacao && i.divergente));
     const itensEntrada = itensParaConfirmar.filter((i) => i.quantidade > 0);
 
     if (itensParaConfirmar.length === 0) return false;
@@ -819,61 +913,44 @@ export default function RomaneioDetalhePage({
       return false;
     }
 
-    // Regra do dono (11/11/2026, ajustada 04/12/2026): em saída da MATRIZ a loja
-    // só lança direto quando confere TUDO como saiu — qualquer diferença vai para
-    // a logística revisar, nada entra até ela aprovar. Entre lojas a loja confirma
-    // divergente direto: entra o conferido e a diferença volta para a origem.
-    const integral = conferidos.every((i) => i.quantidade === i.qtdeEnviada && !i.tamanhoDivergente);
-    if (!integral && parcialExigeLogistica) {
-      setConfirmandoTudo(true);
-      setErroConfirmacao(null);
-      try {
-        const r = await postRevisao(user.username, {
-          acao: "enviar",
-          companyKey: companySlug,
-          romaneioId,
-          filialDestino: destinoSelected,
-          filialOrigem,
-          dataRomaneio: dataEmissaoProp,
-          itens: conferidos.map((i) => ({
-            produto: i.produto,
-            corProduto: i.corProduto ?? "",
-            qtdeEnviada: i.qtdeEnviada,
-            qtdeConferida: i.quantidade,
-            tamanhos: i.porTamanho,
-          })),
-        });
-        if (!r.ok) {
-          setErroConfirmacao(r.error ?? "Erro ao enviar a conferência para a logística.");
-          return false;
-        }
-        setRevisao(r.revisao ?? (await fetchRevisao(companySlug, romaneioId, destinoSelected)));
-        setRevisaoMsg(
-          "Conferência enviada para a logística. Nada entrou no estoque ainda: a entrada é lançada quando a logística aprovar."
-        );
-        return true;
-      } finally {
-        setConfirmandoTudo(false);
-      }
-    }
-
     setConfirmandoTudo(true);
     setErroConfirmacao(null);
+
+    // A loja contou diferente: a SINALIZAÇÃO vai DEPOIS da entrada (no finally),
+    // nunca antes — a entrada não pode depender dela. Ver enviarSinalizacao.
+    const sinalizacaoPayload: Record<string, unknown> | null =
+      apenasSinaliza && divergenciasContagem.length > 0
+        ? {
+            acao: "sinalizar",
+            companyKey: companySlug,
+            romaneioId,
+            filialDestino: filialRef,
+            filialOrigem: isSaida ? filialOrigem : "",
+            dataRomaneio: dataEmissaoProp,
+            itens: conferidos.map((i) => ({
+              produto: i.produto,
+              corProduto: i.corProduto ?? "",
+              qtdeEnviada: i.qtdeEnviada,
+              qtdeConferida: i.quantidade,
+              tamanhos: i.porTamanho,
+            })),
+          }
+        : null;
+    const contagemLoja = sinalizacaoPayload
+      ? {
+          pecasConferidas: conferidos.reduce((s, i) => s + i.quantidade, 0),
+          pecasEnviadas: conferidos.reduce((s, i) => s + i.qtdeEnviada, 0),
+          itensDiferentes: divergenciasContagem.length,
+        }
+      : undefined;
+
     setDevolucoesOrigem([]);
     let romaneioEntradaGerado = "";
     const avisos: string[] = [];
 
     try {
       if (isTransito) {
-        const possuiDivergencia = itens.some((item) => {
-          const chave = `${item.produto}|${item.corProduto ?? ""}`;
-          return (qtdes.get(chave) ?? item.qtde) !== item.qtde;
-        });
-        if (possuiDivergencia) {
-          setErroConfirmacao("Romaneios em trânsito do Linx devem ser confirmados com a quantidade integral do faturamento.");
-          return false;
-        }
-
+        // O Linx libera a NF inteira; diferença de contagem já foi sinalizada acima.
         const result = await liberarTransitoLinx(
           user.username,
           romaneioId,
@@ -943,6 +1020,7 @@ export default function RomaneioDetalhePage({
         romaneioEntrada: isSaida ? romaneioEntradaGerado : undefined,
         dataRomaneio: dataEmissaoProp,
         aprovacaoRevisao: aprovacao || undefined,
+        contagemLoja,
       });
       devolucoes.push(...lote.origens);
       if (aprovacao && lote.ok) {
@@ -983,8 +1061,37 @@ export default function RomaneioDetalhePage({
       return false;
     } finally {
       setConfirmandoTudo(false);
+      // Depois da entrada, em qualquer desfecho (a divergência é real mesmo se a
+      // confirmação precisar ser repetida). Não bloqueia nada: falhando, fica o
+      // aviso fixo com "Reenviar" e a cópia neste aparelho.
+      if (sinalizacaoPayload) void enviarSinalizacao(sinalizacaoPayload);
     }
-  }, [user?.username, isSaida, itens, confirmados, quantidades, quantidadesTam, isTransito, romaneioId, filialDestino, filialOrigem, companySlug, destinoSelected, responsavelPadrao, tipo, dataEmissaoProp, aguardandoLogistica, emAprovacao, podeRevisar, parcialExigeLogistica]);
+  }, [enviarSinalizacao, user?.username, isSaida, itens, confirmados, quantidades, quantidadesTam, isTransito, romaneioId, filialDestino, filialOrigem, companySlug, destinoSelected, responsavelPadrao, tipo, dataEmissaoProp, aguardandoLogistica, emAprovacao, apenasSinaliza]);
+
+  // Logística verifica a divergência sinalizada pela loja (só marca — acerto de
+  // estoque, quando procede, é feito nas ferramentas de sempre).
+  const handleResolverSinalizacao = useCallback(async (resultado: "procede" | "nao_procede") => {
+    if (!user?.username) return;
+    const fdRevisao = isSaida ? destinoSelected : filialDestino;
+    if (!fdRevisao) return;
+    setResolvendoSinalizacao(true);
+    setErroConfirmacao(null);
+    const r = await postRevisao(user.username, {
+      acao: "resolver",
+      companyKey: companySlug,
+      romaneioId,
+      filialDestino: fdRevisao,
+      resultado,
+      obs: obsSinalizacao,
+    });
+    setResolvendoSinalizacao(false);
+    if (!r.ok) {
+      setErroConfirmacao(r.error ?? "Erro ao registrar a verificação.");
+      return;
+    }
+    setObsSinalizacao("");
+    setRevisao(r.revisao ?? (await fetchRevisao(companySlug, romaneioId, fdRevisao)));
+  }, [user?.username, isSaida, destinoSelected, filialDestino, companySlug, romaneioId, obsSinalizacao]);
 
   // Loja (ou logística) desiste da conferência enviada: volta a poder conferir.
   const handleCancelarRevisao = useCallback(async () => {
@@ -1233,7 +1340,7 @@ export default function RomaneioDetalhePage({
   // Na aprovação da logística, o item em 0 também vai ("não chegou").
   const itensParaConfirmar = itens.filter((item) => {
     const chave = `${item.produto}|${item.corProduto ?? ""}`;
-    return !confirmados.has(chave) && ((quantidades.get(chave) ?? item.qtde) > 0 || emAprovacao);
+    return !confirmados.has(chave) && ((quantidades.get(chave) ?? item.qtde) > 0 || emAprovacao || apenasSinaliza);
   });
 
   // Resumo do que está na tela, para o modal de confirmação: bate com o romaneio?
@@ -1254,8 +1361,8 @@ export default function RomaneioDetalhePage({
     }
     return { pecasRomaneio, pecasConferidas, itensDiferentes, itensZerados };
   })();
-  /** Loja conferindo diferente do romaneio → vai para a logística em vez de lançar. */
-  const vaiParaLogistica = parcialExigeLogistica && resumoConferencia.itensDiferentes > 0;
+  /** Loja conferindo diferente do romaneio → entra como saiu e a diferença fica sinalizada. */
+  const vaiSinalizar = apenasSinaliza && resumoConferencia.itensDiferentes > 0;
 
   const filtroItemNormalizado = normalizeSearchValue(filtroItem);
   const itensFiltrados = itens.filter((item) => {
@@ -1515,6 +1622,86 @@ export default function RomaneioDetalhePage({
         </div>
       )}
 
+      {sinalizacaoPendente && (
+        <div className={styles.erroConfirmacao}>
+          <strong>⚠ A divergência que você contou ainda NÃO chegou à logística.</strong>{" "}
+          A confirmação do romaneio não depende disso — mas a sinalização precisa ser reenviada. Ela está guardada
+          neste aparelho.{sinalizacaoPendente.erro ? ` (${sinalizacaoPendente.erro})` : ""}{" "}
+          <button
+            type="button"
+            className={styles.revisaoCancelarBtn}
+            onClick={() => void handleReenviarSinalizacao()}
+            disabled={reenviandoSinalizacao}
+          >
+            {reenviandoSinalizacao ? "Reenviando…" : "Reenviar sinalização"}
+          </button>
+        </div>
+      )}
+
+      {sinalizacao && (
+        <div className={styles.revisaoBanner}>
+          <div className={styles.revisaoBannerTexto}>
+            <strong>
+              {sinalizacao.status === "sinalizada"
+                ? "⚠ Divergência sinalizada pela loja"
+                : sinalizacao.status === "procede"
+                  ? "✓ Divergência verificada — procede"
+                  : "✓ Divergência verificada — não procede"}
+            </strong>
+            <span>
+              {sinalizacao.enviadoPor}
+              {sinalizacao.enviadoEm ? ` em ${formatarDataHora(sinalizacao.enviadoEm)}` : ""} contou{" "}
+              {sinalizacao.pecasConferidas} de {sinalizacao.pecasEnviadas} peças. O romaneio entrou como saiu — a
+              loja não altera o estoque.
+            </span>
+            {sinalizacao.status !== "sinalizada" && (
+              <span>
+                Verificado por {sinalizacao.resolvidoPor || "—"}
+                {sinalizacao.resolvidoEm ? ` em ${formatarDataHora(sinalizacao.resolvidoEm)}` : ""}
+                {sinalizacao.resolucaoObs ? `: ${sinalizacao.resolucaoObs}` : ""}
+              </span>
+            )}
+            {sinalizacao.status === "sinalizada" && podeRevisar && (
+              <>
+                <span>
+                  Verifique com as lojas envolvidas. Se proceder, o acerto de estoque é feito pelas ferramentas de
+                  sempre (ajuste / romaneio) — marcar aqui não move estoque.
+                </span>
+                <input
+                  type="text"
+                  className={styles.sinalizacaoObs}
+                  placeholder="Observação (o que foi verificado)"
+                  value={obsSinalizacao}
+                  maxLength={1000}
+                  onChange={(e) => setObsSinalizacao(e.target.value)}
+                  disabled={resolvendoSinalizacao}
+                />
+              </>
+            )}
+          </div>
+          {sinalizacao.status === "sinalizada" && podeRevisar && user && !isReadOnlyRole(user.role) && (
+            <div className={styles.sinalizacaoAcoes}>
+              <button
+                type="button"
+                className={styles.revisaoCancelarBtn}
+                onClick={() => void handleResolverSinalizacao("procede")}
+                disabled={resolvendoSinalizacao}
+              >
+                Procede
+              </button>
+              <button
+                type="button"
+                className={styles.revisaoCancelarBtn}
+                onClick={() => void handleResolverSinalizacao("nao_procede")}
+                disabled={resolvendoSinalizacao}
+              >
+                Não procede
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
       {revisaoMsg && !emAprovacao && (
         <div className={styles.romaneioGeradoBanner}>
           <span>{revisaoMsg}</span>
@@ -1589,7 +1776,7 @@ export default function RomaneioDetalhePage({
             >
               {confirmandoTudo
                 ? "Confirmando…"
-                : `${emAprovacao ? "Aprovar e confirmar" : vaiParaLogistica ? "Confirmar parcialmente" : "Confirmar Tudo"} (${itensParaConfirmar.length} produto${itensParaConfirmar.length !== 1 ? "s" : ""})`}
+                : `${emAprovacao ? "Aprovar e confirmar" : vaiSinalizar ? "Confirmar e sinalizar divergência" : "Confirmar Tudo"} (${itensParaConfirmar.length} produto${itensParaConfirmar.length !== 1 ? "s" : ""})`}
             </button>
           )}
           {isEntrada && itens.length > 0 && (
@@ -1618,8 +1805,7 @@ export default function RomaneioDetalhePage({
           itens={itens}
           confirmados={confirmados}
           conferePorTamanho={isSaida}
-          exigeIntegral={isTransito}
-          parcialVaiParaLogistica={parcialExigeLogistica}
+          apenasSinaliza={apenasSinaliza}
           confirmando={confirmandoTudo}
           onConfirmar={handleConfirmarTudo}
           onSair={() => setModoBipagem(false)}
@@ -1777,7 +1963,7 @@ export default function RomaneioDetalhePage({
         >
           <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
             <h2 className={styles.modalTitle}>
-              {emAprovacao ? "Aprovar conferência" : vaiParaLogistica ? "Confirmar parcialmente" : "Confirmar Tudo"}
+              {emAprovacao ? "Aprovar conferência" : vaiSinalizar ? "Confirmar e sinalizar divergência" : "Confirmar Tudo"}
             </h2>
             {emAprovacao ? (
               <p className={styles.modalOrigem}>
@@ -1786,11 +1972,12 @@ export default function RomaneioDetalhePage({
                 {resumoConferencia.pecasConferidas < resumoConferencia.pecasRomaneio &&
                   " As peças a menos (incluindo os itens em 0) ficam como não recebidas e voltam para a loja de origem."}
               </p>
-            ) : vaiParaLogistica ? (
+            ) : vaiSinalizar ? (
               <p className={styles.modalOrigem}>
-                A conferência não bate com o romaneio: <strong>{resumoConferencia.pecasConferidas}</strong> de{" "}
+                A sua contagem não bate com o romaneio: <strong>{resumoConferencia.pecasConferidas}</strong> de{" "}
                 {resumoConferencia.pecasRomaneio} peças ({resumoConferencia.itensDiferentes} item(ns) diferente(s)).
-                Nada entra no estoque agora — a conferência vai para a <strong>logística revisar e aprovar</strong>.
+                O romaneio <strong>entra como saiu</strong> ({resumoConferencia.pecasRomaneio} peças) e a divergência fica{" "}
+                <strong>sinalizada para a logística</strong> verificar com as lojas. A loja não altera o estoque.
               </p>
             ) : (
               <p className={styles.modalOrigem}>
@@ -1820,8 +2007,8 @@ export default function RomaneioDetalhePage({
                   ? "Confirmando…"
                   : emAprovacao
                     ? "Aprovar e confirmar"
-                    : vaiParaLogistica
-                      ? "Confirmar parcialmente"
+                    : vaiSinalizar
+                      ? "Confirmar e sinalizar"
                       : "Confirmar"}
               </button>
             </div>
@@ -2056,10 +2243,19 @@ export default function RomaneioDetalhePage({
               const qtdeLoja = revisaoPendente
                 ? revisao?.itens.find((it) => `${it.produto}|${it.corProduto ?? ""}` === chave)?.qtdeConferida
                 : undefined;
+              // Divergência sinalizada pela loja neste item (a entrada foi como saiu).
+              const itemSinalizado = sinalizacao?.itens.find(
+                (it) => `${it.produto}|${it.corProduto ?? ""}` === chave
+              );
+              const lojaContouDiferente =
+                !!itemSinalizado &&
+                (itemSinalizado.qtdeConferida !== itemSinalizado.qtdeEnviada ||
+                  (!!itemSinalizado.tamanhos &&
+                    (item.tamanhos ?? []).some((t) => (itemSinalizado.tamanhos?.[t.ordinal] ?? 0) !== t.qtde)));
               const avisoZero = emAprovacao
                 ? "⚠ Não chegou — volta para a origem"
-                : parcialExigeLogistica
-                  ? "⚠ Não conferido — vai para a logística"
+                : apenasSinaliza
+                  ? "⚠ Não chegou — entra assim mesmo e fica sinalizado"
                   : "⚠ Item será ignorado";
 
               return (
@@ -2144,6 +2340,15 @@ export default function RomaneioDetalhePage({
                               {qtdeConfirmada < item.qtde
                                 ? `▼ faltou ${item.qtde - qtdeConfirmada}`
                                 : `▲ excesso ${qtdeConfirmada - item.qtde}`}
+                            </span>
+                          )}
+                          {lojaContouDiferente && itemSinalizado && (
+                            <span
+                              className={styles.revisaoLojaHint}
+                              title="Divergência sinalizada pela loja — a entrada foi como saiu"
+                            >
+                              ⚠ loja contou {itemSinalizado.qtdeConferida}
+                              {itemSinalizado.qtdeConferida === itemSinalizado.qtdeEnviada ? " (outro tamanho)" : ""}
                             </span>
                           )}
                           {user?.role === "admin" && !travaInventario && (
