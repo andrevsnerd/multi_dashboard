@@ -14,6 +14,7 @@ import { shiftRangeByMonths, type NormalizedRange } from '@/lib/utils/date';
 import {
   fetchEcommerceSummary,
 } from '@/lib/repositories/ecommerce';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 export interface SalesTotalsParams {
   company: CompanyKey | string | undefined;
@@ -365,11 +366,11 @@ export async function fetchSalesTotals(params: SalesTotalsParams): Promise<Sales
     // Mantém o alias `c` e a coluna `c.DESC_COR` para o filtro downstream não mudar.
     const coresJoinVp = needsCoresJoin
       ? `LEFT JOIN (SELECT PRODUTO, COR_PRODUTO, MAX(DESC_COR_PRODUTO) AS DESC_COR FROM PRODUTO_CORES WITH (NOLOCK) GROUP BY PRODUTO, COR_PRODUTO) c
-          ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(vp.PRODUTO)) AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vp.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, vp.COR_PRODUTO))`
+          ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(vp.PRODUTO)) AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vp.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, vp.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `vp.COR_PRODUTO`)}))`
       : '';
     const coresJoinVt = needsCoresJoin
       ? `LEFT JOIN (SELECT PRODUTO, COR_PRODUTO, MAX(DESC_COR_PRODUTO) AS DESC_COR FROM PRODUTO_CORES WITH (NOLOCK) GROUP BY PRODUTO, COR_PRODUTO) c
-          ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(vt.PRODUTO)) AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vt.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, vt.COR_PRODUTO))`
+          ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(vt.PRODUTO)) AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vt.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, vt.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `vt.COR_PRODUTO`)}))`
       : '';
 
     // Cláusulas de atributo (produto/cor) — idênticas em vendas_base e TrocasPuras.

@@ -12,6 +12,7 @@ import {
 import { getColecaoDescMap } from '@/lib/repositories/colecao';
 import { getColorDescription } from '@/lib/utils/colorMapping';
 import type { ProdutoAgrupadoMember } from '@/lib/utils/produtos-agrupados';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 export interface ProductDetail {
   productId: string;
@@ -934,7 +935,7 @@ async function fetchProductsWithDetailsSales({
         FROM PRODUTO_CORES WITH (NOLOCK)
         GROUP BY PRODUTO, COR_PRODUTO
       ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(vf.PRODUTO))
-         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vf.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, vf.COR_PRODUTO))` : ''}
+         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vf.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, vf.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `vf.COR_PRODUTO`)}))` : ''}
       GROUP BY ${groupByFields}
     `;
     

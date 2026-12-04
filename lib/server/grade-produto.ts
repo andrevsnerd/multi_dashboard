@@ -1,4 +1,6 @@
 import { query } from '@/lib/db/connection';
+import { carregarColisoesCor, colisoesCorAtuais } from '@/lib/server/cor-colisoes';
+import { skuChave } from '@/lib/utils/cor-chave';
 import { gradeEhFashion, MAX_TAMANHOS_GRADE, type TamanhoGrade } from '@/lib/utils/grade-tamanhos';
 
 /**
@@ -71,11 +73,13 @@ export async function carregarGrades(produtos: string[]): Promise<Map<string, Gr
   return mapa;
 }
 
-/** Chave produto|cor (cor '06' e '6' viram a mesma, como no resto do sistema). */
+/**
+ * Chave produto|cor: '06' e '6' viram a mesma, a não ser que o produto tenha as
+ * duas formas cadastradas como cores diferentes (regra em lib/utils/cor-chave.ts).
+ * As colisões são carregadas pelos `carregar*` deste arquivo antes de montar mapas.
+ */
 export function chaveSku(produto: string, cor: string | null | undefined): string {
-  const c = (cor ?? '').toString().trim();
-  const n = Number(c);
-  return `${(produto || '').trim()}|${c !== '' && Number.isInteger(n) ? String(n) : c}`;
+  return skuChave(produto, cor, colisoesCorAtuais());
 }
 
 /**
@@ -90,6 +94,7 @@ export async function carregarEstoquePorTamanho(
   const mapa = new Map<string, { estoque: number; es: number[] }>();
   const f = (filial || '').trim();
   if (!f || unicos.length === 0) return mapa;
+  await carregarColisoesCor();
   for (let i = 0; i < unicos.length; i += 500) {
     const fatia = unicos.slice(i, i + 500);
     const rows = await query<Record<string, unknown>>(`
@@ -165,6 +170,7 @@ export async function carregarGradeDaSaida(
   const r = (romaneio || '').trim();
   const f = (filial || '').trim();
   if (!r || !f || unicos.length === 0) return mapa;
+  await carregarColisoesCor();
   const rows = await query<Record<string, unknown>>(`
     SELECT LTRIM(RTRIM(i.PRODUTO)) AS PRODUTO, LTRIM(RTRIM(ISNULL(i.COR_PRODUTO, ''))) AS COR,
            ${Array.from({ length: MAX_TAMANHOS_GRADE }, (_, k) => `SUM(ISNULL(i.SA_${k + 1}, 0)) AS SA${k + 1}`).join(', ')}

@@ -1,4 +1,6 @@
 import sql from "mssql";
+import { carregarColisoesCor, colisoesCorAtuais } from "@/lib/server/cor-colisoes";
+import { corChave } from "@/lib/utils/cor-chave";
 
 import { withRequest } from "@/lib/db/connection";
 
@@ -13,11 +15,14 @@ import { withRequest } from "@/lib/db/connection";
  * outro campo do item — apenas ADICIONA o código de barras quando ele está ausente/vazio.
  */
 
-/** Cor canônica tolerante a zero à esquerda ('04' e '4' colapsam), espelhando TRY_CONVERT(INT) do SQL. */
-function canonicalCor(code: string | null | undefined): string {
+/**
+ * Cor canônica: '04' e '4' colapsam, salvo produto com as duas formas cadastradas
+ * como cores diferentes (regra em lib/utils/cor-chave.ts).
+ */
+function canonicalCor(produto: string, code: string | null | undefined): string {
   const t = String(code ?? "").trim();
   if (t === "") return "";
-  return /^\d+$/.test(t) ? String(Number.parseInt(t, 10)) : t.toUpperCase();
+  return corChave(produto, t, colisoesCorAtuais());
 }
 
 /** Preferência de código de barras: mais longo vence; empate → menor numérico; depois ordem alfabética. */
@@ -59,6 +64,7 @@ async function resolveBarcodesMap(produtos: string[]): Promise<Map<string, strin
   const map = new Map<string, string>();
   if (uniq.length === 0) return map;
 
+  await carregarColisoesCor();
   const CHUNK = 200;
   for (let i = 0; i < uniq.length; i += CHUNK) {
     const chunk = uniq.slice(i, i + CHUNK);
@@ -83,7 +89,7 @@ async function resolveBarcodesMap(produtos: string[]): Promise<Map<string, strin
       const produto = String(row.PRODUTO ?? "").trim();
       const codigo = String(row.CODIGO_BARRA ?? "").trim();
       if (!produto || !codigo) continue;
-      const corKey = `${produto}||${canonicalCor(row.COR)}`;
+      const corKey = `${produto}||${canonicalCor(produto, row.COR)}`;
       map.set(corKey, choosePreferredBarcode(map.get(corKey), codigo));
       const prodKey = `${produto}||`; // preferido geral (fallback p/ item sem cor)
       map.set(prodKey, choosePreferredBarcode(map.get(prodKey), codigo));
@@ -117,7 +123,7 @@ export async function fillMissingBarcodes<T extends BarcodeItemLike>(
   const out = items.map((it) => {
     if (temBarcode(it) || !String(it.produto ?? "").trim()) return it;
     const produto = String(it.produto).trim();
-    const corCanon = canonicalCor(it.corProduto);
+    const corCanon = canonicalCor(produto, it.corProduto);
     // Item COM cor: só aceita a barcode daquela cor (nunca chuta a de outra cor).
     // Item SEM cor: usa o preferido geral do produto.
     const bc = corCanon ? (map.get(`${produto}||${corCanon}`) ?? "") : (map.get(`${produto}||`) ?? "");

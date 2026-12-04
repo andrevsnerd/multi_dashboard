@@ -8,6 +8,7 @@ import {
   type ProdutoAgrupadoCorLookup,
   type ProdutoAgrupadoMember,
 } from '@/lib/utils/produtos-agrupados';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 export interface PerformanceCategoryRow {
   filial: string;
@@ -620,7 +621,7 @@ export async function fetchFilialProdutoSales(
             FROM PRODUTO_CORES WITH (NOLOCK)
             GROUP BY PRODUTO, COR_PRODUTO
           ) cor_ref ON RTRIM(LTRIM(cor_ref.PRODUTO)) = RTRIM(LTRIM(m.PRODUTO))
-             AND (RTRIM(LTRIM(CAST(cor_ref.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(m.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cor_ref.COR_PRODUTO) = TRY_CONVERT(INT, m.COR_PRODUTO))`
+             AND (RTRIM(LTRIM(CAST(cor_ref.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(m.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cor_ref.COR_PRODUTO) = TRY_CONVERT(INT, m.COR_PRODUTO) AND ${corSemColisaoSql(`cor_ref.PRODUTO`, `cor_ref.COR_PRODUTO`, `m.COR_PRODUTO`)}))`
         : '';
       const corGroupBy = groupByCor ? ', ISNULL(m.COR_PRODUTO, \'\')' : '';
       // Mesma CTE validada; a filial só entra como mais uma coluna do GROUP BY.
@@ -825,7 +826,7 @@ export async function fetchFilialProdutoSales(
             FROM PRODUTO_CORES WITH (NOLOCK)
             GROUP BY PRODUTO, COR_PRODUTO
           ) cor_ref ON RTRIM(LTRIM(cor_ref.PRODUTO)) = RTRIM(LTRIM(fp.PRODUTO))
-             AND (RTRIM(LTRIM(CAST(cor_ref.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(fp.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cor_ref.COR_PRODUTO) = TRY_CONVERT(INT, fp.COR_PRODUTO))`
+             AND (RTRIM(LTRIM(CAST(cor_ref.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(fp.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cor_ref.COR_PRODUTO) = TRY_CONVERT(INT, fp.COR_PRODUTO) AND ${corSemColisaoSql(`cor_ref.PRODUTO`, `cor_ref.COR_PRODUTO`, `fp.COR_PRODUTO`)}))`
         : '';
       const corGroupBy = groupByCor ? ', ISNULL(fp.COR_PRODUTO, \'\')' : '';
       const filialSelect = groupByFilial ? 'f.FILIAL AS FILIAL,' : '';
@@ -1282,7 +1283,7 @@ export async function fetchProdutoEstoqueDetalhadoPorFilial(
           FROM PRODUTO_CORES WITH (NOLOCK)
           GROUP BY PRODUTO, COR_PRODUTO
         ) cor_ref ON RTRIM(LTRIM(cor_ref.PRODUTO)) = RTRIM(LTRIM(e.PRODUTO))
-           AND (RTRIM(LTRIM(CAST(cor_ref.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(e.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cor_ref.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO))`
+           AND (RTRIM(LTRIM(CAST(cor_ref.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(e.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cor_ref.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO) AND ${corSemColisaoSql(`cor_ref.PRODUTO`, `cor_ref.COR_PRODUTO`, `e.COR_PRODUTO`)}))`
       : '';
     const corGroup = groupByCor ? `, ISNULL(e.COR_PRODUTO, '')` : '';
     const filialExpr = buildNormalizedFilialSqlExpr('e.FILIAL');

@@ -16,6 +16,7 @@ import {
   motivoTravaMovimento,
   avisoTravaMovimento,
 } from '@/lib/saida-entrada-executor';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /**
  * REABRIR ROMANEIO DE ENTRADA — o Linx deixa abrir uma entrada já gravada e
@@ -170,7 +171,7 @@ async function lerItensDoRomaneio(romaneio: string, filialNome: string): Promise
         GROUP BY PRODUTO, COR_PRODUTO
       ) c ON LTRIM(RTRIM(c.PRODUTO)) = LTRIM(RTRIM(ep.PRODUTO))
          AND (LTRIM(RTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = LTRIM(RTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20))))
-              OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO))
+              OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `ep.COR_PRODUTO`)}))
       WHERE LTRIM(RTRIM(ep.ROMANEIO_PRODUTO)) = @romaneio
         AND LTRIM(RTRIM(ep.FILIAL)) = @filial
       ORDER BY p.DESC_PRODUTO, ep.PRODUTO, ep.COR_PRODUTO

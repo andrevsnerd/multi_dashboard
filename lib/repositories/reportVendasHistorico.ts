@@ -14,6 +14,7 @@ import { normalizeRangeForQuery } from "@/lib/utils/date";
 import { applyColecaoLabels } from "@/lib/repositories/colecao";
 import { ROW_COR_FIELD } from "@/lib/reports/keys";
 import type { ReportFilters, ReportResult, ReportRow } from "@/lib/reports/types";
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /** Limite alto; a página pode reduzir. Sinaliza `truncated` quando o universo excede. */
 const DEFAULT_LIMIT = 5000;
@@ -212,7 +213,7 @@ export async function fetchVendasHistorico(filters: ReportFilters): Promise<Repo
           GROUP BY PRODUTO, COR_PRODUTO
         ) cb
           ON RTRIM(LTRIM(cb.PRODUTO)) = RTRIM(LTRIM(vp.PRODUTO))
-          AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vp.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, vp.COR_PRODUTO))
+          AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vp.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, vp.COR_PRODUTO) AND ${corSemColisaoSql(`cb.PRODUTO`, `cb.COR_PRODUTO`, `vp.COR_PRODUTO`)}))
         WHERE vp.DATA_VENDA >= @vhStart
           AND vp.DATA_VENDA < @vhEnd
           AND ISNULL(vp.QTDE_CANCELADA, 0) = 0
@@ -253,7 +254,7 @@ export async function fetchVendasHistorico(filters: ReportFilters): Promise<Repo
           GROUP BY PRODUTO, COR_PRODUTO
         ) cb
           ON RTRIM(LTRIM(cb.PRODUTO)) = RTRIM(LTRIM(fp.PRODUTO))
-          AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(fp.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, fp.COR_PRODUTO))
+          AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(fp.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, fp.COR_PRODUTO) AND ${corSemColisaoSql(`cb.PRODUTO`, `cb.COR_PRODUTO`, `fp.COR_PRODUTO`)}))
         WHERE CAST(f.EMISSAO AS DATE) >= CAST(@vhStart AS DATE)
           AND CAST(f.EMISSAO AS DATE) < CAST(@vhEnd AS DATE)
           AND f.NOTA_CANCELADA = 0

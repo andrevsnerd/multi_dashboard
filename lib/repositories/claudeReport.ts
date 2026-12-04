@@ -11,6 +11,7 @@ import {
   shiftRangeByMonths,
   type NormalizedRange,
 } from "@/lib/utils/date";
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 type SalesChannel = "LOJA" | "E-COMMERCE";
 
@@ -704,7 +705,7 @@ async function querySalesRows(
                 FROM PRODUTO_CORES WITH (NOLOCK)
                 GROUP BY PRODUTO, COR_PRODUTO
               ) cb ON RTRIM(LTRIM(cb.PRODUTO)) = RTRIM(LTRIM(vp.PRODUTO))
-                 AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vp.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, vp.COR_PRODUTO))
+                 AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vp.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, vp.COR_PRODUTO) AND ${corSemColisaoSql(`cb.PRODUTO`, `cb.COR_PRODUTO`, `vp.COR_PRODUTO`)}))
               LEFT JOIN (
                 SELECT pb.PRODUTO, ISNULL(pb.COR_PRODUTO, '') AS COR_PRODUTO, MIN(pb.CODIGO_BARRA) AS CODIGO_BARRA
                 FROM PRODUTOS_BARRA pb WITH (NOLOCK)
@@ -747,7 +748,7 @@ async function querySalesRows(
                 FROM PRODUTO_CORES WITH (NOLOCK)
                 GROUP BY PRODUTO, COR_PRODUTO
               ) cb ON RTRIM(LTRIM(cb.PRODUTO)) = RTRIM(LTRIM(vt.PRODUTO))
-                 AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vt.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, vt.COR_PRODUTO))
+                 AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vt.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, vt.COR_PRODUTO) AND ${corSemColisaoSql(`cb.PRODUTO`, `cb.COR_PRODUTO`, `vt.COR_PRODUTO`)}))
               LEFT JOIN (
                 SELECT pb.PRODUTO, ISNULL(pb.COR_PRODUTO, '') AS COR_PRODUTO, MIN(pb.CODIGO_BARRA) AS CODIGO_BARRA
                 FROM PRODUTOS_BARRA pb WITH (NOLOCK)
@@ -859,7 +860,7 @@ async function querySalesRows(
               FROM PRODUTO_CORES WITH (NOLOCK)
               GROUP BY PRODUTO, COR_PRODUTO
             ) cb ON RTRIM(LTRIM(cb.PRODUTO)) = RTRIM(LTRIM(fp.PRODUTO))
-               AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(fp.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, fp.COR_PRODUTO))
+               AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(fp.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, fp.COR_PRODUTO) AND ${corSemColisaoSql(`cb.PRODUTO`, `cb.COR_PRODUTO`, `fp.COR_PRODUTO`)}))
             LEFT JOIN (
               SELECT
                 pb.PRODUTO,

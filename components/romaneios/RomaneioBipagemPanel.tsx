@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useColisoesCor } from "@/lib/hooks/useColisoesCor";
+import { skuChave, type ColisoesCor } from "@/lib/utils/cor-chave";
 
 import type { RomaneioDetalheItem } from "./RomaneioDetalhePage";
 import styles from "./RomaneioBipagemPanel.module.css";
@@ -114,15 +116,14 @@ function novoId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-/** Cor vem '06' de uma fonte e '6' de outra. */
-function normCor(cor: string | null | undefined): string {
-  const c = (cor ?? "").toString().trim();
-  const n = Number(c);
-  return c !== "" && Number.isInteger(n) ? String(n) : c.toUpperCase();
-}
+/**
+ * Colisões de cor carregadas do cadastro ('06' e '6' como cores diferentes no
+ * mesmo produto). O componente atualiza ao montar; regra em lib/utils/cor-chave.ts.
+ */
+let colisoesCor: ColisoesCor = new Set<string>();
 
 function skuDe(produto: string, cor: string | null | undefined): string {
-  return `${(produto || "").trim().toUpperCase()}|${normCor(cor)}`;
+  return skuChave(produto, cor, colisoesCor);
 }
 
 /** Igual ao /bipar: código numérico casa sem os zeros à esquerda. */
@@ -225,15 +226,19 @@ export default function RomaneioBipagemPanel({
     setEventosState(eventosRef.current);
   }, []);
 
+  // '06' × '6' cadastradas como cores diferentes: as chaves abaixo dependem disso.
+  const colisoes = useColisoesCor();
+  colisoesCor = colisoes;
+
   // Itens do romaneio por SKU normalizado; pendentes = ainda não confirmados.
   const itemPorSku = useMemo(() => {
     const m = new Map<string, RomaneioDetalheItem>();
     for (const item of itens) m.set(skuDe(item.produto, item.corProduto), item);
     return m;
-  }, [itens]);
+  }, [itens, colisoes]);
   const pendentes = useMemo(() => itens.filter((i) => !confirmados.has(chaveTela(i))), [itens, confirmados]);
 
-  const contagem = useMemo(() => contar(eventos), [eventos]);
+  const contagem = useMemo(() => contar(eventos), [eventos, colisoes]);
   const naoSincronizados = eventos.filter((e) => !e.sincronizado).length;
 
   const porTamanhoDoItem = useCallback(

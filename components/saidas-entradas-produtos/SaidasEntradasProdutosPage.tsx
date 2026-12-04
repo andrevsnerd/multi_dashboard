@@ -11,6 +11,8 @@ import {
 import { getDefeitoFilial } from "@/lib/config/filiais-especiais";
 import { permiteSaidaEstoqueNegativo } from "@/lib/config/saida-estoque-negativo";
 import { useAuth } from "@/components/auth/AuthContext";
+import { useColisoesCor } from "@/lib/hooks/useColisoesCor";
+import { mesmaCorProduto } from "@/lib/utils/cor-chave";
 
 import styles from "./SaidasEntradasProdutosPage.module.css";
 
@@ -1437,6 +1439,9 @@ export default function SaidasEntradasProdutosPage({
    * ele ser restaurado.
    */
   const rascunhoSalvoRef = useRef(false);
+  const colisoesCor = useColisoesCor();
+  const colisoesCorRef = useRef(colisoesCor);
+  colisoesCorRef.current = colisoesCor;
   /**
    * Enquanto restaura, o autosave fica mudo (senão grava por cima do que leu).
    * É estado, não ref, DE PROPÓSITO: o autosave precisa ser reavaliado quando a
@@ -3188,12 +3193,13 @@ export default function SaidasEntradasProdutosPage({
       // saldo que o servidor achou) para o operador ajustar e registrar de novo.
       const faltas = (error?.faltas ?? null) as Array<{ produto: string; cor: string; disponivel: number }> | null;
       if (faltas && faltas.length > 0) {
-        const norm = (c: string | null | undefined) => {
-          const t = (c ?? "").trim();
-          return /^\d+$/.test(t) ? String(Number(t)) : t;
-        };
+        // '06' = '6', salvo produto com as duas formas cadastradas (lib/utils/cor-chave.ts).
         const recusado = (p: ProdutoSelecionado) =>
-          faltas.find((f) => f.produto.trim() === p.produto.trim() && norm(f.cor) === norm(p.corProduto));
+          faltas.find(
+            (f) =>
+              f.produto.trim() === p.produto.trim() &&
+              mesmaCorProduto(p.produto, f.cor, p.corProduto, colisoesCorRef.current)
+          );
         setProdutosSelecionados((prev) => {
           const next = prev.map((p) => {
             const f = recusado(p);

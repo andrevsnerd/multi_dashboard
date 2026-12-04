@@ -17,6 +17,7 @@ import { RequestLike } from '@/lib/db/proxy';
 import { normalizeRangeForQuery } from '@/lib/utils/date';
 import { getColorDescription } from '@/lib/utils/colorMapping';
 import { buildProdutoLabelLookupKey } from '@/lib/utils/produto-labels-store';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 export interface ControleTransferenciasParams {
   company?: string;
@@ -237,7 +238,7 @@ export async function fetchControleTransferencias({
         FROM PRODUTO_CORES WITH (NOLOCK)
         GROUP BY PRODUTO, COR_PRODUTO
       ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(e.PRODUTO))
-         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(e.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO))
+         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(e.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `e.COR_PRODUTO`)}))
       WHERE 1=1
         ${estoqueFilialFilter}
       GROUP BY e.PRODUTO, e.COR_PRODUTO, c.DESC_COR, e.FILIAL
@@ -269,7 +270,7 @@ export async function fetchControleTransferencias({
         FROM PRODUTO_CORES WITH (NOLOCK)
         GROUP BY PRODUTO, COR_PRODUTO
       ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(vp.PRODUTO))
-         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vp.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, vp.COR_PRODUTO))
+         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vp.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, vp.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `vp.COR_PRODUTO`)}))
       WHERE vp.DATA_VENDA >= @minStartDate
         AND vp.DATA_VENDA < @endDate
         AND vp.QTDE > 0
@@ -297,7 +298,7 @@ export async function fetchControleTransferencias({
         FROM PRODUTO_CORES WITH (NOLOCK)
         GROUP BY PRODUTO, COR_PRODUTO
       ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(fp.PRODUTO))
-         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(fp.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, fp.COR_PRODUTO))
+         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(fp.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, fp.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `fp.COR_PRODUTO`)}))
       WHERE f.EMISSAO >= CAST(@minStartDate AS DATE)
         AND f.EMISSAO < DATEADD(day, 1, CAST(@endDate AS DATE))
         AND f.NOTA_CANCELADA = 0
@@ -342,7 +343,7 @@ export async function fetchControleTransferencias({
           FROM PRODUTO_CORES WITH (NOLOCK)
           GROUP BY PRODUTO, COR_PRODUTO
         ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(P.PRODUTO))
-           AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(P.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, P.COR_PRODUTO))
+           AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(P.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, P.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `P.COR_PRODUTO`)}))
         WHERE P.PRODUTO IS NOT NULL
           AND E.EMISSAO >= DATEADD(day, -180, @endDate)
           ${ultimaEntradaFilialFilterAjustado}
@@ -365,7 +366,7 @@ export async function fetchControleTransferencias({
           FROM PRODUTO_CORES WITH (NOLOCK)
           GROUP BY PRODUTO, COR_PRODUTO
         ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(LEP.PRODUTO))
-           AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(LEP.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, LEP.COR_PRODUTO))
+           AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(LEP.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, LEP.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `LEP.COR_PRODUTO`)}))
         WHERE LEP.PRODUTO IS NOT NULL
           AND LE.EMISSAO >= DATEADD(day, -180, @endDate)
           ${lojaEntradasFilialFilterAjustado}
@@ -396,7 +397,7 @@ export async function fetchControleTransferencias({
         FROM PRODUTO_CORES WITH (NOLOCK)
         GROUP BY PRODUTO, COR_PRODUTO
       ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(e.PRODUTO))
-         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(e.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO))
+         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(e.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `e.COR_PRODUTO`)}))
       WHERE 1=1
         ${estoqueFilialFilter}
 
@@ -416,7 +417,7 @@ export async function fetchControleTransferencias({
         FROM PRODUTO_CORES WITH (NOLOCK)
         GROUP BY PRODUTO, COR_PRODUTO
       ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(vp.PRODUTO))
-         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vp.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, vp.COR_PRODUTO))
+         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(vp.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, vp.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `vp.COR_PRODUTO`)}))
       WHERE vp.DATA_VENDA >= @thirtyDaysAgo
         AND vp.DATA_VENDA < @endDate
         AND vp.QTDE > 0

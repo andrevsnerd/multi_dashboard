@@ -23,6 +23,7 @@ import {
   VM_DIRECAO_LABEL,
   type VmDirecao,
 } from "@/lib/utils/vm";
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /**
  * Movimento de estoque do VM.
@@ -98,7 +99,7 @@ export async function fetchVmSaldos(
       FROM PRODUTO_CORES WITH (NOLOCK)
       GROUP BY PRODUTO, COR_PRODUTO
     ) cb ON RTRIM(LTRIM(cb.PRODUTO)) = RTRIM(LTRIM(ep.PRODUTO))
-       AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO))
+       AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO) AND ${corSemColisaoSql(`cb.PRODUTO`, `cb.COR_PRODUTO`, `ep.COR_PRODUTO`)}))
     WHERE RTRIM(ep.FILIAL) = '${esc(filialNome.trim())}'
       AND RTRIM(LTRIM(CAST(ep.PRODUTO AS VARCHAR(50)))) IN (${produtosIn})
   `);
@@ -145,7 +146,7 @@ export async function fetchVmCoresDisponiveis(
       FROM PRODUTO_CORES WITH (NOLOCK)
       GROUP BY PRODUTO, COR_PRODUTO
     ) cb ON RTRIM(LTRIM(cb.PRODUTO)) = RTRIM(LTRIM(ep.PRODUTO))
-       AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO))
+       AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO) AND ${corSemColisaoSql(`cb.PRODUTO`, `cb.COR_PRODUTO`, `ep.COR_PRODUTO`)}))
     WHERE RTRIM(ep.FILIAL) = '${esc(filialNome.trim())}'
       AND RTRIM(LTRIM(CAST(ep.PRODUTO AS VARCHAR(50)))) = '${esc(produtoNorm)}'
     GROUP BY RTRIM(ISNULL(ep.COR_PRODUTO, '')), RTRIM(ISNULL(cb.DESC_COR, ''))

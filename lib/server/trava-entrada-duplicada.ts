@@ -1,4 +1,6 @@
 import { query } from '@/lib/db/connection';
+import { carregarColisoesCor, colisoesCorAtuais } from '@/lib/server/cor-colisoes';
+import { skuChave } from '@/lib/utils/cor-chave';
 import { getSaidasDasEntradas } from '@/lib/utils/romaneio-confirmacao-store';
 import { parseRomaneioDateTime } from '@/lib/utils/romaneios-date';
 
@@ -52,14 +54,9 @@ function normTexto(value: string | null | undefined): string {
   return (value || '').trim().toUpperCase().replace(/\s+/g, ' ');
 }
 
-/** Cor vem '06' de uma fonte e '6' de outra — compara pelo número quando é número. */
-function normCor(value: string | null | undefined): string {
-  const cor = (value || '').trim().toUpperCase();
-  return /^\d+$/.test(cor) ? String(parseInt(cor, 10)) : cor;
-}
-
+/** '06' = '6', salvo produto com as duas formas cadastradas (lib/utils/cor-chave.ts). */
 function chaveItem(produto: string, cor: string | null | undefined): string {
-  return `${(produto || '').trim().toUpperCase()}|${normCor(cor)}`;
+  return skuChave(produto, cor, colisoesCorAtuais());
 }
 
 function sqlLiteral(value: string): string {
@@ -127,6 +124,7 @@ export async function buscarEntradaJaFeita(params: {
   dataRomaneio?: string | null;
   itens: ItemEntradaPedido[];
 }): Promise<EntradaJaFeita | null> {
+  await carregarColisoesCor();
   const romaneioSaida = (params.romaneioSaida || '').trim();
   if (!romaneioSaida || params.itens.length === 0) return null;
 

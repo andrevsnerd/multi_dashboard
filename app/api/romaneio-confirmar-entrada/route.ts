@@ -14,6 +14,7 @@ import {
 import { encontrarNomeContagemLivre, executarAjusteContagem } from "@/lib/ajuste-estoque-executor";
 import { registrarDivergenciasNaOrigem } from "@/lib/server/conferencia-divergencias";
 import { agoraBrasil, anotarObsRomaneio } from "@/lib/server/obs-operacao";
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /** `{ "2": 1, "3": 2 }` → `{ 2: 1, 3: 2 }`; inválido/vazio → null. */
 function normalizarTamanhos(raw: unknown): Record<number, number> | null {
@@ -91,7 +92,7 @@ async function reverterEntradaNoDestino(p: {
            AND LTRIM(RTRIM(i.PRODUTO)) = @produto
            AND (
              ISNULL(LTRIM(RTRIM(CAST(i.COR_PRODUTO AS VARCHAR(20)))), '') = @cor
-             OR TRY_CONVERT(INT, i.COR_PRODUTO) = TRY_CONVERT(INT, @cor)
+             OR (TRY_CONVERT(INT, i.COR_PRODUTO) = TRY_CONVERT(INT, @cor) AND ${corSemColisaoSql(`i.PRODUTO`, `i.COR_PRODUTO`, `@cor`)})
            )
       `);
       return r.recordset.length > 0 ? Number(r.recordset[0].qtde) || 0 : null;
@@ -134,7 +135,7 @@ async function reverterEntradaNoDestino(p: {
          AND LTRIM(RTRIM(PRODUTO)) = @produto
          AND (
            ISNULL(LTRIM(RTRIM(CAST(COR_PRODUTO AS VARCHAR(20)))), '') = @cor
-           OR TRY_CONVERT(INT, COR_PRODUTO) = TRY_CONVERT(INT, @cor)
+           OR (TRY_CONVERT(INT, COR_PRODUTO) = TRY_CONVERT(INT, @cor) AND ${corSemColisaoSql(`ESTOQUE_PRODUTOS.PRODUTO`, `ESTOQUE_PRODUTOS.COR_PRODUTO`, `@cor`)})
          )
     `);
     return Number(r.recordset[0]?.estoque ?? 0);

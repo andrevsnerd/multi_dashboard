@@ -1,4 +1,5 @@
 import 'server-only';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /**
  * Impressão de Etiquetas — leitura do cadastro (nunca escreve nada).
@@ -341,7 +342,7 @@ export async function buscarSugestoesProduto(
       WHERE pc.PRODUTO = p.PRODUTO
         AND (
           LTRIM(RTRIM(CAST(pc.COR_PRODUTO AS VARCHAR(20)))) = barra.COR_PRODUTO
-          OR TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, barra.COR_PRODUTO)
+          OR (TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, barra.COR_PRODUTO) AND ${corSemColisaoSql(`pc.PRODUTO`, `pc.COR_PRODUTO`, `barra.COR_PRODUTO`)})
         )
     ) cor
     WHERE (${condicaoTermo(t)} OR barra.CODIGO_BARRA IS NOT NULL)
