@@ -992,10 +992,18 @@ export default function ImprimirEtiquetasPage({ companyKey }: Props) {
                           const qtd = quantidadeDe(produto.produto, cor.cor);
                           // Quando o usuário buscou por um código de barra, a cor
                           // daquele código fica marcada para não precisar caçar.
+                          // Cor exata primeiro: 28.14.15 tem '01' BRANCO e '1' CANELA.
+                          const temExata =
+                            corDestacada !== null &&
+                            produto.cores.some(
+                              (c) => c.cor.trim().toUpperCase() === corDestacada.trim().toUpperCase()
+                            );
                           const encontrada =
                             corDestacada !== null &&
                             produtos[0]?.produto === produto.produto &&
-                            mesmaCor(cor.cor, corDestacada);
+                            (temExata
+                              ? cor.cor.trim().toUpperCase() === corDestacada.trim().toUpperCase()
+                              : mesmaCor(cor.cor, corDestacada));
                           return (
                             <tr
                               key={`${produto.produto}-${cor.cor}`}
