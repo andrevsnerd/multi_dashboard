@@ -100,9 +100,13 @@ export async function GET(request: NextRequest) {
       const destinoCodigo = destinoOriginal
         ? getActiveFilial(companyConfig, destinoOriginal)
         : null;
+      // Soma a filial ativa e a original quando são diferentes (grupo que trocou de
+      // perna, ex.: AKS → MATRIZ LLL): o detalhe já junta as duas, a listagem também.
       const qtdConfirmados = destinoCodigo
-        ? ((confirmadosCounter.get(`${s.romaneio}|${destinoCodigo}`) ?? 0) ||
-           (destinoOriginal ? (confirmadosCounter.get(`${s.romaneio}|${destinoOriginal}`) ?? 0) : 0))
+        ? (confirmadosCounter.get(`${s.romaneio}|${destinoCodigo}`) ?? 0) +
+          (destinoOriginal && destinoOriginal !== destinoCodigo
+            ? (confirmadosCounter.get(`${s.romaneio}|${destinoOriginal}`) ?? 0)
+            : 0)
         : 0;
       const conferencia = destinoCodigo
         ? (conferencias.get(`${s.romaneio}|${destinoCodigo}`) ??
