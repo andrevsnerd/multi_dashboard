@@ -15,6 +15,9 @@ import type { ItemConfirmado } from '@/lib/server/trava-confirmacao-acima-romane
  *
  * A tela já manda a parcial para a revisão; esta é a garantia no servidor. Só
  * vale para quem NÃO é logística/admin (canRevisarConferencia) — quem chama decide.
+ *
+ * 04/12/2026: só vale para saída da MATRIZ. Entre lojas a loja confirma divergente
+ * direto (lib/utils/romaneio-origem-matriz.ts) — quem chama filtra.
  * Saída sem linhas encontradas → null (fail-open, como as outras travas).
  */
 export async function verificarConferenciaIntegral(params: {

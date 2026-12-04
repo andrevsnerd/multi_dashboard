@@ -8,6 +8,7 @@ import * as XLSX from "xlsx";
 import { useAuth } from "@/components/auth/AuthContext";
 import { canRevisarConferencia, isReadOnlyRole } from "@/lib/auth/permissions";
 import { getDefeitoFilial } from "@/lib/config/filiais-especiais";
+import { origemEhMatriz } from "@/lib/utils/romaneio-origem-matriz";
 import { formatRomaneioDateTimeBrasilia } from "@/lib/utils/romaneios-date";
 import { planejarItensAgrupados } from "@/lib/utils/romaneio-agrupamento";
 import RomaneioDeleteModal from "./RomaneioDeleteModal";
@@ -565,6 +566,12 @@ export default function RomaneioDetalhePage({
   const [cancelandoRevisao, setCancelandoRevisao] = useState(false);
   /** Logística/admin: aprova a conferência parcial da loja (e confirma parcial direto). */
   const podeRevisar = canRevisarConferencia(user?.role);
+  /**
+   * Conferência parcial vai para a logística só em saída da MATRIZ, conferida
+   * pela loja. Entre lojas a loja confirma divergente direto (regra 04/12/2026,
+   * lib/utils/romaneio-origem-matriz.ts).
+   */
+  const parcialExigeLogistica = isSaida && !podeRevisar && origemEhMatriz(filialOrigem);
   // Com item confirmado a revisão já foi resolvida, mesmo que o fechamento tenha falhado.
   const revisaoPendente = isSaida && revisao?.status === "pendente" && confirmados.size === 0;
   /** Logística revisando: os números vêm da loja e a confirmação é a aprovação. */
@@ -812,11 +819,12 @@ export default function RomaneioDetalhePage({
       return false;
     }
 
-    // Regra do dono (11/11/2026): a loja só lança direto quando confere TUDO como
-    // saiu. Qualquer diferença vai para a logística revisar — nada entra no
-    // estoque até ela aprovar, e aí sai uma entrada só.
+    // Regra do dono (11/11/2026, ajustada 04/12/2026): em saída da MATRIZ a loja
+    // só lança direto quando confere TUDO como saiu — qualquer diferença vai para
+    // a logística revisar, nada entra até ela aprovar. Entre lojas a loja confirma
+    // divergente direto: entra o conferido e a diferença volta para a origem.
     const integral = conferidos.every((i) => i.quantidade === i.qtdeEnviada && !i.tamanhoDivergente);
-    if (isSaida && !integral && !podeRevisar) {
+    if (!integral && parcialExigeLogistica) {
       setConfirmandoTudo(true);
       setErroConfirmacao(null);
       try {
@@ -976,7 +984,7 @@ export default function RomaneioDetalhePage({
     } finally {
       setConfirmandoTudo(false);
     }
-  }, [user?.username, isSaida, itens, confirmados, quantidades, quantidadesTam, isTransito, romaneioId, filialDestino, filialOrigem, companySlug, destinoSelected, responsavelPadrao, tipo, dataEmissaoProp, aguardandoLogistica, emAprovacao, podeRevisar]);
+  }, [user?.username, isSaida, itens, confirmados, quantidades, quantidadesTam, isTransito, romaneioId, filialDestino, filialOrigem, companySlug, destinoSelected, responsavelPadrao, tipo, dataEmissaoProp, aguardandoLogistica, emAprovacao, podeRevisar, parcialExigeLogistica]);
 
   // Loja (ou logística) desiste da conferência enviada: volta a poder conferir.
   const handleCancelarRevisao = useCallback(async () => {
@@ -1247,7 +1255,7 @@ export default function RomaneioDetalhePage({
     return { pecasRomaneio, pecasConferidas, itensDiferentes, itensZerados };
   })();
   /** Loja conferindo diferente do romaneio → vai para a logística em vez de lançar. */
-  const vaiParaLogistica = isSaida && !podeRevisar && resumoConferencia.itensDiferentes > 0;
+  const vaiParaLogistica = parcialExigeLogistica && resumoConferencia.itensDiferentes > 0;
 
   const filtroItemNormalizado = normalizeSearchValue(filtroItem);
   const itensFiltrados = itens.filter((item) => {
@@ -1611,7 +1619,7 @@ export default function RomaneioDetalhePage({
           confirmados={confirmados}
           conferePorTamanho={isSaida}
           exigeIntegral={isTransito}
-          parcialVaiParaLogistica={isSaida && !podeRevisar}
+          parcialVaiParaLogistica={parcialExigeLogistica}
           confirmando={confirmandoTudo}
           onConfirmar={handleConfirmarTudo}
           onSair={() => setModoBipagem(false)}
@@ -2050,7 +2058,7 @@ export default function RomaneioDetalhePage({
                 : undefined;
               const avisoZero = emAprovacao
                 ? "⚠ Não chegou — volta para a origem"
-                : isSaida && !podeRevisar
+                : parcialExigeLogistica
                   ? "⚠ Não conferido — vai para a logística"
                   : "⚠ Item será ignorado";
 
