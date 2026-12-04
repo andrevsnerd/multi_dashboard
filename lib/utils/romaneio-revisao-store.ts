@@ -341,20 +341,29 @@ export async function resolverSinalizacao(p: {
   return rows.length > 0;
 }
 
-/** Sinalizações abertas da empresa, por "romaneioId|filialDestino" — só leitura (listagem). */
-export async function getSinalizacoesAbertas(companyKey: string): Promise<Map<string, ResumoRevisaoPendente>> {
-  const mapa = new Map<string, ResumoRevisaoPendente>();
+export interface ResumoSinalizacao extends ResumoRevisaoPendente {
+  /** `sinalizada` = aberta (logística ainda não verificou); `procede`/`nao_procede` = verificada. */
+  status: "sinalizada" | StatusSinalizacaoResolvida;
+}
+
+/**
+ * Sinalizações da empresa (abertas e já verificadas), por "romaneioId|filialDestino"
+ * — só leitura (listagem). Aberta deixa o romaneio âmbar; verificada só ganha etiqueta.
+ */
+export async function getSinalizacoes(companyKey: string): Promise<Map<string, ResumoSinalizacao>> {
+  const mapa = new Map<string, ResumoSinalizacao>();
   if (!hasPostgres()) return mapa;
   const c = (companyKey || "").trim().toLowerCase();
   const sql = getNeonSql();
   await ensureTable(sql);
   const rows = (await sql`
-    SELECT romaneio_id, filial_destino, enviado_por, enviado_em, pecas_enviadas, pecas_conferidas
+    SELECT romaneio_id, filial_destino, status, enviado_por, enviado_em, pecas_enviadas, pecas_conferidas
     FROM romaneio_conferencia_revisao
-    WHERE company_key = ${c} AND status = 'sinalizada'
+    WHERE company_key = ${c} AND status IN ('sinalizada', 'procede', 'nao_procede')
   `) as Array<Record<string, unknown>>;
   for (const row of rows) {
     mapa.set(`${row.romaneio_id}|${row.filial_destino}`, {
+      status: String(row.status) as ResumoSinalizacao["status"],
       enviadoPor: String(row.enviado_por ?? ""),
       enviadoEm: iso(row.enviado_em),
       pecasEnviadas: Number(row.pecas_enviadas) || 0,

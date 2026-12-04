@@ -9,7 +9,7 @@ import { getActiveFilial } from "@/lib/config/company";
 import { resolveCompanyDynamic } from "@/lib/config/company-server";
 import { getContadorConfirmadosByCompany } from "@/lib/utils/romaneio-confirmacao-store";
 import { getConferenciasDivergentes } from "@/lib/server/romaneio-conferencia";
-import { getRevisoesPendentes, getSinalizacoesAbertas } from "@/lib/utils/romaneio-revisao-store";
+import { getRevisoesPendentes, getSinalizacoes } from "@/lib/utils/romaneio-revisao-store";
 import {
   filiaisDeOperacao,
   normalizeFilialCmp,
@@ -85,7 +85,7 @@ export async function GET(request: NextRequest) {
         return new Map();
       }),
       // Selo "Divergência sinalizada": a loja contou diferente, entrou como saiu (04/12/2026).
-      getSinalizacoesAbertas(companyKey).catch((e) => {
+      getSinalizacoes(companyKey).catch((e) => {
         console.error("Erro ao ler divergências sinalizadas", e);
         return new Map();
       }),

@@ -450,7 +450,7 @@ export async function POST(request: Request) {
           ` | POR: ${username} | ${agoraBrasil()}`,
       });
 
-      await regravarConferencia({ companyKey, romaneioId, filialDestino: filialDestinoAtiva, filialOrigem });
+      await regravarConferencia({ companyKey, romaneioId, filialDestino: filialDestinoAtiva, filialOrigem, filialDestinoOriginal: filialDestino });
 
       if (aprovacao) {
         // Fecha a conferência que aguardava a logística. Falha aqui não desfaz nada:
@@ -515,6 +515,7 @@ export async function POST(request: Request) {
         romaneioId,
         filialDestino: filialDestinoAtiva,
         filialOrigem: (body.filialOrigem ?? "").trim(),
+        filialDestinoOriginal: filialDestino,
       });
 
       // Documenta no romaneio de entrada (quando há vínculo) que a confirmação caiu.
@@ -583,7 +584,7 @@ export async function POST(request: Request) {
         username,
         (body.romaneioEntrada ?? "").trim()
       );
-      await regravarConferencia({ companyKey, romaneioId, filialDestino: filialDestinoAtiva, filialOrigem });
+      await regravarConferencia({ companyKey, romaneioId, filialDestino: filialDestinoAtiva, filialOrigem, filialDestinoOriginal: filialDestino });
 
       return NextResponse.json({ success: true, acao, origem });
     }
