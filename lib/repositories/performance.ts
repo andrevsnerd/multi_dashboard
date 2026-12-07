@@ -401,6 +401,13 @@ export interface FilialProdutoSalesRow {
   vendas: number;
   qtde: number;
   custo: number;
+  /**
+   * CMV do período (custo da mercadoria vendida), ADITIVO: Σ QTDE × custo GRAVADO na venda
+   * (LOJA_VENDA_PRODUTO.CUSTO), com as trocas abatendo pelo custo gravado na troca
+   * (LOJA_VENDA_TROCA.CUSTO); no e-commerce, Σ QTDE × CUSTO_NA_DATA da NF. Não altera
+   * vendas/qtde — é só mais uma soma sobre as mesmas linhas da regra validada.
+   */
+  cmv?: number;
   vendasPrevious: number;
   isGroupedProduct?: boolean;
   groupId?: string | null;
@@ -577,6 +584,7 @@ export async function fetchFilialProdutoSales(
     CUSTO_UNIT: number;
     QTDE: number;
     VENDAS: number;
+    CMV?: number;
   };
 
   const mapRow = (r: RawRow): FilialProdutoSalesRow => {
@@ -594,6 +602,7 @@ export async function fetchFilialProdutoSales(
       custo: Number(r.CUSTO_UNIT ?? 0),
       vendas: Number(r.VENDAS ?? 0),
       qtde: Number(r.QTDE ?? 0),
+      cmv: Number(r.CMV ?? 0),
       vendasPrevious: 0,
     };
     if (groupByCor) {
@@ -666,6 +675,7 @@ export async function fetchFilialProdutoSales(
             vp.QTDE,
             vp.PRECO_LIQUIDO,
             CAST((vp.QTDE * vp.PRECO_LIQUIDO * ISNULL(vp.FATOR_DESCONTO_VENDA, 0)) AS DECIMAL(38,6)) AS DESCONTO_VENDA,
+            CAST(ISNULL(vp.CUSTO, 0) AS DECIMAL(38,6)) AS CUSTO,
             f.FILIAL
           FROM LOJA_VENDA_PRODUTO vp WITH (NOLOCK)
           INNER JOIN LOJA_VENDA v WITH (NOLOCK)
@@ -686,7 +696,8 @@ export async function fetchFilialProdutoSales(
             ISNULL(vt.COR_PRODUTO, '') AS COR_PRODUTO,
             vt.TAMANHO,
             SUM(vt.QTDE) AS QTDE_TROCA,
-            CAST(SUM(vt.PRECO_LIQUIDO * vt.QTDE) AS DECIMAL(38,6)) AS VALOR_TROCA
+            CAST(SUM(vt.PRECO_LIQUIDO * vt.QTDE) AS DECIMAL(38,6)) AS VALOR_TROCA,
+            CAST(SUM(ISNULL(vt.CUSTO, 0) * vt.QTDE) AS DECIMAL(38,6)) AS CUSTO_TROCA
           FROM LOJA_VENDA_TROCA vt WITH (NOLOCK)
           INNER JOIN LOJA_VENDA v WITH (NOLOCK)
             ON v.CODIGO_FILIAL = vt.CODIGO_FILIAL AND v.TICKET = vt.TICKET
@@ -705,7 +716,8 @@ export async function fetchFilialProdutoSales(
             ISNULL(vt.COR_PRODUTO, '') AS COR_PRODUTO,
             f.FILIAL,
             CAST((0 - vt.PRECO_LIQUIDO * vt.QTDE) AS DECIMAL(38,6)) AS VALOR_LIQUIDO_CALC,
-            (0 - vt.QTDE) AS QTDE_LIQUIDA_CALC
+            (0 - vt.QTDE) AS QTDE_LIQUIDA_CALC,
+            CAST((0 - ISNULL(vt.CUSTO, 0) * vt.QTDE) AS DECIMAL(38,6)) AS CMV_CALC
           FROM LOJA_VENDA_TROCA vt WITH (NOLOCK)
           INNER JOIN LOJA_VENDA v WITH (NOLOCK)
             ON v.CODIGO_FILIAL = vt.CODIGO_FILIAL AND v.TICKET = vt.TICKET
@@ -735,6 +747,7 @@ export async function fetchFilialProdutoSales(
             vb.QTDE,
             vb.PRECO_LIQUIDO,
             vb.DESCONTO_VENDA,
+            vb.CUSTO,
             vb.TICKET,
             vb.CODIGO_FILIAL,
             ROW_NUMBER() OVER (
@@ -753,7 +766,11 @@ export async function fetchFilialProdutoSales(
               - CAST(vcn.DESCONTO_VENDA AS DECIMAL(38,6))
               - CAST(CASE WHEN vcn.RN = 1 THEN ISNULL(ti.VALOR_TROCA, 0) ELSE 0 END AS DECIMAL(38,6))
             AS DECIMAL(38,6)) AS VALOR_LIQUIDO_CALC,
-            (vcn.QTDE - CASE WHEN vcn.RN = 1 THEN ISNULL(ti.QTDE_TROCA, 0) ELSE 0 END) AS QTDE_LIQUIDA_CALC
+            (vcn.QTDE - CASE WHEN vcn.RN = 1 THEN ISNULL(ti.QTDE_TROCA, 0) ELSE 0 END) AS QTDE_LIQUIDA_CALC,
+            CAST(
+              CAST(vcn.CUSTO * vcn.QTDE AS DECIMAL(38,6))
+              - CAST(CASE WHEN vcn.RN = 1 THEN ISNULL(ti.CUSTO_TROCA, 0) ELSE 0 END AS DECIMAL(38,6))
+            AS DECIMAL(38,6)) AS CMV_CALC
           FROM VendasComNumero vcn
           LEFT JOIN trocas_item ti
             ON ti.TICKET = vcn.TICKET
@@ -767,7 +784,8 @@ export async function fetchFilialProdutoSales(
             tp.PRODUTO,
             tp.COR_PRODUTO,
             tp.VALOR_LIQUIDO_CALC,
-            tp.QTDE_LIQUIDA_CALC
+            tp.QTDE_LIQUIDA_CALC,
+            tp.CMV_CALC
           FROM TrocasPuras tp
         )
         SELECT ${topClause}
@@ -785,7 +803,8 @@ export async function fetchFilialProdutoSales(
           ${filialSelect}
           MAX(ISNULL(p.CUSTO_REPOSICAO1, 0)) AS CUSTO_UNIT,
           SUM(m.QTDE_LIQUIDA_CALC) AS QTDE,
-          SUM(m.VALOR_LIQUIDO_CALC) AS VENDAS
+          SUM(m.VALOR_LIQUIDO_CALC) AS VENDAS,
+          SUM(m.CMV_CALC) AS CMV
         FROM movimentos m
         LEFT JOIN PRODUTOS p WITH (NOLOCK) ON p.PRODUTO = m.PRODUTO
         OUTER APPLY (
@@ -872,7 +891,8 @@ export async function fetchFilialProdutoSales(
           ${filialSelect}
           ISNULL(p.CUSTO_REPOSICAO1, 0) AS CUSTO_UNIT,
           SUM(fp.QTDE) AS QTDE,
-          SUM(ISNULL(fp.VALOR_LIQUIDO, 0)) AS VENDAS
+          SUM(ISNULL(fp.VALOR_LIQUIDO, 0)) AS VENDAS,
+          SUM(fp.QTDE * ISNULL(fp.CUSTO_NA_DATA, 0)) AS CMV
         FROM FATURAMENTO f WITH (NOLOCK)
         JOIN W_FATURAMENTO_PROD_02 fp WITH (NOLOCK)
           ON f.FILIAL = fp.FILIAL AND f.NF_SAIDA = fp.NF_SAIDA AND f.SERIE_NF = fp.SERIE_NF
@@ -922,6 +942,7 @@ export async function fetchFilialProdutoSales(
     if (existing) {
       existing.vendas += r.vendas;
       existing.qtde += r.qtde;
+      existing.cmv = (existing.cmv ?? 0) + (r.cmv ?? 0);
       if (existing.custo === 0 && r.custo > 0) existing.custo = r.custo;
     } else {
       merged.set(key, { ...r });

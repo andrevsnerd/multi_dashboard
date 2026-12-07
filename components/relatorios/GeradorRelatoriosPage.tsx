@@ -54,6 +54,8 @@ import {
   VENDEDOR_PRODUTO_COL_PREFIX,
 } from "@/lib/reports/ranking-vendedores";
 import { exportRankingVendedoresXlsx } from "@/lib/utils/exportRankingVendedoresXlsx";
+import { CMV_ID, CMV_SIDE_INFO, CMV_SIDE_ITENS } from "@/lib/reports/cmv";
+import { exportCmvXlsx } from "@/lib/utils/exportCmvXlsx";
 import { formatData, formatDataVenda, formatDiasAcabar, formatDiasParado } from "@/lib/reports/format";
 import { getDefaultPresets, getReportMeta, REPORT_TYPES, VENDAS_FATURAMENTO_ID } from "@/lib/reports/registry";
 import { computeExtraSources, getEditorExtraColumns } from "@/lib/reports/column-sources";
@@ -1371,6 +1373,20 @@ export default function GeradorRelatoriosPage({
           fileHint: hint,
         }
       );
+      return;
+    }
+    // CMV: mesmo layout do relatório de CMV (Lojas → E-commerce → Total, fórmulas vivas,
+    // notas) + aba do Shopify item a item. Colunas fixas, independem do preset.
+    if (reportTypeId === CMV_ID) {
+      void exportCmvXlsx(sortedRows, {
+        companyKey,
+        companyName,
+        range: { startDate: range.startDate, endDate: range.endDate },
+        filialLabel,
+        filtros: filtrosDoResultado,
+        itens: sideTables[CMV_SIDE_ITENS] ?? [],
+        info: sideTables[CMV_SIDE_INFO]?.[0] ?? null,
+      });
       return;
     }
     // Vendas por preço: uma linha por ticket, com TOTAL e MÉDIA POR TICKET no rodapé.

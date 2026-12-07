@@ -439,6 +439,11 @@ function monthSegments(start: string, end: string): MonthSeg[] {
   return out;
 }
 
+function lastDay(isoDate: string): number {
+  const [y, m] = isoDate.split("-").map(Number);
+  return new Date(Date.UTC(y!, m!, 0)).getUTCDate();
+}
+
 function monthLabel(key: string): string {
   const [y, m] = key.split("-").map(Number);
   return `${MESES[m! - 1]}/${String(y).slice(2)}`;
@@ -536,17 +541,29 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
   // ── janelas ──
   const periodMonths = monthSegments(start, end);
   const recenteMonths = periodMonths.slice(-Math.min(periodMonths.length, 12));
-  const baseSegs: MonthSeg[] = recenteMonths.map((s) => ({
-    key: monthKeyShift(s.key, -12),
-    start: shiftYear(s.start, -1),
-    end: shiftYear(s.end, -1),
-  }));
   const periodKeys = new Set(periodMonths.map((m) => m.key));
+  const periodSegByKey = new Map(periodMonths.map((m) => [m.key, m]));
+  // Base = as MESMAS datas um ano antes. Se o mês da base também está no período mas com
+  // datas diferentes (ex.: período até 06/12/2026 → base dez/25 vai só até 06/12/2025, mas
+  // o período tem dez/25 inteiro), a base vira um fato à parte com chave "B|AAAA-MM".
+  const baseSegs: MonthSeg[] = recenteMonths.map((s) => {
+    const key = monthKeyShift(s.key, -12);
+    const seg = { key, start: shiftYear(s.start, -1), end: shiftYear(s.end, -1) };
+    const noPeriodo = periodSegByKey.get(key);
+    if (noPeriodo && (noPeriodo.start !== seg.start || noPeriodo.end !== seg.end)) {
+      return { ...seg, key: `B|${key}` };
+    }
+    return seg;
+  });
   const recenteKeys = new Set(recenteMonths.map((m) => m.key));
   const baseKeys = new Set(baseSegs.map((m) => m.key));
+  /** Mês recente → chave do mesmo trecho um ano antes (para o gráfico ano × ano). */
+  const baseKeyOfRecente = new Map(recenteMonths.map((m, i) => [m.key, baseSegs[i]!.key]));
   const fetchSegs = [...periodMonths, ...baseSegs.filter((s) => !periodKeys.has(s.key))].sort((a, b) =>
     a.key.localeCompare(b.key)
   );
+  /** Linha do tempo real (sem os trechos "B|" de base parcial). */
+  const timelineSegs = fetchSegs.filter((s) => !s.key.startsWith("B|"));
 
   // ── escopo de filiais (só ativas, sem matriz) ──
   const ecomSet = new Set(company.ecommerceFilials ?? []);
@@ -698,10 +715,10 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
   }
   const redeFat = [...storeTotals.values()].reduce((s, v) => s + v.fat, 0);
 
-  const firstFetched = fetchSegs[0]!.key;
+  const firstFetched = timelineSegs[0]!.key;
   const firstSaleMonth = new Map<string, string>();
   for (const f of allFacts) {
-    if (f.vendas <= 0) continue;
+    if (f.vendas <= 0 || f.month.startsWith("B|")) continue;
     const cur = firstSaleMonth.get(f.store);
     if (!cur || f.month < cur) firstSaleMonth.set(f.store, f.month);
   }
@@ -714,7 +731,7 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
   // meses buscados (no relatório de 1 ano os 2 primeiros caem no ano anterior). Até 4.
   const semestreBlocks: string[][] = [];
   {
-    const keys = fetchSegs.map((s) => s.key);
+    const keys = timelineSegs.map((s) => s.key);
     for (let endIdx = keys.length; endIdx > 0 && semestreBlocks.length < 4; endIdx -= 6) {
       const blk = keys.slice(Math.max(0, endIdx - 6), endIdx);
       if (blk.length >= 3) semestreBlocks.unshift(blk);
@@ -736,16 +753,19 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
     // meses
     const byMonth = new Acc();
     for (const f of af) byMonth.add(f.month, f.vendas, f.qtde);
-    const fetchedKeys = new Set(fetchSegs.map((s) => s.key));
+    const fetchedKeys = new Set(timelineSegs.map((s) => s.key));
     const months: PerfilMonthPoint[] = periodMonths.map((m) => {
-      const prevKey = monthKeyShift(m.key, -12);
+      // Mês recente compara com o MESMO trecho de datas um ano antes (base); os demais,
+      // com o mês cheio do ano anterior quando ele foi buscado.
+      const baseKey = baseKeyOfRecente.get(m.key);
+      const prevKey = baseKey ?? monthKeyShift(m.key, -12);
       const cur = byMonth.get(m.key);
       return {
         month: m.key,
         label: monthLabel(m.key),
         faturamento: cur.fat,
         qtde: cur.qtde,
-        anoAnterior: fetchedKeys.has(prevKey) ? byMonth.get(prevKey).fat : null,
+        anoAnterior: baseKey || fetchedKeys.has(prevKey) ? byMonth.get(prevKey).fat : null,
       };
     });
 
@@ -757,7 +777,7 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
       if (baseKeys.has(f.month)) base += f.vendas;
     }
     const abertura = scopeStore ? aberturaOf(scopeStore) : null;
-    const abriuNaBase = abertura !== null && abertura > baseSegs[0]!.key;
+    const abriuNaBase = abertura !== null && abertura > baseSegs[0]!.key.replace("B|", "");
     const crescimento = base > 0 && !abriuNaBase ? ((rec - base) / base) * 100 : null;
 
     // top produtos (todas as cores somadas)
@@ -1090,25 +1110,42 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
   };
 
   // ── narrativa ──
+  // Período em meses fechados → "DEZ/2024 – NOV/2026"; senão a data exata do fim
+  // ("JAN/2025 – 06 DEZ/2026"), para ninguém ler um dezembro parcial como mês cheio.
+  const fechaMes = (iso: string) => shiftYear(iso, 0) === iso && parseIso(iso).getUTCDate() === lastDay(iso);
+  const abreMes = (iso: string) => iso.endsWith("-01");
+  const mesAno = (key: string) => monthLabel(key).toUpperCase().replace("/", "/20");
+  const periodoFechado = abreMes(start) && fechaMes(end);
   const periodo = {
     start,
     end,
-    label: `${monthLabel(periodMonths[0]!.key).toUpperCase().replace("/", "/20")} – ${monthLabel(
-      periodMonths[periodMonths.length - 1]!.key
-    )
-      .toUpperCase()
-      .replace("/", "/20")}`,
+    label: `${abreMes(start) ? mesAno(periodMonths[0]!.key) : `${start.slice(8)} ${mesAno(periodMonths[0]!.key)}`} – ${
+      fechaMes(end)
+        ? mesAno(periodMonths[periodMonths.length - 1]!.key)
+        : `${end.slice(8)} ${mesAno(periodMonths[periodMonths.length - 1]!.key)}`
+    }`,
     range: `${fmtBr(start)} a ${fmtBr(end)}`,
     meses: periodMonths.length,
-    duracao:
-      periodMonths.length === 24
+    duracao: !periodoFechado
+      ? `${fmtBr(start)} a ${fmtBr(end)}`
+      : periodMonths.length === 24
         ? "últimos 2 anos"
         : periodMonths.length === 12
           ? "último ano"
           : `${periodMonths.length} meses`,
   };
-  const recenteLabel = `${monthLabel(recenteMonths[0]!.key)}–${monthLabel(recenteMonths[recenteMonths.length - 1]!.key)}`;
-  const baseLabel = `${monthLabel(baseSegs[0]!.key)}–${monthLabel(baseSegs[baseSegs.length - 1]!.key)}`;
+  /** "dez/25–nov/26" em meses fechados; "01/01/26–06/12/26" quando a janela corta um mês. */
+  const janelaLabel = (segs: MonthSeg[]) => {
+    const a = segs[0]!;
+    const b = segs[segs.length - 1]!;
+    if (abreMes(a.start) && fechaMes(b.end)) {
+      return `${monthLabel(a.key.replace("B|", ""))}–${monthLabel(b.key.replace("B|", ""))}`;
+    }
+    const curto = (iso: string) => `${iso.slice(8)}/${iso.slice(5, 7)}/${iso.slice(2, 4)}`;
+    return `${curto(a.start)}–${curto(b.end)}`;
+  };
+  const recenteLabel = janelaLabel(recenteMonths);
+  const baseLabel = janelaLabel(baseSegs);
 
   rede.insights = redeInsights(rede, stores, heatmaps, recenteLabel, baseLabel);
   for (const s of stores) s.insights = storeInsights(s, stores.length, recenteLabel, baseLabel);
@@ -1126,7 +1163,7 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
       recenteLabel,
       baseLabel,
       label: `${recenteLabel} vs ${baseLabel}`,
-      baseDentroDoPeriodo: baseSegs.every((s) => periodKeys.has(s.key)),
+      baseDentroDoPeriodo: baseSegs.every((s) => periodKeys.has(s.key.replace("B|", ""))),
     },
     tecidoOrdem,
     rede: {

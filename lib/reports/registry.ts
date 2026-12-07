@@ -57,6 +57,7 @@ import {
   rankingVendedoresMeta,
   RANKING_VENDEDORES_ID,
 } from "./ranking-vendedores";
+import { buildCmvPresets, cmvMeta, CMV_ID } from "./cmv";
 
 /**
  * Registry PURO de tipos de análise (apenas metadados/colunas/presets).
@@ -78,6 +79,7 @@ export const REPORT_TYPES: ReportTypeMeta[] = [
   ticketsMeta,
   vendasPorPrecoMeta,
   rankingVendedoresMeta,
+  cmvMeta,
   projecaoVendasMeta,
   custosDefeitosMeta,
   estoqueInventarioMeta,
@@ -130,6 +132,9 @@ export function getDefaultPresets(id: string, companyKey: CompanyKey): ReportPre
   }
   if (id === RANKING_VENDEDORES_ID) {
     return buildRankingVendedoresPresets();
+  }
+  if (id === CMV_ID) {
+    return buildCmvPresets();
   }
   return getReportMeta(id)?.defaultPresets ?? [];
 }

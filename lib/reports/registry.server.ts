@@ -11,6 +11,7 @@ import { fetchProjecaoVendas } from "@/lib/repositories/reportProjecaoVendas";
 import { fetchTickets } from "@/lib/repositories/reportTickets";
 import { fetchVendasPorPreco } from "@/lib/repositories/reportVendasPorPreco";
 import { fetchRankingVendedores } from "@/lib/repositories/reportRankingVendedores";
+import { fetchCmv } from "@/lib/repositories/reportCmv";
 import { fetchMenorCodigoBarra } from "@/lib/repositories/products";
 import { listFornecedoresByCompany } from "@/lib/utils/fornecedores-store";
 import { productMatchesFornecedor } from "@/lib/utils/fornecedor-matcher";
@@ -29,6 +30,7 @@ import { PROJECAO_VENDAS_ID } from "./projecao-vendas";
 import { TICKETS_ID } from "./tickets";
 import { VENDAS_POR_PRECO_ID } from "./vendas-por-preco";
 import { RANKING_VENDEDORES_ID } from "./ranking-vendedores";
+import { CMV_ID } from "./cmv";
 import { getReportMeta } from "./registry";
 
 /** Progresso opcional de uma análise demorada (ex.: cálculo por loja). */
@@ -58,6 +60,7 @@ const FETCHERS: Record<string, ReportFetcher> = {
   [TICKETS_ID]: fetchTickets,
   [VENDAS_POR_PRECO_ID]: fetchVendasPorPreco,
   [RANKING_VENDEDORES_ID]: fetchRankingVendedores,
+  [CMV_ID]: fetchCmv,
 };
 
 export function getReportFetcher(id: string): ReportFetcher | undefined {
