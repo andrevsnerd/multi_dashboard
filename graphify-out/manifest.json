@@ -1585,8 +1585,8 @@
     "semantic_hash": ""
   },
   "components/relatorios/GeradorRelatoriosPage.tsx": {
-    "mtime": 1796655656.1995046,
-    "ast_hash": "01ef4f1ab8bc37d4a6de236b807e3f03",
+    "mtime": 1796659817.092662,
+    "ast_hash": "439e7b56f2c9b656e682fca128b1b493",
     "semantic_hash": ""
   },
   "components/romaneios/RomaneioDeleteModal.tsx": {
@@ -2350,13 +2350,13 @@
     "semantic_hash": ""
   },
   "lib/reports/registry.server.ts": {
-    "mtime": 1796653898.4089026,
-    "ast_hash": "ded4a8c69d80694e7af5120aab90729b",
+    "mtime": 1796659531.548226,
+    "ast_hash": "caa7ddddca6908a19b76b75cfb887238",
     "semantic_hash": ""
   },
   "lib/reports/registry.ts": {
-    "mtime": 1796653898.4089026,
-    "ast_hash": "45928afef0d0949cb8070fb47edf950a",
+    "mtime": 1796659531.0919182,
+    "ast_hash": "2bacbef4d8e46a5c51a571603de8f596",
     "semantic_hash": ""
   },
   "lib/reports/types.ts": {
@@ -6006,6 +6006,26 @@
   "lib/utils/exportCmvXlsx.ts": {
     "mtime": 1796655645.2937899,
     "ast_hash": "55b36e092319a9fb48c99061ba537204",
+    "semantic_hash": ""
+  },
+  "lib/reports/contas-receber.ts": {
+    "mtime": 1796659364.8924809,
+    "ast_hash": "2c272625f926a385cab54a242079287f",
+    "semantic_hash": ""
+  },
+  "lib/repositories/reportContasReceber.ts": {
+    "mtime": 1796659602.0940614,
+    "ast_hash": "3e5bf74338eadb1433a95886327e1416",
+    "semantic_hash": ""
+  },
+  "lib/utils/exportContasReceberXlsx.ts": {
+    "mtime": 1796659970.7004101,
+    "ast_hash": "c24572547b75386b642240e0d1afad46",
+    "semantic_hash": ""
+  },
+  "lib/utils/xlsxNativeCharts.ts": {
+    "mtime": 1796659647.9393623,
+    "ast_hash": "468e5fcded8641811f9c7bf53e9c0155",
     "semantic_hash": ""
   }
 }

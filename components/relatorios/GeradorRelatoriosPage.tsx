@@ -56,6 +56,14 @@ import {
 import { exportRankingVendedoresXlsx } from "@/lib/utils/exportRankingVendedoresXlsx";
 import { CMV_ID, CMV_SIDE_INFO, CMV_SIDE_ITENS } from "@/lib/reports/cmv";
 import { exportCmvXlsx } from "@/lib/utils/exportCmvXlsx";
+import {
+  CONTAS_RECEBER_ID,
+  CR_SIDE_CONFERENCIA,
+  CR_SIDE_INFO,
+  CR_SIDE_OUTROS,
+  CR_SIDE_VENDAS,
+} from "@/lib/reports/contas-receber";
+import { exportContasReceberXlsx } from "@/lib/utils/exportContasReceberXlsx";
 import { formatData, formatDataVenda, formatDiasAcabar, formatDiasParado } from "@/lib/reports/format";
 import { getDefaultPresets, getReportMeta, REPORT_TYPES, VENDAS_FATURAMENTO_ID } from "@/lib/reports/registry";
 import { computeExtraSources, getEditorExtraColumns } from "@/lib/reports/column-sources";
@@ -1391,6 +1399,22 @@ export default function GeradorRelatoriosPage({
         filtros: filtrosDoResultado,
         itens: sideTables[CMV_SIDE_ITENS] ?? [],
         info: sideTables[CMV_SIDE_INFO]?.[0] ?? null,
+      });
+      return;
+    }
+    // Contas a receber: o mesmo arquivo da planilha de contas a receber (Leia primeiro,
+    // Visão geral, uma aba por ano, venda e % por forma de pagamento, Premissas com as
+    // taxas editáveis e gráficos nativos). Colunas fixas, independem do preset.
+    if (reportTypeId === CONTAS_RECEBER_ID) {
+      void exportContasReceberXlsx(sortedRows, {
+        companyKey,
+        companyName,
+        range: { startDate: range.startDate, endDate: range.endDate },
+        filialLabel,
+        vendas: sideTables[CR_SIDE_VENDAS] ?? [],
+        info: sideTables[CR_SIDE_INFO]?.[0] ?? null,
+        conferencia: sideTables[CR_SIDE_CONFERENCIA] ?? [],
+        outros: sideTables[CR_SIDE_OUTROS] ?? [],
       });
       return;
     }

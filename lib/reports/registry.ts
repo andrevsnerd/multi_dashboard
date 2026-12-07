@@ -58,6 +58,11 @@ import {
   RANKING_VENDEDORES_ID,
 } from "./ranking-vendedores";
 import { buildCmvPresets, cmvMeta, CMV_ID } from "./cmv";
+import {
+  buildContasReceberPresets,
+  contasReceberMeta,
+  CONTAS_RECEBER_ID,
+} from "./contas-receber";
 
 /**
  * Registry PURO de tipos de análise (apenas metadados/colunas/presets).
@@ -80,6 +85,7 @@ export const REPORT_TYPES: ReportTypeMeta[] = [
   vendasPorPrecoMeta,
   rankingVendedoresMeta,
   cmvMeta,
+  contasReceberMeta,
   projecaoVendasMeta,
   custosDefeitosMeta,
   estoqueInventarioMeta,
@@ -135,6 +141,9 @@ export function getDefaultPresets(id: string, companyKey: CompanyKey): ReportPre
   }
   if (id === CMV_ID) {
     return buildCmvPresets();
+  }
+  if (id === CONTAS_RECEBER_ID) {
+    return buildContasReceberPresets();
   }
   return getReportMeta(id)?.defaultPresets ?? [];
 }
