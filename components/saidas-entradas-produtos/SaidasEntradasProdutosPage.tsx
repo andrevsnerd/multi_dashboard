@@ -843,7 +843,7 @@ async function executarOperacaoLote(
   filialDestino?: string | null,
   companyKey?: string,
   repeticaoConfirmada?: string | null
-): Promise<{ success: boolean; message: string; romaneio?: string }> {
+): Promise<{ success: boolean; message: string; romaneio?: string; pendente?: boolean }> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (username) headers["x-auth-username"] = username;
   const response = await fetch("/api/saidas-entradas-produtos/executar", {
@@ -882,6 +882,8 @@ async function executarOperacaoLote(
     success: boolean;
     message: string;
     romaneio?: string;
+    /** Saída por furto da loja: virou pedido para a logística aprovar, sem romaneio ainda. */
+    pendente?: boolean;
   };
 
   return json;
@@ -1557,6 +1559,13 @@ export default function SaidasEntradasProdutosPage({
   }, [tipoRomaneioSelecionado, filiaisDestinoDisponiveis, companyKey, filialSelecionada]);
 
   const isSaidaMkt = isTipoSemDestino(tipoRomaneioSelecionado);
+  // Mesma regra do servidor (furtoPrecisaAprovacao): só admin/logística dão saída de furto direta.
+  const furtoVaiParaAprovacao =
+    tipoOperacao === "saida" &&
+    !romaneioEditando &&
+    isTipoSoSaida(tipoRomaneioSelecionado) &&
+    !isAdmin &&
+    user?.role !== "logistica";
 
   /**
    * TRAVA DE DEFEITO — só UM romaneio de saída de defeito por filial por dia.
@@ -3179,7 +3188,9 @@ export default function SaidasEntradasProdutosPage({
       const label = tipoOperacao === "saida" ? "Saída" : "Entrada";
       const pecasSobra = sobra.reduce((s, p) => s + p.quantidade, 0);
       mostrarNotificacao(
-        `${label} registrada com sucesso! Romaneio: ${resultado.romaneio}` +
+        (resultado.pendente
+          ? "Saída por furto enviada para a logística aprovar — nada saiu do estoque ainda. Acompanhe em Romaneios."
+          : `${label} registrada com sucesso! Romaneio: ${resultado.romaneio}`) +
           (pecasSobra > 0
             ? ` · ${pecasSobra} peça(s) bipada(s) durante a gravação ficaram na lista para o próximo romaneio.`
             : "") +
@@ -5341,6 +5352,16 @@ Continuar mesmo assim?`
                     {travaDefeitoAtiva
                       ? "É permitido apenas UM romaneio de defeito por dia por filial. Junte todas as peças com defeito no mesmo romaneio e envie o próximo amanhã."
                       : "Como admin, você pode registrar outro romaneio de defeito hoje."}
+                  </span>
+                </div>
+              )}
+              {/* FURTO da loja vai para a logística aprovar (lib/server/furto-pendente.ts) */}
+              {furtoVaiParaAprovacao && (
+                <div className={styles.travaAvisoAdmin}>
+                  <strong>Saída por furto passa pela logística</strong>
+                  <span>
+                    Ao registrar, o pedido fica pendente em Romaneios e nada sai do estoque ainda. Quando a
+                    logística aprovar, a saída é gravada no seu nome.
                   </span>
                 </div>
               )}

@@ -38,6 +38,8 @@ import {
   buscarEntradaDiretaRepetida,
   mensagemEntradaDiretaRepetida,
 } from '@/lib/server/trava-entrada-direta-repetida';
+import { furtoPrecisaAprovacao, isTipoFurto } from '@/lib/server/furto-pendente';
+import { criarSolicitacaoFurto } from '@/lib/utils/furto-pendente-store';
 import { getActiveFilial } from '@/lib/config/company';
 import { resolveCompanyDynamic } from '@/lib/config/company-server';
 import type { CompanyConfig } from '@/lib/config/company';
@@ -481,6 +483,34 @@ export async function POST(request: Request) {
           { status: 409 }
         );
       }
+    }
+
+    // FURTO DA LOJA — não sai na hora: vira solicitação para a logística aprovar
+    // (regra 07/12/2026). Na aprovação a saída é gravada no nome do responsável
+    // desta filial. Ver lib/server/furto-pendente.ts.
+    if (tipoOperacao === 'saida' && isTipoFurto(tipoRomaneio) && furtoPrecisaAprovacao(user.role)) {
+      if (!companyKey) {
+        return NextResponse.json({ error: 'Empresa não informada.' }, { status: 400 });
+      }
+      const solicitacao = await criarSolicitacaoFurto({
+        companyKey,
+        filial: filialTrim,
+        itens: itensGravar.map((it) => ({
+          produto: it.produto,
+          corProduto: it.corProduto,
+          quantidade: it.quantidade,
+          tamanho: it.tamanho ?? null,
+        })),
+        observacao,
+        solicitante: user.username,
+        responsavelLinx: responsavelFinal,
+      });
+      return NextResponse.json({
+        success: true,
+        pendente: true,
+        solicitacaoId: solicitacao.id,
+        message: 'Saída por furto enviada para a logística aprovar. O estoque só sai quando ela aprovar.',
+      });
     }
 
     // OBS documentado (lib/server/obs-operacao.ts): de onde, para onde, quanto,

@@ -55,6 +55,41 @@ export interface RomaneioListItem {
   };
 }
 
+/** Saída por furto pedida pela loja (Neon — ainda não é romaneio no Linx). */
+export interface FurtoSolicitacaoItem {
+  id: string;
+  filial: string;
+  status: "pendente" | "processando" | "aprovada" | "recusada" | "cancelada";
+  pecas: number;
+  qtdProdutos: number;
+  solicitante: string;
+  responsavelLinx: string;
+  solicitadoEm: string;
+  decididoEm: string | null;
+  motivo: string;
+  erro: string;
+}
+
+async function fetchFurtos(companySlug: string, username?: string | null): Promise<FurtoSolicitacaoItem[]> {
+  if (!username) return [];
+  const params = new URLSearchParams({ company: companySlug });
+  const response = await fetch(`/api/romaneios/furtos?${params.toString()}`, {
+    headers: { "x-auth-username": username },
+    cache: "no-store",
+  });
+  if (!response.ok) return [];
+  const json = (await response.json().catch(() => ({}))) as { data?: FurtoSolicitacaoItem[] };
+  return json.data ?? [];
+}
+
+function isTipoFurto(tipo: string | null | undefined): boolean {
+  return (tipo || "").trim().toUpperCase() === "FURTO";
+}
+
+function furtoEmAberto(f: FurtoSolicitacaoItem): boolean {
+  return f.status === "pendente" || f.status === "processando";
+}
+
 /** Divergência sinalizada que a logística ainda não verificou (sem status = resposta antiga = aberta). */
 function divergenciaAberta(rom: RomaneioListItem): boolean {
   const d = rom.tipo === "saida" ? rom.divergenciaSinalizada : undefined;
@@ -158,7 +193,7 @@ function diaDoRomaneio(value: string): string {
   return parsed.toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
 }
 
-type TabType = "saida" | "entrada" | "transito" | "revisao" | "divergencias" | "duplicados";
+type TabType = "saida" | "entrada" | "transito" | "revisao" | "divergencias" | "furtos" | "duplicados";
 
 export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
   const { user, isLoading: authLoading } = useAuth();
@@ -171,6 +206,7 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [deleteTarget, setDeleteTarget] = useState<RomaneioListItem | null>(null);
   const [travas, setTravas] = useState<TravaInventarioFilial[]>([]);
+  const [furtos, setFurtos] = useState<FurtoSolicitacaoItem[]>([]);
 
   const isAdmin = user?.role === "admin";
   const isLogistica = user?.role === "logistica";
@@ -290,6 +326,10 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
     fetchTravas(companySlug).then((data) => {
       if (!cancelled) setTravas(data);
     });
+    // Saídas por furto da loja aguardando a logística (não estão no Linx ainda).
+    fetchFurtos(companySlug, user?.username).then((data) => {
+      if (!cancelled) setFurtos(data);
+    });
     Promise.all([
       fetchLogSaidas(companySlug, user?.username),
       fetchLogEntradas(companySlug, user?.username),
@@ -327,6 +367,9 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
   const divergencias = saidas.filter((r) => !!r.conferencia || divergenciaAberta(r));
   // Conferências parciais das lojas que esperam a logística aprovar a entrada.
   const aguardandoLogistica = saidas.filter((r) => !!r.revisaoPendente);
+  // Furtos = romaneios FURTO já gravados no Linx (abaixo) + os pedidos da loja (cards à parte).
+  const furtosLinx = saidas.filter((r) => isTipoFurto(r.tipoRomaneio));
+  const furtosAbertos = furtos.filter(furtoEmAberto);
   const romaneiosBase =
     activeTab === "saida"
       ? saidas
@@ -336,7 +379,34 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
           ? divergencias
           : activeTab === "revisao"
             ? aguardandoLogistica
-            : transitos;
+            : activeTab === "furtos"
+              ? furtosLinx
+              : transitos;
+  // Pedidos de furto que aparecem nesta aba: na Saída os em aberto e os recusados
+  // (a loja precisa saber); na aba Furtos todos. Em aberto primeiro.
+  const furtosDaAba = (() => {
+    const base =
+      activeTab === "saida"
+        ? furtos.filter((f) => furtoEmAberto(f) || f.status === "recusada")
+        : activeTab === "furtos"
+          ? furtos
+          : [];
+    const q = searchTerm.trim().toLowerCase();
+    const filtrados = q
+      ? base.filter(
+          (f) =>
+            "furto pendente".includes(q) ||
+            f.solicitante.toLowerCase().includes(q) ||
+            f.responsavelLinx.toLowerCase().includes(q) ||
+            getFilialSearchValues(f.filial).some((v) => v.toLowerCase().includes(q))
+        )
+      : base;
+    return [...filtrados].sort(
+      (a, b) =>
+        Number(furtoEmAberto(b)) - Number(furtoEmAberto(a)) ||
+        new Date(b.solicitadoEm).getTime() - new Date(a.solicitadoEm).getTime()
+    );
+  })();
   const romaneios = (() => {
     const q = searchTerm.trim().toLowerCase();
     if (!q) return romaneiosBase;
@@ -395,6 +465,14 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
             >
               Divergências{!loading && divergencias.length > 0 ? ` (${divergencias.length})` : ""}
             </button>
+            <button
+              type="button"
+              className={`${styles.tab} ${activeTab === "furtos" ? styles.tabActiveFurtos : ""}`}
+              onClick={() => setActiveTab("furtos")}
+              title="Saídas por furto: pedidos da loja aguardando a logística e romaneios de furto já gravados"
+            >
+              Furtos{furtosAbertos.length > 0 ? ` (${furtosAbertos.length} pendente${furtosAbertos.length > 1 ? "s" : ""})` : ""}
+            </button>
             {isAdmin && (
               <button
                 type="button"
@@ -431,7 +509,7 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
                 </button>
               )}
             </div>
-            <p className={styles.subtitle}>{loading ? "Carregando..." : `${romaneios.length} registros`}</p>
+            <p className={styles.subtitle}>{loading ? "Carregando..." : `${romaneios.length + furtosDaAba.length} registros`}</p>
           </>
         )}
       </div>
@@ -459,18 +537,66 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
         <div className={styles.emptyState}>
           <div>Carregando romaneios...</div>
         </div>
-      ) : romaneios.length === 0 ? (
+      ) : romaneios.length === 0 && furtosDaAba.length === 0 ? (
         <div className={styles.emptyState}>
           <div>
             {activeTab === "divergencias"
               ? "Nenhum romaneio parcialmente confirmado"
               : activeTab === "revisao"
                 ? "Nenhuma conferência aguardando a logística"
+              : activeTab === "furtos"
+                ? "Nenhuma saída por furto"
               : `Nenhum romaneio de ${activeTab === "saida" ? "saida" : activeTab === "entrada" ? "entrada" : "transito"} encontrado`}
           </div>
         </div>
       ) : (
         <div className={styles.list}>
+          {furtosDaAba.map((f) => {
+            const aberto = furtoEmAberto(f);
+            return (
+              <Link
+                key={`furto-${f.id}`}
+                href={`${basePath}/romaneios/furto/${encodeURIComponent(f.id)}`}
+                className={`${styles.card} ${aberto ? styles.cardFurtoPendente : styles.cardFurtoEncerrado}`}
+              >
+                <div className={styles.cardHeader}>
+                  <span className={styles.romaneioId}>Saída pendente</span>
+                  <span className={`${styles.status} ${styles.statusVazio}`}>
+                    {getFilialDisplayName(f.filial) || f.filial}
+                  </span>
+                  {aberto ? (
+                    <span
+                      className={styles.badgeFurtoPendente}
+                      title="Pedido da loja. Nada saiu do estoque — a logística confere e aprova."
+                    >
+                      {f.status === "processando" ? "Gravando no Linx…" : "Aguardando logística"}
+                    </span>
+                  ) : f.status === "recusada" ? (
+                    <span className={styles.badgeFurtoRecusado} title={f.motivo ? `Motivo: ${f.motivo}` : undefined}>
+                      Recusada pela logística
+                    </span>
+                  ) : (
+                    <span className={styles.badgeFurtoCancelado}>Cancelada</span>
+                  )}
+                </div>
+                <div className={styles.cardDetails}>Responsavel: {f.responsavelLinx || f.solicitante}</div>
+                <div className={styles.cardDetails}>Tipo de romaneio: FURTO</div>
+                {f.status === "recusada" && f.motivo && (
+                  <div className={styles.cardDetails}>Motivo: {f.motivo}</div>
+                )}
+                {aberto && f.erro && (
+                  <div className={styles.furtoErro}>Última tentativa de aprovar falhou: {f.erro}</div>
+                )}
+                <div className={styles.cardFooter}>
+                  <span className={styles.counts}>
+                    <span className={styles.countIcon}>Itens</span> {f.qtdProdutos} produtos • {f.pecas} itens
+                  </span>
+                  <span className={styles.date}>{formatRomaneioDateTimeBrasilia(f.solicitadoEm)}</span>
+                </div>
+                <span className={styles.chevron}>›</span>
+              </Link>
+            );
+          })}
           {romaneios.map((rom, index) => {
             const destinoEfetivo = getDestinoFiltroValue(rom);
             const detailUrl = `${basePath}/romaneios/${encodeURIComponent(rom.romaneio)}?tipo=${rom.tipo}&filialOrigem=${encodeURIComponent(rom.filialOrigem)}&filialDestino=${encodeURIComponent(destinoEfetivo)}&dataEmissao=${encodeURIComponent(rom.dataEmissao)}&responsavel=${encodeURIComponent(rom.responsavel || "")}&tipoRomaneio=${encodeURIComponent(rom.tipoRomaneio || "")}`;

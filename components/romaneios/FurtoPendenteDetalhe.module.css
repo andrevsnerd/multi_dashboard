@@ -1,0 +1,208 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 960px;
+}
+
+.voltar {
+  font-size: 13px;
+  color: var(--t-gray500);
+  text-decoration: none;
+}
+
+.voltar:hover {
+  color: var(--t-gray900);
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.titulo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--t-gray900);
+  margin: 0;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.badgePendente {
+  color: #854d0e;
+  background: #fef9c3;
+  border: 1px solid #fde047;
+}
+
+.badgeAprovada {
+  color: #065f46;
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+}
+
+.badgeRecusada {
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+}
+
+.badgeCancelada {
+  color: var(--t-gray500);
+  background: var(--s-gray100);
+  border: 1px solid var(--b-gray200);
+}
+
+.painel {
+  background: var(--s-white);
+  border: 1px solid var(--b-gray200);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.dados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 24px;
+}
+
+.rotulo {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--t-gray500);
+}
+
+.valor {
+  font-size: 14px;
+  color: var(--t-gray900);
+  margin-top: 2px;
+  white-space: pre-wrap;
+}
+
+.aviso {
+  font-size: 13px;
+  color: var(--t-gray700);
+  background: var(--s-gray50);
+  border: 1px solid var(--b-gray200);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.erro {
+  font-size: 13px;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+}
+
+.sucesso {
+  font-size: 13px;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabela th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--t-gray500);
+  padding: 8px;
+  border-bottom: 1px solid var(--b-gray200);
+}
+
+.tabela td {
+  padding: 8px;
+  color: var(--t-gray900);
+  border-bottom: 1px solid var(--b-gray200);
+}
+
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.sub {
+  color: var(--t-gray500);
+  font-size: 12px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.botao {
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--b-gray300);
+  background: var(--s-white);
+  color: var(--t-gray900);
+  cursor: pointer;
+}
+
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.botaoAprovar {
+  background: #059669;
+  border-color: #059669;
+  color: #fff;
+}
+
+.botaoAprovar:hover:not(:disabled) {
+  background: #047857;
+}
+
+.botaoRecusar {
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.motivo {
+  width: 100%;
+  min-height: 70px;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--b-gray300);
+  border-radius: 8px;
+  background: var(--s-white);
+  color: var(--t-gray900);
+  resize: vertical;
+}
+
+.recusaBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
