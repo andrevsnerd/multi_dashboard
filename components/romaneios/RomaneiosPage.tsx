@@ -35,6 +35,17 @@ export interface RomaneioListItem {
     pecasConfirmadas: number;
     pecasRomaneio: number;
   };
+  /**
+   * A loja contou diferente e sinalizou; entrou como saiu. `sinalizada` = aguarda a
+   * logística verificar; `procede`/`nao_procede` = já verificada.
+   */
+  divergenciaSinalizada?: {
+    status?: "sinalizada" | "procede" | "nao_procede";
+    enviadoPor: string;
+    enviadoEm: string;
+    pecasEnviadas: number;
+    pecasConferidas: number;
+  };
   /** Conferência parcial da loja aguardando a revisão da logística (nada entrou ainda). */
   revisaoPendente?: {
     enviadoPor: string;
@@ -42,6 +53,31 @@ export interface RomaneioListItem {
     pecasEnviadas: number;
     pecasConferidas: number;
   };
+}
+
+/** Divergência sinalizada que a logística ainda não verificou (sem status = resposta antiga = aberta). */
+function divergenciaAberta(rom: RomaneioListItem): boolean {
+  const d = rom.tipo === "saida" ? rom.divergenciaSinalizada : undefined;
+  return !!d && (d.status ?? "sinalizada") === "sinalizada";
+}
+
+/**
+ * A contagem da loja sobre o romaneio INTEIRO (ex.: 9/10). A sinalização guarda só
+ * os itens daquela conferência — numa conferência que completou um romaneio já
+ * parcialmente confirmado, são só os que faltavam —, então a diferença dela é
+ * aplicada ao total de peças do romaneio. Também desconta o que uma conferência
+ * anterior (regra antiga) já devolveu à origem como "não chegou" — 034459: 116
+ * saíram, 2 voltaram, 5 sinalizadas → a loja contou 109, não 111.
+ */
+function contagemRomaneioInteiro(
+  rom: RomaneioListItem,
+  d: NonNullable<RomaneioListItem["divergenciaSinalizada"]>
+): { conferidas: number; total: number } {
+  const total = rom.qtdItens > 0 ? rom.qtdItens : d.pecasEnviadas;
+  const devolvidas = rom.conferencia
+    ? Math.max(0, rom.conferencia.pecasRomaneio - rom.conferencia.pecasConfirmadas)
+    : 0;
+  return { conferidas: Math.max(0, total - d.pecasEnviadas + d.pecasConferidas - devolvidas), total };
 }
 
 function cleanDestinoValue(value: string | null | undefined): string {
@@ -287,7 +323,8 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
   const basePath = `/${companySlug}`;
   // Divergências = saídas com o selo "Parcialmente confirmado" (a conferência
   // gravada na confirmação não bateu com o romaneio). A logística resolve por ajuste.
-  const divergencias = saidas.filter((r) => !!r.conferencia);
+  // + divergências sinalizadas pela loja que a logística ainda não verificou.
+  const divergencias = saidas.filter((r) => !!r.conferencia || divergenciaAberta(r));
   // Conferências parciais das lojas que esperam a logística aprovar a entrada.
   const aguardandoLogistica = saidas.filter((r) => !!r.revisaoPendente);
   const romaneiosBase =
@@ -354,7 +391,7 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
               type="button"
               className={`${styles.tab} ${activeTab === "divergencias" ? styles.tabActiveDivergencias : ""}`}
               onClick={() => setActiveTab("divergencias")}
-              title="Saídas parcialmente confirmadas"
+              title="Saídas parcialmente confirmadas ou com divergência sinalizada pela loja"
             >
               Divergências{!loading && divergencias.length > 0 ? ` (${divergencias.length})` : ""}
             </button>
@@ -438,7 +475,10 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
             const destinoEfetivo = getDestinoFiltroValue(rom);
             const detailUrl = `${basePath}/romaneios/${encodeURIComponent(rom.romaneio)}?tipo=${rom.tipo}&filialOrigem=${encodeURIComponent(rom.filialOrigem)}&filialDestino=${encodeURIComponent(destinoEfetivo)}&dataEmissao=${encodeURIComponent(rom.dataEmissao)}&responsavel=${encodeURIComponent(rom.responsavel || "")}&tipoRomaneio=${encodeURIComponent(rom.tipoRomaneio || "")}`;
             const confirmados = rom.qtdConfirmados ?? 0;
-            const todosConfirmados = rom.qtdProdutos > 0 && confirmados >= rom.qtdProdutos;
+            const divergenciaSinalizada = rom.tipo === "saida" ? rom.divergenciaSinalizada : undefined;
+            const divergenciaEmAberto = divergenciaAberta(rom);
+            // Com divergência em aberto o romaneio entrou, mas não está resolvido: nada de verde.
+            const todosConfirmados = rom.qtdProdutos > 0 && confirmados >= rom.qtdProdutos && !divergenciaEmAberto;
             const isTransito = rom.tipo === "transito";
             const isTransitoLiberado = rom.tipo === "entrada" && rom.status === "Transito liberado";
             const destinoBadge = destinoEfetivo ? getFilialDisplayName(destinoEfetivo) : "-";
@@ -451,6 +491,7 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
             const travaInventario = getTravaInventario(rom);
             const conferencia = rom.tipo === "saida" ? rom.conferencia : undefined;
             const revisaoPendente = rom.tipo === "saida" ? rom.revisaoPendente : undefined;
+            const contagem = divergenciaSinalizada ? contagemRomaneioInteiro(rom, divergenciaSinalizada) : null;
 
             return (
               <Link
@@ -499,6 +540,14 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
                       Parcialmente confirmado {conferencia.itensOk}/{conferencia.itensTotal}
                     </span>
                   )}
+                  {divergenciaSinalizada && contagem && divergenciaEmAberto && (
+                    <span
+                      className={styles.badgeAguardandoLogistica}
+                      title={`Divergência sinalizada por ${divergenciaSinalizada.enviadoPor}: a loja contou ${contagem.conferidas} de ${contagem.total} peças do romaneio. Entrou como saiu — a logística verifica.`}
+                    >
+                      ⚠ Divergência sinalizada {contagem.conferidas}/{contagem.total}
+                    </span>
+                  )}
                   {revisaoPendente && (
                     <span
                       className={styles.badgeAguardandoLogistica}
@@ -511,8 +560,25 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
                     <span className={`${styles.status} ${styles.statusTransito}`}>Em transito</span>
                   ) : isTransitoLiberado ? (
                     <span className={`${styles.status} ${styles.statusTransitoLiberado}`}>Transito liberado</span>
+                  ) : divergenciaEmAberto && confirmados > 0 ? (
+                    <span
+                      className={styles.badgeEntrouDivergencia}
+                      title="O romaneio entrou no estoque como saiu, mas a contagem da loja não bateu. Fica assim até a logística verificar."
+                    >
+                      Entrou com divergência
+                    </span>
                   ) : !isTransito && todosConfirmados ? (
-                    <span className={styles.badgeConfirmado}>Confirmado</span>
+                    <>
+                      {divergenciaSinalizada && divergenciaSinalizada.status !== "sinalizada" && contagem && (
+                        <span
+                          className={styles.tagDivergenciaVerificada}
+                          title={`A loja contou ${contagem.conferidas} de ${contagem.total} peças; a logística verificou.`}
+                        >
+                          divergência {divergenciaSinalizada.status === "procede" ? "procede" : "não procede"}
+                        </span>
+                      )}
+                      <span className={styles.badgeConfirmado}>Confirmado</span>
+                    </>
                   ) : null}
                   {travaInventario && (
                     <span
@@ -535,7 +601,7 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
                 <div className={styles.cardFooter}>
                   <span className={styles.counts}>
                     <span className={styles.countIcon}>Itens</span> {rom.qtdProdutos} produtos • {rom.qtdItens} itens
-                    {!isTransito && !todosConfirmados && confirmados > 0 && (
+                    {!isTransito && !todosConfirmados && confirmados > 0 && confirmados < rom.qtdProdutos && (
                       <span className={styles.confirmadosParcial}>{confirmados}/{rom.qtdProdutos} confirmados</span>
                     )}
                   </span>

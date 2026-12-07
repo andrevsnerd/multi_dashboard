@@ -1283,3 +1283,25 @@
 :global(:root[data-theme="dark"]) .revisaoLojaHint {
   color: #fcd34d;
 }
+
+/* Divergência sinalizada pela loja — verificação da logística (04/12/2026). */
+.sinalizacaoObs {
+  max-width: 520px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #ca8a04;
+  border-radius: 6px;
+}
+
+.sinalizacaoAcoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+:global(:root[data-theme="dark"]) .sinalizacaoObs {
+  background: transparent;
+  border-color: rgba(234, 179, 8, 0.6);
+}

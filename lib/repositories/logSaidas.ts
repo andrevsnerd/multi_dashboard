@@ -1,5 +1,6 @@
 import { withRequest } from "@/lib/db/connection";
 import sql from "mssql";
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 export interface LogSaidaRow {
   romaneio: string;
@@ -462,7 +463,7 @@ export async function fetchDefeitos(params: DefeitosParams): Promise<DefeitosRes
         FROM PRODUTO_CORES WITH (NOLOCK)
         GROUP BY PRODUTO, COR_PRODUTO
       ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(p.PRODUTO))
-         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(p.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, p.COR_PRODUTO))` : ""}
+         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(p.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, p.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `p.COR_PRODUTO`)}))` : ""}
       ${whereCommon}
       GROUP BY ${groupBy}
       ORDER BY quantidade DESC

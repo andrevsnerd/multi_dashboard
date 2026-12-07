@@ -321,130 +321,6010 @@
   },
   {
     "company": "nerd",
-    "produto": "N4.7H.0114",
-    "cor": "38",
+    "produto": "N1.02.0010",
+    "cor": "01",
     "label": "produto novo",
-    "createdAt": "2026-07-21T10:48:05.385Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N4.7P.0098",
-    "cor": "38",
+    "produto": "N1.03.0006",
+    "cor": "01",
     "label": "produto novo",
-    "createdAt": "2026-07-21T10:48:05.385Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N2.07.0020",
-    "cor": "Z13",
+    "produto": "N2.25.0002",
+    "cor": "01",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N4.60.0061",
+    "produto": "N2.37.0002",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.P1.0018",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.P1.0018",
     "cor": "06",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N4.60.0061",
+    "produto": "N3.14.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7E.0090",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7E.0090",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7E.0090",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0133",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0133",
+    "cor": "05",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0133",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0108",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0108",
+    "cor": "05",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0108",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0020",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0020",
+    "cor": "05",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0020",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0020",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0020",
     "cor": "C9",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N4.61.0047",
+    "produto": "N5.Q5.0002",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.Q5.0003",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.Q6.0002",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.03.0006",
+    "cor": "J1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.03.0007",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.11.0049",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.11.0049",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.11.0049",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.11.0049",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.13.0005",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.07.0005",
     "cor": "06",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N4.63.0050",
-    "cor": "38",
+    "produto": "W9.07.0005",
+    "cor": "09",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N4.7E.0087",
-    "cor": "06",
+    "produto": "W9.07.0005",
+    "cor": "18",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N4.7E.0087",
+    "produto": "W9.07.0005",
     "cor": "C9",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N4.7I.0037",
+    "produto": "N1.07.0002",
+    "cor": "J1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.07.0003",
+    "cor": "J1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0031",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0031",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0009",
     "cor": "06",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N4.7I.0037",
-    "cor": "11",
+    "produto": "D5.10.0014",
+    "cor": "A5",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N4.7I.0037",
+    "produto": "D5.10.0015",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0125",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0125",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.61.0049",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.61.0049",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.61.0049",
     "cor": "C9",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N2.P1.0013",
+    "produto": "N4.8M.0030",
     "cor": "06",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N2.P1.0013",
-    "cor": "11",
+    "produto": "N4.8M.0030",
+    "cor": "07",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N2.P1.0013",
+    "produto": "N4.8M.0030",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0030",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.1.0042",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "D5.08.0017",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.02.0020",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.02.0020",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.1.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.53.0038",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0008",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0008",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0008",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0008",
+    "cor": "41",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0008",
+    "cor": "44",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0008",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0008",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SP.0013",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SP.0013",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SP.0013",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SP.0013",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.10.0015",
+    "cor": "179",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0123",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0124",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0124",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.P1.0017",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.P1.0017",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.63.0051",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.63.0051",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.63.0051",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.63.0051",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.63.0051",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.11.0015",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.13.0020",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.13.0020",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.27.0001",
+    "cor": "10",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.8.0019",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.8.0019",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.Y2.0004",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.7.0013",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.7.0013",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0028",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0028",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0029",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0029",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "28.47.0070",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "28.D8.0001",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.1.0041",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.1.0041",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.10.0001",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.16.0003",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.3.0022",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.09.0016",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.09.0016",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.09.0017",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.09.0018",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.39.0001",
+    "cor": "05",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.39.0001",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.5.0021",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.5.0022",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.64.0070",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.O2.0004",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.11.0003",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.53.0037",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0044",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0045",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0045",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0107",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.87.0004",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.89.0007",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0017",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0018",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0018",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0019",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0019",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0019",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0019",
+    "cor": "J8",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0026",
     "cor": "181",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   },
   {
     "company": "nerd",
-    "produto": "N2.P1.0013",
+    "produto": "N4.8M.0027",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0027",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0027",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0027",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0027",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0027",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0027",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0027",
+    "cor": "J8",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0008",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C4.0003",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C4.0004",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C4.0004",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.F8.0005",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0006",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0007",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0008",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0008",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0008",
     "cor": "38",
     "label": "produto novo",
-    "createdAt": "2026-07-14T16:22:23.090Z",
-    "updatedAt": "2026-07-21T16:01:15.169Z"
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0008",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.X7.0009",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.X7.0010",
+    "cor": "147",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "47",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "B4",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "F3",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "J8",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0007",
+    "cor": "J9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0058",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0058",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0059",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0060",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0005",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0003",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0004",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.30.0039",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.30.0039",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.30.0039",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.30.0039",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.30.0039",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.30.0039",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.5.0019",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.5.0020",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9.0034",
+    "cor": "148",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9.0035",
+    "cor": "N3",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9.0036",
+    "cor": "149",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.03.0005",
+    "cor": "149",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.61.0002",
+    "cor": "149",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.16.0004",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.04.0014",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.04.0014",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.04.0014",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.04.0014",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.07.0042",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.07.0042",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.07.0042",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.07.0042",
+    "cor": "H2",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.07.0043",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.08.0051",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.08.0052",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.08.0053",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.08.0054",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.32.0043",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.32.0043",
+    "cor": "41",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.32.0043",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.32.0044",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.32.0044",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.32.0044",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.32.0044",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.32.0044",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.33.0038",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.33.0039",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.35.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.38.0026",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.60.0065",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.60.0065",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.60.0065",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.60.0065",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.73.0012",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.73.0012",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.73.0012",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0130",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0130",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0130",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0131",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0132",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0132",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0132",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0132",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0132",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0043",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0105",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0106",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0106",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0106",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0106",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0024",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0025",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0025",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0025",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.98.0126",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C2.0002",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C2.0002",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C2.0002",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0019",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C4.0002",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C4.0002",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0020",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0005",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0005",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0006",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0006",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.06.0006",
+    "cor": "23",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.07.0041",
+    "cor": "181",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.32.0042",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.60.0064",
+    "cor": "181",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.61.0048",
+    "cor": "181",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.64.0010",
+    "cor": "S1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7E.0089",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7E.0089",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A7.0021",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A7.0021",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A7.0021",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A7.0021",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0018",
+    "cor": "S1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.D5.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.D5.0005",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0019",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0019",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0019",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0019",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.05.0002",
+    "cor": "149",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0007",
+    "cor": "147",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0013",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0014",
+    "cor": "147",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "28.PD.0008",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "D5.03.0008",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "D5.03.0008",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "D5.11.0002",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "D5.11.0002",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.1.0039",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.1.0040",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.1.0040",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.1.0040",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.14.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.15.0007",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.17.0007",
+    "cor": "20",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.7.0019",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.07.0022",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.09.0015",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.16.0003",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.5.0020",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.6.0011",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.9.0023",
+    "cor": "10",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.N4.0001",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.1.0004",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.14.0004",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.7.0012",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.7.0012",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.07.0040",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.07.0040",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.38.0025",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.38.0025",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.38.0025",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0042",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0016",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0022",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0023",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8U.0006",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0007",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0015",
+    "cor": "S1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0016",
+    "cor": "13",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0016",
+    "cor": "44",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0016",
+    "cor": "S1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0016",
+    "cor": "Z3",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0017",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0017",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.C3.0017",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.F8.0004",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0002",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0021",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0021",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0021",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0021",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0021",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.Z9.0006",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.Z9.0006",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.Z9.0006",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.5.0018",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.5.0018",
+    "cor": "N2",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0006",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0006",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0006",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0012",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9I.0016",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9I.0016",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9I.0016",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9I.0017",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.14.0003",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.14.0004",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.2.0008",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.2.0008",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.4.0023",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.05.0012",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0005",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0005",
+    "cor": "106",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0005",
+    "cor": "M8",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0006",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0006",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0007",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0008",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0008",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0009",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0009",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0009",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0010",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0010",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0010",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0010",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.14.0005",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.14.0006",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0056",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0057",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "Z1.1.0009",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0011",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0011",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0011",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0001",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0001",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0001",
+    "cor": "155",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0001",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0001",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0002",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0002",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0002",
+    "cor": "155",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0002",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0002",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0003",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0003",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0003",
+    "cor": "13",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0003",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0003",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0003",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0003",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0004",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0004",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0004",
+    "cor": "13",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0004",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0004",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.08.0004",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.P1.0016",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.P1.0016",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.49.0008",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.60.0063",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.60.0063",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.60.0063",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.69.0005",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.69.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7E.0088",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0041",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0041",
+    "cor": "181",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0041",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0041",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0041",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8U.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8U.0005",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0006",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0006",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0006",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A8.0003",
+    "cor": "05",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A8.0003",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A8.0003",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A8.0003",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A8.0003",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A8.0003",
+    "cor": "40",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0019",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0019",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0019",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0019",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0019",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0020",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.Z9.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.Z9.0005",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.Z9.0005",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0009",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0010",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.05.0011",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0054",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0055",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "Z1.1.0008",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.1.0038",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.09.0014",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.4.0012",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.91.0096",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.10.0014",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.7.0011",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0128",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0128",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0129",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0129",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0129",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0129",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0129",
+    "cor": "23",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0129",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0104",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0104",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0104",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0104",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0104",
+    "cor": "23",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0104",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0015",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0015",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0015",
+    "cor": "42",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0015",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0015",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0015",
+    "cor": "S1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0021",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0021",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0021",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0021",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0021",
+    "cor": "S1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A8.0002",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A8.0002",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A8.0002",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0018",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0018",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0018",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0018",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0018",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0018",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0005",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0005",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0005",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0005",
+    "cor": "C8",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.93.0003",
+    "cor": "149",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.Q7.0002",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.04.0013",
+    "cor": "J1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.13.0003",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.13.0004",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.14.0002",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0051",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0051",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0051",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0052",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.90.0016",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.91.0014",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.92.0011",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9I.0015",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.B5.0005",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.I9.0014",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "28.PD.0006",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "28.PD.0007",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "D5.01.0003",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "D5.33.0114",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "F9.03.0008",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.02.0009",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.17.0006",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.10.0013",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.13.0002",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N3.4.0017",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.08.0050",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.08.0050",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.33.0037",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.33.0037",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0127",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0127",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0127",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0127",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0127",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0040",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0040",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0040",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0103",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7P.0103",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0013",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0014",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0019",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0020",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0020",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0020",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0020",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0020",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0005",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0005",
+    "cor": "04",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0005",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0005",
+    "cor": "118",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0005",
+    "cor": "13",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8Z.0005",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.A3.0007",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.B7.0007",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.B9.0005",
+    "cor": "05",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.B9.0005",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.B9.0005",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.B9.0005",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.B9.0005",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.B9.0005",
+    "cor": "H2",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0014",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0015",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0015",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0015",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0015",
+    "cor": "14",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0015",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0015",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0016",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0016",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0016",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0016",
+    "cor": "23",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0017",
+    "cor": "05",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0017",
+    "cor": "23",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.S6.0017",
+    "cor": "M3",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SP.0012",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SP.0012",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SP.0012",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SP.0012",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SP.0012",
+    "cor": "23",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0017",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0017",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0017",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0017",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.SU.0017",
+    "cor": "23",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.21.0010",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0008",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.90.0015",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.91.0013",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.92.0010",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.B5.0004",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.I9.0012",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.I9.0013",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.12.0013",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.12.0013",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0050",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0050",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "Z6.12.0014",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "Z6.16.0017",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "Z6.16.0017",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "Z6.16.0018",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0039",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0039",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0039",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7I.0039",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0004",
+    "cor": "N4",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0007",
+    "cor": "N4",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.03.0004",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.03.0004",
+    "cor": "J1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.03.0005",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.03.0005",
+    "cor": "J1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0049",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "W9.21.0049",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "28.PD.0005",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0005",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0006",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "C5.04.0007",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "C5.09.0002",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.04.0003",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.24.0001",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0122",
+    "cor": "A7",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.O2.0003",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.P1.0015",
+    "cor": "A7",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0121",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0121",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0121",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.I8.0001",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.93.0004",
+    "cor": "N4",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0126",
+    "cor": "13",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0126",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0126",
+    "cor": "J4",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0126",
+    "cor": "S1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.88.0004",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.88.0004",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.88.0004",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0018",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0018",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.41.0003",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.41.0003",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.66.0006",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.66.0006",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0124",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0124",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0124",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0125",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0125",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0011",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0012",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0017",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9I.0014",
+    "cor": "N4",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.I9.0011",
+    "cor": "N4",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.2.0007",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.90.0011",
+    "cor": "148",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.07.0021",
+    "cor": "A5",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.P1.0014",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.P1.0014",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "02",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "42",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "44",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "F3",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "H2",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "O8",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0010",
+    "cor": "Z3",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "02",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "13",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "23",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "42",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "E4",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "F3",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0016",
+    "cor": "S1",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.86.0004",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0002",
+    "cor": "N4",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8I.0003",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0003",
+    "cor": "N4",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.8M.0004",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.90.0012",
+    "cor": "149",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.90.0013",
+    "cor": "N4",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.90.0014",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.91.0012",
+    "cor": "149",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.60.0004",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.93.0002",
+    "cor": "148",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0009",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0009",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0009",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0015",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0015",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0015",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0015",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N1.16.0002",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.07.0039",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.07.0039",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.07.0039",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.73.0011",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0007",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0007",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0007",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0007",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0007",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "155",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "18",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "41",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "66",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0008",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0011",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0011",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0011",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0011",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0011",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0012",
+    "cor": "75",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0012",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0013",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0013",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0014",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0014",
+    "cor": "07",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0014",
+    "cor": "08",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0014",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0014",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0014",
+    "cor": "155",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0014",
+    "cor": "41",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0014",
+    "cor": "66",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0014",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0014",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0014",
+    "cor": "G9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8U.0004",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8U.0004",
+    "cor": "09",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8U.0004",
+    "cor": "C9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.99.0017",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N7.4.0022",
+    "cor": "01",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0120",
+    "cor": "125",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0120",
+    "cor": "128",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N2.99.0120",
+    "cor": "B0",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0123",
+    "cor": "03",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0123",
+    "cor": "06",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.7H.0123",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0005",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0005",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8I.0006",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0007",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0007",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0008",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0008",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0009",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0009",
+    "cor": "99",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N4.8M.0010",
+    "cor": "78",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9I.0012",
+    "cor": "11",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9I.0012",
+    "cor": "131",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9I.0012",
+    "cor": "38",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.9I.0013",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.I9.0010",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
+  },
+  {
+    "company": "nerd",
+    "produto": "N5.X7.0008",
+    "cor": "K9",
+    "label": "produto novo",
+    "createdAt": "2026-12-04T13:45:00.140Z",
+    "updatedAt": "2026-12-04T13:55:07.348Z"
   }
 ]

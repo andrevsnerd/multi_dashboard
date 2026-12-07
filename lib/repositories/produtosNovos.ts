@@ -8,6 +8,7 @@ import { resolveCompanyLive } from "@/lib/server/company-live";
 import { fetchFilialProdutoSales } from "@/lib/repositories/performance";
 import { normalizeRangeForQuery } from "@/lib/utils/date";
 import { syncProdutoLabelSet } from "@/lib/utils/produto-labels-store";
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 export const PRODUTO_NOVO_LABEL = "produto novo";
 /**
@@ -243,7 +244,7 @@ export async function fetchProdutosNovosRecentes(
         FROM PRODUTO_CORES WITH (NOLOCK)
         GROUP BY PRODUTO, COR_PRODUTO
       ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(bp.produto))
-         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(color_source.corCodigo AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, color_source.corCodigo))
+         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(color_source.corCodigo AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, color_source.corCodigo) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `color_source.corCodigo`)}))
       ORDER BY
         CASE WHEN bp.primeiraEntrada > bp.dataCadastro OR bp.dataCadastro IS NULL THEN bp.primeiraEntrada ELSE bp.dataCadastro END DESC,
         bp.produto ASC,

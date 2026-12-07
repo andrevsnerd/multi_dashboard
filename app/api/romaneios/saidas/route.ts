@@ -9,7 +9,7 @@ import { getActiveFilial } from "@/lib/config/company";
 import { resolveCompanyDynamic } from "@/lib/config/company-server";
 import { getContadorConfirmadosByCompany } from "@/lib/utils/romaneio-confirmacao-store";
 import { getConferenciasDivergentes } from "@/lib/server/romaneio-conferencia";
-import { getRevisoesPendentes } from "@/lib/utils/romaneio-revisao-store";
+import { getRevisoesPendentes, getSinalizacoes } from "@/lib/utils/romaneio-revisao-store";
 import {
   filiaisDeOperacao,
   normalizeFilialCmp,
@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
 
     // Passa as filiais da empresa para a query filtrar no SQL (antes do TOP),
     // garantindo que o teto de linhas seja por empresa e nunca misture NERD + SCARFME.
-    const [saidas, destinosMap, confirmadosCounter, conferencias, revisoes] = await Promise.all([
+    const [saidas, destinosMap, confirmadosCounter, conferencias, revisoes, sinalizacoes] = await Promise.all([
       fetchLogSaidas(1000, 90, search, filiaisInventory),
       getAllDestinosByCompany(companyKey),
       getContadorConfirmadosByCompany(companyKey),
@@ -84,6 +84,11 @@ export async function GET(request: NextRequest) {
         console.error("Erro ao ler revisões de conferência", e);
         return new Map();
       }),
+      // Selo "Divergência sinalizada": a loja contou diferente, entrou como saiu (04/12/2026).
+      getSinalizacoes(companyKey).catch((e) => {
+        console.error("Erro ao ler divergências sinalizadas", e);
+        return new Map();
+      }),
     ]);
 
     const saidasComDestino = saidas.map((s) => {
@@ -95,9 +100,13 @@ export async function GET(request: NextRequest) {
       const destinoCodigo = destinoOriginal
         ? getActiveFilial(companyConfig, destinoOriginal)
         : null;
+      // Soma a filial ativa e a original quando são diferentes (grupo que trocou de
+      // perna, ex.: AKS → MATRIZ LLL): o detalhe já junta as duas, a listagem também.
       const qtdConfirmados = destinoCodigo
-        ? ((confirmadosCounter.get(`${s.romaneio}|${destinoCodigo}`) ?? 0) ||
-           (destinoOriginal ? (confirmadosCounter.get(`${s.romaneio}|${destinoOriginal}`) ?? 0) : 0))
+        ? (confirmadosCounter.get(`${s.romaneio}|${destinoCodigo}`) ?? 0) +
+          (destinoOriginal && destinoOriginal !== destinoCodigo
+            ? (confirmadosCounter.get(`${s.romaneio}|${destinoOriginal}`) ?? 0)
+            : 0)
         : 0;
       const conferencia = destinoCodigo
         ? (conferencias.get(`${s.romaneio}|${destinoCodigo}`) ??
@@ -111,6 +120,10 @@ export async function GET(request: NextRequest) {
         qtdConfirmados,
         conferencia: qtdConfirmados > 0 ? conferencia : undefined,
         // Com item confirmado a revisão já foi resolvida (mesmo se o fechamento falhou).
+        divergenciaSinalizada: destinoCodigo
+          ? (sinalizacoes.get(`${s.romaneio}|${destinoCodigo}`) ??
+             (destinoOriginal ? sinalizacoes.get(`${s.romaneio}|${destinoOriginal}`) : undefined))
+          : undefined,
         revisaoPendente:
           qtdConfirmados === 0 && destinoCodigo
             ? (revisoes.get(`${s.romaneio}|${destinoCodigo}`) ??

@@ -4,6 +4,7 @@ import { VAREJO_VALUE } from '@/lib/config/company';
 import { resolveCompanyLive, liveNameForIncoming } from '@/lib/server/company-live';
 import { withRequest } from '@/lib/db/connection';
 import { getColorDescription, normalizeColor } from '@/lib/utils/colorMapping';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 export interface EntryItem {
   ROMANEIO_PRODUTO: string;
@@ -124,7 +125,7 @@ export async function buildEntriesMap(
         FROM PRODUTO_CORES WITH (NOLOCK)
         GROUP BY PRODUTO, COR_PRODUTO
       ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(P.PRODUTO))
-         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(P.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, P.COR_PRODUTO))
+         AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(P.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, P.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `P.COR_PRODUTO`)}))
       WHERE P.PRODUTO IS NOT NULL
         ${filialFilter}
     `;

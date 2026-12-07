@@ -11,11 +11,31 @@
  * uma segunda entrada à mão).
  *
  * Uma linha por saída × destino. Reenviar depois de cancelar sobrescreve.
+ *
+ * ─── 04/12/2026 — A LOJA NÃO ALTERA MAIS ESTOQUE, SÓ SINALIZA ────────────────
+ * Regra do dono, para toda origem (matriz ou loja) e também trânsito do Linx:
+ * a loja confirma e o romaneio entra COMO SAIU. Se a contagem dela não bate,
+ * a conferência fica gravada aqui como `sinalizada` — só um aviso, sem mexer em
+ * estoque. A logística verifica com as lojas envolvidas e marca `procede` ou
+ * `nao_procede` (com observação). Acerto de estoque, quando procede, é feito
+ * pela logística nas ferramentas de sempre. O fluxo `pendente` (nada entra até
+ * aprovar) não é mais aberto; só fecha os que já existiam.
  */
 
 import { hasPostgres, getNeonSql } from "@/lib/db/neon";
 
-export type StatusRevisao = "pendente" | "aprovada" | "cancelada";
+export type StatusRevisao =
+  | "pendente"
+  | "aprovada"
+  | "cancelada"
+  /** Divergência sinalizada pela loja; a entrada foi completa. Aguarda a logística verificar. */
+  | "sinalizada"
+  /** Logística verificou: a divergência procede. */
+  | "procede"
+  /** Logística verificou: a divergência não procede. */
+  | "nao_procede";
+
+export type StatusSinalizacaoResolvida = "procede" | "nao_procede";
 
 export interface ItemRevisao {
   produto: string;
@@ -43,6 +63,8 @@ export interface RevisaoConferencia {
   resolvidoPor: string;
   resolvidoEm: string | null;
   romaneioEntrada: string;
+  /** Observação da logística ao verificar uma divergência sinalizada. */
+  resolucaoObs: string;
 }
 
 export interface ResumoRevisaoPendente {
@@ -88,6 +110,13 @@ async function ensureTable(sql: ReturnType<typeof getNeonSql>) {
           if (!["23505", "42P07"].includes(code)) throw e;
         }
       }
+      // Coluna da verificação da logística (04/12/2026) — tabela antiga não tinha.
+      try {
+        await sql`ALTER TABLE romaneio_conferencia_revisao ADD COLUMN IF NOT EXISTS resolucao_obs TEXT NOT NULL DEFAULT ''`;
+      } catch (e) {
+        const code = (e as { code?: string })?.code ?? "";
+        if (!["42701", "23505"].includes(code)) throw e;
+      }
       tableChecked = true;
     })().catch((e) => {
       tablePromise = null;
@@ -128,6 +157,7 @@ function linhaParaRevisao(row: Record<string, unknown>): RevisaoConferencia {
     resolvidoPor: String(row.resolvido_por ?? ""),
     resolvidoEm: iso(row.resolvido_em) || null,
     romaneioEntrada: String(row.romaneio_entrada ?? ""),
+    resolucaoObs: String(row.resolucao_obs ?? ""),
   };
 }
 
@@ -230,6 +260,110 @@ export async function getRevisoesPendentes(companyKey: string): Promise<Map<stri
   `) as Array<Record<string, unknown>>;
   for (const row of rows) {
     mapa.set(`${row.romaneio_id}|${row.filial_destino}`, {
+      enviadoPor: String(row.enviado_por ?? ""),
+      enviadoEm: iso(row.enviado_em),
+      pecasEnviadas: Number(row.pecas_enviadas) || 0,
+      pecasConferidas: Number(row.pecas_conferidas) || 0,
+    });
+  }
+  return mapa;
+}
+
+/**
+ * A loja sinaliza a divergência da conferência (a entrada é completa, isto é só
+ * o aviso). Regrava a sinalização aberta; não mexe em aprovada nem em uma que a
+ * logística já verificou. False se não gravou.
+ */
+export async function sinalizarDivergencia(p: {
+  companyKey: string;
+  romaneioId: string;
+  filialDestino: string;
+  filialOrigem: string;
+  dataRomaneio: string;
+  itens: ItemRevisao[];
+  enviadoPor: string;
+  romaneioEntrada?: string;
+}): Promise<boolean> {
+  if (!hasPostgres()) throw new Error("Banco de sinalizações indisponível (sem DATABASE_URL).");
+  const { c, r, fd } = chaves(p.companyKey, p.romaneioId, p.filialDestino);
+  const pecasEnviadas = p.itens.reduce((s, it) => s + it.qtdeEnviada, 0);
+  const pecasConferidas = p.itens.reduce((s, it) => s + it.qtdeConferida, 0);
+  const sql = getNeonSql();
+  await ensureTable(sql);
+  const rows = (await sql`
+    INSERT INTO romaneio_conferencia_revisao AS t
+      (company_key, romaneio_id, filial_destino, filial_origem, data_romaneio, status, itens,
+       pecas_enviadas, pecas_conferidas, enviado_por, enviado_em, resolvido_por, resolvido_em, romaneio_entrada, resolucao_obs)
+    VALUES
+      (${c}, ${r}, ${fd}, ${(p.filialOrigem || "").trim()}, ${(p.dataRomaneio || "").trim()}, 'sinalizada',
+       ${JSON.stringify(p.itens)}::jsonb, ${pecasEnviadas}, ${pecasConferidas}, ${p.enviadoPor}, NOW(), '', NULL,
+       ${(p.romaneioEntrada || "").trim()}, '')
+    ON CONFLICT (company_key, romaneio_id, filial_destino)
+    DO UPDATE SET
+      filial_origem = EXCLUDED.filial_origem,
+      data_romaneio = EXCLUDED.data_romaneio,
+      status = 'sinalizada',
+      itens = EXCLUDED.itens,
+      pecas_enviadas = EXCLUDED.pecas_enviadas,
+      pecas_conferidas = EXCLUDED.pecas_conferidas,
+      enviado_por = EXCLUDED.enviado_por,
+      enviado_em = NOW(),
+      resolvido_por = '',
+      resolvido_em = NULL,
+      romaneio_entrada = EXCLUDED.romaneio_entrada,
+      resolucao_obs = ''
+    WHERE t.status IN ('cancelada', 'sinalizada')
+    RETURNING romaneio_id
+  `) as Array<Record<string, unknown>>;
+  return rows.length > 0;
+}
+
+/** Logística fecha a sinalização aberta: procede ou não procede. False se não havia aberta. */
+export async function resolverSinalizacao(p: {
+  companyKey: string;
+  romaneioId: string;
+  filialDestino: string;
+  status: StatusSinalizacaoResolvida;
+  resolvidoPor: string;
+  obs: string;
+}): Promise<boolean> {
+  if (!hasPostgres()) return false;
+  const { c, r, fd } = chaves(p.companyKey, p.romaneioId, p.filialDestino);
+  const sql = getNeonSql();
+  await ensureTable(sql);
+  const rows = (await sql`
+    UPDATE romaneio_conferencia_revisao
+    SET status = ${p.status}, resolvido_por = ${p.resolvidoPor}, resolvido_em = NOW(),
+        resolucao_obs = ${(p.obs || "").trim()}
+    WHERE company_key = ${c} AND romaneio_id = ${r} AND filial_destino = ${fd} AND status = 'sinalizada'
+    RETURNING romaneio_id
+  `) as Array<Record<string, unknown>>;
+  return rows.length > 0;
+}
+
+export interface ResumoSinalizacao extends ResumoRevisaoPendente {
+  /** `sinalizada` = aberta (logística ainda não verificou); `procede`/`nao_procede` = verificada. */
+  status: "sinalizada" | StatusSinalizacaoResolvida;
+}
+
+/**
+ * Sinalizações da empresa (abertas e já verificadas), por "romaneioId|filialDestino"
+ * — só leitura (listagem). Aberta deixa o romaneio âmbar; verificada só ganha etiqueta.
+ */
+export async function getSinalizacoes(companyKey: string): Promise<Map<string, ResumoSinalizacao>> {
+  const mapa = new Map<string, ResumoSinalizacao>();
+  if (!hasPostgres()) return mapa;
+  const c = (companyKey || "").trim().toLowerCase();
+  const sql = getNeonSql();
+  await ensureTable(sql);
+  const rows = (await sql`
+    SELECT romaneio_id, filial_destino, status, enviado_por, enviado_em, pecas_enviadas, pecas_conferidas
+    FROM romaneio_conferencia_revisao
+    WHERE company_key = ${c} AND status IN ('sinalizada', 'procede', 'nao_procede')
+  `) as Array<Record<string, unknown>>;
+  for (const row of rows) {
+    mapa.set(`${row.romaneio_id}|${row.filial_destino}`, {
+      status: String(row.status) as ResumoSinalizacao["status"],
       enviadoPor: String(row.enviado_por ?? ""),
       enviadoEm: iso(row.enviado_em),
       pecasEnviadas: Number(row.pecas_enviadas) || 0,

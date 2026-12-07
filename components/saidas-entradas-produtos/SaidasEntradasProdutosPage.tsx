@@ -11,6 +11,8 @@ import {
 import { getDefeitoFilial } from "@/lib/config/filiais-especiais";
 import { permiteSaidaEstoqueNegativo } from "@/lib/config/saida-estoque-negativo";
 import { useAuth } from "@/components/auth/AuthContext";
+import { useColisoesCor } from "@/lib/hooks/useColisoesCor";
+import { mesmaCorProduto } from "@/lib/utils/cor-chave";
 
 import styles from "./SaidasEntradasProdutosPage.module.css";
 
@@ -1447,6 +1449,9 @@ export default function SaidasEntradasProdutosPage({
    * ele ser restaurado.
    */
   const rascunhoSalvoRef = useRef(false);
+  const colisoesCor = useColisoesCor();
+  const colisoesCorRef = useRef(colisoesCor);
+  colisoesCorRef.current = colisoesCor;
   /**
    * Enquanto restaura, o autosave fica mudo (senão grava por cima do que leu).
    * É estado, não ref, DE PROPÓSITO: o autosave precisa ser reavaliado quando a
@@ -3198,12 +3203,13 @@ export default function SaidasEntradasProdutosPage({
       // saldo que o servidor achou) para o operador ajustar e registrar de novo.
       const faltas = (error?.faltas ?? null) as Array<{ produto: string; cor: string; disponivel: number }> | null;
       if (faltas && faltas.length > 0) {
-        const norm = (c: string | null | undefined) => {
-          const t = (c ?? "").trim();
-          return /^\d+$/.test(t) ? String(Number(t)) : t;
-        };
+        // '06' = '6', salvo produto com as duas formas cadastradas (lib/utils/cor-chave.ts).
         const recusado = (p: ProdutoSelecionado) =>
-          faltas.find((f) => f.produto.trim() === p.produto.trim() && norm(f.cor) === norm(p.corProduto));
+          faltas.find(
+            (f) =>
+              f.produto.trim() === p.produto.trim() &&
+              mesmaCorProduto(p.produto, f.cor, p.corProduto, colisoesCorRef.current)
+          );
         setProdutosSelecionados((prev) => {
           const next = prev.map((p) => {
             const f = recusado(p);
@@ -4964,20 +4970,22 @@ Continuar mesmo assim?`
                   </div>
                 )}
 
-                {/* Contagem da bipagem: o que foi LIDO tem que bater com o que ENTROU. */}
-                {(bipagem.lidos > 0 || bipagem.ocorrencias.length > 0) && (
+                {/* Total REAL da lista (o que vai no romaneio): sobe no bipe e desce no −/remover.
+                    Não mostra "lidos"/"entraram" — contavam leituras do leitor, não peças, e
+                    confundiam quem bipa quando a quantidade era ajustada na mão. */}
+                {(totalProdutos > 0 || bipagem.ocorrencias.length > 0) && (
                   <div className={styles.bipeContador}>
-                    <span>Lidos <strong>{bipagem.lidos}</strong></span>
-                    <span className={styles.bipeContadorOk}>Entraram <strong>{bipagem.aceitos}</strong></span>
+                    <span className={styles.bipeContadorOk}>
+                      Na lista <strong>{totalItens}</strong> {totalItens === 1 ? "peça" : "peças"}
+                    </span>
+                    <span>
+                      <strong>{totalProdutos}</strong> {totalProdutos === 1 ? "produto" : "produtos"}
+                    </span>
                     {bipagem.ocorrencias.length > 0 && (
                       <span className={styles.bipeContadorAlerta}>
                         Não entraram <strong>{bipagem.ocorrencias.length}</strong>
                       </span>
                     )}
-                    {bipagem.dispensadas.length > 0 && (
-                      <span>Dispensados <strong>{bipagem.dispensadas.length}</strong></span>
-                    )}
-                    {bipesEmVoo > 0 && <span>Consultando <strong>{bipesEmVoo}</strong></span>}
                   </div>
                 )}
 
@@ -5406,25 +5414,6 @@ Continuar mesmo assim?`
                     ? `Deseja registrar a saída de ${totalProdutos} produto(s) / ${totalItens} peça(s)?`
                     : `Deseja registrar a entrada de ${totalProdutos} produto(s) / ${totalItens} peça(s)?`}
               </p>
-              {bipagem.lidos > 0 && (
-                <p className={styles.confirmacaoBipagem}>
-                  Bipagem: <strong>{bipagem.lidos}</strong> leitura(s) · <strong>{bipagem.aceitos}</strong> entraram na lista
-                  {bipagem.dispensadas.length > 0 && <> · <strong>{bipagem.dispensadas.length}</strong> dispensada(s)</>}
-                </p>
-              )}
-              {bipagem.dispensadas.length > 0 && (
-                <div className={styles.confirmacaoDispensadas}>
-                  <strong>NÃO vão neste romaneio (dispensados por você):</strong>
-                  <ul>
-                    {bipagem.dispensadas.slice(0, 10).map((d) => (
-                      <li key={d.id}>
-                        {d.codigo} — {d.titulo}
-                      </li>
-                    ))}
-                    {bipagem.dispensadas.length > 10 && <li>… e mais {bipagem.dispensadas.length - 10}</li>}
-                  </ul>
-                </div>
-              )}
               {(bipesEmVoo > 0 || bipagem.ocorrencias.length > 0) && (
                 <p className={styles.confirmacaoBloqueio}>
                   {bipesEmVoo > 0

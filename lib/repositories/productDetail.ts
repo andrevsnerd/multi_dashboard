@@ -19,6 +19,7 @@ import { eachDayOfInterval, subMilliseconds } from 'date-fns';
 
 import { normalizeRangeForQuery, shiftRangeByMonths } from '@/lib/utils/date';
 import { getColorDescription } from '@/lib/utils/colorMapping';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /**
  * Verifica se deve agregar dados de ecommerce para scarfme
@@ -460,7 +461,7 @@ export async function resolveBarcode(codigoBarras: string): Promise<BarcodeResol
       LEFT JOIN PRODUTOS p WITH (NOLOCK) ON p.PRODUTO = pb.PRODUTO
       LEFT JOIN PRODUTO_CORES pc WITH (NOLOCK)
         ON pc.PRODUTO = pb.PRODUTO
-        AND (RTRIM(LTRIM(CAST(pc.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(pb.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, pb.COR_PRODUTO))
+        AND (RTRIM(LTRIM(CAST(pc.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(pb.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, pb.COR_PRODUTO) AND ${corSemColisaoSql(`pc.PRODUTO`, `pc.COR_PRODUTO`, `pb.COR_PRODUTO`)}))
       LEFT JOIN CORES_BASICAS c WITH (NOLOCK) ON c.COR = pb.COR_PRODUTO
       WHERE LTRIM(RTRIM(pb.CODIGO_BARRA)) = @codigoBarras
     `;
@@ -1321,7 +1322,7 @@ export async function fetchProductDetail({
           AND pb.PRODUTO = @productId
           AND (
             LTRIM(RTRIM(ISNULL(pb.COR_PRODUTO, ''))) = @barcodeCor
-            OR TRY_CONVERT(INT, pb.COR_PRODUTO) = TRY_CONVERT(INT, @barcodeCor)
+            OR (TRY_CONVERT(INT, pb.COR_PRODUTO) = TRY_CONVERT(INT, @barcodeCor) AND ${corSemColisaoSql(`pb.PRODUTO`, `pb.COR_PRODUTO`, `@barcodeCor`)})
           )
         ORDER BY
           CASE
@@ -1937,7 +1938,7 @@ async function fetchProductSaleHistoryEcommerce({
         ON f.FILIAL = fp.FILIAL AND f.NF_SAIDA = fp.NF_SAIDA AND f.SERIE_NF = fp.SERIE_NF
       LEFT JOIN PRODUTO_CORES pc WITH (NOLOCK)
         ON pc.PRODUTO = fp.PRODUTO
-        AND (RTRIM(LTRIM(CAST(pc.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(fp.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, fp.COR_PRODUTO))
+        AND (RTRIM(LTRIM(CAST(pc.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(fp.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, fp.COR_PRODUTO) AND ${corSemColisaoSql(`pc.PRODUTO`, `pc.COR_PRODUTO`, `fp.COR_PRODUTO`)}))
       LEFT JOIN CORES_BASICAS c WITH (NOLOCK) ON fp.COR_PRODUTO = c.COR
       WHERE fp.PRODUTO = @productId
         AND CAST(f.EMISSAO AS DATE) >= CAST(@startDate AS DATE)

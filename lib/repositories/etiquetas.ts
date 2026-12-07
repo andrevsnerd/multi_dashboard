@@ -1,4 +1,5 @@
 import 'server-only';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /**
  * Impressão de Etiquetas — leitura do cadastro (nunca escreve nada).
@@ -341,7 +342,7 @@ export async function buscarSugestoesProduto(
       WHERE pc.PRODUTO = p.PRODUTO
         AND (
           LTRIM(RTRIM(CAST(pc.COR_PRODUTO AS VARCHAR(20)))) = barra.COR_PRODUTO
-          OR TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, barra.COR_PRODUTO)
+          OR (TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, barra.COR_PRODUTO) AND ${corSemColisaoSql(`pc.PRODUTO`, `pc.COR_PRODUTO`, `barra.COR_PRODUTO`)})
         )
     ) cor
     WHERE (${condicaoTermo(t)} OR barra.CODIGO_BARRA IS NOT NULL)
@@ -447,12 +448,28 @@ export async function buscarProdutosParaEtiqueta(
     `),
   ]);
 
-  // Índice de cor tolerante ao formato: '06' e '6' são a mesma cor no ERP.
+  // Chave de cor: a cor EXATA do cadastro vem primeiro. '06' e '6' só viram a
+  // mesma cor quando o produto não tem a forma exata e a forma sem zero não é
+  // ambígua. Há produto com as duas cadastradas e diferentes — 28.14.15 tem
+  // '01' BRANCO e '1' CANELA (CORES_BASICAS também tem '09' MARROM × '9'
+  // TITÂNIO ROSE); juntar as duas trocava a descrição e misturava os códigos.
+  const semZero = (c: string) => (/^\d+$/.test(c) ? String(Number(c)) : c);
+  const corExata = new Set<string>(); // produto|COR
+  const corPorForma = new Map<string, string | null>(); // produto|forma sem zero -> COR (null = ambígua)
+  for (const c of cores) {
+    const p = c.PRODUTO.trim();
+    const cor = (c.COR ?? '').trim().toUpperCase();
+    corExata.add(`${p}|${cor}`);
+    const forma = `${p}|${semZero(cor)}`;
+    const atual = corPorForma.get(forma);
+    corPorForma.set(forma, atual === undefined || atual === cor ? cor : null);
+  }
   const chaveCor = (produto: string, cor: string) => {
-    const c = (cor ?? '').trim();
-    const num = Number(c);
-    const normal = c !== '' && Number.isFinite(num) ? String(num) : c.toUpperCase();
-    return `${produto.trim()}|${normal}`;
+    const p = produto.trim();
+    const c = (cor ?? '').trim().toUpperCase();
+    if (corExata.has(`${p}|${c}`)) return `${p}|${c}`;
+    const doCadastro = corPorForma.get(`${p}|${semZero(c)}`);
+    return `${p}|${doCadastro ?? c}`;
   };
 
   const descPorCor = new Map<string, string>();

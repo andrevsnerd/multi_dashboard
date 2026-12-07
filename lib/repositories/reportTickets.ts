@@ -14,6 +14,7 @@ import type {
   ReportRow,
   ReportSummaryMetric,
 } from "@/lib/reports/types";
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /** Máximo de LINHAS DE ITEM devolvidas (tickets são cortados inteiros, nunca no meio). */
 const DEFAULT_LIMIT = 20000;
@@ -94,7 +95,7 @@ export function coresJoin(alias: string, joinAlias: string): string {
           ON RTRIM(LTRIM(${joinAlias}.PRODUTO)) = RTRIM(LTRIM(${alias}.PRODUTO))
           AND (
             RTRIM(LTRIM(CAST(${joinAlias}.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(${alias}.COR_PRODUTO AS VARCHAR(20))))
-            OR TRY_CONVERT(INT, ${joinAlias}.COR_PRODUTO) = TRY_CONVERT(INT, ${alias}.COR_PRODUTO)
+            OR (TRY_CONVERT(INT, ${joinAlias}.COR_PRODUTO) = TRY_CONVERT(INT, ${alias}.COR_PRODUTO) AND ${corSemColisaoSql(`${joinAlias}.PRODUTO`, `${joinAlias}.COR_PRODUTO`, `${alias}.COR_PRODUTO`)})
           )`;
 }
 
@@ -208,7 +209,7 @@ export function buildItemFilterClauses(
     const ors = pares.map((par, i) => {
       request.input(`${prefix}PcP${i}`, sql.VarChar, par.produto);
       request.input(`${prefix}PcC${i}`, sql.VarChar, par.cor);
-      return `(LTRIM(RTRIM(${a}.PRODUTO)) = @${prefix}PcP${i} AND (LTRIM(RTRIM(CAST(${a}.COR_PRODUTO AS VARCHAR(20)))) = @${prefix}PcC${i} OR TRY_CONVERT(INT, ${a}.COR_PRODUTO) = TRY_CONVERT(INT, @${prefix}PcC${i})))`;
+      return `(LTRIM(RTRIM(${a}.PRODUTO)) = @${prefix}PcP${i} AND (LTRIM(RTRIM(CAST(${a}.COR_PRODUTO AS VARCHAR(20)))) = @${prefix}PcC${i} OR (TRY_CONVERT(INT, ${a}.COR_PRODUTO) = TRY_CONVERT(INT, @${prefix}PcC${i}) AND ${corSemColisaoSql(`${a}.PRODUTO`, `${a}.COR_PRODUTO`, `@${prefix}PcC${i}`)})))`;
     });
     paresClause = `AND (${ors.join(" OR ")})`;
   }

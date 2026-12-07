@@ -29,6 +29,7 @@ import {
   type LojaDistribuicaoInput,
 } from "@/lib/utils/distribuicao-matriz";
 import { fetchMenorCodigoBarra } from "@/lib/repositories/products";
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 const up = (s: string | null | undefined) => (s ?? "").trim().toUpperCase();
 const esc = (s: string) => s.replace(/'/g, "''");
@@ -139,7 +140,7 @@ export async function fetchDistribuicaoMatriz(company: CompanyKey): Promise<Dist
       GROUP BY PRODUTO, COR_PRODUTO
     ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(e.PRODUTO))
        AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(e.COR_PRODUTO AS VARCHAR(20))))
-            OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO))
+            OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `e.COR_PRODUTO`)}))
     WHERE RTRIM(f.COD_FILIAL) IN (${codList})
       AND (${materialWhere})
     GROUP BY RTRIM(f.COD_FILIAL), RTRIM(e.PRODUTO), RTRIM(CONVERT(VARCHAR, e.COR_PRODUTO))

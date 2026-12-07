@@ -91,7 +91,12 @@ export async function GET(request: Request) {
           ON RTRIM(LTRIM(CAST(c.PRODUTO AS VARCHAR(50)))) = b.PRODUTO
          AND (
            RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = b.COR_PRODUTO
-           OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, b.COR_PRODUTO)
+           -- '06' = '6' só quando o produto não tem a cor exata: o 28.14.15 tem
+           -- '01' BRANCO e '1' CANELA, e o código da 01 voltava duplicado ("ambíguo").
+           OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, b.COR_PRODUTO)
+               AND NOT EXISTS (SELECT 1 FROM PRODUTO_CORES cx WITH (NOLOCK)
+                               WHERE cx.PRODUTO = c.PRODUTO
+                                 AND RTRIM(LTRIM(CAST(cx.COR_PRODUTO AS VARCHAR(20)))) = b.COR_PRODUTO))
          )
         LEFT JOIN (
           SELECT

@@ -3,6 +3,7 @@ import { withRequest } from '@/lib/db/connection';
 import sql from 'mssql';
 
 import { gradeEhFashion, MAX_TAMANHOS_GRADE, type TamanhoGrade } from '@/lib/utils/grade-tamanhos';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /**
  * Colunas posicionais da grade apelidadas T1..T48. Cada tabela usa um prefixo:
@@ -156,7 +157,7 @@ export async function GET(request: Request) {
             FROM PRODUTO_CORES WITH (NOLOCK)
             GROUP BY PRODUTO, COR_PRODUTO
           ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(sp.PRODUTO))
-             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(sp.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, sp.COR_PRODUTO))
+             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(sp.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, sp.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `sp.COR_PRODUTO`)}))
           WHERE LTRIM(RTRIM(sp.ROMANEIO_PRODUTO)) = @romaneio AND LTRIM(RTRIM(sp.FILIAL)) = @filialOrigem
           UNION ALL
           SELECT
@@ -179,7 +180,7 @@ export async function GET(request: Request) {
             FROM PRODUTO_CORES WITH (NOLOCK)
             GROUP BY PRODUTO, COR_PRODUTO
           ) c2 ON RTRIM(LTRIM(c2.PRODUTO)) = RTRIM(LTRIM(ep.PRODUTO))
-             AND (RTRIM(LTRIM(CAST(c2.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c2.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO))
+             AND (RTRIM(LTRIM(CAST(c2.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c2.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO) AND ${corSemColisaoSql(`c2.PRODUTO`, `c2.COR_PRODUTO`, `ep.COR_PRODUTO`)}))
           WHERE LTRIM(RTRIM(ep.ROMANEIO_PRODUTO)) = @romaneio AND LTRIM(RTRIM(ep.FILIAL)) = @filialOrigem
             AND NOT EXISTS (
               SELECT 1 FROM LOJA_SAIDAS_PRODUTO sp2 WITH (NOLOCK)
@@ -212,7 +213,7 @@ export async function GET(request: Request) {
             FROM PRODUTO_CORES WITH (NOLOCK)
             GROUP BY PRODUTO, COR_PRODUTO
           ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(ep.PRODUTO))
-             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO))
+             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `ep.COR_PRODUTO`)}))
           WHERE LTRIM(RTRIM(ep.ROMANEIO_PRODUTO)) = @romaneio AND LTRIM(RTRIM(ep.FILIAL)) = @filialDestino
           UNION ALL
           SELECT
@@ -235,7 +236,7 @@ export async function GET(request: Request) {
             FROM PRODUTO_CORES WITH (NOLOCK)
             GROUP BY PRODUTO, COR_PRODUTO
           ) c2 ON RTRIM(LTRIM(c2.PRODUTO)) = RTRIM(LTRIM(lep.PRODUTO))
-             AND (RTRIM(LTRIM(CAST(c2.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(lep.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c2.COR_PRODUTO) = TRY_CONVERT(INT, lep.COR_PRODUTO))
+             AND (RTRIM(LTRIM(CAST(c2.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(lep.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c2.COR_PRODUTO) = TRY_CONVERT(INT, lep.COR_PRODUTO) AND ${corSemColisaoSql(`c2.PRODUTO`, `c2.COR_PRODUTO`, `lep.COR_PRODUTO`)}))
           WHERE LTRIM(RTRIM(lep.ROMANEIO_PRODUTO)) = @romaneio AND LTRIM(RTRIM(lep.FILIAL)) = @filialDestino
             AND NOT EXISTS (
               SELECT 1 FROM ESTOQUE_PROD1_ENT ep2 WITH (NOLOCK)

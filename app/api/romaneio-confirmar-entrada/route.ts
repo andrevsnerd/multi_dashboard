@@ -14,6 +14,7 @@ import {
 import { encontrarNomeContagemLivre, executarAjusteContagem } from "@/lib/ajuste-estoque-executor";
 import { registrarDivergenciasNaOrigem } from "@/lib/server/conferencia-divergencias";
 import { agoraBrasil, anotarObsRomaneio } from "@/lib/server/obs-operacao";
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /** `{ "2": 1, "3": 2 }` → `{ 2: 1, 3: 2 }`; inválido/vazio → null. */
 function normalizarTamanhos(raw: unknown): Record<number, number> | null {
@@ -91,7 +92,7 @@ async function reverterEntradaNoDestino(p: {
            AND LTRIM(RTRIM(i.PRODUTO)) = @produto
            AND (
              ISNULL(LTRIM(RTRIM(CAST(i.COR_PRODUTO AS VARCHAR(20)))), '') = @cor
-             OR TRY_CONVERT(INT, i.COR_PRODUTO) = TRY_CONVERT(INT, @cor)
+             OR (TRY_CONVERT(INT, i.COR_PRODUTO) = TRY_CONVERT(INT, @cor) AND ${corSemColisaoSql(`i.PRODUTO`, `i.COR_PRODUTO`, `@cor`)})
            )
       `);
       return r.recordset.length > 0 ? Number(r.recordset[0].qtde) || 0 : null;
@@ -134,7 +135,7 @@ async function reverterEntradaNoDestino(p: {
          AND LTRIM(RTRIM(PRODUTO)) = @produto
          AND (
            ISNULL(LTRIM(RTRIM(CAST(COR_PRODUTO AS VARCHAR(20)))), '') = @cor
-           OR TRY_CONVERT(INT, COR_PRODUTO) = TRY_CONVERT(INT, @cor)
+           OR (TRY_CONVERT(INT, COR_PRODUTO) = TRY_CONVERT(INT, @cor) AND ${corSemColisaoSql(`ESTOQUE_PRODUTOS.PRODUTO`, `ESTOQUE_PRODUTOS.COR_PRODUTO`, `@cor`)})
          )
     `);
     return Number(r.recordset[0]?.estoque ?? 0);
@@ -264,6 +265,12 @@ export async function POST(request: Request) {
        * (volta para a origem) e a revisão é fechada no mesmo passo.
        */
       aprovacaoRevisao?: boolean;
+      /**
+       * `confirmar-lote` da loja que contou diferente (regra 04/12/2026: entra como
+       * saiu, a divergência é só sinalizada). Vai no OBS — rastro no Linx que não
+       * depende da sinalização no Neon.
+       */
+      contagemLoja?: { pecasConferidas?: number; pecasEnviadas?: number; itensDiferentes?: number };
     };
 
     const { companyKey, romaneioId, filialDestino, produto, corProduto, qtdeConfirmada = 0, acao } = body;
@@ -360,6 +367,19 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "Nenhum item com quantidade para confirmar." }, { status: 400 });
       }
 
+      // A loja não altera estoque pela conferência (regra 04/12/2026): item
+      // "divergente" devolve peça para a origem, então só logística/admin mandam.
+      // A loja confirma como saiu e sinaliza a diferença (conferencia-revisao).
+      if (!canRevisarConferencia(user.role) && itens.some((it) => it.divergente)) {
+        return NextResponse.json(
+          {
+            error:
+              "A loja não altera a quantidade do romaneio: confirme como saiu e a divergência fica sinalizada para a logística. Atualize a tela.",
+          },
+          { status: 403 }
+        );
+      }
+
       // Divergência (faltou / tamanho trocado) vira romaneio NOVO na origem — a
       // saída original fica intacta. Antes das confirmações: se o Linx recusar,
       // nada é confirmado e o operador repete (idempotente por item).
@@ -406,6 +426,13 @@ export async function POST(request: Request) {
       // Documenta a conferência no romaneio conferido (a saída na origem; numa
       // confirmação de trânsito sem origem, o próprio romaneio no destino).
       const pecas = itens.reduce((s, it) => s + it.qtdeConfirmada, 0);
+      const contagem = body.contagemLoja
+        ? {
+            conf: Math.max(0, Math.floor(Number(body.contagemLoja.pecasConferidas) || 0)),
+            env: Math.max(0, Math.floor(Number(body.contagemLoja.pecasEnviadas) || 0)),
+            itens: Math.max(0, Math.floor(Number(body.contagemLoja.itensDiferentes) || 0)),
+          }
+        : null;
       const romEnt = (body.romaneioEntrada ?? "").trim();
       const partesDiv = [
         divergencia?.romaneioDevolucao ? `nao recebidos voltaram no romaneio ${divergencia.romaneioDevolucao}` : "",
@@ -419,10 +446,11 @@ export async function POST(request: Request) {
           `CONFERIDO EM ${fd} | ${itens.length} produto(s), ${pecas} peca(s)` +
           `${romEnt ? ` | entrada ${romEnt}` : ""}` +
           `${divergentes.length > 0 ? ` | ${divergentes.length} com divergencia${partesDiv.length ? `: ${partesDiv.join("; ")}` : ""}` : ""}` +
+          `${contagem ? ` | LOJA CONTOU ${contagem.conf}/${contagem.env} PECAS (${contagem.itens} item(ns) diferente(s)) - DIVERGENCIA SINALIZADA, ENTRADA COMPLETA` : ""}` +
           ` | POR: ${username} | ${agoraBrasil()}`,
       });
 
-      await regravarConferencia({ companyKey, romaneioId, filialDestino: filialDestinoAtiva, filialOrigem });
+      await regravarConferencia({ companyKey, romaneioId, filialDestino: filialDestinoAtiva, filialOrigem, filialDestinoOriginal: filialDestino });
 
       if (aprovacao) {
         // Fecha a conferência que aguardava a logística. Falha aqui não desfaz nada:
@@ -487,6 +515,7 @@ export async function POST(request: Request) {
         romaneioId,
         filialDestino: filialDestinoAtiva,
         filialOrigem: (body.filialOrigem ?? "").trim(),
+        filialDestinoOriginal: filialDestino,
       });
 
       // Documenta no romaneio de entrada (quando há vínculo) que a confirmação caiu.
@@ -555,7 +584,7 @@ export async function POST(request: Request) {
         username,
         (body.romaneioEntrada ?? "").trim()
       );
-      await regravarConferencia({ companyKey, romaneioId, filialDestino: filialDestinoAtiva, filialOrigem });
+      await regravarConferencia({ companyKey, romaneioId, filialDestino: filialDestinoAtiva, filialOrigem, filialDestinoOriginal: filialDestino });
 
       return NextResponse.json({ success: true, acao, origem });
     }

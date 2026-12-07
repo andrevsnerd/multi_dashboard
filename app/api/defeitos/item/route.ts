@@ -30,6 +30,7 @@ import {
   tamanhoEfetivo,
   validarTamanhos,
 } from '@/lib/server/grade-produto';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /** `{ "2": 1 }` → `{ 2: 1 }`; inválido/vazio → null. */
 function normalizarTamanhos(raw: unknown): Record<number, number> | null {
@@ -190,7 +191,7 @@ async function lerEstoqueNoDefeito(
          AND LTRIM(RTRIM(ep.FILIAL)) = LTRIM(RTRIM(@filial))
          AND (
            LTRIM(RTRIM(CAST(ISNULL(ep.COR_PRODUTO, '') AS VARCHAR(20)))) = LTRIM(RTRIM(@cor))
-           OR TRY_CONVERT(INT, ep.COR_PRODUTO) = TRY_CONVERT(INT, @cor)
+           OR (TRY_CONVERT(INT, ep.COR_PRODUTO) = TRY_CONVERT(INT, @cor) AND ${corSemColisaoSql(`ep.PRODUTO`, `ep.COR_PRODUTO`, `@cor`)})
          )
     `);
     return Number(result.recordset[0]?.estoque ?? 0);

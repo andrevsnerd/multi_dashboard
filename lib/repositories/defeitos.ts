@@ -40,6 +40,7 @@ import {
   type ConfirmacaoDetalhada,
 } from '@/lib/utils/romaneio-confirmacao-store';
 import { getRomaneiosPorDestino } from '@/lib/utils/destino-romaneio-store';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /**
  * Cor do Linx normalizada para casar em JavaScript.
@@ -107,7 +108,7 @@ const CUSTO_EXPR = `
      WHERE LTRIM(RTRIM(pc.PRODUTO)) = LTRIM(RTRIM(i.PRODUTO))
        AND (
          LTRIM(RTRIM(CAST(pc.COR_PRODUTO AS VARCHAR(20)))) = LTRIM(RTRIM(CAST(ISNULL(i.COR_PRODUTO, '') AS VARCHAR(20))))
-         OR TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, i.COR_PRODUTO)
+         OR (TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, i.COR_PRODUTO) AND ${corSemColisaoSql(`pc.PRODUTO`, `pc.COR_PRODUTO`, `i.COR_PRODUTO`)})
        )
   ), 0), ISNULL(pr.CUSTO_REPOSICAO1, 0))`;
 
@@ -316,7 +317,7 @@ export async function fetchDefeitoRomaneioItens(params: {
            WHERE LTRIM(RTRIM(pc.PRODUTO)) = LTRIM(RTRIM(i.PRODUTO))
              AND (
                LTRIM(RTRIM(CAST(pc.COR_PRODUTO AS VARCHAR(20)))) = LTRIM(RTRIM(CAST(ISNULL(i.COR_PRODUTO, '') AS VARCHAR(20))))
-               OR TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, i.COR_PRODUTO)
+               OR (TRY_CONVERT(INT, pc.COR_PRODUTO) = TRY_CONVERT(INT, i.COR_PRODUTO) AND ${corSemColisaoSql(`pc.PRODUTO`, `pc.COR_PRODUTO`, `i.COR_PRODUTO`)})
              )
         ), ''))) AS descCor,
         (SELECT TOP 1 LTRIM(RTRIM(pb.CODIGO_BARRA))
@@ -324,7 +325,7 @@ export async function fetchDefeitoRomaneioItens(params: {
           WHERE LTRIM(RTRIM(pb.PRODUTO)) = LTRIM(RTRIM(i.PRODUTO))
             AND (
               LTRIM(RTRIM(CAST(pb.COR_PRODUTO AS VARCHAR(20)))) = LTRIM(RTRIM(CAST(ISNULL(i.COR_PRODUTO, '') AS VARCHAR(20))))
-              OR TRY_CONVERT(INT, pb.COR_PRODUTO) = TRY_CONVERT(INT, i.COR_PRODUTO)
+              OR (TRY_CONVERT(INT, pb.COR_PRODUTO) = TRY_CONVERT(INT, i.COR_PRODUTO) AND ${corSemColisaoSql(`pb.PRODUTO`, `pb.COR_PRODUTO`, `i.COR_PRODUTO`)})
             )
           ORDER BY LEN(LTRIM(RTRIM(pb.CODIGO_BARRA))) ASC, pb.CODIGO_BARRA ASC) AS codigoBarra,
         LTRIM(RTRIM(ISNULL(pr.GRADE, ''))) AS grade,
@@ -340,7 +341,7 @@ export async function fetchDefeitoRomaneioItens(params: {
              AND LTRIM(RTRIM(ep.FILIAL)) = LTRIM(RTRIM(@filial))
              AND (
                LTRIM(RTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) = LTRIM(RTRIM(CAST(ISNULL(i.COR_PRODUTO, '') AS VARCHAR(20))))
-               OR TRY_CONVERT(INT, ep.COR_PRODUTO) = TRY_CONVERT(INT, i.COR_PRODUTO)
+               OR (TRY_CONVERT(INT, ep.COR_PRODUTO) = TRY_CONVERT(INT, i.COR_PRODUTO) AND ${corSemColisaoSql(`ep.PRODUTO`, `ep.COR_PRODUTO`, `i.COR_PRODUTO`)})
              )
         ), 0) AS estoqueOrigem
       FROM ESTOQUE_PROD1_SAI i WITH (NOLOCK)

@@ -3,6 +3,7 @@ import 'server-only';
 import { query } from '@/lib/db/connection';
 import { filialPapelIniciado, filialSubstituidaNoGrupo, getFilialById } from '@/lib/config/filial-registry';
 import type { CompanyKey } from '@/lib/config/company';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /* ════════════════════════════════════════════════════════════════════════
  *  Ajuste de Estoque — leitura/cálculo (sem escrita).
@@ -254,7 +255,7 @@ export async function detalharAjuste(nomeContagem: string): Promise<AjusteDetalh
       FROM PRODUTO_CORES WITH (NOLOCK)
       GROUP BY PRODUTO, COR_PRODUTO
     ) cb ON RTRIM(LTRIM(cb.PRODUTO)) = RTRIM(LTRIM(a.PRODUTO))
-       AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(a.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, a.COR_PRODUTO))
+       AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(a.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, a.COR_PRODUTO) AND ${corSemColisaoSql(`cb.PRODUTO`, `cb.COR_PRODUTO`, `a.COR_PRODUTO`)}))
     WHERE RTRIM(LTRIM(a.NOME_CONTAGEM)) = '${nomeEsc}'
     ORDER BY a.PRODUTO, a.COR_PRODUTO
   `);
@@ -621,7 +622,7 @@ export async function trazerSaldo(
       FROM PRODUTO_CORES WITH (NOLOCK)
       GROUP BY PRODUTO, COR_PRODUTO
     ) cb ON RTRIM(LTRIM(cb.PRODUTO)) = RTRIM(LTRIM(ep.PRODUTO))
-       AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO))
+       AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO) AND ${corSemColisaoSql(`cb.PRODUTO`, `cb.COR_PRODUTO`, `ep.COR_PRODUTO`)}))
     OUTER APPLY (
       SELECT MIN(RTRIM(pb.CODIGO_BARRA)) AS CODIGO_BARRA
       FROM PRODUTOS_BARRA pb WITH (NOLOCK)
@@ -1025,7 +1026,7 @@ const ESTOQUE_ITENS_SELECT = `
     FROM PRODUTO_CORES WITH (NOLOCK)
     GROUP BY PRODUTO, COR_PRODUTO
   ) cb ON RTRIM(LTRIM(cb.PRODUTO)) = RTRIM(LTRIM(ep.PRODUTO))
-     AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO))
+     AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(ep.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, ep.COR_PRODUTO) AND ${corSemColisaoSql(`cb.PRODUTO`, `cb.COR_PRODUTO`, `ep.COR_PRODUTO`)}))
   OUTER APPLY (
     SELECT MIN(RTRIM(pb.CODIGO_BARRA)) AS CODIGO_BARRA
     FROM PRODUTOS_BARRA pb WITH (NOLOCK)

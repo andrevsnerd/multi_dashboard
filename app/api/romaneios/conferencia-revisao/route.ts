@@ -5,25 +5,30 @@ import { getPermissaoByUsername } from "@/lib/utils/transferencia-permissoes-sto
 import { operaNaFilial } from "@/lib/utils/transferencia-permissoes-filiais";
 import { getActiveFilial } from "@/lib/config/company";
 import { resolveCompanyDynamic } from "@/lib/config/company-server";
-import { getConfirmados } from "@/lib/utils/romaneio-confirmacao-store";
 import {
-  enviarRevisao,
   getRevisao,
   resolverRevisao,
+  resolverSinalizacao,
+  sinalizarDivergencia,
   type ItemRevisao,
 } from "@/lib/utils/romaneio-revisao-store";
 import { agoraBrasil, anotarObsRomaneio } from "@/lib/server/obs-operacao";
 
 /**
- * Conferência parcial aguardando a logística — ver lib/utils/romaneio-revisao-store.ts.
+ * Divergência de conferência — ver lib/utils/romaneio-revisao-store.ts.
  *
  * GET  ?company&romaneio&filialDestino → { revisao }
- * POST { acao: "enviar" }   — a loja manda a conferência parcial (nada vai ao Linx).
- * POST { acao: "cancelar" } — a loja (ou a logística) desiste e confere de novo.
+ * POST { acao: "sinalizar" } — a loja sinaliza o que contou diferente. Só aviso:
+ *      a entrada é completa (regra 04/12/2026), nada vai ao Linx por aqui.
+ * POST { acao: "resolver", resultado: "procede" | "nao_procede", obs } — logística
+ *      verifica a sinalização com as lojas e fecha.
+ * POST { acao: "cancelar" } — fecha uma conferência antiga `pendente` (fluxo que
+ *      não é mais aberto) para a loja conferir de novo.
+ * POST { acao: "enviar" } — DESATIVADO em 04/12/2026: a loja não manda mais
+ *      conferência parcial; confirma completo e sinaliza.
  *
- * A APROVAÇÃO não passa por aqui: é a própria confirmação (`confirmar-lote` em
- * /api/romaneio-confirmar-entrada com `aprovacaoRevisao`), que lança a entrada e
- * fecha a revisão no mesmo passo.
+ * A APROVAÇÃO das `pendente` antigas continua sendo a própria confirmação
+ * (`confirmar-lote` em /api/romaneio-confirmar-entrada com `aprovacaoRevisao`).
  */
 
 export async function GET(request: Request) {
@@ -85,7 +90,10 @@ export async function POST(request: Request) {
     }
 
     const body = (await request.json()) as {
-      acao: "enviar" | "cancelar";
+      acao: "enviar" | "cancelar" | "sinalizar" | "resolver";
+      resultado?: string;
+      obs?: string;
+      romaneioEntrada?: string;
       companyKey: string;
       romaneioId: string;
       filialDestino: string;
@@ -116,19 +124,22 @@ export async function POST(request: Request) {
     }
 
     if (acao === "enviar") {
+      return NextResponse.json(
+        {
+          error:
+            "A conferência parcial não vai mais para a logística: confirme o romaneio (entra como saiu) e a divergência fica sinalizada. Atualize a tela.",
+        },
+        { status: 410 }
+      );
+    }
+
+    if (acao === "sinalizar") {
       const itens = normalizarItens(body.itens);
+      if (itens.length === 0) {
+        return NextResponse.json({ error: "Sinalização sem itens." }, { status: 400 });
+      }
       const filialOrigem = (body.filialOrigem ?? "").trim();
-      if (itens.length === 0 || !filialOrigem) {
-        return NextResponse.json({ error: "Conferência sem itens ou sem filial de origem." }, { status: 400 });
-      }
-      const confirmados = await getConfirmados(companyKey, romaneioId, fd);
-      if (confirmados.size > 0) {
-        return NextResponse.json(
-          { error: "Este romaneio já tem itens confirmados — atualize a tela." },
-          { status: 409 }
-        );
-      }
-      const ok = await enviarRevisao({
+      const ok = await sinalizarDivergencia({
         companyKey,
         romaneioId,
         filialDestino: fd,
@@ -136,26 +147,59 @@ export async function POST(request: Request) {
         dataRomaneio: body.dataRomaneio ?? "",
         itens,
         enviadoPor: username,
+        romaneioEntrada: body.romaneioEntrada,
       });
       if (!ok) {
         return NextResponse.json(
-          { error: "Esta conferência já foi aprovada pela logística — atualize a tela." },
+          { error: "Este romaneio já tem uma conferência resolvida pela logística — atualize a tela." },
           { status: 409 }
         );
       }
       const pecasEnviadas = itens.reduce((s, it) => s + it.qtdeEnviada, 0);
       const pecasConferidas = itens.reduce((s, it) => s + it.qtdeConferida, 0);
-      const itensOk = itens.filter((it) => it.qtdeConferida === it.qtdeEnviada).length;
-      // Rastro no OBS da saída (best-effort, como as outras anotações).
+      const itensDif = itens.filter((it) => it.qtdeConferida !== it.qtdeEnviada).length;
+      // Rastro no OBS do romaneio conferido (best-effort, como as outras anotações).
       await anotarObsRomaneio({
-        tipo: "saida",
+        tipo: filialOrigem ? "saida" : "entrada",
         romaneio: romaneioId,
-        filial: filialOrigem,
+        filial: filialOrigem || fd,
         linha:
-          `CONFERENCIA PARCIAL EM ${fd} AGUARDANDO LOGISTICA | ${itensOk}/${itens.length} itens, ` +
-          `${pecasConferidas}/${pecasEnviadas} pecas | POR: ${username} | ${agoraBrasil()}`,
-      }).catch((e) => console.error("Erro ao anotar OBS da revisão", e));
+          `DIVERGENCIA SINALIZADA EM ${fd} (ENTRADA COMPLETA) | loja contou ${pecasConferidas}/${pecasEnviadas} pecas, ` +
+          `${itensDif} item(ns) diferente(s) | POR: ${username} | ${agoraBrasil()}`,
+      }).catch((e) => console.error("Erro ao anotar OBS da sinalização", e));
       const revisao = await getRevisao(companyKey, romaneioId, fd);
+      return NextResponse.json({ success: true, revisao });
+    }
+
+    if (acao === "resolver") {
+      if (!revisor) {
+        return NextResponse.json({ error: "Só a logística verifica divergência sinalizada." }, { status: 403 });
+      }
+      const resultado = body.resultado === "procede" || body.resultado === "nao_procede" ? body.resultado : null;
+      if (!resultado) {
+        return NextResponse.json({ error: "Informe se a divergência procede ou não." }, { status: 400 });
+      }
+      const obs = (body.obs ?? "").trim().slice(0, 1000);
+      const ok = await resolverSinalizacao({
+        companyKey,
+        romaneioId,
+        filialDestino: fd,
+        status: resultado,
+        resolvidoPor: username,
+        obs,
+      });
+      if (!ok) {
+        return NextResponse.json({ error: "Não há divergência sinalizada em aberto — atualize a tela." }, { status: 409 });
+      }
+      const revisao = await getRevisao(companyKey, romaneioId, fd);
+      await anotarObsRomaneio({
+        tipo: revisao?.filialOrigem ? "saida" : "entrada",
+        romaneio: romaneioId,
+        filial: revisao?.filialOrigem || fd,
+        linha:
+          `DIVERGENCIA EM ${fd} VERIFICADA: ${resultado === "procede" ? "PROCEDE" : "NAO PROCEDE"}` +
+          `${obs ? ` | ${obs.replace(/s+/g, " ").slice(0, 200)}` : ""} | POR: ${username} | ${agoraBrasil()}`,
+      }).catch((e) => console.error("Erro ao anotar OBS da verificação", e));
       return NextResponse.json({ success: true, revisao });
     }
 

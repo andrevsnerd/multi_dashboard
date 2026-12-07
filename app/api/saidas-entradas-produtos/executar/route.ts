@@ -449,9 +449,10 @@ export async function POST(request: Request) {
       }
     }
 
-    // TRAVA — conferência parcial da loja não vira entrada: vai para a revisão da
-    // logística, que aprova uma entrada só. Logística/admin passam (são eles que
-    // aprovam). Ver lib/server/trava-conferencia-integral.ts.
+    // TRAVA — a loja não altera estoque pela conferência: a entrada de uma saída
+    // é sempre completa, como saiu (regra 04/12/2026, qualquer origem). Diferença
+    // de contagem vira sinalização para a logística (romaneio-revisao-store).
+    // Logística/admin passam. Ver lib/server/trava-conferencia-integral.ts.
     if (tipoOperacao === 'entrada' && ref?.romaneio && ref.filialOrigem && !canRevisarConferencia(user.role)) {
       let parcial: string | null = null;
       try {

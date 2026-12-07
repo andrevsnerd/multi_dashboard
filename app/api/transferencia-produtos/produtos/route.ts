@@ -4,6 +4,7 @@ import sql from 'mssql';
 import { getMappedColorDescription } from '@/lib/utils/colorMapping';
 import { getActiveFilial } from '@/lib/config/company';
 import { resolveCompanyDynamic } from '@/lib/config/company-server';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 export const maxDuration = 60;
 
@@ -144,7 +145,7 @@ export async function GET(request: Request) {
             FROM PRODUTO_CORES WITH (NOLOCK)
             GROUP BY PRODUTO, COR_PRODUTO
           ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(bc.PRODUTO))
-             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(bc.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, bc.COR_PRODUTO))
+             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(bc.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, bc.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `bc.COR_PRODUTO`)}))
         `;
         req.input('colecaoFiltro', sql.VarChar, colecaoFiltro);
         req.input('filialOrigemParam', sql.VarChar, filialOperacional?.trim() || '');
@@ -210,7 +211,7 @@ export async function GET(request: Request) {
             FROM PRODUTO_CORES WITH (NOLOCK)
             GROUP BY PRODUTO, COR_PRODUTO
           ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(bc.PRODUTO))
-             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(bc.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, bc.COR_PRODUTO))
+             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(bc.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, bc.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `bc.COR_PRODUTO`)}))
         `;
         req.input('gradeFiltro', sql.VarChar, gradeFiltro);
         req.input('filialOrigemParam', sql.VarChar, filialOperacional?.trim() || '');
@@ -244,7 +245,7 @@ export async function GET(request: Request) {
             FROM PRODUTO_CORES WITH (NOLOCK)
             GROUP BY PRODUTO, COR_PRODUTO
           ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(e.PRODUTO))
-             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(e.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO))
+             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(e.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `e.COR_PRODUTO`)}))
           LEFT JOIN PRODUTOS_BARRA pb WITH (NOLOCK) ON pb.PRODUTO = e.PRODUTO AND pb.COR_PRODUTO = e.COR_PRODUTO
           WHERE RTRIM(LTRIM(CAST(e.PRODUTO AS VARCHAR(50)))) = RTRIM(LTRIM(@searchTerm))
             AND RTRIM(LTRIM(ISNULL(CAST(e.COR_PRODUTO AS VARCHAR(20)), ''))) = RTRIM(LTRIM(ISNULL(@corProduto, '')))
@@ -328,7 +329,7 @@ export async function GET(request: Request) {
             FROM PRODUTO_CORES WITH (NOLOCK)
             GROUP BY PRODUTO, COR_PRODUTO
           ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(bc.PRODUTO))
-             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(bc.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, bc.COR_PRODUTO))
+             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(bc.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, bc.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `bc.COR_PRODUTO`)}))
         `;
         req.input('searchPattern', sql.VarChar, searchPattern);
         req.input('searchTermExato', sql.VarChar, searchTermTrimmed);
@@ -364,7 +365,7 @@ export async function GET(request: Request) {
             FROM PRODUTO_CORES WITH (NOLOCK)
             GROUP BY PRODUTO, COR_PRODUTO
           ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(e.PRODUTO))
-             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(e.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO))
+             AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(e.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, e.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `e.COR_PRODUTO`)}))
           WHERE (
             p.DESC_PRODUTO LIKE @searchPattern
             OR RTRIM(LTRIM(CAST(e.PRODUTO AS VARCHAR(50)))) LIKE @searchPattern

@@ -75,6 +75,12 @@ export async function atualizarConferenciaRomaneio(p: {
   romaneioId: string;
   filialDestino: string;
   filialOrigem?: string;
+  /**
+   * Destino como veio do romaneio, quando difere do ativo (grupo que trocou de
+   * perna, ex.: AKS → SCARF ME - MATRIZ LLL). As confirmações antigas ficaram
+   * nessa chave; somam com as da ativa, como no GET da confirmação.
+   */
+  filialDestinoOriginal?: string;
 }): Promise<void> {
   if (!hasPostgres()) return; // sem Neon não há listagem com selo
   const c = (p.companyKey || "").trim().toLowerCase();
@@ -86,6 +92,12 @@ export async function atualizarConferenciaRomaneio(p: {
   await ensureTable(sql);
 
   const confirmados = await getConfirmados(c, r, fd);
+  const original = (p.filialDestinoOriginal || "").trim();
+  if (original && original !== fd) {
+    for (const [item, qtde] of await getConfirmados(c, r, original)) {
+      if (!confirmados.has(item)) confirmados.set(item, qtde);
+    }
+  }
   if (confirmados.size === 0) {
     await sql`DELETE FROM romaneio_conferencia WHERE company_key = ${c} AND romaneio_id = ${r} AND filial_destino = ${fd}`;
     return;

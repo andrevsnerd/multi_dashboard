@@ -1,4 +1,6 @@
 import { query } from '@/lib/db/connection';
+import { carregarColisoesCor, colisoesCorAtuais } from '@/lib/server/cor-colisoes';
+import { skuChave } from '@/lib/utils/cor-chave';
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
@@ -57,14 +59,9 @@ function sqlLiteral(value: string): string {
   return value.replace(/'/g, "''");
 }
 
-/** Cor vem '06' de uma fonte e '6' de outra — compara pelo número quando é número. */
-function normCor(value: string | null | undefined): string {
-  const cor = (value || '').trim().toUpperCase();
-  return /^\d+$/.test(cor) ? String(parseInt(cor, 10)) : cor;
-}
-
+/** '06' = '6', salvo produto com as duas formas cadastradas (lib/utils/cor-chave.ts). */
 function chaveItem(produto: string, cor: string | null | undefined): string {
-  return `${(produto || '').trim().toUpperCase()}|${normCor(cor)}`;
+  return skuChave(produto, cor, colisoesCorAtuais());
 }
 
 /** Dia (YYYY-MM-DD, Brasília) de `horas` atrás — piso de EMISSAO para usar o índice. */
@@ -109,6 +106,7 @@ export async function buscarEntradaDiretaRepetida(params: {
   filial: string;
   itens: ItemEntradaDireta[];
 }): Promise<EntradaDiretaRepetida | null> {
+  await carregarColisoesCor();
   if (params.itens.length === 0) return null;
 
   const pedido = new Map<string, number>();

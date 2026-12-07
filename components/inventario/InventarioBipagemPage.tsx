@@ -3599,27 +3599,20 @@ export default function InventarioBipagemPage({ companyKey, companyName }: Props
                   </div>
                 )}
 
-                {(bipagem.lidos > 0 || bipagem.ocorrencias.length > 0) && (
+                {/* Total REAL da contagem: sobe no bipe e desce no −/remover. Não mostra
+                    "lidos"/"entraram" — contavam leituras do leitor, não peças, e confundiam
+                    quem bipa quando a quantidade era ajustada na mão. */}
+                {(totalProdutos > 0 || bipagem.ocorrencias.length > 0) && (
                   <div className={s.bipeContador}>
-                    <span>
-                      Lidos <strong>{bipagem.lidos}</strong>
-                    </span>
                     <span className={s.bipeContadorOk}>
-                      Entraram <strong>{bipagem.aceitos}</strong>
+                      Na contagem <strong>{totalPecas}</strong> {totalPecas === 1 ? "peça" : "peças"}
+                    </span>
+                    <span>
+                      <strong>{totalProdutos}</strong> {totalProdutos === 1 ? "produto" : "produtos"}
                     </span>
                     {bipagem.ocorrencias.length > 0 && (
                       <span className={s.bipeContadorAlerta}>
                         Não entraram <strong>{bipagem.ocorrencias.length}</strong>
-                      </span>
-                    )}
-                    {bipagem.dispensadas.length > 0 && (
-                      <span>
-                        Dispensados <strong>{bipagem.dispensadas.length}</strong>
-                      </span>
-                    )}
-                    {bipesEmVoo > 0 && (
-                      <span>
-                        Consultando <strong>{bipesEmVoo}</strong>
                       </span>
                     )}
                   </div>
@@ -4090,30 +4083,6 @@ export default function InventarioBipagemPage({ companyKey, companyName }: Props
                     <strong>{previewServidor.naoBipados.toLocaleString("pt-BR")} item(ns) não bipados serão ZERADOS</strong>{" "}
                     (inventário completo).
                   </span>
-                </div>
-              )}
-              {bipagem.lidos > 0 && (
-                <p className={s.confirmacaoBipagem}>
-                  Bipagem: <strong>{bipagem.lidos}</strong> leitura(s) · <strong>{bipagem.aceitos}</strong> entraram na contagem
-                  {bipagem.dispensadas.length > 0 && (
-                    <>
-                      {" "}
-                      · <strong>{bipagem.dispensadas.length}</strong> dispensada(s)
-                    </>
-                  )}
-                </p>
-              )}
-              {bipagem.dispensadas.length > 0 && (
-                <div className={s.confirmacaoDispensadas}>
-                  <strong>NÃO entram neste inventário (dispensados por você):</strong>
-                  <ul>
-                    {bipagem.dispensadas.slice(0, 10).map((d) => (
-                      <li key={d.id}>
-                        {d.codigo} — {d.titulo}
-                      </li>
-                    ))}
-                    {bipagem.dispensadas.length > 10 && <li>… e mais {bipagem.dispensadas.length - 10}</li>}
-                  </ul>
                 </div>
               )}
               {previewServidor.totais.comDiferenca === 0 && (

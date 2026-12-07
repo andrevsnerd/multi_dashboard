@@ -1,6 +1,7 @@
 import sql from "mssql";
 
 import { withRequest } from "@/lib/db/connection";
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /**
  * Resolução em LOTE de códigos colados → produto × cor.
@@ -123,7 +124,7 @@ export async function resolverProdutosPorCodigo(
           ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(pb.PRODUTO))
           AND (
             RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(pb.COR_PRODUTO AS VARCHAR(20))))
-            OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, pb.COR_PRODUTO)
+            OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, pb.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `pb.COR_PRODUTO`)})
           )
         WHERE pb.CODIGO_BARRA IS NOT NULL
           AND (${barraExpr} IN (${phChunk}) ${condicaoNumerica})

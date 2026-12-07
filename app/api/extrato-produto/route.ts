@@ -4,6 +4,7 @@ import { userHasPagePermission } from "@/lib/auth/permissions";
 import type { UserSession } from "@/types/auth";
 import { query } from "@/lib/db/connection";
 import { FILIAIS } from "@/lib/config/filial-registry";
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 /** Acesso ao Extrato de Produto: admin sempre; logistica se a pagina for liberada. */
 async function canAccessExtrato(username: string): Promise<boolean> {
@@ -332,7 +333,7 @@ async function resolveProdutoInput(input: string): Promise<ProdutoResolvido | nu
       FROM PRODUTO_CORES WITH (NOLOCK)
       GROUP BY PRODUTO, COR_PRODUTO
     ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(pb.PRODUTO))
-       AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(pb.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, pb.COR_PRODUTO))
+       AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(pb.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, pb.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `pb.COR_PRODUTO`)}))
     WHERE LTRIM(RTRIM(CAST(pb.CODIGO_BARRA AS VARCHAR(100)))) = '${termSql}'
     ORDER BY pb.PRODUTO, pb.COR_PRODUTO
   `);
@@ -514,7 +515,7 @@ async function fetchCoresDisponiveis(produto: string, filial?: string | null): P
       FROM PRODUTO_CORES WITH (NOLOCK)
       GROUP BY PRODUTO, COR_PRODUTO
     ) cb ON RTRIM(LTRIM(cb.PRODUTO)) = RTRIM(LTRIM(cores.PRODUTO))
-       AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(cores.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, cores.COR_PRODUTO))
+       AND (RTRIM(LTRIM(CAST(cb.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(cores.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, cb.COR_PRODUTO) = TRY_CONVERT(INT, cores.COR_PRODUTO) AND ${corSemColisaoSql(`cb.PRODUTO`, `cb.COR_PRODUTO`, `cores.COR_PRODUTO`)}))
     LEFT JOIN barras ON barras.COR_PRODUTO = cores.COR_PRODUTO
     LEFT JOIN estoque ON estoque.COR_PRODUTO = cores.COR_PRODUTO
     ORDER BY cores.COR_PRODUTO
@@ -735,7 +736,7 @@ export async function GET(request: NextRequest) {
         SELECT PRODUTO, COR_PRODUTO, MAX(DESC_COR_PRODUTO) AS DESC_COR
         FROM PRODUTO_CORES WITH (NOLOCK)
         GROUP BY PRODUTO, COR_PRODUTO
-      ) c ON (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM('${corSql}')) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, '${corSql}'))
+      ) c ON (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM('${corSql}')) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, '${corSql}') AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `'${corSql}'`)}))
          AND RTRIM(LTRIM(CAST(c.PRODUTO AS VARCHAR(50)))) = RTRIM(LTRIM(CAST(p.PRODUTO AS VARCHAR(50))))
       LEFT JOIN COLECOES col WITH (NOLOCK) ON col.COLECAO = p.COLECAO
       WHERE ${produtoEqualsSql("p.PRODUTO", produto)}

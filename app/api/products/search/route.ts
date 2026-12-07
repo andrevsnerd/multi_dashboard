@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import sql from 'mssql';
 
 import { withRequest } from '@/lib/db/connection';
+import { corSemColisaoSql } from '@/lib/server/cor-colisoes';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -49,7 +50,7 @@ export async function GET(request: Request) {
           FROM PRODUTO_CORES WITH (NOLOCK)
           GROUP BY PRODUTO, COR_PRODUTO
         ) c ON RTRIM(LTRIM(c.PRODUTO)) = RTRIM(LTRIM(p.PRODUTO))
-           AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(pbMatch.COR_PRODUTO AS VARCHAR(20)))) OR TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, pbMatch.COR_PRODUTO))
+           AND (RTRIM(LTRIM(CAST(c.COR_PRODUTO AS VARCHAR(20)))) = RTRIM(LTRIM(CAST(pbMatch.COR_PRODUTO AS VARCHAR(20)))) OR (TRY_CONVERT(INT, c.COR_PRODUTO) = TRY_CONVERT(INT, pbMatch.COR_PRODUTO) AND ${corSemColisaoSql(`c.PRODUTO`, `c.COR_PRODUTO`, `pbMatch.COR_PRODUTO`)}))
         WHERE p.DESC_PRODUTO LIKE @searchTerm
           OR p.PRODUTO LIKE @searchTerm
           OR pbMatch.CODIGO_BARRA IS NOT NULL
