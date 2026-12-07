@@ -149,7 +149,10 @@ export async function fetchCmv(filters: ReportFilters): Promise<ReportResult> {
 
   let shopify: ShopifyCmvResult | null = null;
   let shopifyErro: string | null = null;
-  const [linxRows, shopifyRes] = await Promise.all([
+  // E-commerce do LINX (notas já faturadas, regra canônica do e-commerce) roda junto com o
+  // Shopify: é a referência exata do que já virou NF (pedido do dono, 07/12/2026 — o Shopify
+  // é sempre um CMV aproximado). Também é o plano B se o Shopify não responder.
+  const [linxRows, shopifyRes, linxEcomRows] = await Promise.all([
     fetchFilialProdutoSales(company.key, posMembers, nerdEcom, range, "month", opcoes),
     usaShopify
       ? fetchShopifyCmv("scarfme", inicioYmd, fimYmd).catch((e: unknown) => {
@@ -157,21 +160,15 @@ export async function fetchCmv(filters: ReportFilters): Promise<ReportResult> {
           return null;
         })
       : Promise.resolve(null),
+    usaShopify
+      ? fetchFilialProdutoSales(company.key, [], company.ecommerceFilials ?? [], range, "month", opcoes)
+      : Promise.resolve([] as FilialProdutoSalesRow[]),
   ]);
   shopify = shopifyRes;
-
-  // Shopify fora do ar: e-commerce pelas notas do Linx (regra canônica do e-commerce).
-  let linxEcomRows: FilialProdutoSalesRow[] = [];
-  if (usaShopify && !shopify) {
-    linxEcomRows = await fetchFilialProdutoSales(
-      company.key,
-      [],
-      company.ecommerceFilials ?? [],
-      range,
-      "month",
-      opcoes
-    );
-  }
+  const linxEcomTot = linxEcomRows.reduce(
+    (s, r) => ({ receita: s.receita + r.vendas, pecas: s.pecas + r.qtde, cmv: s.cmv + (r.cmv ?? 0) }),
+    { receita: 0, pecas: 0, cmv: 0 }
+  );
 
   // ── Lojas: agrega produto × filial em filial de exibição (grupos viram uma loja só) ──
   const nerdEcomSet = new Set(nerdEcom.map((f) => f.trim()));
@@ -263,20 +260,29 @@ export async function fetchCmv(filters: ReportFilters): Promise<ReportResult> {
     }
   } else if (linxEcomRows.length > 0) {
     fonteEcom = "linx";
-    const t = linxEcomRows.reduce(
-      (s, r) => ({ receita: s.receita + r.vendas, pecas: s.pecas + r.qtde, cmv: s.cmv + (r.cmv ?? 0) }),
-      { receita: 0, pecas: 0, cmv: 0 }
+    rows.push(
+      linha("ecom_nf", "E-commerce", "E-COMMERCE (NFs Linx — Shopify indisponível)", linxEcomTot.receita, linxEcomTot.pecas, linxEcomTot.cmv)
     );
-    rows.push(linha("ecom_nf", "E-commerce", "E-COMMERCE (NFs Linx — Shopify indisponível)", t.receita, t.pecas, t.cmv));
   } else if (nerdEcom.length > 0 && (nerdEcomTot.receita !== 0 || nerdEcomTot.cmv !== 0)) {
     fonteEcom = "nerd-matriz";
     rows.push(linha("ecom_nf", "E-commerce", "E-COMMERCE (NFs Matriz)", nerdEcomTot.receita, nerdEcomTot.pecas, nerdEcomTot.cmv));
   }
 
-  // ── KPIs (somam TODAS as linhas, inclusive as negativas — regra de venda) ──
-  const receita = rows.reduce((s, r) => s + Number(r.RECEITA ?? 0), 0);
-  const cmv = rows.reduce((s, r) => s + Number(r.CMV ?? 0), 0);
-  const pecas = rows.reduce((s, r) => s + Number(r.PECAS ?? 0), 0);
+  // Filial E-COMMERCE do Linx (já faturado) ao lado do Shopify: REFERÊNCIA, fora do total —
+  // são os mesmos pedidos (o que já virou NF), somar contaria duas vezes. CMV exato pelo
+  // custo da NF (CUSTO_NA_DATA).
+  if (shopify) {
+    rows.push(
+      linha("ecom_linx_ref", "E-commerce (Linx)", "E-COMMERCE — faturado no Linx (referência)", linxEcomTot.receita, linxEcomTot.pecas, linxEcomTot.cmv)
+    );
+  }
+
+  // ── KPIs (somam TODAS as linhas, inclusive as negativas — regra de venda; a referência
+  // do e-commerce no Linx fica de fora para não contar o e-commerce duas vezes) ──
+  const somadas = rows.filter((r) => r[CMV_TIPO_FIELD] !== "ecom_linx_ref");
+  const receita = somadas.reduce((s, r) => s + Number(r.RECEITA ?? 0), 0);
+  const cmv = somadas.reduce((s, r) => s + Number(r.CMV ?? 0), 0);
+  const pecas = somadas.reduce((s, r) => s + Number(r.PECAS ?? 0), 0);
   const summary: ReportSummaryMetric[] = [
     { label: "Receita", value: round2(receita), format: "currency" },
     { label: "CMV", value: round2(cmv), format: "currency" },

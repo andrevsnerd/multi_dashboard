@@ -170,6 +170,8 @@ export async function exportCmvXlsx(
 
   let r = H + 1;
   const subtotais: number[] = [];
+  let rLojasSub: number | null = null;
+  let rEcomSub: number | null = null;
   if (lojas.length > 0) {
     secao(r, "LOJAS FÍSICAS (Linx)");
     r += 1;
@@ -182,6 +184,7 @@ export async function exportCmvXlsx(
     }
     subtotal(r, "Subtotal Lojas", a, r - 1);
     subtotais.push(r);
+    rLojasSub = r;
     r += 2;
   }
   if (ecom.length > 0) {
@@ -206,6 +209,7 @@ export async function exportCmvXlsx(
       fonteEcom === "shopify" && !filtroProduto ? "Subtotal E-commerce (= Vendas totais do Shopify)" : "Subtotal E-commerce";
     subtotal(r, rotulo, a, r - 1);
     subtotais.push(r);
+    rEcomSub = r;
     r += 2;
   }
 
@@ -216,6 +220,34 @@ export async function exportCmvXlsx(
   derivadas(r);
   estilo(r, "tot");
   r += 2;
+
+  // Filial E-COMMERCE do Linx (já faturado): referência ao lado do Shopify, FORA do total
+  // acima (são os mesmos pedidos). Mostra a diferença e o total da rede pela visão Linx.
+  const ref = rows.find((x) => tipoDe(x) === "ecom_linx_ref");
+  if (ref) {
+    secao(r, "E-COMMERCE NO LINX (já faturado) — referência, fora do total acima");
+    r += 1;
+    const rRef = r;
+    valores(r, ref);
+    ws.getCell(`A${r}`).value = "E-COMMERCE — notas faturadas no Linx";
+    derivadas(r);
+    estilo(r);
+    r += 1;
+    if (rEcomSub != null) {
+      ws.getCell(`A${r}`).value = "Diferença Shopify − Linx (ainda não faturado, frete, datas)";
+      for (const col of ["B", "C", "D"]) ws.getCell(`${col}${r}`).value = { formula: `${col}${rEcomSub}-${col}${rRef}` };
+      derivadas(r);
+      estilo(r, "est");
+      r += 1;
+    }
+    ws.getCell(`A${r}`).value = `TOTAL REDE ${empresa} com e-commerce do Linx`;
+    for (const col of ["B", "C", "D"]) {
+      ws.getCell(`${col}${r}`).value = { formula: rLojasSub != null ? `${col}${rLojasSub}+${col}${rRef}` : `${col}${rRef}` };
+    }
+    derivadas(r);
+    estilo(r, "sub");
+    r += 2;
+  }
 
   const notas: string[] = ["Como foi calculado:"];
   if (lojas.length > 0) {
@@ -240,6 +272,11 @@ export async function exportCmvXlsx(
     }
     if (ecom.some((x) => tipoDe(x) === "ecom_ajuste")) {
       notas.push("• Ajuste sem produto = estorno/edição lançado pelo Shopify sem item: mexe na receita e não tem custo.");
+    }
+    if (ref) {
+      notas.push(
+        "• E-commerce no Linx = notas já faturadas (100.02/100.022) da filial E-COMMERCE, com o CMV exato pelo custo da NF. Fica fora do total principal porque são os mesmos pedidos do Shopify; o último total mostra a rede pela visão Linx."
+      );
     }
     notas.push('• Lista item a item na aba "Shopify por item".');
   } else if (fonteEcom === "linx") {

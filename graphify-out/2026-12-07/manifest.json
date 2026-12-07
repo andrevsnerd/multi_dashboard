@@ -1585,8 +1585,8 @@
     "semantic_hash": ""
   },
   "components/relatorios/GeradorRelatoriosPage.tsx": {
-    "mtime": 1793888720.4872334,
-    "ast_hash": "ea4876cacc24b50dcd57cfb07845d0a3",
+    "mtime": 1796653964.1886382,
+    "ast_hash": "e54664c8a246bc3e76f17030fefa3b0f",
     "semantic_hash": ""
   },
   "components/romaneios/RomaneioDeleteModal.tsx": {
@@ -2350,13 +2350,13 @@
     "semantic_hash": ""
   },
   "lib/reports/registry.server.ts": {
-    "mtime": 1792427551.4455352,
-    "ast_hash": "e77d911bf8f14c0b7690e2b82d81c4bb",
+    "mtime": 1796653898.4089026,
+    "ast_hash": "ded4a8c69d80694e7af5120aab90729b",
     "semantic_hash": ""
   },
   "lib/reports/registry.ts": {
-    "mtime": 1792427551.4455352,
-    "ast_hash": "7792a266ff0cdfbea0eb737ae02d67e9",
+    "mtime": 1796653898.4089026,
+    "ast_hash": "45928afef0d0949cb8070fb47edf950a",
     "semantic_hash": ""
   },
   "lib/reports/types.ts": {
@@ -2500,8 +2500,8 @@
     "semantic_hash": "e7b25fbf2e0069ee8a6c5a9fdf73a34d"
   },
   "lib/repositories/performance.ts": {
-    "mtime": 1796650889.559974,
-    "ast_hash": "c639acfba9828f515700ec3dd217312d",
+    "mtime": 1796653753.2828271,
+    "ast_hash": "9bf5acc73d4de27406940d6ad1b928ff",
     "semantic_hash": ""
   },
   "lib/repositories/productDetail.ts": {
@@ -5954,8 +5954,8 @@
     "semantic_hash": ""
   },
   "lib/repositories/perfilRedePresentation.ts": {
-    "mtime": 1796649548.1962104,
-    "ast_hash": "3ae9b2a01bfa6c7478d71f42272b4333",
+    "mtime": 1796653885.6434622,
+    "ast_hash": "41b6e5e2287b3b7f7dce02e1a4c42435",
     "semantic_hash": ""
   },
   "app/(companies)/[company]/romaneios/furto/[id]/page.tsx": {
@@ -5986,6 +5986,26 @@
   "lib/utils/furto-pendente-store.ts": {
     "mtime": 1796651612.3904648,
     "ast_hash": "b3940814f8b570f81151a61075b7c151",
+    "semantic_hash": ""
+  },
+  "lib/reports/cmv.ts": {
+    "mtime": 1796653897.7573876,
+    "ast_hash": "e95cc9d05150e87ad96939890d0f475b",
+    "semantic_hash": ""
+  },
+  "lib/repositories/reportCmv.ts": {
+    "mtime": 1796653880.2487886,
+    "ast_hash": "07eeeef688d506d09069e14dfeb2ad64",
+    "semantic_hash": ""
+  },
+  "lib/shopify/cmv.ts": {
+    "mtime": 1796653801.2094111,
+    "ast_hash": "a8888b29612f1e6274c112d7eb6a4779",
+    "semantic_hash": ""
+  },
+  "lib/utils/exportCmvXlsx.ts": {
+    "mtime": 1796653956.455577,
+    "ast_hash": "c1a7c248550d80852c7c5821a0215cce",
     "semantic_hash": ""
   }
 }
