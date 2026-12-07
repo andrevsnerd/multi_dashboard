@@ -1,0 +1,1149 @@
+/* Deck "Perfil da Rede e das Lojas" — reaproveita o DESIGN do Top Produtos
+   (cópia da base visual de TopProdutosDeck.module.css: página 1280×905 = A4
+   paisagem, capa, cabeçalho .hd com chips, rodapé .fo, fontes e coral) e
+   acrescenta os blocos próprios deste relatório (gráficos, heatmaps, painéis).
+   O arquivo do Top Produtos não é importado de propósito: mexer lá não pode
+   mudar este deck, e vice-versa. */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Jost:wght@400;500;600;700&family=Lora:ital,wght@1,500&display=swap');
+
+@font-face {
+  font-family: 'Adventor';
+  src: local('TeX Gyre Adventor');
+}
+
+.deck {
+  --display: 'Adventor', 'Jost', 'Poppins', sans-serif;
+  --text: 'Poppins', -apple-system, 'Segoe UI', sans-serif;
+  --coral: #ff7983;
+  --coral-dark: #c22f3d;
+  --ink: #16110f;
+  --paper: #fbf8f7;
+  --blush: #fff1f2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+}
+
+.page {
+  width: 1280px;
+  height: 905px;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 50px 60px 30px;
+  flex-shrink: 0;
+  font-family: var(--text);
+  color: #16110f;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.16);
+}
+
+.page * {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page h1,
+.page h2 {
+  margin: 0;
+}
+
+/* ============ capa ============ */
+.cover {
+  padding: 0;
+  background: #fffdfc;
+}
+.cover .frame {
+  position: absolute;
+  inset: 30px;
+  border: 1px solid #f2d7d9;
+}
+.cover .model {
+  position: absolute;
+  right: 18px;
+  bottom: 0;
+  width: 552px;
+  height: 826px;
+  object-fit: contain;
+  object-position: bottom center;
+}
+.cover .cont {
+  position: absolute;
+  left: 96px;
+  top: 118px;
+  width: 600px;
+}
+.cover .logo {
+  display: block;
+  width: 222px;
+  height: 111px;
+  object-fit: contain;
+  object-position: left center;
+  margin-bottom: 52px;
+}
+.cover .wordmark {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: 0.14em;
+  height: 111px;
+  line-height: 111px;
+  margin-bottom: 52px;
+}
+.eyebrow {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #c4595f;
+}
+.cover h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 76px;
+  line-height: 1.02;
+  letter-spacing: 0.012em;
+  margin-top: 22px;
+}
+.cover h1 em {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #e85c68;
+}
+.cover .month {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 38px;
+}
+.cover .month b {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: 0.22em;
+}
+.cover .month span {
+  font-size: 13px;
+  color: #7a6c69;
+  letter-spacing: 0.04em;
+}
+.cover .rule {
+  width: 100px;
+  height: 3px;
+  background: #ff7983;
+}
+.cover .lead {
+  margin-top: 40px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: #4a403e;
+  font-weight: 300;
+  max-width: 470px;
+}
+.cover .lead b {
+  font-weight: 500;
+  color: #16110f;
+}
+.cover .kpis {
+  position: absolute;
+  left: 96px;
+  bottom: 128px;
+  display: flex;
+  border-top: 1px solid #eedadb;
+  padding-top: 26px;
+  width: 576px;
+}
+.cover .kpi {
+  flex: 1;
+  border-left: 1px solid #eedadb;
+  padding-left: 22px;
+}
+.cover .kpi:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+.cover .kpi u {
+  display: block;
+  text-decoration: none;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9b8b88;
+  font-weight: 500;
+}
+.cover .kpi strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 21px;
+  margin-top: 10px;
+  white-space: nowrap;
+}
+.cover .kpi i {
+  font-style: normal;
+  font-size: 10.5px;
+  color: #8e7e7b;
+  display: block;
+  margin-top: 4px;
+}
+.cover .foot {
+  position: absolute;
+  left: 96px;
+  bottom: 78px;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b3a3a0;
+}
+
+/* ============ cabeçalho interno ============ */
+.hd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  flex-shrink: 0;
+  padding-bottom: 26px;
+  border-bottom: 1px solid #f4ebe9;
+}
+.hd .ttl {
+  min-width: 0;
+}
+.hd .ttl .eyebrow {
+  display: block;
+  margin-bottom: 12px;
+}
+.hd h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+.hd h2 small {
+  display: block;
+  font-family: var(--text);
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #7a6c69;
+  margin-top: 13px;
+  line-height: 1.65;
+  max-width: 600px;
+}
+.hd .right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.chip {
+  border-left: 1px solid #efdedf;
+  padding: 0 0 0 20px;
+  margin-left: 20px;
+  text-align: right;
+}
+.chip:first-child {
+  border-left: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+.chip u {
+  display: block;
+  text-decoration: none;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a2918e;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.chip strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+  margin-top: 8px;
+  white-space: nowrap;
+}
+.chip strong.c {
+  color: #e04a57;
+}
+.mini {
+  display: block;
+  width: 60px;
+  height: 30px;
+  object-fit: contain;
+  object-position: center;
+  margin-left: 30px;
+  flex-shrink: 0;
+}
+.miniWord {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: #8e7e7b;
+  margin-left: 30px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ============ corpo ============ */
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 30px;
+}
+
+/* ---- rodapé ---- */
+.fo {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f1e7e5;
+  padding-top: 14px;
+  margin-top: 26px;
+}
+.fo span {
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b3a3a0;
+}
+.fo b {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: #8e7e7b;
+}
+
+/* =====================================================================
+   Blocos próprios do Perfil da Rede
+   ===================================================================== */
+
+.c {
+  color: #e04a57;
+}
+.up {
+  color: #b8323f;
+}
+.down {
+  color: #3f6593;
+}
+.muted {
+  color: #a2918e;
+}
+
+/* ---- divisória de loja ---- */
+.storeTitle {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ---- colunas genéricas ---- */
+.cols {
+  flex: 1;
+  display: grid;
+  column-gap: 44px;
+  min-height: 0;
+}
+.colBox {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.boxTitle {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #16110f;
+  margin-bottom: 4px;
+}
+.boxSub {
+  font-size: 10px;
+  color: #a2918e;
+  font-weight: 300;
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+
+/* ---- leitura (insights) ---- */
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.storyItem {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: start;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3e3533;
+  font-weight: 300;
+}
+.storyItem u {
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 12px;
+  color: #ff7983;
+  padding-top: 3px;
+}
+
+/* ---- ranking de lojas ---- */
+.lj {
+  display: grid;
+  grid-template-columns: 30px 1.25fr 1.4fr 118px 56px 84px 84px;
+  align-items: center;
+  column-gap: 12px;
+}
+.ljHead {
+  padding: 0 12px 10px;
+  border-bottom: 1.5px solid #16110f;
+}
+.ljHead div {
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8e7e7b;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.ljRows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  min-height: 0;
+}
+.ljRow {
+  flex: 1;
+  max-height: 58px;
+  padding: 0 12px;
+  background: #fbf8f7;
+}
+.ljRow.first {
+  background: #fff1f2;
+}
+.ljName {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.ljName i {
+  display: block;
+  font-style: normal;
+  font-size: 9px;
+  color: #a2918e;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.num {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13.5px;
+  text-align: right;
+}
+.numSm {
+  font-size: 11px;
+  text-align: right;
+  color: #3e3533;
+}
+.tr {
+  text-align: right;
+}
+
+/* ---- barra simples ---- */
+.bar {
+  height: 9px;
+  background: #efe7e5;
+  position: relative;
+}
+.bar span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #ff98a0;
+  border-radius: 0 4px 4px 0;
+}
+.bar.strong span {
+  background: #ff7983;
+}
+
+/* ---- pílula de crescimento ---- */
+.pill {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.pillUp {
+  background: #fde7e9;
+  color: #b8323f;
+}
+.pillDown {
+  background: #e7eef7;
+  color: #3f6593;
+}
+.pillFlat {
+  background: #f3eeed;
+  color: #7a6c69;
+}
+
+/* ---- gráficos ---- */
+.legend {
+  display: flex;
+  gap: 18px;
+  font-size: 10px;
+  color: #6b5c59;
+  align-items: center;
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.multi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 28px;
+}
+.multiCell {
+  border-top: 1px solid #f1e7e5;
+  padding-top: 7px;
+}
+.multiHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* ---- tabela de produtos ---- */
+.pr {
+  display: grid;
+  grid-template-columns: 38px 2fr 0.55fr 1fr 1.05fr 0.95fr 0.65fr 110px 48px 54px;
+  align-items: center;
+  column-gap: 12px;
+}
+.prHead {
+  padding: 0 12px 10px;
+  border-bottom: 1.5px solid #16110f;
+}
+.prHead div {
+  font-size: 8.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #8e7e7b;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.prRows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  min-height: 0;
+}
+.prRow {
+  flex: 1;
+  max-height: 60px;
+  padding: 0 12px;
+  background: #fbf8f7;
+  position: relative;
+}
+.prRow.top {
+  background: #fff1f2;
+}
+.prRow.top:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #ff7983;
+}
+.rk {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  color: #cdbebb;
+}
+.prRow.top .rk {
+  color: #e04a57;
+}
+.nm {
+  font-size: 12px;
+  font-weight: 500;
+  overflow: hidden;
+}
+.nm .t {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.22;
+  max-height: 2.44em;
+}
+.nm i {
+  display: block;
+  font-style: normal;
+  font-size: 9px;
+  color: #a2918e;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.cell {
+  font-size: 10px;
+  color: #4a403e;
+  line-height: 1.3;
+  overflow: hidden;
+}
+.cell em {
+  display: block;
+  font-style: normal;
+  font-size: 9px;
+  color: #a2918e;
+}
+.cell b {
+  font-weight: 500;
+  color: #3e3533;
+}
+
+/* ---- painéis de mix (perfil) ---- */
+.panels {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 20px 34px;
+  min-height: 0;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.2px solid #16110f;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+.panelHead b {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.panelHead span {
+  font-size: 8.5px;
+  color: #a2918e;
+  text-align: right;
+}
+.mx {
+  display: grid;
+  grid-template-columns: 1fr 1fr 42px 50px;
+  align-items: center;
+  column-gap: 8px;
+  flex: 1;
+  max-height: 27px;
+  min-height: 19px;
+}
+.mxLabel {
+  font-size: 10.5px;
+  color: #16110f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mxLabel.other {
+  color: #a2918e;
+}
+.sw {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.swMulti {
+  background: conic-gradient(#e04a57, #f2a600, #3f8a4f, #2f5fa8, #7a4fa3, #e04a57);
+}
+.mxBar {
+  height: 8px;
+  background: #f3edec;
+  position: relative;
+}
+.mxBar span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #ff98a0;
+  border-radius: 0 4px 4px 0;
+}
+.mxBar span.hi {
+  background: #ff7983;
+}
+/* marca da média da rede sobre a barra da loja */
+.mxBar i {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: #16110f;
+}
+.mxVal {
+  font-size: 10.5px;
+  font-weight: 500;
+  text-align: right;
+}
+.mxDelta {
+  font-size: 9.5px;
+  text-align: right;
+  white-space: nowrap;
+  color: #8e7e7b;
+}
+.mxDelta.hiTxt {
+  font-family: var(--display);
+  font-weight: 700;
+  color: #b8323f;
+}
+.mxDelta.loTxt {
+  font-family: var(--display);
+  font-weight: 700;
+  color: #3f6593;
+}
+.panelLegend {
+  display: flex;
+  gap: 22px;
+  font-size: 9.5px;
+  color: #7a6c69;
+  margin-top: 12px;
+  flex-shrink: 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.panelLegend i {
+  display: inline-block;
+  width: 18px;
+  height: 8px;
+  background: #ff98a0;
+  margin-right: 6px;
+}
+.panelLegend s {
+  display: inline-block;
+  width: 2px;
+  height: 12px;
+  background: #16110f;
+  margin-right: 6px;
+  vertical-align: -2px;
+  text-decoration: none;
+}
+
+/* ---- heatmap loja × item ---- */
+.hmWrap {
+  display: grid;
+  grid-template-columns: 1fr 262px;
+  column-gap: 28px;
+  min-height: 0;
+}
+.hmTitle {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.hmSub {
+  font-size: 9.5px;
+  color: #a2918e;
+  margin-bottom: 8px;
+}
+.hm {
+  display: grid;
+}
+.hmH {
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8e7e7b;
+  text-align: center;
+  line-height: 1.2;
+  padding: 0 2px 5px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1.2px solid #16110f;
+}
+.hmH.left {
+  justify-content: flex-start;
+  text-align: left;
+}
+.hmL {
+  font-size: 10.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  border-bottom: 1px solid #f7f0ee;
+}
+.hmC {
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fff;
+  color: #16110f;
+}
+.hmC.rede {
+  font-weight: 600;
+  background: #fff;
+  border-right: 1.5px solid #e2d6d4;
+}
+.hmC.strong {
+  font-weight: 700;
+}
+.dst {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dstItem {
+  background: #fbf8f7;
+  padding: 8px 12px;
+  border-left: 3px solid #ff7983;
+}
+.dstItem b {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+}
+.dstItem span {
+  display: block;
+  font-size: 9.5px;
+  color: #6b5c59;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.dstEmpty {
+  font-size: 10px;
+  color: #a2918e;
+}
+.hmLegend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: #7a6c69;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+.hmLegend i {
+  display: inline-block;
+  width: 24px;
+  height: 10px;
+}
+
+/* ---- tecido por semestre ---- */
+.semGrid {
+  display: grid;
+  align-items: center;
+  column-gap: 14px;
+}
+.semHead {
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8e7e7b;
+  padding-bottom: 6px;
+  border-bottom: 1.2px solid #16110f;
+}
+.semHead em {
+  font-style: normal;
+  color: #b3a3a0;
+}
+.semStore {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.stack {
+  display: flex;
+  height: 16px;
+  gap: 2px;
+}
+.stack span {
+  display: block;
+  height: 100%;
+}
+.stackEmpty {
+  height: 16px;
+  background: repeating-linear-gradient(135deg, #f3eeed 0 4px, #fff 4px 8px);
+  font-size: 9px;
+  color: #a2918e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.semRead {
+  font-size: 9.5px;
+  line-height: 1.38;
+  color: #3e3533;
+}
+.semRead.none {
+  color: #b3a3a0;
+}
+.tecLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 10px;
+  color: #3e3533;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+.tecLegend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.vstacks {
+  display: grid;
+  column-gap: 18px;
+  align-items: end;
+}
+.vstack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.vstack span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  color: #fff;
+  font-weight: 600;
+  overflow: hidden;
+}
+.vlabel {
+  font-size: 9.5px;
+  color: #6b5c59;
+  text-align: center;
+  margin-top: 6px;
+}
+
+/* ---- movimentos (sobe / cai) ---- */
+.mvGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 40px;
+  row-gap: 18px;
+}
+.mv {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 62px;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 22px;
+  border-bottom: 1px solid #f7f0ee;
+}
+.mvLabel {
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mvLabel em {
+  font-style: normal;
+  font-size: 8px;
+  color: #a2918e;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+.mvBar {
+  position: relative;
+  height: 8px;
+}
+.mvBar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: #cdbebb;
+}
+.mvBar span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.mvVal {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---- coleções ---- */
+.cl {
+  display: grid;
+  grid-template-columns: 30px 1.55fr 112px 52px 100px 70px 1.3fr 90px;
+  align-items: center;
+  column-gap: 12px;
+}
+.clHead {
+  padding: 0 12px 10px;
+  border-bottom: 1.5px solid #16110f;
+}
+.clHead div {
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8e7e7b;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.clRows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 6px;
+  min-height: 0;
+}
+.clRow {
+  flex: 1;
+  max-height: 40px;
+  padding: 0 12px;
+  background: #fbf8f7;
+}
+.clName {
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.clName i {
+  font-style: normal;
+  font-size: 9px;
+  color: #a2918e;
+  font-weight: 400;
+  margin-left: 6px;
+}
+.ver {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 4px 7px;
+  border-radius: 2px;
+  text-align: center;
+}
+.verRENOVAR {
+  background: #e3f1e6;
+  color: #23683a;
+}
+.verREAVALIAR {
+  background: #fcf0d6;
+  color: #8a5a00;
+}
+.verENCERRAR {
+  background: #fbe1e1;
+  color: #a3222d;
+}
+.note {
+  font-size: 9.5px;
+  color: #a2918e;
+  font-weight: 300;
+  line-height: 1.5;
+  padding-top: 10px;
+  flex-shrink: 0;
+}
+
+/* ---- coleções da loja (compacta) ---- */
+.cs {
+  display: grid;
+  grid-template-columns: 1.6fr 96px 46px 52px 84px;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 29px;
+  border-bottom: 1px solid #f4ebe9;
+}
+.csHead {
+  border-bottom: 1.2px solid #16110f;
+  min-height: 22px;
+}
+.csHead div {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8e7e7b;
+}
+
+/* Rótulo do período na capa: "DEZ/2024 – NOV/2026" é bem maior que "JULHO 2026"
+   do Top Produtos — menor e sem quebra para não empurrar o texto sobre os KPIs. */
+.cover .month b {
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.cover .month span {
+  white-space: nowrap;
+}
+.cover .lead {
+  margin-top: 30px;
+}

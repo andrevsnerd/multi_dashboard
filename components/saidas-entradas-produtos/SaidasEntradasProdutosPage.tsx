@@ -430,6 +430,14 @@ function isTipoSoSaida(tipo: string): boolean {
   return normalizarTipoRomaneio(tipo) === 'FURTO';
 }
 
+/**
+ * Tipos que só existem como entrada (não aparecem no select da saída).
+ * DEVOLUÇÃO DE PEDIDO: cliente devolveu o produto e a loja dá entrada dele.
+ */
+function isTipoSoEntrada(tipo: string): boolean {
+  return normalizarTipoRomaneio(tipo) === 'DEVOLUCAO DE PEDIDO';
+}
+
 function isTransferenciaEntreLojas(tipo: string): boolean {
   const norm = tipo.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   return norm.includes('TRANSFERENCIA ENTRE LOJAS');
@@ -1367,13 +1375,15 @@ export default function SaidasEntradasProdutosPage({
     // seguem outro processo). Na NERD continua igual.
     if (companyKey === "scarfme") {
       return tiposRomaneioDisponiveis.filter(
-        (tipo) => !isTipoDefeito(tipo) && (tipoOperacao === "saida" || !isTipoSoSaida(tipo))
+        (tipo) =>
+          !isTipoDefeito(tipo) &&
+          (tipoOperacao === "saida" ? !isTipoSoEntrada(tipo) : !isTipoSoSaida(tipo))
       );
     }
     if (tipoOperacao === "entrada" && !isEntradaNerd) {
       return tiposRomaneioDisponiveis.filter((tipo) => !isTipoSoSaida(tipo));
     }
-    if (!isEntradaNerd) return tiposRomaneioDisponiveis;
+    if (!isEntradaNerd) return tiposRomaneioDisponiveis.filter((tipo) => !isTipoSoEntrada(tipo));
 
     const tipoCadastrado = tiposRomaneio.find(
       (tipo) => normalizarTipoRomaneio(tipo) === "NERD PRODUCAO"
@@ -1901,7 +1911,7 @@ export default function SaidasEntradasProdutosPage({
       });
     } else if (next === "saida") {
       setTipoRomaneioSelecionado((atual) => {
-        if (normalizarTipoRomaneio(atual) !== "NERD PRODUCAO") return atual;
+        if (normalizarTipoRomaneio(atual) !== "NERD PRODUCAO" && !isTipoSoEntrada(atual)) return atual;
         return tiposRomaneioDisponiveis.find(
           (tipo) => normalizarTipoRomaneio(tipo) === "TRANSFERENCIA ENTRE LOJAS"
         ) || tiposRomaneioDisponiveis[0] || "TRANSFERENCIA ENTRE LOJAS";

@@ -41,6 +41,7 @@ export const COMPARATIVO_COLECOES_ID = "comparativo-colecoes";
 export const COMPARATIVO_RESUMIDO_ID = "comparativo-resumido";
 export const PRODUTO_GIRO_ID = "produto-giro";
 export const BLACK_DESCONTO_ID = "black-friday-desconto";
+export const PERFIL_REDE_ID = "perfil-rede";
 
 export const PRESENTATION_TYPES: PresentationTypeMeta[] = [
   {
@@ -133,6 +134,21 @@ export const PRESENTATION_TYPES: PresentationTypeMeta[] = [
       "principais subgrupos, estoque antes × depois, produtos parados que voltaram a vender e os " +
       "kits de lenços montados pelos clientes no Shopify. Rede inteira; a venda conta só enquanto " +
       "o produto esteve com desconto. Exporta em PDF A4 paisagem.",
+    supportedFilters: ["periodo"],
+    requiresCover: true,
+    singleCollection: false,
+    companies: ["scarfme"],
+  },
+  {
+    id: PERFIL_REDE_ID,
+    label: "Perfil da Rede e das Lojas",
+    description:
+      "Visão geral da rede e uma seção por loja ativa (e-commerce incluso; lojas fechadas ficam de fora): " +
+      "faturamento e crescimento ano contra ano, top 10 produtos (grade, subgrupo, estampa, coleção), perfil " +
+      "do cliente por tamanho, tecido, estampa, subgrupo, paleta de cores e tipo de produto, onde cada item " +
+      "vende mais (loja × item), mudança de tendência do tecido semestre a semestre e coleções que mais e " +
+      "menos performaram com sinal de decisão. Escolha o período (atalhos: último ano / últimos 2 anos). " +
+      "Exporta em PDF A4 paisagem.",
     supportedFilters: ["periodo"],
     requiresCover: true,
     singleCollection: false,

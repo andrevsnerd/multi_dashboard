@@ -339,10 +339,15 @@ export async function POST(request: Request) {
     // Responsável: sempre o usuário do LINX atrelado ao login (resolveResponsavelLinx).
     // O valor enviado pelo cliente é completamente ignorado.
     const responsavelFinal = await resolveResponsavelLinx(username);
+    // A entrada normalmente nasce sem TIPO_ROMANEIO (ver executeEntradaLote). Só gravamos
+    // tipos que EXISTEM em ESTOQUE_ROMANEIO_TIPO, senão o trigger do Linx aborta.
+    // DEVOLUÇÃO DE PEDIDO (cadastrado em 07/12/2026) precisa ficar gravado para a
+    // devolução do cliente ser identificável no romaneio.
     const gravarTipoNerdProducao =
       tipoOperacao === 'entrada' &&
-      companyKey?.trim().toLowerCase() === 'nerd' &&
-      normalizeFilialKey(tipoRomaneio) === 'NERD PRODUCAO';
+      ((companyKey?.trim().toLowerCase() === 'nerd' &&
+        normalizeFilialKey(tipoRomaneio) === 'NERD PRODUCAO') ||
+        normalizeFilialKey(tipoRomaneio) === 'DEVOLUCAO DE PEDIDO');
 
     // TRAVA DE ENTRADA DUPLICADA — a mesma saída não entra duas vezes no destino.
     // Ver lib/server/trava-entrada-duplicada.ts.

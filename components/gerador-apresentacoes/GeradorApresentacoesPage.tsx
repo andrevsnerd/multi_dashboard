@@ -29,6 +29,7 @@ import {
   COLECAO_COMPLETA_ID,
   COMPARATIVO_COLECOES_ID,
   COMPARATIVO_RESUMIDO_ID,
+  PERFIL_REDE_ID,
   PRODUTO_GIRO_ID,
   TOP_PRODUTOS_ID,
   getPresentationMeta,
@@ -40,6 +41,7 @@ import type { ComparativoResumidoPayload } from "@/lib/repositories/comparativoR
 import type { ProdutoGiroPresentationPayload } from "@/lib/repositories/produtoGiroPresentation";
 import type { TopProdutosPayload } from "@/lib/repositories/topProdutosPresentation";
 import type { BlackDescontoPayload } from "@/lib/repositories/blackFridayDescontoPresentation";
+import type { PerfilRedePayload } from "@/lib/repositories/perfilRedePresentation";
 
 import ColecaoDeck from "./ColecaoDeck";
 import ColecaoExclusaoVendas from "./ColecaoExclusaoVendas";
@@ -49,6 +51,7 @@ import ExportMensalColecoes from "./ExportMensalColecoes";
 import ProdutoGiroDeck from "./ProdutoGiroDeck";
 import TopProdutosDeck from "./TopProdutosDeck";
 import BlackDescontoDeck from "./BlackDescontoDeck";
+import PerfilRedeDeck from "./PerfilRedeDeck";
 import styles from "./GeradorApresentacoesPage.module.css";
 
 interface ProductPick {
@@ -116,7 +119,9 @@ export default function GeradorApresentacoesPage({
    */
   // O deck Black Friday usa a MESMA capa do Top Produtos (sorteada/escolhida/enviada).
   const isBlack = presentationTypeId === BLACK_DESCONTO_ID;
-  const usaCapaTop = isTopProdutos || isBlack;
+  // Perfil da Rede também usa a capa sorteada entre as fotos de coleção (ScarfMe-only).
+  const isPerfil = presentationTypeId === PERFIL_REDE_ID;
+  const usaCapaTop = isTopProdutos || isBlack || isPerfil;
   const isTopProdutosCapaColecao = usaCapaTop && companyKey === "scarfme";
   // Dimensão das páginas do Top Produtos (o payload traz a oficial; aqui é só
   // para o texto de ajuda, que aparece antes de gerar).
@@ -228,6 +233,7 @@ export default function GeradorApresentacoesPage({
   const [giro, setGiro] = useState<ProdutoGiroPresentationPayload | null>(null);
   const [topProdutos, setTopProdutos] = useState<TopProdutosPayload | null>(null);
   const [black, setBlack] = useState<BlackDescontoPayload | null>(null);
+  const [perfil, setPerfil] = useState<PerfilRedePayload | null>(null);
   const [coversByCode, setCoversByCode] = useState<Record<string, string | null>>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -763,6 +769,34 @@ export default function GeradorApresentacoesPage({
 
   // ---- gerar ----
   const handleGenerate = useCallback(async () => {
+    if (isPerfil) {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch("/api/gerador-apresentacoes/perfil-rede", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ company: companyKey, range: { start: startStr, end: endStr } }),
+        });
+        const json = (await res.json()) as { data?: PerfilRedePayload; error?: string };
+        if (!res.ok) throw new Error(json.error ?? "Erro ao gerar a apresentação.");
+        setPerfil(json.data ?? null);
+        setBlack(null);
+        setTopProdutos(null);
+        setReport(null);
+        setComparativo(null);
+        setResumido(null);
+        setGiro(null);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Erro ao gerar a apresentação.");
+        setPerfil(null);
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+    setPerfil(null);
+
     if (isBlack) {
       setLoading(true);
       setError(null);
@@ -1002,6 +1036,7 @@ export default function GeradorApresentacoesPage({
       setLoading(false);
     }
   }, [
+    isPerfil,
     isBlack,
     isGiro,
     isTopProdutos,
@@ -1033,7 +1068,7 @@ export default function GeradorApresentacoesPage({
   // ---- export PDF (mesmo pipeline do Relatório Claude) ----
   const handleExportPdf = useCallback(async () => {
     const deckElement = deckRef.current;
-    if ((!report && !comparativo && !resumido && !giro && !topProdutos && !black) || !deckElement) return;
+    if ((!report && !comparativo && !resumido && !giro && !topProdutos && !black && !perfil) || !deckElement) return;
     const slideElements = Array.from(deckElement.querySelectorAll<HTMLElement>("[data-pdf-slide]"));
     if (slideElements.length === 0) return;
 
@@ -1061,7 +1096,7 @@ export default function GeradorApresentacoesPage({
       // paleta ativa (o coral tinha #fffdfc fixo, que sujava as outras paletas).
       const canvasBackground = report
         ? deckPaperColor(activePalette)
-        : topProdutos || black
+        : topProdutos || black || perfil
           ? "#ffffff"
           : "#fffdfc";
 
@@ -1177,7 +1212,9 @@ export default function GeradorApresentacoesPage({
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-+|-+$/g, "");
-      const baseName = black
+      const baseName = perfil
+        ? `perfil-da-rede-${companyKey}-${perfil.period.start}-${perfil.period.end}`
+        : black
         ? `black-friday-com-desconto-${companyKey}-${slug(black.period.label)}`
         : topProdutos
         ? `top-produtos-${companyKey}-${slug(topProdutos.scope.eyebrow)}-${slug(
@@ -1197,9 +1234,9 @@ export default function GeradorApresentacoesPage({
     } finally {
       setExportingPdf(false);
     }
-  }, [report, comparativo, resumido, giro, topProdutos, black, activePalette, companyKey]);
+  }, [report, comparativo, resumido, giro, topProdutos, black, perfil, activePalette, companyKey]);
 
-  const hasResult = Boolean(report || comparativo || resumido || giro || topProdutos || black);
+  const hasResult = Boolean(report || comparativo || resumido || giro || topProdutos || black || perfil);
 
   return (
     <div className={styles.wrapper}>
@@ -1356,14 +1393,16 @@ export default function GeradorApresentacoesPage({
               </div>
             </div>
           )}
-          {(isColecaoType || isGiro || isTopProdutos || isBlack) && (
+          {(isColecaoType || isGiro || isTopProdutos || isBlack || isPerfil) && (
             <div className={styles.field}>
               <label className={styles.fieldLabel}>Título da capa (opcional)</label>
               <input
                 className={styles.input}
                 value={coverTitle}
                 placeholder={
-                  isBlack
+                  isPerfil
+                    ? "Perfil da rede"
+                    : isBlack
                     ? "Top da Black Friday"
                     : isTopProdutos
                     ? "Campeões de venda"
@@ -1569,6 +1608,38 @@ export default function GeradorApresentacoesPage({
             {topDimSingular} — os {topDimPlural} menores entram no complemento final. Filtre por
             período e filial; sem filial a apresentação cobre a rede inteira.
           </p>
+        )}
+        {isPerfil && (
+          <>
+            <div className={styles.chips} style={{ marginTop: 12 }}>
+              {[12, 24].map((meses) => {
+                // Meses FECHADOS: termina no último dia do mês passado.
+                const hoje = new Date();
+                const fim = new Date(hoje.getFullYear(), hoje.getMonth(), 0);
+                const ini = new Date(fim.getFullYear(), fim.getMonth() - meses + 1, 1);
+                const ativo =
+                  formatDateForQuery(ini) === startStr && formatDateForQuery(fim) === endStr;
+                return (
+                  <button
+                    key={meses}
+                    type="button"
+                    className={`${styles.presetBtn} ${ativo ? styles.presetBtnOn : ""}`}
+                    onClick={() => setRange({ startDate: ini, endDate: fim })}
+                    aria-pressed={ativo}
+                  >
+                    {ativo ? "✓ " : ""}
+                    {meses === 12 ? "Último ano" : "Últimos 2 anos"} (meses fechados)
+                  </button>
+                );
+              })}
+            </div>
+            <p className={styles.hint}>
+              Visão geral da rede e uma seção por loja ativa (e-commerce como canal; lojas fechadas ficam de fora).
+              Venda pela regra única (loja com trocas + e-commerce por faturamento). Crescimento e mudança de
+              tendência são sempre <b>ano contra ano</b>: no relatório de 2 anos compara o 2º ano com o 1º; no de 1
+              ano compara com o ano anterior (buscado só para comparar). A geração leva cerca de meio minuto.
+            </p>
+          </>
         )}
         {isBlack && (
           <p className={styles.hint}>
@@ -1895,6 +1966,12 @@ export default function GeradorApresentacoesPage({
             {giro.kpis.coresComVenda} {giro.dimensao} · {giro.kpis.unidades.toLocaleString("pt-BR")} un · {giro.period.label}
           </span>
         )}
+        {perfil && !loading && (
+          <span className={styles.resultMeta}>
+            {perfil.totalPages} páginas · {perfil.stores.length} lojas e canais ·{" "}
+            {Math.round(perfil.rede.qtde).toLocaleString("pt-BR")} peças · {perfil.period.label}
+          </span>
+        )}
         {black && !loading && (
           <span className={styles.resultMeta}>
             {black.totalPages} páginas · {black.totals.produtosComVenda} produtos com desconto ·{" "}
@@ -1927,7 +2004,18 @@ export default function GeradorApresentacoesPage({
       {error && <div className={styles.error}>{error}</div>}
 
       {/* Deck */}
-      {black ? (
+      {perfil ? (
+        <div className={styles.deckWrap}>
+          <PerfilRedeDeck
+            report={perfil}
+            logoDataUrl={logoDataUrl}
+            coverDataUrl={topCoverEffective}
+            coverTitle={coverTitle}
+            companyName={companyName}
+            deckRef={deckRef}
+          />
+        </div>
+      ) : black ? (
         <div className={styles.deckWrap}>
           <BlackDescontoDeck
             report={black}
@@ -1992,7 +2080,7 @@ export default function GeradorApresentacoesPage({
       ) : (
         !loading && (
           <div className={styles.empty}>
-            {isGiro || isTopProdutos || isBlack
+            {isGiro || isTopProdutos || isBlack || isPerfil
               ? "Ajuste os filtros e clique em “Gerar apresentação” para montar os slides."
               : "Escolha as coleções e clique em “Gerar apresentação” para montar os slides."}
           </div>

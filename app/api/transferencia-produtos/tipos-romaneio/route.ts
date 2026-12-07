@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server';
 import { withRequest } from '@/lib/db/connection';
 
-/** FURTO: saída sem destino, cadastrada no Linx em 26/10/2026 para baixar peça furtada. */
-const TIPOS_SEMPRE_DISPONIVEIS = ['FURTO'];
+/**
+ * FURTO: saída sem destino, cadastrada no Linx em 26/10/2026 para baixar peça furtada.
+ * DEVOLUÇÃO DE PEDIDO: só entrada (cliente devolveu o produto à loja), cadastrada no Linx em 07/12/2026.
+ */
+const TIPOS_SEMPRE_DISPONIVEIS = ['FURTO', 'DEVOLUÇÃO DE PEDIDO'];
 
 export async function GET() {
   try {

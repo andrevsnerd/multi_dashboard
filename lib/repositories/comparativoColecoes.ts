@@ -163,6 +163,14 @@ async function mapPool<T, R>(items: T[], limit: number, worker: (item: T, index:
   return out;
 }
 
+/**
+ * Régua única de decisão de coleção por venda líquida média mensal. Exportada para o
+ * deck "Perfil da Rede" usar o MESMO critério do Comparativo entre Coleções.
+ */
+export function vereditoColecaoPorMes(vlPorMes: number): Veredito {
+  return vereditoFor(vlPorMes);
+}
+
 function vereditoFor(vlPorMes: number): Veredito {
   if (vlPorMes >= 60_000) return "RENOVAR";
   if (vlPorMes >= 35_000) return "REAVALIAR";
