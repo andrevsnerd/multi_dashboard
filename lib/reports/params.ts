@@ -55,6 +55,8 @@ export function parseReportFilters(searchParams: URLSearchParams): ReportFilters
       diasParadoModoRaw === "lte" ? "lte" : diasParadoModoRaw === "gte" ? "gte" : null,
     valorMinimoTicket:
       valorMinimoTicketRaw != null && valorMinimoTicketRaw > 0 ? valorMinimoTicketRaw : null,
+    // CMV: padrão Linx; Shopify só quando a tela pede explicitamente.
+    cmvEcomFonte: searchParams.get("cmvEcom") === "shopify" ? "shopify" : "linx",
     estoquePorFilial: searchParams.get("estoquePorFilial") === "1",
     vendasPorFilial: searchParams.get("vendasPorFilial") === "1",
     compraIdeal: searchParams.get("compraIdeal") === "1",

@@ -21,11 +21,15 @@ import type { ReportFilters, ReportResult, ReportRow, ReportSummaryMetric } from
  * custo gravado na troca. Bate com o relatório de vendas do Linx (SalesProductsBalance).
  *
  * E-COMMERCE:
- * - Scarf Me: SHOPIFY (decisão do dono — o Linx atrasa o faturamento do site). Venda por
- *   variante × custo do Linx pelo vínculo do sistema (`fetchShopifyCmv`). Receita do canal =
- *   "Vendas totais" do Shopify: produtos + frete (frete com CMV zero). Variante sem vínculo
- *   nem SKU conhecido entra com CMV estimado pelo CMV % dos itens vinculados.
- *   Se o Shopify falhar, cai para as notas do Linx e avisa.
+ * - Scarf Me: UMA fonte, escolhida na tela (`cmvEcomFonte`, nunca as duas juntas — pedido
+ *   do dono, 07/12/2026):
+ *   · "linx" (PADRÃO): notas já faturadas da filial E-COMMERCE (regra canônica do
+ *     e-commerce), CMV exato pelo custo da NF (CUSTO_NA_DATA).
+ *   · "shopify": venda por variante × custo do Linx pelo vínculo do sistema
+ *     (`fetchShopifyCmv`) — inclui o que ainda não foi faturado, mas o CMV é aproximado.
+ *     Receita = "Vendas totais" do Shopify: produtos + frete (frete com CMV zero). Variante
+ *     sem vínculo nem SKU conhecido entra com CMV estimado pelo CMV % dos vinculados.
+ *     Se o Shopify falhar, cai para as notas do Linx e avisa.
  * - NERD: não tem e-commerce no cadastro de filiais; as notas de venda de e-commerce
  *   (100.02/100.022) saem da MATRIZ, e entram como "E-COMMERCE (NFs Matriz)".
  *
@@ -134,7 +138,9 @@ export async function fetchCmv(filters: ReportFilters): Promise<ReportResult> {
     (produtoIds ?? []).length > 0 ||
     termo.length >= 2;
 
-  const usaShopify = incluiEcommerce && company.key === "scarfme" && isShopifyCompany(company.key);
+  const temEcomLinx = incluiEcommerce && (company.ecommerceFilials ?? []).length > 0;
+  const usaShopify =
+    temEcomLinx && filters.cmvEcomFonte === "shopify" && company.key === "scarfme" && isShopifyCompany(company.key);
   const nerdEcom = incluiEcommerce && nerdEcomNames.length > 0 ? nerdEcomNames : [];
 
   const opcoes = {
@@ -149,10 +155,9 @@ export async function fetchCmv(filters: ReportFilters): Promise<ReportResult> {
 
   let shopify: ShopifyCmvResult | null = null;
   let shopifyErro: string | null = null;
-  // E-commerce do LINX (notas já faturadas, regra canônica do e-commerce) roda junto com o
-  // Shopify: é a referência exata do que já virou NF (pedido do dono, 07/12/2026 — o Shopify
-  // é sempre um CMV aproximado). Também é o plano B se o Shopify não responder.
-  const [linxRows, shopifyRes, linxEcomRows] = await Promise.all([
+  const buscaEcomLinx = () =>
+    fetchFilialProdutoSales(company.key, [], company.ecommerceFilials ?? [], range, "month", opcoes);
+  const [linxRows, shopifyRes, ecomLinxPadrao] = await Promise.all([
     fetchFilialProdutoSales(company.key, posMembers, nerdEcom, range, "month", opcoes),
     usaShopify
       ? fetchShopifyCmv("scarfme", inicioYmd, fimYmd).catch((e: unknown) => {
@@ -160,11 +165,15 @@ export async function fetchCmv(filters: ReportFilters): Promise<ReportResult> {
           return null;
         })
       : Promise.resolve(null),
-    usaShopify
-      ? fetchFilialProdutoSales(company.key, [], company.ecommerceFilials ?? [], range, "month", opcoes)
-      : Promise.resolve([] as FilialProdutoSalesRow[]),
+    temEcomLinx && !usaShopify ? buscaEcomLinx() : Promise.resolve(null),
   ]);
   shopify = shopifyRes;
+
+  // E-commerce pelo LINX: escolha padrão, ou plano B quando o Shopify não respondeu.
+  const ecomPeloLinx = temEcomLinx && !shopify;
+  const linxEcomRows: FilialProdutoSalesRow[] = ecomPeloLinx
+    ? (ecomLinxPadrao ?? (await buscaEcomLinx()))
+    : [];
   const linxEcomTot = linxEcomRows.reduce(
     (s, r) => ({ receita: s.receita + r.vendas, pecas: s.pecas + r.qtde, cmv: s.cmv + (r.cmv ?? 0) }),
     { receita: 0, pecas: 0, cmv: 0 }
@@ -198,7 +207,7 @@ export async function fetchCmv(filters: ReportFilters): Promise<ReportResult> {
 
   // ── E-commerce ──
   const itensRows: ReportRow[] = [];
-  let fonteEcom: "shopify" | "linx" | "nerd-matriz" | "nenhum" = "nenhum";
+  let fonteEcom: "shopify" | "linx" | "linx-fallback" | "nerd-matriz" | "nenhum" = "nenhum";
   if (shopify) {
     fonteEcom = "shopify";
     const passa = (it: ShopifyCmvItem): boolean => {
@@ -258,31 +267,29 @@ export async function fetchCmv(filters: ReportFilters): Promise<ReportResult> {
         ESTIMADO: estimado ? 1 : 0,
       });
     }
-  } else if (linxEcomRows.length > 0) {
-    fonteEcom = "linx";
-    rows.push(
-      linha("ecom_nf", "E-commerce", "E-COMMERCE (NFs Linx — Shopify indisponível)", linxEcomTot.receita, linxEcomTot.pecas, linxEcomTot.cmv)
-    );
+  } else if (ecomPeloLinx) {
+    fonteEcom = usaShopify ? "linx-fallback" : "linx";
+    if (linxEcomTot.receita !== 0 || linxEcomTot.cmv !== 0 || linxEcomTot.pecas !== 0) {
+      rows.push(
+        linha(
+          "ecom_nf",
+          "E-commerce",
+          usaShopify ? "E-COMMERCE (notas faturadas no Linx — Shopify indisponível)" : "E-COMMERCE (notas faturadas no Linx)",
+          linxEcomTot.receita,
+          linxEcomTot.pecas,
+          linxEcomTot.cmv
+        )
+      );
+    }
   } else if (nerdEcom.length > 0 && (nerdEcomTot.receita !== 0 || nerdEcomTot.cmv !== 0)) {
     fonteEcom = "nerd-matriz";
     rows.push(linha("ecom_nf", "E-commerce", "E-COMMERCE (NFs Matriz)", nerdEcomTot.receita, nerdEcomTot.pecas, nerdEcomTot.cmv));
   }
 
-  // Filial E-COMMERCE do Linx (já faturado) ao lado do Shopify: REFERÊNCIA, fora do total —
-  // são os mesmos pedidos (o que já virou NF), somar contaria duas vezes. CMV exato pelo
-  // custo da NF (CUSTO_NA_DATA).
-  if (shopify) {
-    rows.push(
-      linha("ecom_linx_ref", "E-commerce (Linx)", "E-COMMERCE — faturado no Linx (referência)", linxEcomTot.receita, linxEcomTot.pecas, linxEcomTot.cmv)
-    );
-  }
-
-  // ── KPIs (somam TODAS as linhas, inclusive as negativas — regra de venda; a referência
-  // do e-commerce no Linx fica de fora para não contar o e-commerce duas vezes) ──
-  const somadas = rows.filter((r) => r[CMV_TIPO_FIELD] !== "ecom_linx_ref");
-  const receita = somadas.reduce((s, r) => s + Number(r.RECEITA ?? 0), 0);
-  const cmv = somadas.reduce((s, r) => s + Number(r.CMV ?? 0), 0);
-  const pecas = somadas.reduce((s, r) => s + Number(r.PECAS ?? 0), 0);
+  // ── KPIs (somam TODAS as linhas, inclusive as negativas — regra de venda) ──
+  const receita = rows.reduce((s, r) => s + Number(r.RECEITA ?? 0), 0);
+  const cmv = rows.reduce((s, r) => s + Number(r.CMV ?? 0), 0);
+  const pecas = rows.reduce((s, r) => s + Number(r.PECAS ?? 0), 0);
   const summary: ReportSummaryMetric[] = [
     { label: "Receita", value: round2(receita), format: "currency" },
     { label: "CMV", value: round2(cmv), format: "currency" },

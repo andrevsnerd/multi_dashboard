@@ -246,6 +246,8 @@ export default function GeradorRelatoriosPage({
   const [diasParadoModo, setDiasParadoModo] = useState<"lte" | "gte">("gte");
   // Valor mínimo do ticket (análise Vendas por preço), digitado em R$ ("1.000", "1500,50").
   const [valorMinimoTicket, setValorMinimoTicket] = useState<string>("");
+  // CMV: fonte do e-commerce da Scarf Me (uma só). Padrão Linx = notas já faturadas.
+  const [cmvEcomFonte, setCmvEcomFonte] = useState<"linx" | "shopify">("linx");
   const [incluirZerados, setIncluirZerados] = useState(false);
   const [incluirNegativos, setIncluirNegativos] = useState(false);
   // Lente de transferência da Compra sugerida por Curva ABC (opt-in, sempre inicia desligada):
@@ -803,6 +805,9 @@ export default function GeradorRelatoriosPage({
     if (meta?.supportedFilters.includes("valorTicket" as never) && valorMinNum != null) {
       params.set("valorMinimoTicket", String(valorMinNum));
     }
+    if (meta?.supportedFilters.includes("cmvEcom" as never) && companyKey === "scarfme" && cmvEcomFonte === "shopify") {
+      params.set("cmvEcom", "shopify");
+    }
     const suportaSaldo = meta?.supportedFilters.includes("saldoEstoque" as never) ?? false;
     if (suportaSaldo && incluirZerados) params.set("incluirZerados", "1");
     if (suportaSaldo && incluirNegativos) params.set("incluirNegativos", "1");
@@ -813,7 +818,7 @@ export default function GeradorRelatoriosPage({
     colecoes, cores, tipos, produtoSelected, produtoQuery, produtosSelecionados,
     projecaoJanela, projecaoSazonalidade, projecaoConsiderarEstoque,
     diasParadoValor, diasParadoModo, valorMinimoTicket, incluirZerados, incluirNegativos,
-    fornecedor, meta,
+    fornecedor, meta, cmvEcomFonte,
   ]);
 
   // Filtros de produto em texto legível ('Busca: "alça"', "Grupo: CAPAS"…), para o cabeçalho
@@ -1625,6 +1630,37 @@ export default function GeradorRelatoriosPage({
                     ×
                   </button>
                 )}
+              </div>
+            </div>
+          )}
+          {supports("cmvEcom") && companyKey === "scarfme" && (
+            <div className={styles.searchField}>
+              <label className={styles.fieldLabel}>E-commerce considerado</label>
+              <div className={styles.saldoRow}>
+                <label
+                  className={styles.checkLabel}
+                  title="Notas já faturadas no Linx (filial E-COMMERCE). CMV exato pelo custo da nota; pedido do site ainda não faturado não entra."
+                >
+                  <input
+                    type="radio"
+                    name="cmvEcomFonte"
+                    checked={cmvEcomFonte === "linx"}
+                    onChange={() => setCmvEcomFonte("linx")}
+                  />
+                  Linx (faturado)
+                </label>
+                <label
+                  className={styles.checkLabel}
+                  title="Venda do Shopify (inclui o que ainda não foi faturado) com o custo do Linx pelo vínculo Shopify → Linx. CMV aproximado; o frete entra na receita com custo zero."
+                >
+                  <input
+                    type="radio"
+                    name="cmvEcomFonte"
+                    checked={cmvEcomFonte === "shopify"}
+                    onChange={() => setCmvEcomFonte("shopify")}
+                  />
+                  Shopify
+                </label>
               </div>
             </div>
           )}

@@ -10,9 +10,7 @@ export type CmvLinhaTipo =
   | "ecom_estimado"
   | "ecom_ajuste"
   | "ecom_frete"
-  | "ecom_nf"
-  /** Filial e-commerce do Linx (já faturado) ao lado do Shopify — referência, fora do total. */
-  | "ecom_linx_ref";
+  | "ecom_nf";
 
 /** sideTables: venda do Shopify item a item (2ª aba do XLSX). */
 export const CMV_SIDE_ITENS = "cmvShopifyItens";
@@ -59,7 +57,7 @@ export const cmvMeta: ReportTypeMeta = {
   label: "CMV (custo da mercadoria vendida)",
   fileSlug: "cmv",
   description:
-    "Receita, CMV, margem e markup por loja e do e-commerce. Lojas: venda pela regra oficial (com trocas) e CMV pelo custo gravado em cada venda, com as trocas abatendo. E-commerce da Scarf Me: venda do Shopify (inclui o que ainda não foi faturado; receita = Vendas totais, com o frete com custo zero) e custo do Linx pelo vínculo Shopify → Linx; variante sem vínculo entra com CMV estimado. Na Scarf Me aparece também a filial E-COMMERCE do Linx (o que já foi faturado, com o custo exato da NF), como referência fora do total. NERD: notas de e-commerce emitidas pela Matriz. Com filtro de produto, frete e itens sem vínculo ficam de fora. O XLSX sai no formato do relatório de CMV, com a aba do Shopify item a item.",
+    "Receita, CMV, margem e markup por loja e do e-commerce. Lojas: venda pela regra oficial (com trocas) e CMV pelo custo gravado em cada venda, com as trocas abatendo. E-commerce da Scarf Me no modo Shopify: venda do Shopify (inclui o que ainda não foi faturado; receita = Vendas totais, com o frete com custo zero) e custo do Linx pelo vínculo Shopify → Linx; variante sem vínculo entra com CMV estimado. Na Scarf Me você escolhe a fonte do e-commerce: Linx (padrão — notas já faturadas, CMV exato pela NF) ou Shopify. NERD: notas de e-commerce emitidas pela Matriz. Com filtro de produto, frete e itens sem vínculo ficam de fora. O XLSX sai no formato do relatório de CMV, com a aba do Shopify item a item.",
   supportedFilters: [
     "periodo",
     "filial",
@@ -72,6 +70,7 @@ export const cmvMeta: ReportTypeMeta = {
     "tipo",
     "nome",
     "produtos",
+    "cmvEcom",
   ],
   columns: CMV_COLUMNS,
   defaultPresets: CMV_PRESETS,

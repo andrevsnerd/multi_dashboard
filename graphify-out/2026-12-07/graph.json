@@ -5577,7 +5577,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_clientes_cliente_compras_route",
-      "community": 63,
+      "community": 481,
       "norm_label": "route.ts"
     },
     {
@@ -5587,7 +5587,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_api_clientes_cliente_compras_route_get",
-      "community": 63,
+      "community": 481,
       "norm_label": "get()"
     },
     {
@@ -5597,7 +5597,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_clientes_cliente_detalhe_route",
-      "community": 63,
+      "community": 481,
       "norm_label": "route.ts"
     },
     {
@@ -5607,7 +5607,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_api_clientes_cliente_detalhe_route_get",
-      "community": 63,
+      "community": 481,
       "norm_label": "get()"
     },
     {
@@ -5637,7 +5637,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_clientes_cliente_resumo_route",
-      "community": 63,
+      "community": 481,
       "norm_label": "route.ts"
     },
     {
@@ -5647,7 +5647,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_api_clientes_cliente_resumo_route_get",
-      "community": 63,
+      "community": 481,
       "norm_label": "get()"
     },
     {
@@ -5657,7 +5657,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_clientes_route",
-      "community": 63,
+      "community": 481,
       "norm_label": "route.ts"
     },
     {
@@ -5667,7 +5667,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_api_clientes_route_get",
-      "community": 63,
+      "community": 481,
       "norm_label": "get()"
     },
     {
@@ -5677,7 +5677,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_clientes_vendedores_route",
-      "community": 63,
+      "community": 481,
       "norm_label": "route.ts"
     },
     {
@@ -5687,7 +5687,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_api_clientes_vendedores_route_get",
-      "community": 63,
+      "community": 481,
       "norm_label": "get()"
     },
     {
@@ -6227,7 +6227,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_controle_estoque_detalhes_route",
-      "community": 63,
+      "community": 481,
       "norm_label": "route.ts"
     },
     {
@@ -6237,7 +6237,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "app_api_controle_estoque_detalhes_route_runfetchdetalhes",
-      "community": 63,
+      "community": 481,
       "norm_label": "runfetchdetalhes()"
     },
     {
@@ -6247,7 +6247,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "app_api_controle_estoque_detalhes_route_get",
-      "community": 63,
+      "community": 481,
       "norm_label": "get()"
     },
     {
@@ -6257,7 +6257,7 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "app_api_controle_estoque_detalhes_route_post",
-      "community": 63,
+      "community": 481,
       "norm_label": "post()"
     },
     {
@@ -10037,7 +10037,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_painel_colecoes_detalhe_route",
-      "community": 100,
+      "community": 101,
       "norm_label": "route.ts"
     },
     {
@@ -10047,7 +10047,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_api_painel_colecoes_detalhe_route_colecaodetalhedestaque",
-      "community": 100,
+      "community": 101,
       "norm_label": "colecaodetalhedestaque"
     },
     {
@@ -10057,7 +10057,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "app_api_painel_colecoes_detalhe_route_colecaodetalhecanal",
-      "community": 100,
+      "community": 101,
       "norm_label": "colecaodetalhecanal"
     },
     {
@@ -10077,7 +10077,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "app_api_painel_colecoes_detalhe_route_get",
-      "community": 100,
+      "community": 101,
       "norm_label": "get()"
     },
     {
@@ -11017,7 +11017,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_products_search_route",
-      "community": 459,
+      "community": 101,
       "norm_label": "route.ts"
     },
     {
@@ -11027,7 +11027,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_api_products_search_route_get",
-      "community": 459,
+      "community": 101,
       "norm_label": "get()"
     },
     {
@@ -11207,7 +11207,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_produto_giro_performance_route",
-      "community": 63,
+      "community": 481,
       "norm_label": "route.ts"
     },
     {
@@ -11217,7 +11217,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_api_produto_giro_performance_route_meses_abrev",
-      "community": 63,
+      "community": 481,
       "norm_label": "meses_abrev"
     },
     {
@@ -11227,7 +11227,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "app_api_produto_giro_performance_route_segundadasemana",
-      "community": 63,
+      "community": 481,
       "norm_label": "segundadasemana()"
     },
     {
@@ -11237,7 +11237,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "app_api_produto_giro_performance_route_iniciododia",
-      "community": 63,
+      "community": 481,
       "norm_label": "iniciododia()"
     },
     {
@@ -11247,7 +11247,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_api_produto_giro_performance_route_bucket",
-      "community": 63,
+      "community": 481,
       "norm_label": "bucket"
     },
     {
@@ -11257,7 +11257,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "app_api_produto_giro_performance_route_get",
-      "community": 63,
+      "community": 481,
       "norm_label": "get()"
     },
     {
@@ -13227,7 +13227,7 @@
       "source_location": "L151",
       "_origin": "ast",
       "id": "app_api_saidas_entradas_produtos_saida_editar_route_leritensdoromaneio",
-      "community": 459,
+      "community": 101,
       "norm_label": "leritensdoromaneio()"
     },
     {
@@ -13377,7 +13377,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "app_api_shopify_mapa_route_companyof",
-      "community": 142,
+      "community": 468,
       "norm_label": "companyof()"
     },
     {
@@ -13387,7 +13387,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "app_api_shopify_mapa_route_get",
-      "community": 142,
+      "community": 468,
       "norm_label": "get()"
     },
     {
@@ -13757,7 +13757,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_log_debug_route",
-      "community": 459,
+      "community": 101,
       "norm_label": "route.ts"
     },
     {
@@ -13767,7 +13767,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_log_debug_route_get",
-      "community": 459,
+      "community": 101,
       "norm_label": "get()"
     },
     {
@@ -13887,7 +13887,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_produto_por_codigo_barras_route",
-      "community": 459,
+      "community": 101,
       "norm_label": "route.ts"
     },
     {
@@ -13897,7 +13897,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_produto_por_codigo_barras_route_get",
-      "community": 459,
+      "community": 101,
       "norm_label": "get()"
     },
     {
@@ -13977,7 +13977,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_tipos_romaneio_route",
-      "community": 459,
+      "community": 101,
       "norm_label": "route.ts"
     },
     {
@@ -13987,7 +13987,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_tipos_romaneio_route_tipos_sempre_disponiveis",
-      "community": 459,
+      "community": 101,
       "norm_label": "tipos_sempre_disponiveis"
     },
     {
@@ -13997,7 +13997,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_api_transferencia_produtos_tipos_romaneio_route_get",
-      "community": 459,
+      "community": 101,
       "norm_label": "get()"
     },
     {
@@ -17179,7 +17179,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_clientes_clientedetalhepage",
-      "community": 63,
+      "community": 481,
       "norm_label": "clientedetalhepage.tsx"
     },
     {
@@ -17189,7 +17189,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "components_clientes_clientedetalhepage_clientedetalhepageprops",
-      "community": 63,
+      "community": 481,
       "norm_label": "clientedetalhepageprops"
     },
     {
@@ -17199,7 +17199,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "components_clientes_clientedetalhepage_fetchclienteresumo",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchclienteresumo()"
     },
     {
@@ -17209,7 +17209,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "components_clientes_clientedetalhepage_clientedetalhepage",
-      "community": 63,
+      "community": 481,
       "norm_label": "clientedetalhepage()"
     },
     {
@@ -39159,7 +39159,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_vendedores_vendedordetalhepage",
-      "community": 481,
+      "community": 80,
       "norm_label": "vendedordetalhepage.tsx"
     },
     {
@@ -39169,7 +39169,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "components_vendedores_vendedordetalhepage_vendedordetalhepageprops",
-      "community": 481,
+      "community": 80,
       "norm_label": "vendedordetalhepageprops"
     },
     {
@@ -39179,7 +39179,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "components_vendedores_vendedordetalhepage_fetchprodutos",
-      "community": 481,
+      "community": 80,
       "norm_label": "fetchprodutos()"
     },
     {
@@ -39189,7 +39189,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "components_vendedores_vendedordetalhepage_fetchclientes",
-      "community": 481,
+      "community": 80,
       "norm_label": "fetchclientes()"
     },
     {
@@ -39199,7 +39199,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "components_vendedores_vendedordetalhepage_tabkey",
-      "community": 481,
+      "community": 80,
       "norm_label": "tabkey"
     },
     {
@@ -39209,7 +39209,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "components_vendedores_vendedordetalhepage_vendedordetalhepage",
-      "community": 481,
+      "community": 80,
       "norm_label": "vendedordetalhepage()"
     },
     {
@@ -43339,7 +43339,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "investigar_responsaveis_empresas",
-      "community": 182,
+      "community": 469,
       "norm_label": "investigar_responsaveis_empresas.py"
     },
     {
@@ -43349,7 +43349,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "investigar_responsaveis_empresas_conectar_banco",
-      "community": 182,
+      "community": 469,
       "norm_label": "conectar_banco()"
     },
     {
@@ -43359,7 +43359,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "investigar_responsaveis_empresas_listar_responsaveis_entradas",
-      "community": 182,
+      "community": 469,
       "norm_label": "listar_responsaveis_entradas()"
     },
     {
@@ -43369,7 +43369,7 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "investigar_responsaveis_empresas_listar_empresas_filiais",
-      "community": 182,
+      "community": 469,
       "norm_label": "listar_empresas_filiais()"
     },
     {
@@ -43379,7 +43379,7 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "investigar_responsaveis_empresas_listar_combinacoes_tipo_operacao",
-      "community": 182,
+      "community": 469,
       "norm_label": "listar_combinacoes_tipo_operacao()"
     },
     {
@@ -43389,7 +43389,7 @@
       "source_location": "L160",
       "_origin": "ast",
       "id": "investigar_responsaveis_empresas_main",
-      "community": 182,
+      "community": 469,
       "norm_label": "main()"
     },
     {
@@ -43399,7 +43399,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "investigar_responsaveis_empresas_rationale_61",
-      "community": 182,
+      "community": 469,
       "norm_label": "lista responsaveis mais usados em estoque_prod_ent     filtrando apenas filiais"
     },
     {
@@ -43409,7 +43409,7 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "investigar_responsaveis_empresas_rationale_94",
-      "community": 182,
+      "community": 469,
       "norm_label": "lista empresas e filiais relacionadas a nerd / scarfme     para mapear agrupame"
     },
     {
@@ -43419,7 +43419,7 @@
       "source_location": "L123",
       "_origin": "ast",
       "id": "investigar_responsaveis_empresas_rationale_123",
-      "community": 182,
+      "community": 469,
       "norm_label": "lista combinacoes distintas de:     - tipo_romaneio     - tipo_entrada     -"
     },
     {
@@ -47179,7 +47179,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "lib_clientes_cliente_types_clientedetalheinfo",
-      "community": 63,
+      "community": 481,
       "norm_label": "clientedetalheinfo"
     },
     {
@@ -47189,7 +47189,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "lib_clientes_cliente_types_clientecompradetalheitem",
-      "community": 63,
+      "community": 481,
       "norm_label": "clientecompradetalheitem"
     },
     {
@@ -47199,7 +47199,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_clientes_sem_cadastro_chave",
-      "community": 63,
+      "community": 481,
       "norm_label": "sem-cadastro-chave.ts"
     },
     {
@@ -47209,7 +47209,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "lib_clientes_sem_cadastro_chave_parsesemcadastrochave",
-      "community": 63,
+      "community": 481,
       "norm_label": "parsesemcadastrochave()"
     },
     {
@@ -47459,7 +47459,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_config_company",
-      "community": 38,
+      "community": 26,
       "norm_label": "company.ts"
     },
     {
@@ -47509,7 +47509,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "lib_config_company_companyconfigs",
-      "community": 38,
+      "community": 26,
       "norm_label": "companyconfigs"
     },
     {
@@ -47539,7 +47539,7 @@
       "source_location": "L133",
       "_origin": "ast",
       "id": "lib_config_company_sqldateliteral",
-      "community": 38,
+      "community": 26,
       "norm_label": "sqldateliteral()"
     },
     {
@@ -47619,7 +47619,7 @@
       "source_location": "L261",
       "_origin": "ast",
       "id": "lib_config_company_normalizefilialnameformatch",
-      "community": 38,
+      "community": 26,
       "norm_label": "normalizefilialnameformatch()"
     },
     {
@@ -47639,7 +47639,7 @@
       "source_location": "L276",
       "_origin": "ast",
       "id": "lib_config_company_findactiverule",
-      "community": 38,
+      "community": 26,
       "norm_label": "findactiverule()"
     },
     {
@@ -47659,7 +47659,7 @@
       "source_location": "L308",
       "_origin": "ast",
       "id": "lib_config_company_isactivefilial",
-      "community": 38,
+      "community": 26,
       "norm_label": "isactivefilial()"
     },
     {
@@ -47699,7 +47699,7 @@
       "source_location": "L400",
       "_origin": "ast",
       "id": "lib_config_company_normalizeoperationalfiliallist",
-      "community": 38,
+      "community": 26,
       "norm_label": "normalizeoperationalfiliallist()"
     },
     {
@@ -49969,7 +49969,7 @@
       "source_location": "L159",
       "_origin": "ast",
       "id": "lib_db_connection_withrequest",
-      "community": 459,
+      "community": 101,
       "norm_label": "withrequest()"
     },
     {
@@ -52429,7 +52429,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao",
-      "community": 81,
+      "community": 63,
       "norm_label": "normalizacao.ts"
     },
     {
@@ -52459,7 +52459,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_rotulo_campo_normalizado",
-      "community": 81,
+      "community": 63,
       "norm_label": "rotulo_campo_normalizado"
     },
     {
@@ -52479,7 +52479,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_siglas",
-      "community": 81,
+      "community": 63,
       "norm_label": "siglas"
     },
     {
@@ -52489,7 +52489,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_siglas_por_campo",
-      "community": 81,
+      "community": 63,
       "norm_label": "siglas_por_campo"
     },
     {
@@ -52499,7 +52499,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_unidades",
-      "community": 81,
+      "community": 63,
       "norm_label": "unidades"
     },
     {
@@ -52509,7 +52509,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_conectivos",
-      "community": 81,
+      "community": 63,
       "norm_label": "conectivos"
     },
     {
@@ -52519,7 +52519,7 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_grafias",
-      "community": 81,
+      "community": 63,
       "norm_label": "grafias"
     },
     {
@@ -52529,7 +52529,7 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_acentos",
-      "community": 81,
+      "community": 63,
       "norm_label": "acentos"
     },
     {
@@ -52539,7 +52539,7 @@
       "source_location": "L156",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_correcoes",
-      "community": 81,
+      "community": 63,
       "norm_label": "correcoes"
     },
     {
@@ -52549,7 +52549,7 @@
       "source_location": "L231",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_aliases",
-      "community": 81,
+      "community": 63,
       "norm_label": "aliases"
     },
     {
@@ -52559,7 +52559,7 @@
       "source_location": "L259",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_tiporegra",
-      "community": 81,
+      "community": 63,
       "norm_label": "tiporegra"
     },
     {
@@ -52569,7 +52569,7 @@
       "source_location": "L261",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_regranormalizacao",
-      "community": 81,
+      "community": 63,
       "norm_label": "regranormalizacao"
     },
     {
@@ -52579,7 +52579,7 @@
       "source_location": "L270",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_dicionario",
-      "community": 81,
+      "community": 63,
       "norm_label": "dicionario"
     },
     {
@@ -52599,7 +52599,7 @@
       "source_location": "L292",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_dicionario_padrao",
-      "community": 81,
+      "community": 63,
       "norm_label": "dicionario_padrao"
     },
     {
@@ -52619,7 +52619,7 @@
       "source_location": "L312",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_capitalizar",
-      "community": 81,
+      "community": 63,
       "norm_label": "capitalizar()"
     },
     {
@@ -52629,7 +52629,7 @@
       "source_location": "L316",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_formatarpalavra",
-      "community": 81,
+      "community": 63,
       "norm_label": "formatarpalavra()"
     },
     {
@@ -52639,7 +52639,7 @@
       "source_location": "L340",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_expansoes",
-      "community": 81,
+      "community": 63,
       "norm_label": "expansoes"
     },
     {
@@ -52649,7 +52649,7 @@
       "source_location": "L352",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_expansoes_por_aba",
-      "community": 81,
+      "community": 63,
       "norm_label": "expansoes_por_aba"
     },
     {
@@ -52659,7 +52659,7 @@
       "source_location": "L356",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_expandir",
-      "community": 81,
+      "community": 63,
       "norm_label": "expandir()"
     },
     {
@@ -52669,7 +52669,7 @@
       "source_location": "L366",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_ordinal_feminino",
-      "community": 81,
+      "community": 63,
       "norm_label": "ordinal_feminino"
     },
     {
@@ -52679,7 +52679,7 @@
       "source_location": "L369",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_ajustarfrases",
-      "community": 81,
+      "community": 63,
       "norm_label": "ajustarfrases()"
     },
     {
@@ -52689,7 +52689,7 @@
       "source_location": "L389",
       "_origin": "ast",
       "id": "lib_financeiro_normalizacao_normalizartexto",
-      "community": 81,
+      "community": 63,
       "norm_label": "normalizartexto()"
     },
     {
@@ -53109,7 +53109,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "lib_financeiro_store_sqlouerro",
-      "community": 107,
+      "community": 81,
       "norm_label": "sqlouerro()"
     },
     {
@@ -53169,7 +53169,7 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "lib_financeiro_store_runmigrations",
-      "community": 107,
+      "community": 81,
       "norm_label": "runmigrations()"
     },
     {
@@ -53199,7 +53199,7 @@
       "source_location": "L294",
       "_origin": "ast",
       "id": "lib_financeiro_store_fmt",
-      "community": 107,
+      "community": 465,
       "norm_label": "fmt()"
     },
     {
@@ -53259,7 +53259,7 @@
       "source_location": "L341",
       "_origin": "ast",
       "id": "lib_financeiro_store_iso",
-      "community": 107,
+      "community": 465,
       "norm_label": "iso()"
     },
     {
@@ -53269,7 +53269,7 @@
       "source_location": "L342",
       "_origin": "ast",
       "id": "lib_financeiro_store_dia",
-      "community": 107,
+      "community": 465,
       "norm_label": "dia()"
     },
     {
@@ -53279,7 +53279,7 @@
       "source_location": "L347",
       "_origin": "ast",
       "id": "lib_financeiro_store_num",
-      "community": 107,
+      "community": 465,
       "norm_label": "num()"
     },
     {
@@ -53289,7 +53289,7 @@
       "source_location": "L349",
       "_origin": "ast",
       "id": "lib_financeiro_store_rowtoimportacao",
-      "community": 107,
+      "community": 465,
       "norm_label": "rowtoimportacao()"
     },
     {
@@ -53329,7 +53329,7 @@
       "source_location": "L413",
       "_origin": "ast",
       "id": "lib_financeiro_store_obterimportacao",
-      "community": 107,
+      "community": 81,
       "norm_label": "obterimportacao()"
     },
     {
@@ -53439,7 +53439,7 @@
       "source_location": "L728",
       "_origin": "ast",
       "id": "lib_financeiro_store_listarimportacoes",
-      "community": 107,
+      "community": 465,
       "norm_label": "listarimportacoes()"
     },
     {
@@ -53479,7 +53479,7 @@
       "source_location": "L809",
       "_origin": "ast",
       "id": "lib_financeiro_store_rowtoaba",
-      "community": 107,
+      "community": 465,
       "norm_label": "rowtoaba()"
     },
     {
@@ -53489,7 +53489,7 @@
       "source_location": "L827",
       "_origin": "ast",
       "id": "lib_financeiro_store_obtermeta",
-      "community": 107,
+      "community": 465,
       "norm_label": "obtermeta()"
     },
     {
@@ -53509,7 +53509,7 @@
       "source_location": "L852",
       "_origin": "ast",
       "id": "lib_financeiro_store_obterdre",
-      "community": 107,
+      "community": 465,
       "norm_label": "obterdre()"
     },
     {
@@ -53529,7 +53529,7 @@
       "source_location": "L904",
       "_origin": "ast",
       "id": "lib_financeiro_store_wherelancamentos",
-      "community": 107,
+      "community": 465,
       "norm_label": "wherelancamentos()"
     },
     {
@@ -53549,7 +53549,7 @@
       "source_location": "L961",
       "_origin": "ast",
       "id": "lib_financeiro_store_consultarlancamentos",
-      "community": 107,
+      "community": 465,
       "norm_label": "consultarlancamentos()"
     },
     {
@@ -53559,7 +53559,7 @@
       "source_location": "L1063",
       "_origin": "ast",
       "id": "lib_financeiro_store_opcoeslancamentos",
-      "community": 107,
+      "community": 465,
       "norm_label": "opcoeslancamentos()"
     },
     {
@@ -53579,7 +53579,7 @@
       "source_location": "L1117",
       "_origin": "ast",
       "id": "lib_financeiro_store_consultaraba",
-      "community": 107,
+      "community": 465,
       "norm_label": "consultaraba()"
     },
     {
@@ -53679,7 +53679,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_mcp_financeiro",
-      "community": 107,
+      "community": 465,
       "norm_label": "financeiro.ts"
     },
     {
@@ -53689,7 +53689,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "lib_mcp_financeiro_round2",
-      "community": 107,
+      "community": 465,
       "norm_label": "round2()"
     },
     {
@@ -53699,7 +53699,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "lib_mcp_financeiro_chave",
-      "community": 107,
+      "community": 465,
       "norm_label": "chave()"
     },
     {
@@ -53709,7 +53709,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "lib_mcp_financeiro_datareferencia",
-      "community": 107,
+      "community": 465,
       "norm_label": "datareferencia()"
     },
     {
@@ -53719,7 +53719,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "lib_mcp_financeiro_registerfinanceirotools",
-      "community": 107,
+      "community": 465,
       "norm_label": "registerfinanceirotools()"
     },
     {
@@ -54279,7 +54279,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_mcp_tools_produto",
-      "community": 34,
+      "community": 101,
       "norm_label": "produto.ts"
     },
     {
@@ -54289,7 +54289,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "lib_mcp_tools_produto_resolvecores",
-      "community": 34,
+      "community": 101,
       "norm_label": "resolvecores()"
     },
     {
@@ -54299,7 +54299,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "lib_mcp_tools_produto_registerprodutotools",
-      "community": 34,
+      "community": 101,
       "norm_label": "registerprodutotools()"
     },
     {
@@ -56126,7 +56126,7 @@
       "label": "CMV_COLUMNS",
       "file_type": "code",
       "source_file": "lib/reports/cmv.ts",
-      "source_location": "L25",
+      "source_location": "L27",
       "_origin": "ast",
       "id": "lib_reports_cmv_cmv_columns",
       "community": 13,
@@ -56136,7 +56136,7 @@
       "label": "col()",
       "file_type": "code",
       "source_file": "lib/reports/cmv.ts",
-      "source_location": "L37",
+      "source_location": "L39",
       "_origin": "ast",
       "id": "lib_reports_cmv_col",
       "community": 13,
@@ -56146,7 +56146,7 @@
       "label": "CMV_PRESETS",
       "file_type": "code",
       "source_file": "lib/reports/cmv.ts",
-      "source_location": "L42",
+      "source_location": "L44",
       "_origin": "ast",
       "id": "lib_reports_cmv_cmv_presets",
       "community": 13,
@@ -56156,7 +56156,7 @@
       "label": "buildCmvPresets()",
       "file_type": "code",
       "source_file": "lib/reports/cmv.ts",
-      "source_location": "L51",
+      "source_location": "L53",
       "_origin": "ast",
       "id": "lib_reports_cmv_buildcmvpresets",
       "community": 13,
@@ -56166,7 +56166,7 @@
       "label": "cmvMeta",
       "file_type": "code",
       "source_file": "lib/reports/cmv.ts",
-      "source_location": "L55",
+      "source_location": "L57",
       "_origin": "ast",
       "id": "lib_reports_cmv_cmvmeta",
       "community": 13,
@@ -60479,7 +60479,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_repositories_clientes",
-      "community": 63,
+      "community": 481,
       "norm_label": "clientes.ts"
     },
     {
@@ -60489,7 +60489,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "lib_repositories_clientes_clienteitem",
-      "community": 63,
+      "community": 481,
       "norm_label": "clienteitem"
     },
     {
@@ -60499,7 +60499,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "lib_repositories_clientes_clientesqueryparams",
-      "community": 63,
+      "community": 481,
       "norm_label": "clientesqueryparams"
     },
     {
@@ -60509,7 +60509,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "lib_repositories_clientes_buildfilialfilter",
-      "community": 63,
+      "community": 481,
       "norm_label": "buildfilialfilter()"
     },
     {
@@ -60519,7 +60519,7 @@
       "source_location": "L128",
       "_origin": "ast",
       "id": "lib_repositories_clientes_fetchclientes",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchclientes()"
     },
     {
@@ -60529,7 +60529,7 @@
       "source_location": "L454",
       "_origin": "ast",
       "id": "lib_repositories_clientes_fetchclientescount",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchclientescount()"
     },
     {
@@ -60539,7 +60539,7 @@
       "source_location": "L560",
       "_origin": "ast",
       "id": "lib_repositories_clientes_fetchtopfilialbyclientes",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchtopfilialbyclientes()"
     },
     {
@@ -60549,7 +60549,7 @@
       "source_location": "L672",
       "_origin": "ast",
       "id": "lib_repositories_clientes_fetchclientescountpreviousperiod",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchclientescountpreviousperiod()"
     },
     {
@@ -60559,7 +60559,7 @@
       "source_location": "L798",
       "_origin": "ast",
       "id": "lib_repositories_clientes_filialclientesperformance",
-      "community": 63,
+      "community": 481,
       "norm_label": "filialclientesperformance"
     },
     {
@@ -60569,7 +60569,7 @@
       "source_location": "L807",
       "_origin": "ast",
       "id": "lib_repositories_clientes_fetchfilialclientesperformance",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchfilialclientesperformance()"
     },
     {
@@ -60579,7 +60579,7 @@
       "source_location": "L983",
       "_origin": "ast",
       "id": "lib_repositories_clientes_topvendedorclientes",
-      "community": 63,
+      "community": 481,
       "norm_label": "topvendedorclientes"
     },
     {
@@ -60589,7 +60589,7 @@
       "source_location": "L990",
       "_origin": "ast",
       "id": "lib_repositories_clientes_fetchtopvendedoresclientes",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchtopvendedoresclientes()"
     },
     {
@@ -60599,7 +60599,7 @@
       "source_location": "L1092",
       "_origin": "ast",
       "id": "lib_repositories_clientes_fetchvendedoreslist",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchvendedoreslist()"
     },
     {
@@ -60609,7 +60609,7 @@
       "source_location": "L1185",
       "_origin": "ast",
       "id": "lib_repositories_clientes_fetchclientesrankingcompras",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchclientesrankingcompras()"
     },
     {
@@ -60619,7 +60619,7 @@
       "source_location": "L1342",
       "_origin": "ast",
       "id": "lib_repositories_clientes_fetchclientedetalheinfo",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchclientedetalheinfo()"
     },
     {
@@ -60629,7 +60629,7 @@
       "source_location": "L1452",
       "_origin": "ast",
       "id": "lib_repositories_clientes_fetchnomesclientevarejoporcpf",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchnomesclientevarejoporcpf()"
     },
     {
@@ -60639,7 +60639,7 @@
       "source_location": "L1468",
       "_origin": "ast",
       "id": "lib_repositories_clientes_fetchclientecomprasdetalhe",
-      "community": 63,
+      "community": 481,
       "norm_label": "fetchclientecomprasdetalhe()"
     },
     {
@@ -65739,7 +65739,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_repositories_inventory",
-      "community": 459,
+      "community": 101,
       "norm_label": "inventory.ts"
     },
     {
@@ -65749,7 +65749,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "lib_repositories_inventory_buildfilialfilter",
-      "community": 459,
+      "community": 101,
       "norm_label": "buildfilialfilter()"
     },
     {
@@ -65759,7 +65759,7 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "lib_repositories_inventory_productstockparams",
-      "community": 459,
+      "community": 101,
       "norm_label": "productstockparams"
     },
     {
@@ -65769,7 +65769,7 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "lib_repositories_inventory_productstock",
-      "community": 459,
+      "community": 101,
       "norm_label": "productstock"
     },
     {
@@ -65779,7 +65779,7 @@
       "source_location": "L126",
       "_origin": "ast",
       "id": "lib_repositories_inventory_fetchproductstock",
-      "community": 459,
+      "community": 101,
       "norm_label": "fetchproductstock()"
     },
     {
@@ -65819,7 +65819,7 @@
       "source_location": "L450",
       "_origin": "ast",
       "id": "lib_repositories_inventory_fetchmultipleproductsstockbycolorporfilial",
-      "community": 459,
+      "community": 101,
       "norm_label": "fetchmultipleproductsstockbycolorporfilial()"
     },
     {
@@ -65829,7 +65829,7 @@
       "source_location": "L560",
       "_origin": "ast",
       "id": "lib_repositories_inventory_stocksummaryparams",
-      "community": 459,
+      "community": 101,
       "norm_label": "stocksummaryparams"
     },
     {
@@ -65839,7 +65839,7 @@
       "source_location": "L580",
       "_origin": "ast",
       "id": "lib_repositories_inventory_stocksummary",
-      "community": 459,
+      "community": 101,
       "norm_label": "stocksummary"
     },
     {
@@ -65849,7 +65849,7 @@
       "source_location": "L590",
       "_origin": "ast",
       "id": "lib_repositories_inventory_fetchstocksummary",
-      "community": 100,
+      "community": 101,
       "norm_label": "fetchstocksummary()"
     },
     {
@@ -65899,7 +65899,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "lib_repositories_logentradas_fetchproductentries",
-      "community": 34,
+      "community": 101,
       "norm_label": "fetchproductentries()"
     },
     {
@@ -66209,7 +66209,7 @@
       "source_location": "L216",
       "_origin": "ast",
       "id": "lib_repositories_lojaraiox_resolvefilialnames",
-      "community": 80,
+      "community": 101,
       "norm_label": "resolvefilialnames()"
     },
     {
@@ -66419,7 +66419,7 @@
       "source_location": "L766",
       "_origin": "ast",
       "id": "lib_repositories_lojaraiox_fetchdisponibilidademes",
-      "community": 80,
+      "community": 101,
       "norm_label": "fetchdisponibilidademes()"
     },
     {
@@ -68929,7 +68929,7 @@
       "source_location": "L444",
       "_origin": "ast",
       "id": "lib_repositories_productdetail_resolvebarcode",
-      "community": 34,
+      "community": 101,
       "norm_label": "resolvebarcode()"
     },
     {
@@ -73469,7 +73469,7 @@
       "source_location": "L168",
       "_origin": "ast",
       "id": "lib_repositories_vendedores_v2_vendedorprodutoitem",
-      "community": 481,
+      "community": 80,
       "norm_label": "vendedorprodutoitem"
     },
     {
@@ -73569,7 +73569,7 @@
       "source_location": "L731",
       "_origin": "ast",
       "id": "lib_repositories_vendedores_v2_vendedorclienteitem",
-      "community": 481,
+      "community": 80,
       "norm_label": "vendedorclienteitem"
     },
     {
@@ -76399,7 +76399,7 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "lib_shopify_catalog_store_tolerated",
-      "community": 142,
+      "community": 468,
       "norm_label": "tolerated"
     },
     {
@@ -76409,7 +76409,7 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "lib_shopify_catalog_store_ensurecatalogtables",
-      "community": 142,
+      "community": 468,
       "norm_label": "ensurecatalogtables()"
     },
     {
@@ -76419,7 +76419,7 @@
       "source_location": "L143",
       "_origin": "ast",
       "id": "lib_shopify_catalog_store_upsertshopifyvariants",
-      "community": 31,
+      "community": 142,
       "norm_label": "upsertshopifyvariants()"
     },
     {
@@ -76429,7 +76429,7 @@
       "source_location": "L166",
       "_origin": "ast",
       "id": "lib_shopify_catalog_store_pruneshopifyvariants",
-      "community": 31,
+      "community": 142,
       "norm_label": "pruneshopifyvariants()"
     },
     {
@@ -76509,7 +76509,7 @@
       "source_location": "L288",
       "_origin": "ast",
       "id": "lib_shopify_catalog_store_fetchmaparesumo",
-      "community": 142,
+      "community": 468,
       "norm_label": "fetchmaparesumo()"
     },
     {
@@ -76519,7 +76519,7 @@
       "source_location": "L325",
       "_origin": "ast",
       "id": "lib_shopify_catalog_store_fetchmapaprodutos",
-      "community": 142,
+      "community": 468,
       "norm_label": "fetchmapaprodutos()"
     },
     {
@@ -76529,7 +76529,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync",
-      "community": 31,
+      "community": 142,
       "norm_label": "catalog-sync.ts"
     },
     {
@@ -76539,7 +76539,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_gqlvariant",
-      "community": 31,
+      "community": 142,
       "norm_label": "gqlvariant"
     },
     {
@@ -76549,7 +76549,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_numericid",
-      "community": 31,
+      "community": 142,
       "norm_label": "numericid()"
     },
     {
@@ -76559,7 +76559,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_clean",
-      "community": 31,
+      "community": 142,
       "norm_label": "clean()"
     },
     {
@@ -76569,7 +76569,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_mapvariant",
-      "community": 31,
+      "community": 142,
       "norm_label": "mapvariant()"
     },
     {
@@ -76579,7 +76579,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_catalogsyncresult",
-      "community": 31,
+      "community": 142,
       "norm_label": "catalogsyncresult"
     },
     {
@@ -76589,7 +76589,7 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "lib_shopify_catalog_sync_runshopifycatalogsync",
-      "community": 31,
+      "community": 142,
       "norm_label": "runshopifycatalogsync()"
     },
     {
@@ -77629,7 +77629,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_shopify_linx_lotes",
-      "community": 142,
+      "community": 468,
       "norm_label": "linx-lotes.ts"
     },
     {
@@ -77639,7 +77639,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "lib_shopify_linx_lotes_nk",
-      "community": 142,
+      "community": 468,
       "norm_label": "nk()"
     },
     {
@@ -77649,7 +77649,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "lib_shopify_linx_lotes_norm",
-      "community": 142,
+      "community": 468,
       "norm_label": "norm()"
     },
     {
@@ -77659,7 +77659,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "lib_shopify_linx_lotes_stop",
-      "community": 142,
+      "community": 468,
       "norm_label": "stop"
     },
     {
@@ -77669,7 +77669,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "lib_shopify_linx_lotes_palavras",
-      "community": 142,
+      "community": 468,
       "norm_label": "palavras()"
     },
     {
@@ -77679,7 +77679,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "lib_shopify_linx_lotes_tamanhonorm",
-      "community": 142,
+      "community": 468,
       "norm_label": "tamanhonorm()"
     },
     {
@@ -77689,7 +77689,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "lib_shopify_linx_lotes_esc",
-      "community": 142,
+      "community": 468,
       "norm_label": "esc()"
     },
     {
@@ -77699,7 +77699,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "lib_shopify_linx_lotes_varrow",
-      "community": 142,
+      "community": 468,
       "norm_label": "varrow"
     },
     {
@@ -77709,7 +77709,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "lib_shopify_linx_lotes_lotesresult",
-      "community": 142,
+      "community": 468,
       "norm_label": "lotesresult"
     },
     {
@@ -77719,7 +77719,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "lib_shopify_linx_lotes_parearloteslinx",
-      "community": 142,
+      "community": 468,
       "norm_label": "parearloteslinx()"
     },
     {
@@ -82609,7 +82609,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "lib_utils_date_getcurrentmonthrange",
-      "community": 63,
+      "community": 481,
       "norm_label": "getcurrentmonthrange()"
     },
     {
@@ -82669,7 +82669,7 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "lib_utils_date_normalizerangeforquery",
-      "community": 63,
+      "community": 481,
       "norm_label": "normalizerangeforquery()"
     },
     {
@@ -85879,7 +85879,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_utils_exportrelatorios",
-      "community": 481,
+      "community": 80,
       "norm_label": "exportrelatorios.ts"
     },
     {
@@ -85889,7 +85889,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "lib_utils_exportrelatorios_formatardataparacsv",
-      "community": 481,
+      "community": 80,
       "norm_label": "formatardataparacsv()"
     },
     {
@@ -85899,7 +85899,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "lib_utils_exportrelatorios_formatarnumeroparacsv",
-      "community": 481,
+      "community": 80,
       "norm_label": "formatarnumeroparacsv()"
     },
     {
@@ -85909,7 +85909,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "lib_utils_exportrelatorios_exporttoexcel",
-      "community": 481,
+      "community": 80,
       "norm_label": "exporttoexcel()"
     },
     {
@@ -85919,7 +85919,7 @@
       "source_location": "L139",
       "_origin": "ast",
       "id": "lib_utils_exportrelatorios_exporttocsv",
-      "community": 481,
+      "community": 80,
       "norm_label": "exporttocsv()"
     },
     {
@@ -86149,7 +86149,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_utils_exportvendedores",
-      "community": 481,
+      "community": 80,
       "norm_label": "exportvendedores.ts"
     },
     {
@@ -86159,7 +86159,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "lib_utils_exportvendedores_formatdaterange",
-      "community": 481,
+      "community": 80,
       "norm_label": "formatdaterange()"
     },
     {
@@ -86169,7 +86169,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "lib_utils_exportvendedores_exportvendedorestoexcel",
-      "community": 481,
+      "community": 80,
       "norm_label": "exportvendedorestoexcel()"
     },
     {
@@ -86179,7 +86179,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "lib_utils_exportvendedores_exportvendedorprodutostoexcel",
-      "community": 481,
+      "community": 80,
       "norm_label": "exportvendedorprodutostoexcel()"
     },
     {
@@ -93739,7 +93739,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "listar_registros_orfos",
-      "community": 182,
+      "community": 444,
       "norm_label": "listar_registros_orfos.py"
     },
     {
@@ -93749,7 +93749,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "listar_registros_orfos_conectar_banco",
-      "community": 182,
+      "community": 444,
       "norm_label": "conectar_banco()"
     },
     {
@@ -93759,7 +93759,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "listar_registros_orfos_main",
-      "community": 182,
+      "community": 444,
       "norm_label": "main()"
     },
     {
@@ -93769,7 +93769,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "listar_registros_orfos_rationale_26",
-      "community": 182,
+      "community": 444,
       "norm_label": "conecta ao sql server com timeout e fallback"
     },
     {
@@ -94199,7 +94199,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "package_dependencies_xlsx",
-      "community": 481,
+      "community": 80,
       "norm_label": "xlsx"
     },
     {
@@ -94289,7 +94289,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "procurar_estoque_alternativo_n4a50012",
-      "community": 444,
+      "community": 182,
       "norm_label": "procurar_estoque_alternativo_n4a50012.py"
     },
     {
@@ -94299,7 +94299,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "procurar_estoque_alternativo_n4a50012_conectar_banco",
-      "community": 444,
+      "community": 182,
       "norm_label": "conectar_banco()"
     },
     {
@@ -94309,7 +94309,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "procurar_estoque_alternativo_n4a50012_listar_tabelas_com_estoque",
-      "community": 444,
+      "community": 182,
       "norm_label": "listar_tabelas_com_estoque()"
     },
     {
@@ -94319,7 +94319,7 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "procurar_estoque_alternativo_n4a50012_procurar_produto_nas_tabelas",
-      "community": 444,
+      "community": 182,
       "norm_label": "procurar_produto_nas_tabelas()"
     },
     {
@@ -94329,7 +94329,7 @@
       "source_location": "L157",
       "_origin": "ast",
       "id": "procurar_estoque_alternativo_n4a50012_main",
-      "community": 444,
+      "community": 182,
       "norm_label": "main()"
     },
     {
@@ -94339,7 +94339,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "procurar_estoque_alternativo_n4a50012_rationale_62",
-      "community": 444,
+      "community": 182,
       "norm_label": "lista tabelas que tem produto + alguma coluna com 'estoque' ou 'saldo' ou 'qtde'"
     },
     {
@@ -272017,7 +272017,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/reportCmv.ts",
-      "source_location": "L188",
+      "source_location": "L185",
       "weight": 1.0,
       "source": "lib_repositories_reportcmv_fetchcmv",
       "target": "lib_config_company_getfiliallabelfordisplay"
@@ -310146,7 +310146,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/reports/cmv.ts",
-      "source_location": "L51",
+      "source_location": "L53",
       "weight": 1.0,
       "source": "lib_reports_cmv",
       "target": "lib_reports_cmv_buildcmvpresets",
@@ -310156,7 +310156,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/reports/cmv.ts",
-      "source_location": "L25",
+      "source_location": "L27",
       "weight": 1.0,
       "source": "lib_reports_cmv",
       "target": "lib_reports_cmv_cmv_columns",
@@ -310166,7 +310166,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/reports/cmv.ts",
-      "source_location": "L42",
+      "source_location": "L44",
       "weight": 1.0,
       "source": "lib_reports_cmv",
       "target": "lib_reports_cmv_cmv_presets",
@@ -310186,7 +310186,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/reports/cmv.ts",
-      "source_location": "L55",
+      "source_location": "L57",
       "weight": 1.0,
       "source": "lib_reports_cmv",
       "target": "lib_reports_cmv_cmvmeta",
@@ -310196,7 +310196,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/reports/cmv.ts",
-      "source_location": "L37",
+      "source_location": "L39",
       "weight": 1.0,
       "source": "lib_reports_cmv",
       "target": "lib_reports_cmv_col",
@@ -310318,7 +310318,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/reports/cmv.ts",
-      "source_location": "L39",
+      "source_location": "L41",
       "weight": 1.0,
       "source": "lib_reports_cmv_col",
       "target": "lib_reports_cmv_cmv_columns"
@@ -345924,7 +345924,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/reportCmv.ts",
-      "source_location": "L153",
+      "source_location": "L156",
       "weight": 1.0,
       "source": "lib_repositories_reportcmv_fetchcmv",
       "target": "lib_repositories_performance_fetchfilialprodutosales"
@@ -356446,7 +356446,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/reportCmv.ts",
-      "source_location": "L257",
+      "source_location": "L254",
       "weight": 1.0,
       "source": "lib_repositories_reportcmv_fetchcmv",
       "target": "lib_repositories_reportcmv_round2",
@@ -356479,7 +356479,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/reportCmv.ts",
-      "source_location": "L212",
+      "source_location": "L209",
       "weight": 1.0,
       "source": "lib_repositories_reportcmv_fetchcmv",
       "target": "lib_repositories_reportcmv_norm",
@@ -356490,7 +356490,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/repositories/reportCmv.ts",
-      "source_location": "L199",
+      "source_location": "L196",
       "weight": 1.0,
       "source": "lib_repositories_reportcmv_fetchcmv",
       "target": "lib_repositories_reportcmv_linha",
@@ -356557,7 +356557,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/repositories/reportCmv.ts",
-      "source_location": "L155",
+      "source_location": "L158",
       "weight": 1.0,
       "source": "lib_repositories_reportcmv_fetchcmv",
       "target": "lib_shopify_cmv_fetchshopifycmv"
@@ -387649,7 +387649,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/utils/exportCmvXlsx.ts",
-      "source_location": "L233",
+      "source_location": "L265",
       "weight": 1.0,
       "source": "lib_utils_exportcmvxlsx_exportcmvxlsx",
       "target": "lib_utils_exportcmvxlsx_brl",
@@ -387672,7 +387672,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/utils/exportCmvXlsx.ts",
-      "source_location": "L316",
+      "source_location": "L353",
       "weight": 1.0,
       "source": "lib_utils_exportcmvxlsx_exportcmvxlsx",
       "target": "lib_utils_reportfilename_buildreportfilename"
@@ -423125,5 +423125,5 @@
       "source_file": "tmp_scarfme_poliester_pages.txt"
     }
   ],
-  "built_at_commit": "5a530e1e59eecf33fdca97e8483d497ecea8f126"
+  "built_at_commit": "b15b69b8c8ee298b47b7e993fc50032eee5e41f3"
 }

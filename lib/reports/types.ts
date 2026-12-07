@@ -98,7 +98,9 @@ export type ReportFilterKey =
   | "diasParado"
   | "saldoEstoque"
   /** Valor mínimo do ticket (análise Vendas por preço). */
-  | "valorTicket";
+  | "valorTicket"
+  /** CMV: de onde vem o e-commerce da Scarf Me — Linx (notas faturadas) ou Shopify. */
+  | "cmvEcom";
 
 /** Metadados puros de um tipo de análise (sem o fetcher). */
 export interface ReportTypeMeta {
@@ -173,6 +175,12 @@ export interface ReportFilters {
   diasParadoModo?: "lte" | "gte" | null;
   /** Vendas por preço: só tickets com valor líquido IGUAL OU MAIOR que este (R$). */
   valorMinimoTicket?: number | null;
+  /**
+   * CMV: fonte do e-commerce da Scarf Me. "linx" (padrão) = notas já faturadas, CMV exato
+   * pelo custo da NF; "shopify" = venda do Shopify × custo do Linx pelo vínculo (inclui o que
+   * ainda não foi faturado, CMV aproximado). Nunca as duas juntas.
+   */
+  cmvEcomFonte?: "linx" | "shopify";
   /** Quando true, calcula e anexa estoque por filial (rede inteira) por linha. */
   estoquePorFilial?: boolean;
   /** Quando true, calcula e anexa a quantidade vendida por filial (rede inteira) por linha. */

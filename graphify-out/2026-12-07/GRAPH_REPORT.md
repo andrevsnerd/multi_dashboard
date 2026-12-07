@@ -1,16 +1,16 @@
 # Graph Report - multi_dashboard  (2026-12-07)
 
 ## Corpus Check
-- 1189 files · ~1,507,968 words
+- 1189 files · ~1,508,339 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 10733 nodes · 29449 edges · 640 communities (350 shown, 290 thin omitted)
+- 10733 nodes · 29449 edges · 643 communities (353 shown, 290 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 586 edges (avg confidence: 0.74)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5a530e1e`
+- Built from commit: `b15b69b8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -470,8 +470,11 @@
 - migrar-destino-galeao.mjs
 - app_cadastro_cadastro_module
 - FilialPerformancePage.tsx
+- financeiro.ts
 - projecao-realista.ts
 - ProductPerformanceTable.tsx
+- linx-lotes.ts
+- investigar_responsaveis_empresas.py
 - react-simple-maps.d.ts
 - ComprasTransitoPickerModal.tsx
 - insumos-estoque-store.ts
@@ -673,7 +676,7 @@
 ## Hyperedges (group relationships)
 - **Narrativa diagnóstica do relatório Poliéster** — tmp_scarfme_poliester_pages_curva_abc, tmp_scarfme_poliester_pages_ruptura_estoque, tmp_scarfme_poliester_pages_gargalos_reposicao, tmp_scarfme_poliester_pages_drift_curva [EXTRACTED 0.85]
 
-## Communities (640 total, 290 thin omitted)
+## Communities (643 total, 290 thin omitted)
 
 ### Community 0 - "sales.ts"
 Cohesion: 0.14
@@ -780,8 +783,8 @@ Cohesion: 0.07
 Nodes (41): addDaysFormatted(), addDaysYmd(), CompraImportada, CompraSalvaOpcao, diasNoMes(), diffDays(), DIM_ENDPOINT, DIM_KEYS (+33 more)
 
 ### Community 26 - "company.ts"
-Cohesion: 0.07
-Nodes (64): ecommerceFaturamentoDisplayName(), getFilialLabelForDisplay(), getOperationalFilials(), CmvLinhaTipo, ReportFilters, ReportResult, ReportSummaryMetric, Agg (+56 more)
+Cohesion: 0.06
+Nodes (70): companyConfigs, ecommerceFaturamentoDisplayName(), findActiveRule(), getFilialLabelForDisplay(), getOperationalFilials(), isActiveFilial(), normalizeFilialNameForMatch(), normalizeOperationalFilialList() (+62 more)
 
 ### Community 27 - "compra-ciclo-store.ts"
 Cohesion: 0.10
@@ -800,8 +803,8 @@ Cohesion: 0.09
 Nodes (41): POST(), Body, POST(), LinhaHistoricoCadastro, OpcoesDimensoes, CorCatalogo, fetchCatalogoCoresEmpresa(), CategoriaOpcao (+33 more)
 
 ### Community 31 - "Transferências & Vendedores API Routes"
-Cohesion: 0.09
-Nodes (47): companiesFrom(), GET(), POST(), POST(), pruneShopifyVariants(), upsertShopifyVariants(), CatalogSyncResult, clean() (+39 more)
+Cohesion: 0.11
+Nodes (39): companiesFrom(), GET(), POST(), POST(), clearShopifyToken(), companyForShopDomain(), env(), getShopifyCredentials() (+31 more)
 
 ### Community 32 - "ClientesPage.tsx"
 Cohesion: 0.03
@@ -813,7 +816,7 @@ Nodes (96): Budget(), Aba, ABAS, ControleFinanceiroPage(), Props, Dre(), Drill, 
 
 ### Community 34 - "texto"
 Cohesion: 0.10
-Nodes (49): registerAllTools(), dataSchema, empresaSchema, listaOpcional(), listaOuNull(), texto(), AINDA_EM_TRANSITO, registerComprasTools() (+41 more)
+Nodes (45): registerAllTools(), dataSchema, empresaSchema, listaOpcional(), listaOuNull(), texto(), AINDA_EM_TRANSITO, registerComprasTools() (+37 more)
 
 ### Community 35 - "Claude Sales Report Page"
 Cohesion: 0.09
@@ -829,7 +832,7 @@ Nodes (23): DELETE(), GET(), isAdmin(), POST(), diaDoRomaneio(), fmtDia(), Inven
 
 ### Community 38 - "fornecedor-matcher.ts"
 Cohesion: 0.05
-Nodes (50): EMPTY_FORM, Props, SearchResult, FilialInventario, Props, ProductSearchResult, ProdutoApostaPageProps, ProductSearchResult (+42 more)
+Nodes (44): EMPTY_FORM, Props, SearchResult, FilialInventario, Props, ProductSearchResult, ProdutoApostaPageProps, ProductSearchResult (+36 more)
 
 ### Community 39 - "Fornecedores Management"
 Cohesion: 0.24
@@ -928,8 +931,8 @@ Cohesion: 0.07
 Nodes (50): GET(), isValidYmd(), MATRIZ_FILIAIS, PUT(), CATEGORIA_KEYS, CategoriaDef, CategoriaEmbalagem, CATEGORIAS (+42 more)
 
 ### Community 63 - "withRequest"
-Cohesion: 0.09
-Nodes (37): GET(), GET(), GET(), GET(), GET(), GET(), POST(), runFetchDetalhes() (+29 more)
+Cohesion: 0.12
+Nodes (21): ACENTOS, ajustarFrases(), ALIASES, capitalizar(), CONECTIVOS, CORRECOES, Dicionario, DICIONARIO_PADRAO (+13 more)
 
 ### Community 65 - "Transfer Proxy & Estorno Routes"
 Cohesion: 0.14
@@ -992,12 +995,12 @@ Cohesion: 0.07
 Nodes (29): Investigação de Perda de Estoque — FONE TWS VOLT SOUND AIR (B1.10.0023), SLIDE 10 — Todos os saldos fecham, SLIDE 11 — As 33 peças, rastreadas, SLIDE 12 — Quem vendeu o produto, SLIDE 13 — Hipótese 1: venderam com o código errado, SLIDE 14 — As outras hipóteses testadas, SLIDE 15 — A PROVA: os inventários de maio, SLIDE 16 — Linha do tempo: Leblon (+21 more)
 
 ### Community 80 - "exportToXlsx.ts"
-Cohesion: 0.11
-Nodes (27): GET(), GET(), GET(), GET(), GET(), getFilialGroupMembers(), fetchDisponibilidadeMes(), resolveFilialNames() (+19 more)
+Cohesion: 0.07
+Nodes (40): GET(), GET(), GET(), GET(), GET(), fetchClientes(), fetchProdutos(), TabKey (+32 more)
 
 ### Community 81 - "normalizacao.ts"
-Cohesion: 0.09
-Nodes (47): ehCampo(), GET(), POST(), ACENTOS, ajustarFrases(), ALIASES, CampoNormalizado, CAMPOS_NORMALIZADOS (+39 more)
+Cohesion: 0.18
+Nodes (29): ehCampo(), GET(), POST(), CampoNormalizado, CAMPOS_NORMALIZADOS, chaveTexto(), montarDicionario(), regrasEmbutidas() (+21 more)
 
 ### Community 82 - "dashboard.ts"
 Cohesion: 0.21
@@ -1072,12 +1075,12 @@ Cohesion: 0.07
 Nodes (62): Aba, GastosCompraDrawer(), Props, TOM_CLASSE, ATALHOS, Edicao, ParcelasEditor(), Props (+54 more)
 
 ### Community 100 - "collectionReport.ts"
-Cohesion: 0.08
-Nodes (52): ColecaoDetalheCanal, ColecaoDetalheDestaque, GET(), chartDisp(), ColecaoConfig, ColecaoPanelItem, ColecaoPanelMonthPoint, fetchEcommerceVendasPorColecao() (+44 more)
+Cohesion: 0.09
+Nodes (48): chartDisp(), ColecaoConfig, ColecaoPanelItem, ColecaoPanelMonthPoint, fetchEcommerceVendasPorColecao(), fetchMonthsByGroup(), fetchSkusCadastradosPorCodigo(), GET() (+40 more)
 
 ### Community 101 - "Performance Export to Excel"
-Cohesion: 0.09
-Nodes (52): GET(), GET(), GET(), GET(), POST(), RequestBody, PATCH(), GET() (+44 more)
+Cohesion: 0.06
+Nodes (76): GET(), ColecaoDetalheCanal, ColecaoDetalheDestaque, GET(), GET(), GET(), GET(), POST() (+68 more)
 
 ### Community 102 - "Transfer Adjustment Script"
 Cohesion: 0.17
@@ -1097,7 +1100,7 @@ Nodes (17): buscar_empresa_filial(), conectar_banco(), corrigir_entrada(), corri
 
 ### Community 107 - "Notification Lock Settings Store"
 Cohesion: 0.10
-Nodes (50): AbaMeta, AbaInfo, AcaoAlteracao, AlteracaoRegistro, analisarImportacao(), aplicarImportacao(), calcularPareamento(), carregarParaComparar() (+42 more)
+Nodes (30): AbaMeta, AbaInfo, AcaoAlteracao, AlteracaoRegistro, analisarImportacao(), aplicarImportacao(), calcularPareamento(), carregarParaComparar() (+22 more)
 
 ### Community 108 - "Saida Group Planning Routes"
 Cohesion: 0.06
@@ -1236,8 +1239,8 @@ Cohesion: 0.23
 Nodes (12): conectar_banco(), investigar_empresas_filiais(), investigar_regra_empresa_diferente(), investigar_saidas_do_estoque(), investigar_saidas_por_transferencia(), listar_colunas_tabela(), main(), Investiga saídas que aparecem na tabela 'Saída de produto acabado do estoque'. (+4 more)
 
 ### Community 142 - "trava-entrada-duplicada.ts"
-Cohesion: 0.09
-Nodes (30): companyOf(), GET(), FILTROS, LinxProduto, MapaData, opcoesTexto(), Props, ShopifyMapaLinx() (+22 more)
+Cohesion: 0.11
+Nodes (23): FILTROS, LinxProduto, MapaData, opcoesTexto(), Props, ShopifyMapaLinx(), STATUS_LABEL, STATUS_SHOPIFY (+15 more)
 
 ### Community 143 - "GastosCompraPanel.tsx"
 Cohesion: 0.10
@@ -1388,8 +1391,8 @@ Cohesion: 0.30
 Nodes (15): DELETE(), GET(), getCompany(), POST(), deleteProdutoDescontinuado(), ensureDataDir(), ensureTable(), listProdutosDescontinuados() (+7 more)
 
 ### Community 182 - "Romaneio Stored Procedures Investigation"
-Cohesion: 0.05
-Nodes (47): codecs, conectar(), main(), scalar(), secao(), conectar(), main(), scalar() (+39 more)
+Cohesion: 0.06
+Nodes (41): codecs, conectar(), main(), scalar(), secao(), conectar(), main(), scalar() (+33 more)
 
 ### Community 183 - "HTML Export Utility"
 Cohesion: 0.36
@@ -1789,7 +1792,7 @@ Nodes (3): generateMetadata(), ProdutoDescontinuadoRoute(), ProdutoDescontinuado
 
 ### Community 444 - "investigar_stored_procedures_romaneio.py"
 Cohesion: 0.05
-Nodes (37): analisar_transferencia(), conectar_banco(), Conecta ao SQL Server, Analisa a transferência do teste, conectar_banco(), main(), Conecta ao SQL Server, Busca tipos de romaneio para saídas e entradas (+29 more)
+Nodes (35): analisar_transferencia(), conectar_banco(), Conecta ao SQL Server, Analisa a transferência do teste, conectar_banco(), main(), Conecta ao SQL Server, Busca tipos de romaneio para saídas e entradas (+27 more)
 
 ### Community 447 - "giroCache.ts"
 Cohesion: 0.06
@@ -1840,8 +1843,8 @@ Cohesion: 0.67
 Nodes (3): AjusteKpisResumo(), fmtNum(), KpiStrip()
 
 ### Community 459 - "filial-resolver.ts"
-Cohesion: 0.04
-Nodes (95): GET(), GET(), metrica(), GET(), GET(), lerItensDoRomaneio(), GET(), GET() (+87 more)
+Cohesion: 0.05
+Nodes (81): GET(), GET(), metrica(), GET(), GET(), GET(), GET(), CompanyDashboardProps (+73 more)
 
 ### Community 460 - "diag-extrato-responsavel2.mjs"
 Cohesion: 0.67
@@ -1859,6 +1862,10 @@ Nodes (5): APPLY, log(), main(), sql, url
 Cohesion: 0.06
 Nodes (55): CategoryData, ControlePerformancePage(), FilialRow, formatCompactSignedPctForBadge(), formatCurrency(), formatSignedPct(), getCategoryHeaderLabel(), getCombinedCategoryMetrics() (+47 more)
 
+### Community 465 - "financeiro.ts"
+Cohesion: 0.25
+Nodes (17): consultarAba(), consultarLancamentos(), dia(), fmt(), iso(), listarImportacoes(), num(), obterDre() (+9 more)
+
 ### Community 466 - "projecao-realista.ts"
 Cohesion: 0.19
 Nodes (24): canAccessExtrato(), codFiliaisPorApelidoRegistry(), corEqualsSql(), ExtratoLinha, fetchCoresDisponiveis(), fetchEstoquePorTamanho(), fetchFiliaisDisponiveis(), fetchTamanhosDaGrade() (+16 more)
@@ -1866,6 +1873,14 @@ Nodes (24): canAccessExtrato(), codFiliaisPorApelidoRegistry(), corEqualsSql(), 
 ### Community 467 - "ProductPerformanceTable.tsx"
 Cohesion: 0.67
 Nodes (3): FILIAIS_SAIDA_NEGATIVA_POR_EMPRESA, normalizeNome(), permiteSaidaEstoqueNegativo()
+
+### Community 468 - "linx-lotes.ts"
+Cohesion: 0.20
+Nodes (15): companyOf(), GET(), ensureCatalogTables(), fetchMapaProdutos(), fetchMapaResumo(), TOLERATED, esc(), LotesResult (+7 more)
+
+### Community 469 - "investigar_responsaveis_empresas.py"
+Cohesion: 0.33
+Nodes (8): conectar_banco(), listar_combinacoes_tipo_operacao(), listar_empresas_filiais(), listar_responsaveis_entradas(), main(), Lista combinações distintas de:     - TIPO_ROMANEIO     - TIPO_ENTRADA     -, Lista responsáveis mais usados em ESTOQUE_PROD_ENT     filtrando apenas filiais, Lista empresas e filiais relacionadas a Nerd / Scarfme     para mapear agrupame
 
 ### Community 472 - "react-simple-maps.d.ts"
 Cohesion: 0.40
@@ -1893,7 +1908,7 @@ Nodes (21): GET(), PATCH(), POST(), sessaoDe(), usuarioQuePodeBipar(), DATA_FILE
 
 ### Community 481 - "DateRangeValue"
 Cohesion: 0.03
-Nodes (77): ClientesPage(), ClientesPageProps, ClientesTable(), ClientesTableProps, formatCurrency(), formatInteger(), MetricFormatter, resolveChangeBadge() (+69 more)
+Nodes (99): GET(), GET(), GET(), GET(), GET(), GET(), POST(), runFetchDetalhes() (+91 more)
 
 ### Community 483 - "compra-gastos-import.ts"
 Cohesion: 0.17
@@ -2031,11 +2046,11 @@ Nodes (3): headers, targets, withAccents
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `CompanyKey` connect `fornecedor-matcher.ts` to `Lista Loja Page & Estoque/Curva Utilities`, `xlsx`, `Curva ABC Page & Purchase Suggestions`, `Clientes API Routes`, `embalagens-estoque-store.ts`, `Report Registry & Presets`, `App Shell: Auth, Layout & Admin Pages`, `CurvaPorProdutoPage.tsx`, `filiais.ts`, `ShopifyPage.tsx`, `Estoque Detalhado Pages`, `Filial Registry & Resolver`, `Lista de Compra Sugerida Page`, `Extrato de Produto Feature`, `page.tsx`, `compra-transito-analytics.ts`, `texto`, `Claude Sales Report Page`, `Ajuste de Estoque por Contagem`, `Sales & Entries Filter Builders`, `clientes.ts`, `VmPage.tsx`, `Report Generator Modules`, `Curva Por Produto Picker`, `withRequest`, `Barcode & DB Connection Utilities`, `Vendedores Filters & Table`, `Report Enrichment Pipeline`, `compra-ideal.ts`, `Compra em Trânsito Store`, `Collection Presentation Data`, `Filial Options & Active Rules`, `Estoque Consulta Item Page`, `ReportRow`, `Revenue Chart & Theme Context`, `collectionReport.ts`, `Curva ABC Observations Store`, `.request`, `Filial Sync Status Page`, `findUserByUsername`, `hasPostgres`, `useAuth`, `Presentation Generator & Filters`, `vm-store.ts`, `trava-entrada-duplicada.ts`, `Colecao Presentation Deck`, `xlsx`, `InventarioBipagemPage`, `page.tsx`, `mapDetalhe.ts`, `route.ts`, `reportCustosDefeitos.ts`, `ClientesPage.tsx`, `ProductDetailPage.tsx`, `projecaoAviamentos.ts`, `ProdutoGiroPage.tsx`, `detectar-transferencias-externas.ts`, `exportTicketsXlsx.ts`, `ProdutosParadosPage.tsx`, `test-projecao.js`, `executeQueryWithParams`, `page.tsx`, `filial-resolver.ts`, `page.tsx`, `page.tsx`, `embalagens.ts`, `produto-labels-store.ts`, `GeradorApresentacoesPage.tsx`, `page.tsx`, `giroCache.ts`, `filial-registry.ts`, `permissions.ts`, `filial-resolver.ts`, `FilialPerformancePage.tsx`, `ComprasTransitoPickerModal.tsx`, `SaidasEntradasProdutosPage.tsx`, `DateRangeValue`, `AjusteEstoquePage.tsx`, `date.ts`, `distribuicaoMatriz.ts`, `ProjecaoComoFunciona.tsx`, `StockByFilialTable.tsx`, `giroCache.ts`?**
+- **Why does `CompanyKey` connect `fornecedor-matcher.ts` to `Lista Loja Page & Estoque/Curva Utilities`, `xlsx`, `Curva ABC Page & Purchase Suggestions`, `Clientes API Routes`, `embalagens-estoque-store.ts`, `Report Registry & Presets`, `App Shell: Auth, Layout & Admin Pages`, `CurvaPorProdutoPage.tsx`, `filiais.ts`, `ShopifyPage.tsx`, `Estoque Detalhado Pages`, `Filial Registry & Resolver`, `company.ts`, `Lista de Compra Sugerida Page`, `Extrato de Produto Feature`, `page.tsx`, `compra-transito-analytics.ts`, `texto`, `Claude Sales Report Page`, `Ajuste de Estoque por Contagem`, `Sales & Entries Filter Builders`, `clientes.ts`, `VmPage.tsx`, `Report Generator Modules`, `Curva Por Produto Picker`, `Barcode & DB Connection Utilities`, `Vendedores Filters & Table`, `Report Enrichment Pipeline`, `compra-ideal.ts`, `exportToXlsx.ts`, `Compra em Trânsito Store`, `Collection Presentation Data`, `Filial Options & Active Rules`, `Estoque Consulta Item Page`, `ReportRow`, `Revenue Chart & Theme Context`, `collectionReport.ts`, `Curva ABC Observations Store`, `.request`, `Filial Sync Status Page`, `findUserByUsername`, `hasPostgres`, `useAuth`, `Presentation Generator & Filters`, `vm-store.ts`, `trava-entrada-duplicada.ts`, `Colecao Presentation Deck`, `xlsx`, `InventarioBipagemPage`, `page.tsx`, `mapDetalhe.ts`, `route.ts`, `reportCustosDefeitos.ts`, `ClientesPage.tsx`, `ProductDetailPage.tsx`, `projecaoAviamentos.ts`, `ProdutoGiroPage.tsx`, `detectar-transferencias-externas.ts`, `exportTicketsXlsx.ts`, `ProdutosParadosPage.tsx`, `test-projecao.js`, `executeQueryWithParams`, `page.tsx`, `filial-resolver.ts`, `page.tsx`, `page.tsx`, `embalagens.ts`, `produto-labels-store.ts`, `GeradorApresentacoesPage.tsx`, `page.tsx`, `giroCache.ts`, `filial-registry.ts`, `permissions.ts`, `filial-resolver.ts`, `FilialPerformancePage.tsx`, `ComprasTransitoPickerModal.tsx`, `SaidasEntradasProdutosPage.tsx`, `DateRangeValue`, `AjusteEstoquePage.tsx`, `date.ts`, `distribuicaoMatriz.ts`, `ProjecaoComoFunciona.tsx`, `StockByFilialTable.tsx`, `giroCache.ts`?**
   _High betweenness centrality (0.068) - this node is a cross-community bridge._
-- **Why does `withRequest()` connect `filial-resolver.ts` to `normalizeRole`, `xlsx`, `Estoque Control API & Filters`, `Revenue Dashboard Routes & Components`, `Compra Trânsito Reconciliation`, `catalog-store.ts`, `page.tsx`, `Projeção de Estoque & Compra em Trânsito`, `normalizeFilialLookupKey`, `Corporativo Products & Orders`, `planejamento-receita.ts`, `Claude Report Generation`, `route.ts`, `page.tsx`, `autorizarCadastro`, `users-store-neon.ts`, `connection.ts`, `Products Listing Pages`, `Faturamento & Notas Fiscais`, `config.ts`, `company.ts`, `Extrato de Produto Feature`, `InventarioBipagemPage`, `Vendedor Produto Detalhe Page`, `page.tsx`, `Performance Control & Curva Categories`, `route.ts`, `texto`, `fetchSalesTotals`, `autorizarFaturamentoEcommerce`, `Notifications & Confirmation Lock`, `GoalsModal.tsx`, `Grouped Product Management`, `client.ts`, `Report Generator Modules`, `Curva Por Produto Picker`, `withRequest`, `giroCache.ts`, `pedidoVendaLinx.ts`, `Vendedores Filters & Table`, `distribuicao-minimos.ts`, `Grouped Product Aggregation`, `CompanyKey`, `exportToXlsx.ts`, `PrecoCorPanel.tsx`, `Collection Presentation Data`, `insumos-estoque-store.ts`, `autorizarPrecos`, `collectionReport.ts`, `date.ts`, `test-projecao.js`, `Performance Export to Excel`, `filial-resolver.ts`, `Saida Group Planning Routes`, `report-preset-store.ts`, `Stagnant Products Page & Export`, `.request`, `Compra Trânsito Reconciliation`, `route.ts`, `findUserByUsername`, `defeitos.ts`?**
+- **Why does `withRequest()` connect `Performance Export to Excel` to `normalizeRole`, `xlsx`, `Estoque Control API & Filters`, `Revenue Dashboard Routes & Components`, `Compra Trânsito Reconciliation`, `catalog-store.ts`, `page.tsx`, `Projeção de Estoque & Compra em Trânsito`, `normalizeFilialLookupKey`, `Corporativo Products & Orders`, `planejamento-receita.ts`, `Claude Report Generation`, `route.ts`, `page.tsx`, `autorizarCadastro`, `users-store-neon.ts`, `connection.ts`, `Products Listing Pages`, `Faturamento & Notas Fiscais`, `config.ts`, `company.ts`, `Extrato de Produto Feature`, `InventarioBipagemPage`, `Vendedor Produto Detalhe Page`, `page.tsx`, `Performance Control & Curva Categories`, `route.ts`, `texto`, `fetchSalesTotals`, `autorizarFaturamentoEcommerce`, `Notifications & Confirmation Lock`, `GoalsModal.tsx`, `Grouped Product Management`, `client.ts`, `Report Generator Modules`, `Curva Por Produto Picker`, `giroCache.ts`, `pedidoVendaLinx.ts`, `Vendedores Filters & Table`, `distribuicao-minimos.ts`, `Grouped Product Aggregation`, `filial-resolver.ts`, `CompanyKey`, `exportToXlsx.ts`, `PrecoCorPanel.tsx`, `Collection Presentation Data`, `insumos-estoque-store.ts`, `autorizarPrecos`, `DateRangeValue`, `collectionReport.ts`, `date.ts`, `test-projecao.js`, `filial-resolver.ts`, `Saida Group Planning Routes`, `report-preset-store.ts`, `Stagnant Products Page & Export`, `.request`, `Compra Trânsito Reconciliation`, `route.ts`, `findUserByUsername`, `defeitos.ts`?**
   _High betweenness centrality (0.053) - this node is a cross-community bridge._
-- **Why does `resolveCompany()` connect `active-filial-detector.ts` to `page.tsx`, `useAuth`, `Lista Loja Page & Estoque/Curva Utilities`, `projecaoEstoqueHistorico.ts`, `Curva ABC Page & Purchase Suggestions`, `Clientes API Routes`, `embalagens-estoque-store.ts`, `Presentation Generator & Filters`, `Estoque Control API & Filters`, `vm-store.ts`, `page.tsx`, `Controle Estoque Métricas Cache`, `trava-entrada-duplicada.ts`, `CurvaPorProdutoPage.tsx`, `compra-transito-barcodes.ts`, `Colecao Presentation Deck`, `connection.ts`, `ProductsNewPage.tsx`, `Estoque Detalhado Pages`, `Filial Registry & Resolver`, `Lista de Compra Sugerida Page`, `Extrato de Produto Feature`, `compra-transito-analytics.ts`, `corrigir_loja_entradas_orfas.py`, `ClientesPage.tsx`, `fetchFilialProdutoSales`, `Claude Sales Report Page`, `RomaneioDeleteModal.tsx`, `page.tsx`, `fornecedor-matcher.ts`, `page.tsx`, `calcularDiferencasLocal`, `page.tsx`, `ProductDetailKPIs.tsx`, `Ajuste de Estoque por Contagem`, `transfer-executor.js`, `page.tsx`, `investigar-entradas-presas.mjs`, `investigar-romaneios-transito.mjs`, `clientes.ts`, `transferencias-quantidade-real-storage.ts`, `Report Generator Modules`, `filial-registry.ts`, `planejamento-receita.ts`, `ProductSaleHistoryTable.tsx`, `Report Enrichment Pipeline`, `layout.tsx`, `filial-resolver.ts`, `ProductDetailPage.tsx`, `Compra em Trânsito Store`, `projecaoSazonalCategoria.ts`, `detectar-transferencias-externas.ts`, `Estoque Consulta Item Page`, `page.tsx`, `ReportRow`, `SaidasEntradasProdutosPage.tsx`, `GeradorRelatoriosPage.tsx`, `Revenue Chart & Theme Context`, `DateRangeValue`, `blackFriday.ts`, `collectionReport.ts`, `date.ts`, `distribuicaoMatriz.ts`, `Performance Export to Excel`, `StockByFilialTable.tsx`, `page.tsx`, `PageLayout.tsx`, `embalagens.ts`, `FaturamentoPage.tsx`, `findUserByUsername`, `planejamentoReceita.ts`, `TarefaCorEditor.tsx`, `Relatórios Processing Pipeline`, `hasPostgres`?**
+- **Why does `resolveCompany()` connect `active-filial-detector.ts` to `page.tsx`, `useAuth`, `Lista Loja Page & Estoque/Curva Utilities`, `projecaoEstoqueHistorico.ts`, `Curva ABC Page & Purchase Suggestions`, `Clientes API Routes`, `embalagens-estoque-store.ts`, `Presentation Generator & Filters`, `Estoque Control API & Filters`, `vm-store.ts`, `page.tsx`, `Controle Estoque Métricas Cache`, `CurvaPorProdutoPage.tsx`, `compra-transito-barcodes.ts`, `Colecao Presentation Deck`, `connection.ts`, `ProductsNewPage.tsx`, `Estoque Detalhado Pages`, `Filial Registry & Resolver`, `company.ts`, `Lista de Compra Sugerida Page`, `Extrato de Produto Feature`, `compra-transito-analytics.ts`, `corrigir_loja_entradas_orfas.py`, `ClientesPage.tsx`, `fetchFilialProdutoSales`, `Claude Sales Report Page`, `RomaneioDeleteModal.tsx`, `page.tsx`, `page.tsx`, `calcularDiferencasLocal`, `page.tsx`, `ProductDetailKPIs.tsx`, `Ajuste de Estoque por Contagem`, `transfer-executor.js`, `page.tsx`, `investigar-entradas-presas.mjs`, `investigar-romaneios-transito.mjs`, `clientes.ts`, `transferencias-quantidade-real-storage.ts`, `Report Generator Modules`, `filial-registry.ts`, `planejamento-receita.ts`, `ProductSaleHistoryTable.tsx`, `Report Enrichment Pipeline`, `layout.tsx`, `filial-resolver.ts`, `ProductDetailPage.tsx`, `Compra em Trânsito Store`, `projecaoSazonalCategoria.ts`, `linx-lotes.ts`, `detectar-transferencias-externas.ts`, `Estoque Consulta Item Page`, `page.tsx`, `ReportRow`, `SaidasEntradasProdutosPage.tsx`, `GeradorRelatoriosPage.tsx`, `Revenue Chart & Theme Context`, `DateRangeValue`, `blackFriday.ts`, `collectionReport.ts`, `date.ts`, `distribuicaoMatriz.ts`, `Performance Export to Excel`, `StockByFilialTable.tsx`, `page.tsx`, `PageLayout.tsx`, `embalagens.ts`, `FaturamentoPage.tsx`, `findUserByUsername`, `planejamentoReceita.ts`, `TarefaCorEditor.tsx`, `Relatórios Processing Pipeline`, `hasPostgres`?**
   _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **What connects `Busca responsáveis já utilizados em ESTOQUE_PROD_ENT (Nerd / Scarfme).`, `Permite escolher um responsável real, mostrando o valor atual.`, `Busca combinações (TIPO_ENTRADA, CM_OPERACAO) usadas para um TIPO_ROMANEIO.` to the rest of the system?**
   _2787 weakly-connected nodes found - possible documentation gaps or missing edges._
