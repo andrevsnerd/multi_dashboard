@@ -6,6 +6,7 @@ import { presentationBrandName } from "@/lib/presentations/brand";
 import type {
   PerfilColecaoRow,
   PerfilDimMix,
+  PerfilHeatDetalhe,
   PerfilHeatRow,
   PerfilInicioTendencia,
   PerfilMonthPoint,
@@ -323,12 +324,15 @@ function Heatmap({
   labelWidth?: number;
   pctDigits?: number;
 }) {
-  const cols = `${labelWidth}px 56px repeat(${stores.length}, 1fr)`;
+  const cols = `${labelWidth}px ${rows.some((r) => r.detalhe) ? 112 : 56}px repeat(${stores.length}, 1fr)`;
   return (
     <div>
       <div className={styles.hmTitle}>{title}</div>
       <div className={styles.hmSub}>{sub}</div>
-      <div className={styles.hm} style={{ gridTemplateColumns: cols, gridAutoRows: `${rowHeight}px` }}>
+      <div
+        className={styles.hm}
+        style={{ gridTemplateColumns: cols, gridTemplateRows: "30px", gridAutoRows: `${rowHeight}px` }}
+      >
         <div className={`${styles.hmH} ${styles.left}`} style={{ height: 30 }}>
           Item
         </div>
@@ -351,20 +355,50 @@ function Heatmap({
               ) : null}
               {r.label}
             </div>
-            <div className={`${styles.hmC} ${styles.rede}`}>{fmtPct(r.redeShare, pctDigits)}</div>
+            <div className={`${styles.hmC} ${styles.rede} ${r.detalhe ? styles.hmDet : ""}`}>
+              {r.detalhe ? <b>{fmtPct(r.redeShare, pctDigits)}</b> : fmtPct(r.redeShare, pctDigits)}
+              <HeatDetalhe d={r.detalhe} />
+            </div>
             {r.cells.map((c) => (
               <div
                 key={c.store}
-                className={`${styles.hmC} ${c.index >= 1.35 || (c.index > 0 && c.index <= 0.65) ? styles.strong : ""}`}
+                className={`${styles.hmC} ${c.index >= 1.35 || (c.index > 0 && c.index <= 0.65) ? styles.strong : ""} ${
+                  c.detalhe ? styles.hmDet : ""
+                }`}
                 style={{ background: heatBg(c.index, c.share) }}
               >
-                {c.share > 0 ? fmtPct(c.share, pctDigits) : "—"}
+                {c.detalhe ? <b>{fmtPct(c.share, pctDigits)}</b> : c.share > 0 ? fmtPct(c.share, pctDigits) : "—"}
+                <HeatDetalhe d={c.detalhe} />
               </div>
             ))}
           </Fragment>
         ))}
       </div>
     </div>
+  );
+}
+
+/** Nome de subgrupo que cabe na célula: "Mousseline de Poliester" → "Mouss. Poliester". */
+function subCurto(sub: string): string {
+  return sub
+    .replace(/^Mousseline de /i, "Mouss. ")
+    .replace(/\s*\(([^)]+)\)/, " $1");
+}
+
+/** Dentro do peso da grade: subgrupo campeão e (P/M/G) tamanho campeão. */
+function HeatDetalhe({ d }: { d?: PerfilHeatDetalhe }) {
+  if (!d) return null;
+  return (
+    <>
+      <span className={styles.hmSub1} title={d.subgrupo}>
+        {subCurto(d.subgrupo)} <em>{fmtPct(d.subgrupoShare, 0)}</em>
+      </span>
+      {d.tamanho ? (
+        <span className={styles.hmTam}>
+          tam. <b>{d.tamanho}</b> <em>{fmtPct(d.tamanhoShare ?? 0, 0)}</em>
+        </span>
+      ) : null}
+    </>
   );
 }
 
@@ -510,11 +544,6 @@ function Story({ items }: { items: string[] }) {
   );
 }
 
-function Veredito({ v }: { v: PerfilColecaoRow["veredito"] }) {
-  const cls = v === "RENOVAR" ? styles.verRENOVAR : v === "REAVALIAR" ? styles.verREAVALIAR : styles.verENCERRAR;
-  return <span className={`${styles.ver} ${cls}`}>{v}</span>;
-}
-
 function ColecoesTable({ rows, startRank }: { rows: PerfilColecaoRow[]; startRank: number }) {
   const max = Math.max(1, ...rows.map((r) => r.faturamento));
   return (
@@ -527,7 +556,6 @@ function ColecoesTable({ rows, startRank }: { rows: PerfilColecaoRow[]; startRan
         <div className={styles.tr}>Média / mês</div>
         <div className={styles.tr}>Cresc. ano</div>
         <div>Onde mais se destaca</div>
-        <div>Sinal</div>
       </div>
       <div className={styles.clRows}>
         {rows.map((c, i) => (
@@ -578,9 +606,6 @@ function ColecoesTable({ rows, startRank }: { rows: PerfilColecaoRow[]; startRan
               ) : (
                 <span className={styles.muted}>distribuída por igual</span>
               )}
-            </div>
-            <div>
-              <Veredito v={c.veredito} />
             </div>
           </div>
         ))}
@@ -887,11 +912,10 @@ export default function PerfilRedeDeck({
     ),
   });
 
-  // Afinidade: 3 páginas, 2 heatmaps cada.
+  // Afinidade: 2 páginas com 2 heatmaps cada + tamanho (com detalhe) e subgrupo sozinhos.
   const heatPairs: Array<[string, string]> = [
     ["tecido", "tipo"],
     ["estampa", "paleta"],
-    ["tamanho", "subgrupo"],
   ];
   for (const [a, b] of heatPairs) {
     const ha = rede.heatmaps.find((h) => h.dim === a)!;
@@ -943,6 +967,102 @@ export default function PerfilRedeDeck({
                 </div>
               </div>
             ))}
+            <HeatLegend />
+          </div>
+          {footer(n, total, "Visão geral")}
+        </>
+      ),
+    });
+  }
+
+  {
+    const ht = rede.heatmaps.find((h) => h.dim === "tamanho")!;
+    const rowH = Math.max(40, Math.min(54, Math.floor(430 / Math.max(1, ht.rows.length))));
+    pages.push({
+      key: "heat-tamanho",
+      titulo: `Onde vende mais · ${ht.label}`,
+      section: "Visão geral",
+      render: (n, total) => (
+        <>
+          {header(
+            "Onde cada coisa vende mais · loja × item",
+            `${ht.label} por loja`,
+            <>
+              Número grande = peso da grade no faturamento da loja (coral = acima da rede, azul = abaixo). Embaixo, dentro
+              dessa grade: o subgrupo que mais faturou e, nas grades P/M/G, o tamanho que mais vendeu (em peças).
+            </>,
+            <></>,
+            26
+          )}
+          <div className={styles.body} style={{ paddingTop: 16, gap: 14 }}>
+            <Heatmap
+              title={ht.label}
+              sub={heatSub(ht)}
+              rows={ht.rows}
+              stores={storeLabels}
+              rowHeight={rowH}
+              labelWidth={72}
+            />
+            <div className={styles.dstRow}>
+              {ht.destaques.slice(0, 3).map((d) => (
+                <div key={`${d.item}-${d.store}`} className={styles.dstItem}>
+                  <b>
+                    {d.item} · {d.store}
+                  </b>
+                  <span>
+                    {fmtIdx(d.index)} o peso da rede: {fmtPct(d.share)} da loja contra {fmtPct(d.redeShare)} na rede
+                  </span>
+                </div>
+              ))}
+            </div>
+            <HeatLegend />
+          </div>
+          {footer(n, total, "Visão geral")}
+        </>
+      ),
+    });
+  }
+
+  {
+    const hs = rede.heatmaps.find((h) => h.dim === "subgrupo")!;
+    const rowH = Math.max(26, Math.min(40, Math.floor(440 / Math.max(1, hs.rows.length))));
+    pages.push({
+      key: "heat-subgrupo",
+      titulo: `Onde vende mais · ${hs.label}`,
+      section: "Visão geral",
+      render: (n, total) => (
+        <>
+          {header(
+            "Onde cada coisa vende mais · loja × item",
+            `${hs.label} por loja`,
+            <>
+              Cada célula é o peso do subgrupo no faturamento de tecido da loja. Coral = a loja vende proporcionalmente
+              mais que a rede; azul = vende menos. Os destaques ao lado são as diferenças mais fortes.
+            </>,
+            <></>,
+            26
+          )}
+          <div className={styles.body} style={{ paddingTop: 18, gap: 18 }}>
+            <div className={styles.hmWrap}>
+              <Heatmap title={hs.label} sub={heatSub(hs)} rows={hs.rows} stores={storeLabels} rowHeight={rowH} />
+              <div className={styles.dst} style={{ paddingTop: 34 }}>
+                {hs.destaques.length === 0 ? (
+                  <div className={styles.dstEmpty}>Nenhuma loja foge muito da média da rede.</div>
+                ) : (
+                  hs.destaques.slice(0, 5).map((d) => (
+                    <div key={`${d.item}-${d.store}`} className={styles.dstItem}>
+                      <b>
+                        {d.item} · {d.store}
+                      </b>
+                      <span>
+                        {fmtIdx(d.index)} o peso da rede: {fmtPct(d.share)} da loja contra {fmtPct(d.redeShare)} na
+                        rede
+                      </span>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
             <HeatLegend />
           </div>
           {footer(n, total, "Visão geral")}
@@ -1096,14 +1216,14 @@ export default function PerfilRedeDeck({
     render: (n, total) => (
       <>
         {header(
-          "Coleções · as que mais performaram",
-          `As ${rede.colecoesTop.length} coleções que mais faturaram`,
+          "Coleções de royalties · as que mais performaram",
+          `As ${rede.colecoesTop.length} de maior venda por mês`,
           <>
-            Faturamento no período, média por mês (desde o lançamento, ou desde o início do período), crescimento{" "}
-            {comparacao.label} e a loja onde a coleção pesa mais no mix.
+            Só as coleções de royalties do pacote mensal, ordenadas pela média por mês (desde o lançamento, ou desde o
+            início do período). Crescimento {comparacao.label} e a loja onde a coleção pesa mais no mix.
           </>,
           <>
-            {chip("Coleções com venda", fmtInt(rede.colecoesTotal))}
+            {chip("Royalties com venda", fmtInt(rede.colecoesTotal))}
             {chip(
               "Peso das listadas",
               fmtPct(rede.colecoesTop.reduce((s, c) => s + c.share, 0)),
@@ -1114,8 +1234,7 @@ export default function PerfilRedeDeck({
         <div className={styles.body}>
           <ColecoesTable rows={rede.colecoesTop} startRank={1} />
           <div className={styles.note}>
-            Sinal = mesma régua do Comparativo entre Coleções, sobre a média mensal da rede: RENOVAR a partir de R$ 60 mil/mês,
-            REAVALIAR de R$ 35 mil a R$ 60 mil, ENCERRAR abaixo disso. “Novo” = coleção sem venda relevante no ano anterior.
+            “Novo” = coleção sem venda relevante no ano anterior.
           </div>
         </div>
         {footer(n, total, "Coleções")}
@@ -1130,18 +1249,17 @@ export default function PerfilRedeDeck({
     render: (n, total) => (
       <>
         {header(
-          "Coleções · as que menos performaram",
-          "Coleções com menor venda por mês no período",
+          "Coleções de royalties · as que menos performaram",
+          `As ${rede.colecoesBottom.length} de menor venda por mês`,
           <>
-            Toda coleção que esteve em venda no período, de qualquer ano — vendeu em pelo menos{" "}
-            {fmtInt(rede.colecoesCriterio.presencaPct)}% dos meses e tem {rede.colecoesCriterio.minMeses}+ meses para
-            avaliar. Ordenadas pela menor média mensal (contada desde o lançamento ou o início do período).
+            A outra metade das coleções de royalties, da menor média por mês para a maior (contada desde o lançamento ou o
+            início do período).
           </>,
           <>{chip("Listadas", fmtInt(rede.colecoesBottom.length))}</>
         )}
         <div className={styles.body}>
           {rede.colecoesBottom.length === 0 ? (
-            <div className={styles.dstEmpty}>Nenhuma coleção em venda no período fora do top.</div>
+            <div className={styles.dstEmpty}>Nenhuma coleção de royalties nesta metade.</div>
           ) : (
             <ColecoesTable rows={rede.colecoesBottom} startRank={1} />
           )}
@@ -1167,7 +1285,8 @@ export default function PerfilRedeDeck({
             "Coleções · onde cada uma se destacou",
             "Peso de cada coleção no mix de cada loja",
             <>
-              As 12 coleções que mais faturaram. Coral = a coleção pesa mais na loja do que na rede; azul = pesa menos.
+              As coleções de royalties, da maior para a menor venda por mês. Coral = a coleção pesa mais na loja do que
+              na rede; azul = pesa menos.
             </>,
             <></>
           )}
@@ -1178,7 +1297,7 @@ export default function PerfilRedeDeck({
               rows={rede.colecaoHeatmap.rows}
               stores={rede.colecaoHeatmap.stores}
               rowHeight={rowH}
-              labelWidth={190}
+              labelWidth={240}
             />
             <HeatLegend />
           </div>
@@ -1318,7 +1437,7 @@ export default function PerfilRedeDeck({
               "O que mudou e quais coleções seguram a venda",
               <>
                 Tecido semestre a semestre, as maiores mudanças de peso ({comparacao.recenteLabel} contra{" "}
-                {comparacao.baseLabel}) e as coleções que mais faturaram na {lojaWord}.
+                {comparacao.baseLabel}) e como cada coleção de royalties vende na {lojaWord}.
               </>,
               <>{growthChip(s.crescimento)}</>
             )}
@@ -1370,16 +1489,15 @@ export default function PerfilRedeDeck({
                   )}
                 </div>
                 <div className={styles.colBox}>
-                  <div className={styles.boxTitle}>Coleções da {lojaWord}</div>
+                  <div className={styles.boxTitle}>Coleções de royalties na {lojaWord}</div>
                   <div className={styles.boxSub}>
-                    × rede = peso da coleção na {lojaWord} dividido pelo peso na rede · sinal = decisão da rede
+                    × rede = peso da coleção na {lojaWord} dividido pelo peso na rede
                   </div>
                   <div className={`${styles.cs} ${styles.csHead}`}>
                     <div>Coleção</div>
                     <div className={styles.tr}>Faturamento</div>
                     <div className={styles.tr}>% {lojaWord}</div>
                     <div className={styles.tr}>× rede</div>
-                    <div>Sinal</div>
                   </div>
                   {cols.map((c) => {
                     const hi = (c.index ?? 0) >= 1.25;
@@ -1399,9 +1517,6 @@ export default function PerfilRedeDeck({
                           style={{ fontWeight: hi || lo ? 700 : 400 }}
                         >
                           {c.index === null ? "—" : fmtIdx(c.index)}
-                        </div>
-                        <div>
-                          <Veredito v={c.veredito} />
                         </div>
                       </div>
                     );

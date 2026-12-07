@@ -851,6 +851,51 @@
 .hmC.strong {
   font-weight: 700;
 }
+/* célula com detalhe (heatmap de tamanho): peso grande + subgrupo + tamanho */
+.hmC.hmDet {
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 4px;
+  font-weight: 400;
+  min-width: 0;
+}
+.hmC.hmDet > b {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.hmSub1,
+.hmTam {
+  display: block;
+  max-width: 100%;
+  font-size: 8.5px;
+  line-height: 1.2;
+  color: #3d2f2d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+.hmSub1 em,
+.hmTam em {
+  font-style: normal;
+  color: #6b5c59;
+}
+.hmTam {
+  font-size: 8px;
+  letter-spacing: 0.02em;
+  color: #6b5c59;
+}
+.hmTam b {
+  color: #16110f;
+  font-weight: 700;
+  font-size: 9px;
+}
+.dstRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
 .dst {
   display: flex;
   flex-direction: column;
@@ -1054,7 +1099,7 @@
 /* ---- coleções ---- */
 .cl {
   display: grid;
-  grid-template-columns: 30px 1.55fr 112px 52px 100px 70px 1.3fr 90px;
+  grid-template-columns: 30px minmax(0, 1.55fr) 112px 52px 100px 70px minmax(0, 1.3fr);
   align-items: center;
   column-gap: 12px;
 }
@@ -1132,7 +1177,7 @@
 /* ---- coleções da loja (compacta) ---- */
 .cs {
   display: grid;
-  grid-template-columns: 1.6fr 96px 46px 52px 84px;
+  grid-template-columns: minmax(0, 1.6fr) 96px 46px 52px;
   align-items: center;
   column-gap: 10px;
   min-height: 29px;

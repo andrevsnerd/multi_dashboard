@@ -4,9 +4,10 @@ import { resolveCompanyDynamic } from "@/lib/config/company-server";
 import { withRequest } from "@/lib/db/connection";
 import { mapWithConcurrency } from "@/lib/blackfriday/datas";
 import { getColecaoDescMap } from "@/lib/repositories/colecao";
-import { vereditoColecaoPorMes, type Veredito } from "@/lib/repositories/comparativoColecoes";
 import { fetchFilialProdutoSales } from "@/lib/repositories/performance";
 import { normalizeRangeForQuery } from "@/lib/utils/date";
+import { carregarGrades } from "@/lib/server/grade-produto";
+import { EXPORT_MENSAL_COLECOES } from "@/lib/presentations/export-mensal-colecoes";
 
 /**
  * Payload do deck "Perfil da Rede e das Lojas" do Gerador de Apresentações.
@@ -130,13 +131,28 @@ export interface PerfilColecaoRow {
   lojaDestaque: { label: string; index: number; share: number } | null;
   /** Índice desta coleção no escopo vs rede (só nas seções de loja). */
   index: number | null;
-  veredito: Veredito;
 }
 
 export interface PerfilHeatCell {
   store: string;
   share: number;
   index: number;
+  /** Só no heatmap de tamanho. */
+  detalhe?: PerfilHeatDetalhe;
+}
+
+/**
+ * Só no heatmap de Tamanho (grade): dentro do peso da grade na loja, o subgrupo que mais
+ * faturou e — se a grade é P/M/G (fashion) — o tamanho que mais vendeu em peças.
+ */
+export interface PerfilHeatDetalhe {
+  subgrupo: string;
+  /** % do faturamento da grade (na loja) que veio desse subgrupo. */
+  subgrupoShare: number;
+  /** Rótulo do tamanho (P, M, G…) — só em grade P/M/G. */
+  tamanho: string | null;
+  /** % das peças da grade (na loja) nesse tamanho. */
+  tamanhoShare: number | null;
 }
 
 export interface PerfilHeatRow {
@@ -144,6 +160,8 @@ export interface PerfilHeatRow {
   label: string;
   redeShare: number;
   swatch?: string;
+  /** Detalhe da rede (coluna "Rede") — só no heatmap de tamanho. */
+  detalhe?: PerfilHeatDetalhe;
   cells: PerfilHeatCell[];
 }
 
@@ -282,9 +300,8 @@ export interface PerfilRedePayload {
     colecoesTop: PerfilColecaoRow[];
     colecoesBottom: PerfilColecaoRow[];
     colecoesTotal: number;
-    /** "dez/23" — coleções lançadas a partir daqui entram na lista de menor performance. */
-    /** Regra de elegibilidade da lista "menos performaram" (só performance no período). */
-    colecoesCriterio: { presencaPct: number; minMeses: number };
+    /** Coleções de royalties analisadas (as do pacote mensal) com venda no período. */
+    colecoesRoyalties: number;
     colecaoHeatmap: { rows: PerfilHeatRow[]; stores: string[] };
   };
   stores: PerfilStoreSection[];
@@ -457,9 +474,8 @@ function monthSegments(start: string, end: string): MonthSeg[] {
   return out;
 }
 
-/** Lista "menos performaram": presença mínima (meses com venda / meses ativos) e tempo mínimo. */
-const BOTTOM_PRESENCA = 0.75;
-const BOTTOM_MIN_MESES = 3;
+/** Coleções de royalties: as do pacote mensal de coleções (fonte única: a config do export). */
+const ROYALTY_CODES = new Set(EXPORT_MENSAL_COLECOES.map((c) => c.code.trim().toUpperCase()));
 
 function lastDay(isoDate: string): number {
   const [y, m] = isoDate.split("-").map(Number);
@@ -724,7 +740,7 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
   // Lançamento = 1º produto cadastrado na coleção (cadastro, não venda).
   const lancamentoColecao = await fetchLancamentoColecoes([...colecaoAcc.m.keys()]);
   const firstPeriodMonth = periodMonths[0]!.key;
-  /** Meses do período desde o lançamento (régua da média mensal e do veredito). */
+  /** Meses do período desde o lançamento (régua da média mensal). */
   const mesesDesdeLancamento = (code: string): number => {
     const lanc = lancamentoColecao.get(code);
     if (!lanc || lanc <= firstPeriodMonth) return periodMonths.length;
@@ -1015,9 +1031,10 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
         }
       }
     }
+    // Só as coleções de royalties do pacote mensal (EXPORT_MENSAL_COLECOES) — decisão do dono.
     const colecoes = colAcc
       .sorted()
-      .filter(([, v]) => v.fat > 0)
+      .filter(([code, v]) => v.fat > 0 && ROYALTY_CODES.has(code))
       .map(([code, v]) =>
         buildColecaoRow(code, v, colProds.get(code)?.size ?? 0, colRec, colBase, fat, scopeStore)
       );
@@ -1068,9 +1085,6 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
       if (!lojaDestaque || index > lojaDestaque.index) lojaDestaque = { label: store, index, share };
     }
     const scopeShare = scopeFat > 0 ? (v.fat / scopeFat) * 100 : 0;
-    // O veredito é sempre o da REDE (decisão de continuar é da coleção, não da loja):
-    // mesma régua de VL/mês do Comparativo entre Coleções, com a média contada desde o
-    // lançamento (ou desde o início do período, para coleção mais antiga).
     return {
       code,
       desc: colecaoDesc.get(code) || code,
@@ -1085,7 +1099,6 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
       crescimento,
       lojaDestaque,
       index: scopeStore && redeShare > 0 ? scopeShare / redeShare : null,
-      veredito: vereditoColecaoPorMes(colecaoAcc.get(code).fat / mesesAtivos),
     };
   };
 
@@ -1113,6 +1126,92 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
     barPct: liderLoja > 0 ? (s.faturamento / liderLoja) * 100 : 0,
   }));
 
+  // ── detalhe do heatmap de tamanho: subgrupo campeão e (P/M/G) tamanho campeão ──
+  const REDE_KEY = "__rede__";
+  const gradeSub = new Map<string, Acc>(); // "grade|loja" → subgrupo
+  for (const f of periodFacts) {
+    const p = prodInfo.get(f.produto)!;
+    const g = tamanhoLabel(p.grade);
+    const sub = titleCase(p.subgrupo || "Sem subgrupo");
+    for (const st of [f.store, REDE_KEY]) {
+      const k = `${g}|${st}`;
+      if (!gradeSub.has(k)) gradeSub.set(k, new Acc());
+      gradeSub.get(k)!.add(sub, f.vendas, f.qtde);
+    }
+  }
+  const gradeTam = await fetchTamanhoPorGrade();
+  const detalheDe = (g: string, st: string): PerfilHeatDetalhe | undefined => {
+    const sub = gradeSub.get(`${g}|${st}`);
+    if (!sub) return undefined;
+    // Só valores positivos no total: subgrupo com saldo negativo (troca maior que venda) não
+    // pode empurrar o % do campeão acima de 100.
+    const tot = [...sub.m.values()].reduce((a, v) => a + Math.max(0, v.fat), 0);
+    const top = sub.sorted()[0];
+    if (!top || tot <= 0) return undefined;
+    const tam = gradeTam.get(`${g}|${st}`);
+    const tamTot = tam ? [...tam.m.values()].reduce((a, v) => a + Math.max(0, v.qtde), 0) : 0;
+    const tamTop = tam && tamTot > 0 ? [...tam.m.entries()].sort((a, b) => b[1].qtde - a[1].qtde)[0] : undefined;
+    return {
+      subgrupo: top[0],
+      subgrupoShare: (top[1].fat / tot) * 100,
+      tamanho: tamTop ? tamTop[0] : null,
+      tamanhoShare: tamTop ? (tamTop[1].qtde / tamTot) * 100 : null,
+    };
+  };
+
+  /**
+   * Peças por tamanho das grades P/M/G (fashion), por loja e na rede: a função canônica com
+   * `groupByTamanho`, recortada às grades fashion e no período inteiro (uma chamada).
+   */
+  async function fetchTamanhoPorGrade(): Promise<Map<string, Acc>> {
+    const out = new Map<string, Acc>();
+    const candidatos = [...prodInfo.entries()]
+      .filter(([, p]) => {
+        const g = tamanhoLabel(p.grade);
+        return g !== "Único" && g !== "Sem grade" && !g.includes("×");
+      })
+      .map(([prod]) => prod);
+    if (candidatos.length === 0) return out;
+    const grades = await carregarGrades(candidatos);
+    const fashion = new Map<string, Map<number, string>>(); // produto → ordinal → rótulo
+    const gradesFashion = new Set<string>();
+    for (const [prod, g] of grades) {
+      if (!g.exigeTamanho) continue;
+      fashion.set(prod, new Map(g.tamanhos.map((t) => [t.ordinal, t.label.toUpperCase()])));
+      gradesFashion.add(prodInfo.get(prod)!.grade.toUpperCase());
+    }
+    if (gradesFashion.size === 0) return out;
+    const rows = await fetchFilialProdutoSales(
+      "scarfme",
+      posMembers,
+      ecomMembers,
+      normalizeRangeForQuery({ start, end }),
+      "month",
+      {
+        groupByFilial: true,
+        groupByTamanho: true,
+        includePrevious: false,
+        limit: 0,
+        dimensoes: { grades: [...gradesFashion] },
+      }
+    );
+    for (const r of rows) {
+      const prod = (r.produto ?? "").trim();
+      const labels = fashion.get(prod);
+      const store = storeOf(r.filial ?? "");
+      if (!labels || !activeStores.has(store)) continue;
+      const tam = labels.get(Number(r.tamanho ?? 0));
+      if (!tam) continue;
+      const g = tamanhoLabel(prodInfo.get(prod)!.grade);
+      for (const st of [store, REDE_KEY]) {
+        const k = `${g}|${st}`;
+        if (!out.has(k)) out.set(k, new Acc());
+        out.get(k)!.add(tam, Number(r.vendas ?? 0), Number(r.qtde ?? 0));
+      }
+    }
+    return out;
+  }
+
   // ── heatmaps loja × item (afinidade) ──
   const heatmaps: PerfilHeatmap[] = DIM_ORDER.map((d) => {
     const rows: PerfilHeatRow[] = redeDim
@@ -1128,11 +1227,17 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
           label: k,
           redeShare,
           swatch: d === "paleta" ? swatchOf.get(k) : undefined,
+          detalhe: d === "tamanho" ? detalheDe(k, REDE_KEY) : undefined,
           cells: stores.map((s) => {
             const it = s.dims.find((x) => x.key === d)!.items.find((x) => x.key === k);
             // Item fora do top da loja: recalcula direto (o top corta em N).
             const share = it ? it.share : storeDimShare(s.key, d, k);
-            return { store: s.label, share, index: redeShare > 0 ? share / redeShare : 0 };
+            return {
+              store: s.label,
+              share,
+              index: redeShare > 0 ? share / redeShare : 0,
+              detalhe: d === "tamanho" ? detalheDe(k, s.key) : undefined,
+            };
           }),
         };
       });
@@ -1161,26 +1266,17 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
     return tot > 0 ? (val / tot) * 100 : 0;
   }
 
-  // ── coleções da rede: top / bottom / heatmap ──
+  // ── coleções da rede (só royalties): top / bottom / heatmap ──
+  // Ranking pela média mensal (desde o lançamento ou início do período) — mesma régua do
+  // sinal. Metade de cima = "mais performaram"; metade de baixo, da pior para cima.
   const colecoesAll = rede.colecoes;
-  const colecoesTop = colecoesAll.slice(0, 14);
-  // "Menos performaram": entra pela PERFORMANCE NO PERÍODO, nunca pela data/nome da coleção
-  // (coleção de 2023 que esteve em venda no período e vendeu pouco entra; de 2025 também).
-  // Elegível = esteve de fato em venda no período: vendeu em ≥ 75% dos meses desde o
-  // lançamento (ou início do período) e tem ≥ 3 meses para avaliar. Resto de estoque que
-  // vende de vez em quando não é coleção em linha e não pede decisão.
-  const colecoesBottom = colecoesAll
-    .filter(
-      (c) =>
-        !colecoesTop.includes(c) &&
-        c.mesesAtivos >= BOTTOM_MIN_MESES &&
-        c.mesesComVenda / c.mesesAtivos >= BOTTOM_PRESENCA
-    )
-    .sort((a, b) => a.mediaMensal - b.mediaMensal)
-    .slice(0, 14);
+  const porMedia = [...colecoesAll].sort((a, b) => b.mediaMensal - a.mediaMensal);
+  const metade = Math.ceil(porMedia.length / 2);
+  const colecoesTop = porMedia.slice(0, metade);
+  const colecoesBottom = porMedia.slice(metade).reverse();
   const colecaoHeatmap = {
     stores: stores.map((s) => s.label),
-    rows: colecoesTop.slice(0, 12).map((c) => {
+    rows: porMedia.map((c) => {
       const redeShare = c.share;
       return {
         key: c.code,
@@ -1238,9 +1334,9 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
   const tendenciasPorLoja = stores.map((s) => ({ store: s.label, tecido: s.tecido }));
 
   // Páginas (tem que bater com PerfilRedeDeck): rede = capa, lojas, crescimento, top 10,
-  // perfil, 3 de afinidade, tecido por semestre, sobe/cai, coleções top, coleções bottom,
-  // coleção × loja (13) · por loja 4.
-  const totalPages = 13 + stores.length * 4;
+  // perfil, 4 de afinidade (tecido+tipo, estampa+paleta, tamanho, subgrupo), tecido por
+  // semestre, sobe/cai, coleções top, coleções bottom, coleção × loja (14) · por loja 4.
+  const totalPages = 14 + stores.length * 4;
 
   return {
     period: periodo,
@@ -1259,7 +1355,7 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
       colecoesTop,
       colecoesBottom,
       colecoesTotal: colecoesAll.length,
-      colecoesCriterio: { presencaPct: BOTTOM_PRESENCA * 100, minMeses: BOTTOM_MIN_MESES },
+      colecoesRoyalties: ROYALTY_CODES.size,
       colecaoHeatmap,
     },
     stores,

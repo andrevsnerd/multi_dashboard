@@ -397,6 +397,8 @@ export interface FilialProdutoSalesRow {
   corDescricao?: string;
   /** Nome CRU da filial no ERP — só vem com `groupByFilial`. */
   filial?: string;
+  /** Posição 1-based do tamanho na grade (rótulo em PRODUTOS_TAMANHOS) — só com `groupByTamanho`. */
+  tamanho?: number;
   codigoBarra?: string;
   vendas: number;
   qtde: number;
@@ -428,11 +430,13 @@ export interface FilialProdutoVendedorSalesRow {
 function filialProdutoMergeKey(
   r: FilialProdutoSalesRow,
   groupByCor: boolean,
-  groupByFilial = false
+  groupByFilial = false,
+  groupByTamanho = false
 ): string {
   const cor = groupByCor ? (r.cor ?? '').trim() : '';
   const filial = groupByFilial ? (r.filial ?? '').trim() : '';
-  return `${r.produto}||${r.categoria}||${r.grade}||${cor}||${filial}`;
+  const tamanho = groupByTamanho ? `||${r.tamanho ?? 0}` : '';
+  return `${r.produto}||${r.categoria}||${r.grade}||${cor}||${filial}${tamanho}`;
 }
 
 export async function fetchFilialProdutoSales(
@@ -450,6 +454,13 @@ export async function fetchFilialProdutoSales(
      * então só se liga quando o detalhe vai mesmo ser usado.
      */
     groupByFilial?: boolean;
+    /**
+     * Quebra também por TAMANHO (posição 1-based da grade), sem mudar a conta: na loja é a
+     * coluna TAMANHO que a CTE validada já carrega (venda, troca de item e troca pura); no
+     * e-commerce a NF guarda a quantidade por posição em F1..F48 (soma = QTDE, conferido) e o
+     * VALOR_LIQUIDO da linha é repartido na proporção dessas quantidades.
+     */
+    groupByTamanho?: boolean;
     limit?: number;
     linhas?: string[] | null;
     /** Restringe a consulta a uma lista de produtos (scoping da mesma query validada, não nova lógica). */
@@ -484,6 +495,7 @@ export async function fetchFilialProdutoSales(
 ): Promise<FilialProdutoSalesRow[]> {
   const groupByCor = options?.groupByCor === true;
   const groupByFilial = options?.groupByFilial === true;
+  const groupByTamanho = options?.groupByTamanho === true;
   const includePrevious = options?.includePrevious !== false;
   const produtoIdList = (options?.produtoIds ?? [])
     .map((p) => (p ?? '').trim())
@@ -581,6 +593,7 @@ export async function fetchFilialProdutoSales(
     COR_PRODUTO?: string;
     COR_DESCRICAO?: string;
     FILIAL?: string;
+    TAMANHO?: number;
     CUSTO_UNIT: number;
     QTDE: number;
     VENDAS: number;
@@ -610,6 +623,7 @@ export async function fetchFilialProdutoSales(
       base.corDescricao = r.COR_DESCRICAO?.trim() ?? '';
     }
     if (groupByFilial) base.filial = r.FILIAL?.trim() ?? '';
+    if (groupByTamanho) base.tamanho = Number(r.TAMANHO ?? 0);
     return base;
   };
 
@@ -636,6 +650,8 @@ export async function fetchFilialProdutoSales(
       // Mesma CTE validada; a filial só entra como mais uma coluna do GROUP BY.
       const filialSelect = groupByFilial ? 'm.FILIAL AS FILIAL,' : '';
       const filialGroupBy = groupByFilial ? ', m.FILIAL' : '';
+      const tamanhoSelect = groupByTamanho ? 'ISNULL(m.TAMANHO, 0) AS TAMANHO,' : '';
+      const tamanhoGroupBy = groupByTamanho ? ', ISNULL(m.TAMANHO, 0)' : '';
 
       let linhaFinalClause = '';
       if (linhaList.length > 0) {
@@ -715,6 +731,7 @@ export async function fetchFilialProdutoSales(
             vt.PRODUTO,
             ISNULL(vt.COR_PRODUTO, '') AS COR_PRODUTO,
             f.FILIAL,
+            vt.TAMANHO,
             CAST((0 - vt.PRECO_LIQUIDO * vt.QTDE) AS DECIMAL(38,6)) AS VALOR_LIQUIDO_CALC,
             (0 - vt.QTDE) AS QTDE_LIQUIDA_CALC,
             CAST((0 - ISNULL(vt.CUSTO, 0) * vt.QTDE) AS DECIMAL(38,6)) AS CMV_CALC
@@ -761,6 +778,7 @@ export async function fetchFilialProdutoSales(
             vcn.FILIAL,
             vcn.PRODUTO,
             vcn.COR_PRODUTO,
+            vcn.TAMANHO,
             CAST(
               CAST(vcn.PRECO_LIQUIDO * vcn.QTDE AS DECIMAL(38,6))
               - CAST(vcn.DESCONTO_VENDA AS DECIMAL(38,6))
@@ -783,6 +801,7 @@ export async function fetchFilialProdutoSales(
             tp.FILIAL,
             tp.PRODUTO,
             tp.COR_PRODUTO,
+            tp.TAMANHO,
             tp.VALOR_LIQUIDO_CALC,
             tp.QTDE_LIQUIDA_CALC,
             tp.CMV_CALC
@@ -801,6 +820,7 @@ export async function fetchFilialProdutoSales(
           MAX(ISNULL(pbsel.CODIGO_BARRA, '')) AS CODIGO_BARRA,
           ${corSelect}
           ${filialSelect}
+          ${tamanhoSelect}
           MAX(ISNULL(p.CUSTO_REPOSICAO1, 0)) AS CUSTO_UNIT,
           SUM(m.QTDE_LIQUIDA_CALC) AS QTDE,
           SUM(m.VALOR_LIQUIDO_CALC) AS VENDAS,
@@ -820,7 +840,7 @@ export async function fetchFilialProdutoSales(
         WHERE m.FILIAL IS NOT NULL
           ${linhaFinalClause}
           ${dimFinalClauses}
-        GROUP BY ISNULL(m.PRODUTO, ''), UPPER(LTRIM(RTRIM(ISNULL(p.DESC_PRODUTO, '')))), ${categoriaExpr}${gradeGroupBy}${corGroupBy}${filialGroupBy}
+        GROUP BY ISNULL(m.PRODUTO, ''), UPPER(LTRIM(RTRIM(ISNULL(p.DESC_PRODUTO, '')))), ${categoriaExpr}${gradeGroupBy}${corGroupBy}${filialGroupBy}${tamanhoGroupBy}
         ORDER BY VENDAS DESC
       `;
       const result = await request.query<RawRow>(query);
@@ -850,6 +870,22 @@ export async function fetchFilialProdutoSales(
       const corGroupBy = groupByCor ? ', ISNULL(fp.COR_PRODUTO, \'\')' : '';
       const filialSelect = groupByFilial ? 'f.FILIAL AS FILIAL,' : '';
       const filialGroupBy = groupByFilial ? ', f.FILIAL' : '';
+      // Por tamanho: uma linha por posição F1..F48 com quantidade; valor/CMV na proporção.
+      const tamanhoApply = groupByTamanho
+        ? `CROSS APPLY (
+            SELECT sz.TAMANHO, sz.Q,
+              CASE WHEN ISNULL(fp.QTDE, 0) = 0 THEN 0 ELSE CAST(sz.Q AS DECIMAL(38,10)) / fp.QTDE END AS FR
+            FROM (VALUES ${Array.from({ length: 48 }, (_, k) => `(${k + 1}, ISNULL(fp.F${k + 1}, 0))`).join(', ')},
+              -- NF sem quantidade por posição: a linha inteira fica no tamanho 0 (total nunca some).
+              (0, CASE WHEN ${Array.from({ length: 48 }, (_, k) => `ISNULL(fp.F${k + 1}, 0)`).join(' + ')} = 0 THEN ISNULL(fp.QTDE, 0) ELSE 0 END)
+            ) sz(TAMANHO, Q)
+            WHERE sz.Q <> 0
+          ) tz`
+        : '';
+      const tamanhoSelect = groupByTamanho ? 'tz.TAMANHO AS TAMANHO,' : '';
+      const tamanhoGroupBy = groupByTamanho ? ', tz.TAMANHO' : '';
+      const qtdeExpr = groupByTamanho ? 'tz.Q' : 'fp.QTDE';
+      const valorExpr = groupByTamanho ? 'ISNULL(fp.VALOR_LIQUIDO, 0) * tz.FR' : 'ISNULL(fp.VALOR_LIQUIDO, 0)';
 
       let linhaEcomClause = '';
       if (linhaList.length > 0) {
@@ -889,10 +925,11 @@ export async function fetchFilialProdutoSales(
           MAX(ISNULL(pbsel.CODIGO_BARRA, '')) AS CODIGO_BARRA,
           ${corSelect}
           ${filialSelect}
+          ${tamanhoSelect}
           ISNULL(p.CUSTO_REPOSICAO1, 0) AS CUSTO_UNIT,
-          SUM(fp.QTDE) AS QTDE,
-          SUM(ISNULL(fp.VALOR_LIQUIDO, 0)) AS VENDAS,
-          SUM(fp.QTDE * ISNULL(fp.CUSTO_NA_DATA, 0)) AS CMV
+          SUM(${qtdeExpr}) AS QTDE,
+          SUM(${valorExpr}) AS VENDAS,
+          SUM(${qtdeExpr} * ISNULL(fp.CUSTO_NA_DATA, 0)) AS CMV
         FROM FATURAMENTO f WITH (NOLOCK)
         JOIN W_FATURAMENTO_PROD_02 fp WITH (NOLOCK)
           ON f.FILIAL = fp.FILIAL AND f.NF_SAIDA = fp.NF_SAIDA AND f.SERIE_NF = fp.SERIE_NF
@@ -906,6 +943,7 @@ export async function fetchFilialProdutoSales(
             ${groupByCor ? "AND ISNULL(pb.COR_PRODUTO, '') = ISNULL(fp.COR_PRODUTO, '')" : ''}
           ORDER BY pb.CODIGO_BARRA
         ) pbsel
+        ${tamanhoApply}
         ${corJoin}
         WHERE CAST(f.EMISSAO AS DATE) >= CAST(@${prefix}EcomStart AS DATE)
           AND CAST(f.EMISSAO AS DATE) < CAST(@${prefix}EcomEnd AS DATE)
@@ -915,7 +953,7 @@ export async function fetchFilialProdutoSales(
           ${linhaEcomClause}
           ${produtoFpClause}
           ${dimEcomClauses}
-        GROUP BY ISNULL(fp.PRODUTO, ''), UPPER(LTRIM(RTRIM(ISNULL(p.DESC_PRODUTO, '')))), ${categoriaExpr}${gradeGroupBy}, ISNULL(p.CUSTO_REPOSICAO1, 0)${corGroupBy}${filialGroupBy}
+        GROUP BY ISNULL(fp.PRODUTO, ''), UPPER(LTRIM(RTRIM(ISNULL(p.DESC_PRODUTO, '')))), ${categoriaExpr}${gradeGroupBy}, ISNULL(p.CUSTO_REPOSICAO1, 0)${corGroupBy}${filialGroupBy}${tamanhoGroupBy}
         ORDER BY VENDAS DESC
       `;
       const result = await request.query<RawRow>(query);
@@ -937,7 +975,7 @@ export async function fetchFilialProdutoSales(
 
   const merged = new Map<string, FilialProdutoSalesRow>();
   [...posCur, ...ecomCur].forEach(r => {
-    const key = filialProdutoMergeKey(r, groupByCor, groupByFilial);
+    const key = filialProdutoMergeKey(r, groupByCor, groupByFilial, groupByTamanho);
     const existing = merged.get(key);
     if (existing) {
       existing.vendas += r.vendas;
@@ -951,12 +989,12 @@ export async function fetchFilialProdutoSales(
 
   const prevMap = new Map<string, number>();
   [...posPrev, ...ecomPrev].forEach(r => {
-    const key = filialProdutoMergeKey(r, groupByCor, groupByFilial);
+    const key = filialProdutoMergeKey(r, groupByCor, groupByFilial, groupByTamanho);
     prevMap.set(key, (prevMap.get(key) ?? 0) + r.vendas);
   });
 
   merged.forEach(row => {
-    row.vendasPrevious = prevMap.get(filialProdutoMergeKey(row, groupByCor, groupByFilial)) ?? 0;
+    row.vendasPrevious = prevMap.get(filialProdutoMergeKey(row, groupByCor, groupByFilial, groupByTamanho)) ?? 0;
   });
 
   return Array.from(merged.values()).sort((a, b) => b.vendas - a.vendas);
