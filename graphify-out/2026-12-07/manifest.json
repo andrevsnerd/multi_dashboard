@@ -965,8 +965,8 @@
     "semantic_hash": ""
   },
   "app/api/saidas-entradas-produtos/executar/route.ts": {
-    "mtime": 1796650889.2294827,
-    "ast_hash": "c45aa96d5a9a0bb1d3de195006122dbf",
+    "mtime": 1796651563.647781,
+    "ast_hash": "0e6adc8f8b928ed006d5652c61c7dbf5",
     "semantic_hash": ""
   },
   "app/api/saidas-entradas-produtos/historico/route.ts": {
@@ -1605,8 +1605,8 @@
     "semantic_hash": ""
   },
   "components/romaneios/RomaneiosPage.tsx": {
-    "mtime": 1796650889.2416832,
-    "ast_hash": "78949f89b594241eafa9212a90ceb7e2",
+    "mtime": 1796651666.1040616,
+    "ast_hash": "e4b5fcc0f478d749683727c1e2323119",
     "semantic_hash": ""
   },
   "components/saidas-entradas-produtos/HistoricoSaidasEntradasPage.tsx": {
@@ -1615,8 +1615,8 @@
     "semantic_hash": ""
   },
   "components/saidas-entradas-produtos/SaidasEntradasProdutosPage.tsx": {
-    "mtime": 1796650889.2476358,
-    "ast_hash": "b94a62766280d16f6c2e89f6004a6f05",
+    "mtime": 1796651777.3144855,
+    "ast_hash": "501ea311b81625df14c99e79244f5d69",
     "semantic_hash": ""
   },
   "components/shared/CompraIdealCell.tsx": {
@@ -5956,6 +5956,36 @@
   "lib/repositories/perfilRedePresentation.ts": {
     "mtime": 1796649548.1962104,
     "ast_hash": "3ae9b2a01bfa6c7478d71f42272b4333",
+    "semantic_hash": ""
+  },
+  "app/(companies)/[company]/romaneios/furto/[id]/page.tsx": {
+    "mtime": 1796651679.4814596,
+    "ast_hash": "9b93c09fe1bf9983c0fd85bbcf69da51",
+    "semantic_hash": ""
+  },
+  "app/api/romaneios/furtos/[id]/route.ts": {
+    "mtime": 1796651612.7611983,
+    "ast_hash": "9cfa72119a3bdd797a36450edca27d15",
+    "semantic_hash": ""
+  },
+  "app/api/romaneios/furtos/route.ts": {
+    "mtime": 1796651595.7024941,
+    "ast_hash": "7ce0de09d487f8e6d50390c9b151aedb",
+    "semantic_hash": ""
+  },
+  "components/romaneios/FurtoPendenteDetalhe.tsx": {
+    "mtime": 1796651738.2403386,
+    "ast_hash": "73ef280dd3459a179922ad21d7490ea0",
+    "semantic_hash": ""
+  },
+  "lib/server/furto-pendente.ts": {
+    "mtime": 1796651554.8074708,
+    "ast_hash": "22cc29f1f4449d6f0f9d7026be0d39c6",
+    "semantic_hash": ""
+  },
+  "lib/utils/furto-pendente-store.ts": {
+    "mtime": 1796651612.3904648,
+    "ast_hash": "b3940814f8b570f81151a61075b7c151",
     "semantic_hash": ""
   }
 }

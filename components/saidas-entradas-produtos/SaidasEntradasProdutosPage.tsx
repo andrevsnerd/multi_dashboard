@@ -440,6 +440,26 @@ function isTipoSoEntrada(tipo: string): boolean {
   return normalizarTipoRomaneio(tipo) === 'DEVOLUCAO DE PEDIDO';
 }
 
+/** Grafia cadastrada no Linx (ESTOQUE_ROMANEIO_TIPO, 07/12/2026). */
+const TIPO_DEVOLUCAO_PEDIDO = 'DEVOLUÇÃO DE PEDIDO';
+
+/**
+ * DEVOLUÇÃO DE PEDIDO, por enquanto (regra do dono, 07/12/2026): só ENTRADA na
+ * NERD MATRIZ, só para logística (e admin). Não depende da lista de tipos do
+ * usuário no admin. O servidor confere a mesma regra no /executar.
+ */
+function podeUsarDevolucaoPedido(p: {
+  tipoOperacao: TipoOperacao;
+  companyKey: string;
+  filial: Filial | null;
+  role: string | undefined;
+}): boolean {
+  if (p.tipoOperacao !== 'entrada' || p.companyKey !== 'nerd' || !p.filial) return false;
+  if (p.role !== 'logistica' && p.role !== 'admin') return false;
+  const nome = (v?: string) => (v || '').trim().replace(/\s+/g, ' ').toUpperCase();
+  return nome(p.filial.activeFilial || p.filial.codFilial) === 'NERD' || nome(p.filial.codFilial) === '000069';
+}
+
 function isTransferenciaEntreLojas(tipo: string): boolean {
   const norm = tipo.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   return norm.includes('TRANSFERENCIA ENTRE LOJAS');
@@ -1374,32 +1394,53 @@ export default function SaidasEntradasProdutosPage({
   const [repeticaoPendente, setRepeticaoPendente] = useState<RepeticaoPendente | null>(null);
 
   const isEntradaNerd = tipoOperacao === "entrada" && companyKey === "nerd";
+  const devolucaoPedidoLiberada = podeUsarDevolucaoPedido({
+    tipoOperacao,
+    companyKey,
+    filial: filialSelecionada,
+    role: user?.role,
+  });
   const tiposRomaneioExibidos = useMemo(() => {
+    // DEVOLUÇÃO DE PEDIDO sai de todas as listas e só volta no caso liberado
+    // (entrada NERD MATRIZ + logística), no fim desta função.
+    const base = tiposRomaneioDisponiveis.filter((tipo) => !isTipoSoEntrada(tipo));
+    const comDevolucao = (lista: string[]) =>
+      devolucaoPedidoLiberada
+        ? [...lista, tiposRomaneio.find((tipo) => isTipoSoEntrada(tipo)) || TIPO_DEVOLUCAO_PEDIDO]
+        : lista;
+
     // Scarf Me: DEFEITO saiu desta tela, na saída e na entrada (as lojas
     // seguem outro processo). Na NERD continua igual.
     if (companyKey === "scarfme") {
-      return tiposRomaneioDisponiveis.filter(
-        (tipo) =>
-          !isTipoDefeito(tipo) &&
-          (tipoOperacao === "saida" ? !isTipoSoEntrada(tipo) : !isTipoSoSaida(tipo))
+      return base.filter(
+        (tipo) => !isTipoDefeito(tipo) && (tipoOperacao === "saida" || !isTipoSoSaida(tipo))
       );
     }
     if (tipoOperacao === "entrada" && !isEntradaNerd) {
-      return tiposRomaneioDisponiveis.filter((tipo) => !isTipoSoSaida(tipo));
+      return base.filter((tipo) => !isTipoSoSaida(tipo));
     }
-    if (!isEntradaNerd) return tiposRomaneioDisponiveis.filter((tipo) => !isTipoSoEntrada(tipo));
+    if (!isEntradaNerd) return base;
 
     const tipoCadastrado = tiposRomaneio.find(
       (tipo) => normalizarTipoRomaneio(tipo) === "NERD PRODUCAO"
     ) || TIPO_NERD_PRODUCAO;
 
-    return [
+    return comDevolucao([
       tipoCadastrado,
-      ...tiposRomaneioDisponiveis.filter(
+      ...base.filter(
         (tipo) => normalizarTipoRomaneio(tipo) !== "NERD PRODUCAO" && !isTipoSoSaida(tipo)
       ),
-    ];
-  }, [tipoOperacao, isEntradaNerd, tiposRomaneio, tiposRomaneioDisponiveis, companyKey]);
+    ]);
+  }, [tipoOperacao, isEntradaNerd, tiposRomaneio, tiposRomaneioDisponiveis, companyKey, devolucaoPedidoLiberada]);
+
+  // DEVOLUÇÃO DE PEDIDO selecionada e o caso deixou de valer (trocou de filial,
+  // de operação ou veio de rascunho) → volta para o primeiro tipo da lista.
+  useEffect(() => {
+    if (romaneioEditando) return;
+    if (devolucaoPedidoLiberada || !isTipoSoEntrada(tipoRomaneioSelecionado)) return;
+    if (tiposRomaneioExibidos.length === 0) return;
+    setTipoRomaneioSelecionado(tiposRomaneioExibidos[0]);
+  }, [romaneioEditando, devolucaoPedidoLiberada, tipoRomaneioSelecionado, tiposRomaneioExibidos]);
 
   // Tipo selecionado que saiu da lista (DEFEITO na Scarf Me, vindo do tipo
   // padrão do usuário ou de um rascunho) cai para TRANSFERENCIA ENTRE LOJAS.

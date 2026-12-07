@@ -256,6 +256,22 @@ export async function POST(request: Request) {
       );
     }
 
+    // DEVOLUÇÃO DE PEDIDO, por enquanto (regra do dono, 07/12/2026): só entrada
+    // na NERD MATRIZ e só logística/admin. A tela esconde o tipo fora disso.
+    if (normalizeFilialKey(tipoRomaneio) === 'DEVOLUCAO DE PEDIDO') {
+      const liberado =
+        tipoOperacao === 'entrada' &&
+        companyKey?.trim().toLowerCase() === 'nerd' &&
+        normalizeFilialKey(filialTrim) === 'NERD' &&
+        (user.role === 'logistica' || user.role === 'admin');
+      if (!liberado) {
+        return NextResponse.json(
+          { error: 'DEVOLUÇÃO DE PEDIDO só pode ser usada na entrada da NERD MATRIZ, pela logística.' },
+          { status: 403 }
+        );
+      }
+    }
+
     const permissao = await getPermissaoByUsername(user.username);
 
     if (user.role !== 'admin') {

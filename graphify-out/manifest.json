@@ -965,8 +965,8 @@
     "semantic_hash": ""
   },
   "app/api/saidas-entradas-produtos/executar/route.ts": {
-    "mtime": 1796651563.647781,
-    "ast_hash": "0e6adc8f8b928ed006d5652c61c7dbf5",
+    "mtime": 1796653216.2773297,
+    "ast_hash": "58f71bca622a4aefd5fc566c77be12b8",
     "semantic_hash": ""
   },
   "app/api/saidas-entradas-produtos/historico/route.ts": {
@@ -1615,8 +1615,8 @@
     "semantic_hash": ""
   },
   "components/saidas-entradas-produtos/SaidasEntradasProdutosPage.tsx": {
-    "mtime": 1796651777.3144855,
-    "ast_hash": "501ea311b81625df14c99e79244f5d69",
+    "mtime": 1796653216.279339,
+    "ast_hash": "5e41eaeedd64702999a9fbeb6879b045",
     "semantic_hash": ""
   },
   "components/shared/CompraIdealCell.tsx": {
