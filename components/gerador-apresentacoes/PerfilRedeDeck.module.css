@@ -999,9 +999,24 @@
 }
 .mvLabel {
   font-size: 10.5px;
+  line-height: 1.25;
+  padding: 2px 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.mvWhen {
+  font-size: 8.5px;
+  line-height: 1.2;
+  color: #a2918e;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mvWhen b {
+  color: #3d2f2d;
+  font-weight: 600;
 }
 .mvLabel em {
   font-style: normal;

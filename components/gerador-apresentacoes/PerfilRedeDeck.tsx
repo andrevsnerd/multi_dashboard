@@ -7,6 +7,7 @@ import type {
   PerfilColecaoRow,
   PerfilDimMix,
   PerfilHeatRow,
+  PerfilInicioTendencia,
   PerfilMonthPoint,
   PerfilProdutoTop,
   PerfilRedePayload,
@@ -125,6 +126,34 @@ function barPath(x: number, y: number, w: number, h: number, r = 3): string {
  * Ano recente × ano anterior, mês a mês (barras pareadas). Usa os meses do período
  * que têm o mesmo mês do ano anterior; sem isso, cai em barras simples.
  */
+/** "caindo desde mai/26" — 1º mês da sequência abaixo/acima do mesmo mês do ano anterior. */
+function InicioTxt({ inicio, subindo }: { inicio: PerfilInicioTendencia | null; subindo: boolean }) {
+  if (!inicio) return null;
+  const [verbo, passado, volta] = subindo ? ["subindo", "subiu", "voltou a cair"] : ["caindo", "caiu", "voltou a subir"];
+  let txt: ReactNode;
+  if (inicio.ate && inicio.ate === inicio.desde) {
+    txt = (
+      <>
+        {passado} só em <b>{inicio.desde}</b>, depois {volta}
+      </>
+    );
+  } else if (inicio.ate) {
+    txt = (
+      <>
+        {passado} de <b>{inicio.desde}</b> a {inicio.ate}, depois {volta}
+      </>
+    );
+  } else {
+    txt = (
+      <>
+        {verbo} desde <b>{inicio.desde}</b>
+        {inicio.desdeInicio ? " ou antes" : ""}
+      </>
+    );
+  }
+  return <div className={styles.mvWhen}>{txt}</div>;
+}
+
 function YoYChart({
   months,
   width,
@@ -999,13 +1028,13 @@ export default function PerfilRedeDeck({
           "Mudança de tendência · rede",
           "O que ganhou e o que perdeu espaço",
           <>
-            Variação do peso de cada item no faturamento: {comparacao.recenteLabel} contra {comparacao.baseLabel}.
-            Coral ganhou espaço, azul perdeu.
+            Peso no faturamento, {comparacao.recenteLabel} × {comparacao.baseLabel}. “Desde” = 1º mês seguido acima
+            (ou abaixo) do mesmo mês do ano anterior — estação não conta.
           </>,
           <></>
         )}
-        <div className={styles.body} style={{ paddingTop: 20 }}>
-          <div className={styles.mvGrid}>
+        <div className={styles.body} style={{ paddingTop: 8 }}>
+          <div className={styles.mvGrid} style={{ rowGap: 8 }}>
             {rede.dims.map((d) => {
               const its = d.items.filter((i) => i.key !== "__outros__" && i.deltaPp !== null);
               const up = [...its].sort((a, b) => b.deltaPp! - a.deltaPp!).filter((i) => i.deltaPp! > 0.2).slice(0, 3);
@@ -1031,6 +1060,7 @@ export default function PerfilRedeDeck({
                             <span className={styles.muted} style={{ fontSize: 9 }}>
                               {fmtPct(i.shareBase!, 0)} → {fmtPct(i.shareRecente!, 0)}
                             </span>
+                            <InicioTxt inicio={i.inicio} subindo={pos} />
                           </div>
                           <div className={styles.mvBar}>
                             <span
@@ -1101,16 +1131,17 @@ export default function PerfilRedeDeck({
       <>
         {header(
           "Coleções · as que menos performaram",
-          "Coleções recentes com menor venda por mês",
+          "Coleções com menor venda por mês no período",
           <>
-            Só coleções lançadas desde {rede.colecoesRecentesDesde} — é sobre elas que cabe decidir se continuam.
-            Ordenadas pela menor média mensal (contada desde o lançamento).
+            Toda coleção que esteve em venda no período, de qualquer ano — vendeu em pelo menos{" "}
+            {fmtInt(rede.colecoesCriterio.presencaPct)}% dos meses e tem {rede.colecoesCriterio.minMeses}+ meses para
+            avaliar. Ordenadas pela menor média mensal (contada desde o lançamento ou o início do período).
           </>,
           <>{chip("Listadas", fmtInt(rede.colecoesBottom.length))}</>
         )}
         <div className={styles.body}>
           {rede.colecoesBottom.length === 0 ? (
-            <div className={styles.dstEmpty}>Nenhuma coleção recente fora do top do período.</div>
+            <div className={styles.dstEmpty}>Nenhuma coleção em venda no período fora do top.</div>
           ) : (
             <ColecoesTable rows={rede.colecoesBottom} startRank={1} />
           )}
@@ -1318,6 +1349,7 @@ export default function PerfilRedeDeck({
                             <span className={styles.muted} style={{ fontSize: 9 }}>
                               {fmtPct(t.shareBase, 0)} → {fmtPct(t.shareRecente, 0)}
                             </span>
+                            <InicioTxt inicio={t.inicio} subindo={pos} />
                           </div>
                           <div className={styles.mvBar}>
                             <span

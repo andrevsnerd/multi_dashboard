@@ -60,6 +60,8 @@ export interface PerfilMixItem {
   shareRecente: number | null;
   /** Diferença em pontos percentuais recente − base. */
   deltaPp: number | null;
+  /** Quando a alta/queda começou (null sem comparação). */
+  inicio: PerfilInicioTendencia | null;
   /** Cor de amostra (só na paleta de cores). */
   swatch?: string;
 }
@@ -120,8 +122,8 @@ export interface PerfilColecaoRow {
   mediaMensal: number;
   /** "fev/25" — 1º produto cadastrado na coleção (MIN(DATA_CADASTRAMENTO)). */
   lancamento: string;
-  /** Lançada dentro da janela de "coleções recentes" (ver colecoesBottom). */
-  recente: boolean;
+  /** Meses do período (dentro de mesesAtivos) em que a coleção vendeu na rede. */
+  mesesComVenda: number;
   /** Recente vs base (null sem base — coleção nova). */
   crescimento: number | null;
   /** Loja onde a coleção pesa mais no mix (índice vs rede). */
@@ -169,6 +171,21 @@ export interface PerfilTendencia {
   shareBase: number;
   shareRecente: number;
   deltaPp: number;
+  inicio: PerfilInicioTendencia | null;
+}
+
+/**
+ * Quando a alta/queda começou, sem cair na sazonalidade: cada mês comparado com o MESMO
+ * mês do ano anterior (peso em média móvel de 3 meses). A tendência começa no 1º mês da
+ * sequência ininterrupta acima (alta) ou abaixo (queda) do ano anterior.
+ */
+export interface PerfilInicioTendencia {
+  /** "mai/26" — 1º mês da sequência. */
+  desde: string;
+  /** "out/26" se a sequência parou antes do último mês (virou de novo); senão null. */
+  ate: string | null;
+  /** A sequência começa no 1º mês que tem ano anterior para comparar (pode ser mais antiga). */
+  desdeInicio: boolean;
 }
 
 export interface PerfilTecidoSlice {
@@ -266,7 +283,8 @@ export interface PerfilRedePayload {
     colecoesBottom: PerfilColecaoRow[];
     colecoesTotal: number;
     /** "dez/23" — coleções lançadas a partir daqui entram na lista de menor performance. */
-    colecoesRecentesDesde: string;
+    /** Regra de elegibilidade da lista "menos performaram" (só performance no período). */
+    colecoesCriterio: { presencaPct: number; minMeses: number };
     colecaoHeatmap: { rows: PerfilHeatRow[]; stores: string[] };
   };
   stores: PerfilStoreSection[];
@@ -438,6 +456,10 @@ function monthSegments(start: string, end: string): MonthSeg[] {
   }
   return out;
 }
+
+/** Lista "menos performaram": presença mínima (meses com venda / meses ativos) e tempo mínimo. */
+const BOTTOM_PRESENCA = 0.75;
+const BOTTOM_MIN_MESES = 3;
 
 function lastDay(isoDate: string): number {
   const [y, m] = isoDate.split("-").map(Number);
@@ -687,10 +709,16 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
   // ── coleções (rede) ──
   const colecaoStoreAcc = new Acc(); // code|store
   const colecaoAcc = new Acc();
+  /** Coleção → meses do período com venda na rede (presença real no período). */
+  const colecaoMesesVenda = new Map<string, Set<string>>();
   for (const f of periodFacts) {
     const code = prodInfo.get(f.produto)!.colecao;
     if (!code) continue;
     colecaoAcc.add(code, f.vendas, f.qtde);
+    if (f.vendas > 0) {
+      if (!colecaoMesesVenda.has(code)) colecaoMesesVenda.set(code, new Set());
+      colecaoMesesVenda.get(code)!.add(f.month);
+    }
     colecaoStoreAcc.add(`${code}|${f.store}`, f.vendas, f.qtde);
   }
   // Lançamento = 1º produto cadastrado na coleção (cadastro, não venda).
@@ -702,8 +730,6 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
     if (!lanc || lanc <= firstPeriodMonth) return periodMonths.length;
     return Math.max(1, periodMonths.filter((m) => m.key >= lanc).length);
   };
-  // "Recente" para a lista de menor performance: lançada até 12 meses antes do período.
-  const recentesDesde = monthKeyShift(firstPeriodMonth, -12);
 
   // ── seção por escopo ──
   const storeTotals = new Map<string, { fat: number; qtde: number }>();
@@ -737,6 +763,47 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
       if (blk.length >= 3) semestreBlocks.unshift(blk);
     }
   }
+
+  /**
+   * Quando começou a alta/queda de um item (ver PerfilInicioTendencia): peso mês a mês em
+   * média móvel centrada de 3 meses, comparado com o mesmo mês do ano anterior. Mês a mês
+   * puro confundiria estação com tendência (pashmina sempre "cai" em agosto).
+   */
+  const inicioTendencia = (accMes: Map<string, Acc>, keys: string[], subindo: boolean): PerfilInicioTendencia | null => {
+    const meses = timelineSegs.map((t) => t.key);
+    const valor = meses.map((mk) => {
+      const a = accMes.get(mk);
+      return a ? { item: keys.reduce((s2, k) => s2 + a.get(k).fat, 0), tot: a.total().fat } : { item: 0, tot: 0 };
+    });
+    const serie = new Map<string, number>();
+    meses.forEach((mk, i) => {
+      let it = 0;
+      let tt = 0;
+      for (let j = Math.max(0, i - 1); j <= Math.min(meses.length - 1, i + 1); j++) {
+        it += valor[j]!.item;
+        tt += valor[j]!.tot;
+      }
+      if (tt > 0) serie.set(mk, (it / tt) * 100);
+    });
+    // meses com ano anterior: sinal da diferença de peso contra o mesmo mês −12
+    const comp: Array<{ key: string; sinal: boolean }> = [];
+    for (const mk of meses) {
+      const cur = serie.get(mk);
+      const prev = serie.get(monthKeyShift(mk, -12));
+      if (cur === undefined || prev === undefined || cur === prev) continue;
+      comp.push({ key: mk, sinal: cur > prev });
+    }
+    let fim = comp.length - 1;
+    while (fim >= 0 && comp[fim]!.sinal !== subindo) fim--;
+    if (fim < 0) return null;
+    let ini = fim;
+    while (ini > 0 && comp[ini - 1]!.sinal === subindo) ini--;
+    return {
+      desde: monthLabel(comp[ini]!.key),
+      ate: fim < comp.length - 1 ? monthLabel(comp[fim]!.key) : null,
+      desdeInicio: ini === 0,
+    };
+  };
 
   const buildScope = (scopeStore: string | null, label: string): PerfilScopeSection => {
     const inScope = (f: Fact) => scopeStore === null || f.store === scopeStore;
@@ -824,9 +891,15 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
       const acc = new Acc();
       const accBase = new Acc();
       const accRec = new Acc();
+      /** mês → peso por item (linha do tempo, para achar quando a tendência começou). */
+      const accMes = new Map<string, Acc>();
       for (const f of af) {
         const k = dimKey(d, f);
         if (!k) continue;
+        if (!f.month.startsWith("B|")) {
+          if (!accMes.has(f.month)) accMes.set(f.month, new Acc());
+          accMes.get(f.month)!.add(k, f.vendas, f.qtde);
+        }
         if (periodKeys.has(f.month)) acc.add(k, f.vendas, f.qtde);
         if (baseKeys.has(f.month)) accBase.add(k, f.vendas, f.qtde);
         if (recenteKeys.has(f.month)) accRec.add(k, f.vendas, f.qtde);
@@ -858,6 +931,10 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
           shareBase,
           shareRecente,
           deltaPp: shareBase !== null && shareRecente !== null ? shareRecente - shareBase : null,
+          inicio:
+            shareBase !== null && shareRecente !== null && shareRecente !== shareBase
+              ? inicioTendencia(accMes, keys, shareRecente > shareBase)
+              : null,
           swatch: d === "paleta" ? swatchOf.get(key) : undefined,
         };
       };
@@ -913,6 +990,7 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
           item: it.label,
           shareBase: it.shareBase!,
           shareRecente: it.shareRecente!,
+          inicio: it.inicio,
           deltaPp: it.deltaPp,
         });
       }
@@ -1003,7 +1081,7 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
       mesesAtivos,
       mediaMensal,
       lancamento: lanc ? monthLabel(lanc) : "",
-      recente: lanc !== "" && lanc >= recentesDesde,
+      mesesComVenda: colecaoMesesVenda.get(code)?.size ?? 0,
       crescimento,
       lojaDestaque,
       index: scopeStore && redeShare > 0 ? scopeShare / redeShare : null,
@@ -1086,11 +1164,18 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
   // ── coleções da rede: top / bottom / heatmap ──
   const colecoesAll = rede.colecoes;
   const colecoesTop = colecoesAll.slice(0, 14);
-  // "Menos performaram": só coleções RECENTES (lançadas de 12 meses antes do período em
-  // diante) — é sobre elas que cabe decidir se continua. Coleção antiga vendendo resto de
-  // estoque teria média baixa e lotaria a lista sem ajudar a decisão.
+  // "Menos performaram": entra pela PERFORMANCE NO PERÍODO, nunca pela data/nome da coleção
+  // (coleção de 2023 que esteve em venda no período e vendeu pouco entra; de 2025 também).
+  // Elegível = esteve de fato em venda no período: vendeu em ≥ 75% dos meses desde o
+  // lançamento (ou início do período) e tem ≥ 3 meses para avaliar. Resto de estoque que
+  // vende de vez em quando não é coleção em linha e não pede decisão.
   const colecoesBottom = colecoesAll
-    .filter((c) => c.recente && !colecoesTop.includes(c))
+    .filter(
+      (c) =>
+        !colecoesTop.includes(c) &&
+        c.mesesAtivos >= BOTTOM_MIN_MESES &&
+        c.mesesComVenda / c.mesesAtivos >= BOTTOM_PRESENCA
+    )
     .sort((a, b) => a.mediaMensal - b.mediaMensal)
     .slice(0, 14);
   const colecaoHeatmap = {
@@ -1174,7 +1259,7 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
       colecoesTop,
       colecoesBottom,
       colecoesTotal: colecoesAll.length,
-      colecoesRecentesDesde: monthLabel(recentesDesde),
+      colecoesCriterio: { presencaPct: BOTTOM_PRESENCA * 100, minMeses: BOTTOM_MIN_MESES },
       colecaoHeatmap,
     },
     stores,
