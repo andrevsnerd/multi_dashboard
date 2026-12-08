@@ -45,6 +45,8 @@ export interface RetiradaRow extends RetiradaPedidoShopify {
 }
 
 export interface RetiradaSyncState {
+  /** Data de início escolhida na tela (null = padrão RETIRADAS_INICIO). */
+  inicio: string | null;
   querySince: string | null;
   cursor: string | null;
   lastRunAt: string | null;
@@ -91,6 +93,7 @@ const DDL = [
      last_error TEXT,
      locked_until TIMESTAMPTZ
    )`,
+  `ALTER TABLE retiradas_ecommerce_sync ADD COLUMN IF NOT EXISTS inicio TIMESTAMPTZ`,
 ];
 
 const TOLERATED_DDL_CODES = new Set(["23505", "42P07", "42710"]);
@@ -172,18 +175,24 @@ function fromDb(r: DbRow): RetiradaRow {
 }
 
 /**
- * Pedidos da tela: tudo o que ainda não foi recebido pela loja + o que foi recebido nos
- * últimos `diasRecebidos` dias (histórico curto, pra ninguém se perder).
+ * Pedidos da tela: feitos a partir de `inicio`, ainda não recebidos pela loja ou recebidos
+ * nos últimos `diasRecebidos` dias (histórico curto, pra ninguém se perder). Pedido de
+ * antes do início fica gravado mas some da tela — voltar a data traz ele de volta.
  */
-export async function listarRetiradas(company: CompanyKey, diasRecebidos = 30): Promise<RetiradaRow[]> {
+export async function listarRetiradas(
+  company: CompanyKey,
+  inicio: string,
+  diasRecebidos = 30,
+): Promise<RetiradaRow[]> {
   await ensureTables();
   const sql = getNeonSql();
   const rows = (await sql.query(
     `SELECT * FROM retiradas_ecommerce
       WHERE company = $1
+        AND created_at >= $3::timestamptz
         AND (recebido_em IS NULL OR recebido_em >= now() - make_interval(days => $2))
       ORDER BY created_at DESC`,
-    [company, diasRecebidos],
+    [company, diasRecebidos, inicio],
   )) as DbRow[];
   return rows.map(fromDb);
 }
@@ -325,10 +334,11 @@ export async function getRetiradaSyncState(company: CompanyKey): Promise<Retirad
   await ensureTables();
   const sql = getNeonSql();
   const rows = (await sql.query(
-    `SELECT query_since, cursor, last_run_at, last_complete_at, last_error
+    `SELECT inicio, query_since, cursor, last_run_at, last_complete_at, last_error
        FROM retiradas_ecommerce_sync WHERE company = $1`,
     [company],
   )) as Array<{
+    inicio: Date | string | null;
     query_since: Date | string | null;
     cursor: string | null;
     last_run_at: Date | string | null;
@@ -338,6 +348,7 @@ export async function getRetiradaSyncState(company: CompanyKey): Promise<Retirad
   const r = rows[0];
   if (!r) return null;
   return {
+    inicio: iso(r.inicio),
     querySince: iso(r.query_since),
     cursor: r.cursor,
     lastRunAt: iso(r.last_run_at),
@@ -382,5 +393,20 @@ export async function saveRetiradaSyncState(
             last_error = $5, locked_until = NULL
       WHERE company = $1`,
     [company, patch.querySince, patch.cursor, patch.complete, patch.error],
+  );
+}
+
+/**
+ * Troca a data de início. Zera o ponto da varredura (query_since/cursor/last_run_at): a
+ * próxima passada percorre o Shopify inteiro desde a data nova, sem esperar o intervalo.
+ */
+export async function definirRetiradaInicio(company: CompanyKey, inicio: string): Promise<void> {
+  await ensureTables();
+  const sql = getNeonSql();
+  await sql.query(
+    `INSERT INTO retiradas_ecommerce_sync (company, inicio) VALUES ($1, $2::timestamptz)
+     ON CONFLICT (company) DO UPDATE SET
+       inicio = EXCLUDED.inicio, query_since = NULL, cursor = NULL, last_run_at = NULL`,
+    [company, inicio],
   );
 }

@@ -25,11 +25,17 @@ import {
  */
 
 /**
- * Pedidos de retirada criados a partir daqui entram na tela. Antes disso o e-commerce já
- * tinha resolvido tudo por fora — puxar o histórico encheria a fila de "aguardando envio"
- * com pedido entregue há semanas.
+ * Data de início PADRÃO: pedidos de retirada criados a partir daqui entram na tela. Antes
+ * disso o e-commerce resolvia por fora — puxar o histórico encheria a fila de "aguardando
+ * envio" com pedido entregue há semanas. O admin pode recuar a data na tela (gravada em
+ * retiradas_ecommerce_sync.inicio); ver `inicioEfetivo`.
  */
 export const RETIRADAS_INICIO = "2026-12-08T00:00:00-03:00";
+
+/** Início em vigor: o escolhido na tela ou o padrão. */
+export function inicioEfetivo(state: { inicio: string | null } | null): string {
+  return state?.inicio ?? new Date(RETIRADAS_INICIO).toISOString();
+}
 
 const PAGE_SIZE = 250;
 const DETAIL_CHUNK = 20;
@@ -148,7 +154,7 @@ export async function sincronizarRetiradas(
   if (!acquired) return { ran: false, reason: "recente-ou-em-execucao", pedidos: 0, complete: false };
 
   const state = await getRetiradaSyncState(company);
-  const inicio = new Date(RETIRADAS_INICIO).toISOString();
+  const inicio = inicioEfetivo(state);
   const startedAt = Date.now();
   let querySince = state?.querySince ?? null;
   let cursor = state?.cursor ?? null;

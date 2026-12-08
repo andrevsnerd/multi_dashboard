@@ -39,11 +39,18 @@ interface Pedido {
 }
 
 interface Estado {
-  escopo: { perfil: Perfil; podeEnviar: boolean; podeReceber: boolean; destinosLoja: string[] };
+  escopo: {
+    perfil: Perfil;
+    podeEnviar: boolean;
+    podeReceber: boolean;
+    podeAlterarInicio: boolean;
+    destinosLoja: string[];
+  };
   destinos: Array<{ key: string; label: string }>;
   pedidos: Pedido[];
   sync: { ultimaVarredura: string | null; erro: string | null };
   inicio: string;
+  inicioPadrao: string;
 }
 
 type Aba = RetiradaStatus | "todos";
@@ -63,6 +70,15 @@ function dataHora(iso: string | null): string {
     hour: "2-digit",
     minute: "2-digit",
   });
+}
+
+/** ISO → "YYYY-MM-DD" do dia em São Paulo (valor do <input type="date">). */
+function diaSaoPaulo(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+}
+
+function diaCurto(iso: string): string {
+  return new Date(iso).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
 }
 
 function moeda(valor: number): string {
@@ -102,6 +118,9 @@ export default function RetiradasEcommercePage({ companyKey }: { companyKey: Com
   const [emAcao, setEmAcao] = useState<string | null>(null);
   /** Loja escolhida no seletor e ainda não gravada (pedido sem loja reconhecida). */
   const [destinoEscolhido, setDestinoEscolhido] = useState<Record<string, string>>({});
+  /** Data de início em edição (admin); null = mostrando a gravada. */
+  const [inicioEditado, setInicioEditado] = useState<string | null>(null);
+  const [salvandoInicio, setSalvandoInicio] = useState(false);
 
   const carregar = useCallback(
     async (opcoes: { refresh?: boolean; silencioso?: boolean } = {}) => {
@@ -226,6 +245,31 @@ export default function RetiradasEcommercePage({ companyKey }: { companyKey: Com
     [destinoEscolhido, executar],
   );
 
+  const salvarInicio = useCallback(
+    async (data: string) => {
+      setSalvandoInicio(true);
+      setError(null);
+      setFeedback(null);
+      try {
+        const response = await fetch("/api/retiradas-ecommerce", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-auth-username": username },
+          body: JSON.stringify({ company: companyKey, acao: "inicio", data }),
+        });
+        const json = (await response.json()) as { inicio?: string; error?: string };
+        if (!response.ok || !json.inicio) throw new Error(json.error || "Não foi possível alterar a data.");
+        setInicioEditado(null);
+        setFeedback(`Retiradas a partir de ${diaCurto(json.inicio)}. Buscando no Shopify…`);
+        await carregar({ refresh: true });
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : "Não foi possível alterar a data.");
+      } finally {
+        setSalvandoInicio(false);
+      }
+    },
+    [carregar, companyKey, username],
+  );
+
   const subtitulo =
     perfil === "loja"
       ? "Pedidos do site que o e-commerce enviou para a sua loja. Confirme quando o pacote chegar: o e-commerce avisa o cliente que está pronto para retirada."
@@ -255,6 +299,48 @@ export default function RetiradasEcommercePage({ companyKey }: { companyKey: Com
                 ? `Shopify conferido às ${dataHora(estado.sync.ultimaVarredura)}`
                 : "Shopify ainda não conferido"}
             </span>
+            {estado && estado.escopo.podeAlterarInicio ? (
+              <form
+                className={styles.inicioForm}
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (inicioEditado) void salvarInicio(inicioEditado);
+                }}
+              >
+                <label className={styles.hint} htmlFor="retiradas-inicio">
+                  Pedidos a partir de
+                </label>
+                <input
+                  id="retiradas-inicio"
+                  type="date"
+                  className={styles.input}
+                  value={inicioEditado ?? diaSaoPaulo(estado.inicio)}
+                  min="2026-01-01"
+                  max={diaSaoPaulo(new Date().toISOString())}
+                  onChange={(e) => setInicioEditado(e.target.value)}
+                  disabled={salvandoInicio}
+                />
+                <button
+                  type="submit"
+                  className={styles.secondaryButton}
+                  disabled={salvandoInicio || !inicioEditado || inicioEditado === diaSaoPaulo(estado.inicio)}
+                >
+                  {salvandoInicio ? "Salvando…" : "Salvar"}
+                </button>
+                {diaSaoPaulo(estado.inicio) !== diaSaoPaulo(estado.inicioPadrao) && (
+                  <button
+                    type="button"
+                    className={styles.linkButton}
+                    disabled={salvandoInicio}
+                    onClick={() => void salvarInicio(diaSaoPaulo(estado.inicioPadrao))}
+                  >
+                    voltar para {diaCurto(estado.inicioPadrao)}
+                  </button>
+                )}
+              </form>
+            ) : (
+              estado && <span className={styles.hint}>Pedidos a partir de {diaCurto(estado.inicio)}</span>
+            )}
           </div>
         )}
       </header>
@@ -321,7 +407,7 @@ export default function RetiradasEcommercePage({ companyKey }: { companyKey: Com
         <div className={styles.empty}>
           Nenhum pedido aqui.
           {perfil !== "loja" && (
-            <span className={styles.hint}> Entram os pedidos de retirada feitos a partir de {dataHora(estado.inicio)}.</span>
+            <span className={styles.hint}> Entram os pedidos de retirada feitos a partir de {diaCurto(estado.inicio)}.</span>
           )}
         </div>
       )}

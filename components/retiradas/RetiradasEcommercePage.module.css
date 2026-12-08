@@ -358,3 +358,16 @@
 .table td:first-child {
   white-space: nowrap;
 }
+
+.inicioForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.inicioForm .input {
+  min-width: 0;
+}

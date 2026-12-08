@@ -11,13 +11,14 @@ import { resolverEscopoRetiradas, type RetiradaEscopo } from "@/lib/retiradas/es
 import {
   aplicarAcao,
   definirDestino,
+  definirRetiradaInicio,
   getRetirada,
   getRetiradaSyncState,
   listarRetiradas,
   type RetiradaAcao,
   type RetiradaRow,
 } from "@/lib/retiradas/store";
-import { RETIRADAS_INICIO, sincronizarRetiradas } from "@/lib/retiradas/sync";
+import { RETIRADAS_INICIO, inicioEfetivo, sincronizarRetiradas } from "@/lib/retiradas/sync";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -29,6 +30,7 @@ export const maxDuration = 60;
  * GET  /api/retiradas-ecommerce?company=scarfme[&refresh=1]
  * POST /api/retiradas-ecommerce  { company, orderId, acao, destino? }
  *      acao: enviar | desfazer-envio | receber | desfazer-recebimento | destino
+ * POST /api/retiradas-ecommerce  { company, acao: "inicio", data: "YYYY-MM-DD" }  (só admin)
  * Header x-auth-username em tudo.
  */
 
@@ -76,12 +78,15 @@ export async function GET(request: Request) {
   }
 
   try {
-    const [rows, state] = await Promise.all([listarRetiradas(company), getRetiradaSyncState(company)]);
+    const state = await getRetiradaSyncState(company);
+    const inicio = inicioEfetivo(state);
+    const rows = await listarRetiradas(company, inicio);
     return NextResponse.json({
       escopo: {
         perfil: escopo.perfil,
         podeEnviar: escopo.podeEnviar,
         podeReceber: escopo.podeReceber,
+        podeAlterarInicio: escopo.perfil === "admin",
         destinosLoja: escopo.destinosLoja,
       },
       destinos: destinosDaEmpresa(company).map((d) => ({ key: d.key, label: d.label })),
@@ -90,7 +95,8 @@ export async function GET(request: Request) {
         ultimaVarredura: state?.lastCompleteAt ?? null,
         erro: syncError ?? state?.lastError ?? null,
       },
-      inicio: RETIRADAS_INICIO,
+      inicio,
+      inicioPadrao: new Date(RETIRADAS_INICIO).toISOString(),
     });
   } catch (cause) {
     console.error("[retiradas-ecommerce] leitura falhou", cause);
@@ -123,14 +129,43 @@ function motivoConflito(acao: RetiradaAcao | "destino", row: RetiradaRow): strin
   return "O pedido mudou enquanto a tela estava aberta. Atualize e tente de novo.";
 }
 
+/** "YYYY-MM-DD" (dia em São Paulo) → início do dia, ou null se inválido/fora da faixa. */
+function inicioDoDia(data: string | undefined): string | null {
+  if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(data)) return null;
+  const d = new Date(`${data}T00:00:00-03:00`);
+  if (Number.isNaN(d.getTime())) return null;
+  // Não pode ser no futuro; nem antes de 2026 (a varredura percorreria o histórico inteiro).
+  if (d.getTime() > Date.now() || d.getTime() < new Date("2026-01-01T00:00:00-03:00").getTime()) return null;
+  return d.toISOString();
+}
+
+async function alterarInicio(company: Parameters<typeof definirRetiradaInicio>[0], request: Request, data?: string) {
+  if (!hasPostgres()) return semNeon();
+  const { escopo, error } = await resolverEscopoRetiradas(request.headers.get("x-auth-username"), company);
+  if (error) return error;
+  if (escopo.perfil !== "admin") {
+    return NextResponse.json({ error: "Só o admin altera a data de início." }, { status: 403 });
+  }
+  const inicio = inicioDoDia(data);
+  if (!inicio) {
+    return NextResponse.json({ error: "Data inválida: use um dia entre 01/01/2026 e hoje." }, { status: 400 });
+  }
+  await definirRetiradaInicio(company, inicio);
+  return NextResponse.json({ inicio });
+}
+
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as {
     company?: string;
     orderId?: string;
     acao?: string;
     destino?: string;
+    data?: string;
   } | null;
   const company = body?.company ?? null;
+  if (body?.acao === "inicio" && isRetiradasCompany(company)) {
+    return alterarInicio(company, request, body.data);
+  }
   const orderId = String(body?.orderId ?? "").trim();
   const acao = body?.acao as RetiradaAcao | "destino" | undefined;
 
