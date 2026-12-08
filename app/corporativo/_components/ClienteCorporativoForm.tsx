@@ -23,6 +23,11 @@ interface ClienteCorporativoFormProps {
   form: FormState;
   /** Modo somente-leitura: desabilita todos os campos e esconde ações (buscar CNPJ/CEP). */
   readOnly?: boolean;
+  /**
+   * Edição de cliente já cadastrado: trava tipo de pessoa, CPF/CNPJ e nome no sistema
+   * (NOME_CLIFOR é a PK no Linx, referenciada por pedidos/NFs).
+   */
+  lockIdentity?: boolean;
   options: ComercialOptions;
 
   // Handlers — usados apenas quando readOnly=false (cadastro).
@@ -38,6 +43,7 @@ interface ClienteCorporativoFormProps {
 export function ClienteCorporativoForm({
   form,
   readOnly = false,
+  lockIdentity = false,
   options,
   onTipoChange,
   setField,
@@ -52,32 +58,36 @@ export function ClienteCorporativoForm({
   const docPlaceholder = isPJ ? "00.000.000/0000-00" : "000.000.000-00";
   const cnpjOk = digitsDoc.length === 14;
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setField?.(key, value);
+  const idLocked = readOnly || lockIdentity;
 
   return (
     <>
       {/* Identificação */}
       <div className={styles.card}>
         <h2 className={styles.sectionTitle}>Identificação</h2>
-        {!readOnly && (
+        {!readOnly && !lockIdentity && (
           <p className={styles.sectionHint}>Pessoa Física ou Jurídica. No CNPJ, use “Buscar” para autopreencher.</p>
+        )}
+        {!readOnly && lockIdentity && (
+          <p className={styles.sectionHint}>Tipo de pessoa, {isPJ ? "CNPJ" : "CPF"} e nome no sistema não podem ser alterados — são a identificação do cliente no Linx.</p>
         )}
         <div className={styles.grid}>
           <div className={`${styles.field} ${styles.col4}`}>
             <span className={styles.label}>Tipo de pessoa</span>
             <div className={styles.toggleRow}>
-              <button type="button" disabled={readOnly} onClick={() => onTipoChange?.("PJ")}
+              <button type="button" disabled={idLocked} onClick={() => onTipoChange?.("PJ")}
                 className={`${styles.toggleBtn} ${isPJ ? styles.toggleBtnActive : ""}`}>Jurídica</button>
-              <button type="button" disabled={readOnly} onClick={() => onTipoChange?.("PF")}
+              <button type="button" disabled={idLocked} onClick={() => onTipoChange?.("PF")}
                 className={`${styles.toggleBtn} ${!isPJ ? styles.toggleBtnActive : ""}`}>Física</button>
             </div>
           </div>
 
           <div className={`${styles.field} ${styles.col8}`}>
-            <span className={styles.label}>{isPJ ? "CNPJ" : "CPF"} {!readOnly && <span className={styles.req}>*</span>}</span>
+            <span className={styles.label}>{isPJ ? "CNPJ" : "CPF"} {!idLocked && <span className={styles.req}>*</span>}</span>
             <div className={styles.inputRow}>
-              <input className={styles.input} value={form.cpfCnpj} placeholder={docPlaceholder} disabled={readOnly}
+              <input className={styles.input} value={form.cpfCnpj} placeholder={docPlaceholder} disabled={idLocked}
                 inputMode="numeric" onChange={(e) => set("cpfCnpj", e.target.value)} />
-              {!readOnly && isPJ && (
+              {!idLocked && isPJ && (
                 <button type="button" className={styles.btn} disabled={!cnpjOk || buscandoCnpj} onClick={onBuscarCnpj}>
                   {buscandoCnpj ? "Buscando…" : "Buscar CNPJ"}
                 </button>
@@ -93,7 +103,7 @@ export function ClienteCorporativoForm({
 
           <div className={`${styles.field} ${styles.col4}`}>
             <span className={styles.label}>Nome no sistema <span className={styles.opt}>(máx 25)</span></span>
-            <input className={styles.input} value={form.nomeFantasia} maxLength={25} disabled={readOnly}
+            <input className={styles.input} value={form.nomeFantasia} maxLength={25} disabled={idLocked}
               placeholder={isPJ ? "Nome fantasia" : "(usa o nome)"}
               onChange={(e) => set("nomeFantasia", e.target.value)} />
           </div>

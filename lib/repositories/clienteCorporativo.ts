@@ -631,6 +631,273 @@ export async function criarClienteCorporativo(
   });
 }
 
+// ── Edição (transacional) ─────────────────────────────────────────────────────
+
+/**
+ * Atualiza um cliente corporativo já cadastrado (CADASTRO_CLI_FOR + CLIENTES_ATACADO
+ * + representante principal em CLIENTE_REPRE), num único batch transacional.
+ *
+ * NÃO altera o que é identidade no Linx:
+ *  - CLIFOR (código) e NOME_CLIFOR/CLIENTE_ATACADO (PK, referenciada por pedidos,
+ *    NFs, CLIENTE_REPRE etc.);
+ *  - CGC_CPF e PJ_PF (trocar o documento é outro cliente, não uma edição).
+ * Campos que o formulário não mostra (INDICADOR_VENDA, MATRIZ_CLIENTE…) ficam como estão.
+ * Representante vazio = mantém o vínculo atual.
+ */
+export async function atualizarClienteCorporativo(
+  codigo: string,
+  input: ClienteCorporativoInput
+): Promise<{ codigo: string; nomeClifor: string }> {
+  const cod = onlyDigits(codigo).padStart(6, "0").slice(-6);
+  if (!onlyDigits(codigo)) throw new Error("Código do cliente inválido.");
+
+  const isPJ = input.tipoPessoa === "PJ";
+  const razao = cut(input.razaoSocial, 90);
+  if (!razao) throw new Error("Razão social / nome é obrigatório.");
+  const rgIe = cut(input.rgIe, 19) || "ISENTO";
+
+  const principal = normEndereco({
+    cep: input.cep,
+    endereco: input.endereco,
+    numero: input.numero,
+    complemento: input.complemento,
+    bairro: input.bairro,
+    cidade: input.cidade,
+    uf: input.uf,
+    codMunicipioIbge: input.codMunicipioIbge,
+    pais: input.pais,
+  });
+  if (!principal.uf) throw new Error("UF é obrigatória.");
+  if (!principal.ibge) throw new Error("Código IBGE do município é obrigatório (preencha via CEP).");
+
+  const cobranca = input.mesmoEnderecoCobranca || !input.cobranca ? principal : normEndereco(input.cobranca);
+  const entrega = input.mesmoEnderecoEntrega || !input.entrega ? principal : normEndereco(input.entrega);
+
+  const ddd1 = onlyDigits(input.ddd1).slice(0, 5);
+  const tel1 = onlyDigits(input.telefone1).slice(0, 10);
+  const ddd2 = onlyDigits(input.ddd2).slice(0, 5);
+  const tel2 = onlyDigits(input.telefone2).slice(0, 10);
+  const email = cutRaw(input.email, 100);
+  const emailNfe = cutRaw(input.emailNfe || input.email, 100);
+  const indicadorFiscal = Number.isFinite(input.indicadorFiscal as number)
+    ? Number(input.indicadorFiscal)
+    : isPJ
+      ? 1
+      : 8;
+
+  const condicaoPgto = cut(input.condicaoPgto, 3) || "01";
+  const codigoTabPreco = cut(input.codigoTabPreco, 2) || "01";
+  const transportadora = cut(input.transportadora, 25) || "NOSSO CARRO";
+  const regiao = cut(input.regiao, 25) || "SUDESTE";
+  const conceito = cut(input.conceito, 25) || "BOM";
+  const tipo = cut(input.tipo, 25) || "CORPORATIVO";
+  const pontualidade = cut(input.pontualidade, 25) || "INDEFINIDO";
+  const filial = cut(input.filial, 25);
+  if (!filial) throw new Error("Filial é obrigatória.");
+  const limiteCredito = Number.isFinite(input.limiteCredito as number) ? Number(input.limiteCredito) : 0;
+  const observacao = cutRaw(input.observacao, 4000);
+  const contaContabil = cut(input.contaContabil, 20);
+  const representante = cut(input.representante, 25);
+
+  const aniversario = (input.aniversario ?? "").trim();
+  const tipoTributacao = isPJ ? cut(input.tipoTributacao, 25) : "";
+  const suframa = cut(input.suframa, 9);
+  const im = cutRaw(input.inscricaoMunicipal, 15);
+
+  return withRequest(async (request: sql.Request | RequestLike) => {
+    const req = request as sql.Request;
+    const bind = (name: string, value: string | number) => req.input(name, value);
+
+    bind("codigo", cod);
+    bind("razao", razao);
+    bind("rgIe", rgIe);
+    bind("cep", principal.cep);
+    bind("endereco", principal.endereco);
+    bind("numero", principal.numero);
+    bind("complemento", principal.complemento);
+    bind("bairro", principal.bairro);
+    bind("cidade", principal.cidade);
+    bind("uf", principal.uf);
+    bind("ibge", principal.ibge);
+    bind("pais", principal.pais);
+    bind("cobEndereco", cobranca.endereco);
+    bind("cobNumero", cobranca.numero);
+    bind("cobComplemento", cobranca.complemento);
+    bind("cobBairro", cobranca.bairro);
+    bind("cobCidade", cobranca.cidade);
+    bind("cobUf", cobranca.uf);
+    bind("cobCep", cobranca.cep);
+    bind("cobPais", cobranca.pais);
+    bind("cobIbge", cobranca.ibge);
+    bind("entEndereco", entrega.endereco);
+    bind("entNumero", entrega.numero);
+    bind("entComplemento", entrega.complemento);
+    bind("entBairro", entrega.bairro);
+    bind("entCidade", entrega.cidade);
+    bind("entUf", entrega.uf);
+    bind("entCep", entrega.cep);
+    bind("entPais", entrega.pais);
+    bind("entIbge", entrega.ibge);
+    bind("ddd1", ddd1);
+    bind("tel1", tel1);
+    bind("ddd2", ddd2);
+    bind("tel2", tel2);
+    bind("email", email);
+    bind("emailNfe", emailNfe);
+    bind("aniversario", aniversario);
+    bind("indicadorFiscal", indicadorFiscal);
+    bind("tipoTributacao", tipoTributacao);
+    bind("suframa", suframa);
+    bind("im", im);
+    bind("condicaoPgto", condicaoPgto);
+    bind("codigoTabPreco", codigoTabPreco);
+    bind("transportadora", transportadora);
+    bind("regiao", regiao);
+    bind("conceito", conceito);
+    bind("tipo", tipo);
+    bind("pontualidade", pontualidade);
+    bind("filial", filial);
+    bind("limiteCredito", limiteCredito);
+    bind("observacao", observacao);
+    bind("contaContabil", contaContabil);
+    bind("representante", representante);
+
+    let result;
+    try {
+      result = await request.query(buildUpdateBatch());
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      throw new Error(`Falha ao salvar no Linx: ${msg}`);
+    }
+    const row = (result.recordset as { codigo: string; nome: string }[])[0];
+    if (!row?.codigo) throw new Error("Atualização não retornou o cliente.");
+    return { codigo: String(row.codigo).trim(), nomeClifor: String(row.nome).trim() };
+  });
+}
+
+/**
+ * Batch de atualização. Os campos "espelho" de cobrança/entrega (razão social, IE,
+ * DDD/telefone) só acompanham o principal quando hoje ainda são iguais ao principal
+ * (ou vazios) — se alguém os personalizou no Linx, ficam como estão. No UPDATE do
+ * SQL Server o lado direito lê os valores ANTERIORES da linha, então a comparação
+ * é com o dado antigo.
+ */
+function buildUpdateBatch(): string {
+  const espelho = (col: string, base: string, novo: string) =>
+    `${col} = CASE WHEN ISNULL(LTRIM(RTRIM(${col})),'') IN ('', ISNULL(LTRIM(RTRIM(${base})),'')) THEN ${novo} ELSE ${col} END`;
+  return `
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+BEGIN TRANSACTION;
+BEGIN TRY
+  DECLARE @nome VARCHAR(25);
+  SELECT TOP 1 @nome = NOME_CLIFOR
+    FROM CADASTRO_CLI_FOR WITH (UPDLOCK, HOLDLOCK)
+   WHERE CLIFOR = @codigo;
+  IF @nome IS NULL BEGIN ;THROW 51010, 'Cliente não encontrado no Linx.', 1; END
+
+  IF NOT EXISTS (SELECT 1 FROM CLIENTES_ATACADO WHERE CLIENTE_ATACADO = @nome)
+  BEGIN
+    ;THROW 51011, 'Cliente sem cadastro de atacado (CLIENTES_ATACADO) no Linx.', 1;
+  END
+
+  DECLARE @aniv DATETIME = CASE WHEN LTRIM(RTRIM(@aniversario)) = '' THEN NULL
+                                ELSE TRY_CONVERT(DATETIME, @aniversario, 120) END;
+
+  IF LTRIM(RTRIM(@contaContabil)) <> ''
+     AND NOT EXISTS (SELECT 1 FROM CTB_CONTA_PLANO WHERE LTRIM(RTRIM(CONTA_CONTABIL)) = LTRIM(RTRIM(@contaContabil)))
+  BEGIN
+    ;THROW 51002, 'Conta contábil informada não existe no plano de contas do Linx.', 1;
+  END
+
+  DECLARE @repNome VARCHAR(25), @repComissao NUMERIC(18,4);
+  IF LTRIM(RTRIM(@representante)) <> ''
+  BEGIN
+    SELECT TOP 1 @repNome = REPRESENTANTE, @repComissao = ISNULL(COMISSAO, 0)
+      FROM REPRESENTANTES WHERE LTRIM(RTRIM(REPRESENTANTE)) = LTRIM(RTRIM(@representante));
+    IF @repNome IS NULL BEGIN ;THROW 51003, 'Representante informado não existe no Linx.', 1; END
+  END
+
+  -- Cidade = nome oficial do Linx para o código IBGE (LCF_LX_MUNICIPIO, sem acento).
+  -- LXU_CADASTRO_CLI_FOR recalcula o IBGE pelo NOME da cidade sempre que CIDADE/UF
+  -- entram no SET e, com VALIDA_COD_IBGE_CADASTROS ligado, recusa o UPDATE se não casar:
+  -- "SÃO PAULO" (ViaCEP) não casa com "SAO PAULO" (Linx).
+  DECLARE @cidadeLx VARCHAR(35), @cobCidadeLx VARCHAR(35), @entCidadeLx VARCHAR(35);
+  SELECT TOP 1 @cidadeLx = m.DESC_MUNICIPIO FROM LCF_LX_MUNICIPIO m JOIN LCF_LX_UF u ON u.ID_UF = m.ID_UF
+   WHERE m.COD_MUNICIPIO_IBGE = @ibge AND u.UF = @uf;
+  IF @cidadeLx IS NULL BEGIN ;THROW 51012, 'Endereço principal: código IBGE não confere com a UF. Busque pelo CEP de novo.', 1; END
+  SELECT TOP 1 @cobCidadeLx = m.DESC_MUNICIPIO FROM LCF_LX_MUNICIPIO m JOIN LCF_LX_UF u ON u.ID_UF = m.ID_UF
+   WHERE m.COD_MUNICIPIO_IBGE = @cobIbge AND u.UF = @cobUf;
+  IF @cobCidadeLx IS NULL BEGIN ;THROW 51013, 'Endereço de cobrança: código IBGE não confere com a UF. Busque pelo CEP de novo.', 1; END
+  SELECT TOP 1 @entCidadeLx = m.DESC_MUNICIPIO FROM LCF_LX_MUNICIPIO m JOIN LCF_LX_UF u ON u.ID_UF = m.ID_UF
+   WHERE m.COD_MUNICIPIO_IBGE = @entIbge AND u.UF = @entUf;
+  IF @entCidadeLx IS NULL BEGIN ;THROW 51014, 'Endereço de entrega: código IBGE não confere com a UF. Busque pelo CEP de novo.', 1; END
+
+  UPDATE CADASTRO_CLI_FOR SET
+    RAZAO_SOCIAL = @razao, RG_IE = @rgIe,
+    CEP = @cep, ENDERECO = @endereco, NUMERO = @numero, COMPLEMENTO = @complemento,
+    BAIRRO = @bairro, CIDADE = @cidadeLx, UF = @uf, PAIS = @pais, COD_MUNICIPIO_IBGE = @ibge,
+    DDD1 = @ddd1, TELEFONE1 = @tel1, DDD2 = @ddd2, TELEFONE2 = @tel2,
+    EMAIL = NULLIF(@email,''), EMAIL_NFE = NULLIF(@emailNfe,''), ANIVERSARIO = @aniv,
+    COBRANCA_ENDERECO = @cobEndereco, COBRANCA_NUMERO = @cobNumero, COBRANCA_COMPLEMENTO = @cobComplemento,
+    COBRANCA_BAIRRO = @cobBairro, COBRANCA_CIDADE = @cobCidadeLx, COBRANCA_UF = @cobUf,
+    COBRANCA_CEP = @cobCep, COBRANCA_PAIS = @cobPais, COD_MUNICIPIO_IBGE_COBRANCA = @cobIbge,
+    ${espelho("COBRANCA_RAZAO_SOCIAL", "RAZAO_SOCIAL", "@razao")},
+    ${espelho("COBRANCA_IE", "RG_IE", "@rgIe")},
+    ${espelho("COBRANCA_DDD", "DDD1", "@ddd1")},
+    ${espelho("COBRANCA_TELEFONE", "TELEFONE1", "@tel1")},
+    ENTREGA_ENDERECO = @entEndereco, ENTREGA_NUMERO = @entNumero, ENTREGA_COMPLEMENTO = @entComplemento,
+    ENTREGA_BAIRRO = @entBairro, ENTREGA_CIDADE = @entCidadeLx, ENTREGA_UF = @entUf,
+    ENTREGA_CEP = @entCep, ENTREGA_PAIS = @entPais, COD_MUNICIPIO_IBGE_ENTREGA = @entIbge,
+    ${espelho("ENTREGA_RAZAO_SOCIAL", "RAZAO_SOCIAL", "@razao")},
+    ${espelho("ENTREGA_IE", "RG_IE", "@rgIe")},
+    ${espelho("ENTREGA_DDD", "DDD1", "@ddd1")},
+    ${espelho("ENTREGA_TELEFONE", "TELEFONE1", "@tel1")},
+    INDICADOR_FISCAL_TERCEIRO = @indicadorFiscal,
+    TIPO_TRIBUTACAO = NULLIF(@tipoTributacao,''),
+    INSCRICAO_SUFRAMA = NULLIF(@suframa,''),
+    IM = NULLIF(@im,''),
+    DATA_PARA_TRANSFERENCIA = GETDATE()
+  WHERE NOME_CLIFOR = @nome;
+
+  UPDATE CLIENTES_ATACADO SET
+    CONDICAO_PGTO = @condicaoPgto, REGIAO = @regiao, FILIAL = @filial,
+    PONTUALIDADE = @pontualidade, TRANSPORTADORA = @transportadora, CONCEITO = @conceito,
+    TIPO = @tipo, CODIGO_TAB_PRECO = @codigoTabPreco, LIMITE_CREDITO = @limiteCredito,
+    OBS = NULLIF(@observacao,''),
+    CTB_CONTA_CONTABIL = NULLIF(LTRIM(RTRIM(@contaContabil)),''),
+    DATA_PARA_TRANSFERENCIA = GETDATE()
+  WHERE CLIENTE_ATACADO = @nome;
+
+  -- Representante principal: só mexe se mudou. O vínculo antigo continua existindo
+  -- (pedidos antigos podem apontar para ele) — só deixa de ser o principal.
+  IF @repNome IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM CLIENTE_REPRE
+                      WHERE CLIENTE_ATACADO = @nome AND REPRESENTANTE = @repNome AND REPRESENTANTE_PRINCIPAL = 1)
+  BEGIN
+    UPDATE CLIENTE_REPRE SET REPRESENTANTE_PRINCIPAL = 0, DATA_PARA_TRANSFERENCIA = GETDATE()
+     WHERE CLIENTE_ATACADO = @nome AND REPRESENTANTE_PRINCIPAL = 1;
+
+    IF EXISTS (SELECT 1 FROM CLIENTE_REPRE WHERE CLIENTE_ATACADO = @nome AND REPRESENTANTE = @repNome)
+      UPDATE CLIENTE_REPRE SET REPRESENTANTE_PRINCIPAL = 1, DATA_PARA_TRANSFERENCIA = GETDATE()
+       WHERE CLIENTE_ATACADO = @nome AND REPRESENTANTE = @repNome;
+    ELSE
+      INSERT INTO CLIENTE_REPRE (
+        REPRESENTANTE, CLIENTE_ATACADO, DATA_PARA_TRANSFERENCIA, COMISSAO, REPRESENTANTE_PRINCIPAL
+      ) VALUES (
+        @repNome, @nome, GETDATE(), ISNULL(@repComissao, 0), 1
+      );
+  END
+
+  COMMIT;
+  SELECT LTRIM(RTRIM(@codigo)) AS codigo, LTRIM(RTRIM(@nome)) AS nome;
+END TRY
+BEGIN CATCH
+  IF @@TRANCOUNT > 0 ROLLBACK;
+  ;THROW;
+END CATCH`;
+}
+
 /**
  * Batch T-SQL único e parametrizado (roda igual em conexão direta e via proxy).
  * SET NOCOUNT ON garante um ÚNICO recordset (o SELECT final), que é o que o
