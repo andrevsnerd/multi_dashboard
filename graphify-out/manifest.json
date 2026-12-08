@@ -1425,8 +1425,8 @@
     "semantic_hash": "7a672d31b6ac254cb25f6a420501049d"
   },
   "components/layout/Sidebar.tsx": {
-    "mtime": 1795088758.4288745,
-    "ast_hash": "fd3180cfe5e780ba79e7ecbe4c3f0bd4",
+    "mtime": 1796745433.1525784,
+    "ast_hash": "c7a740abffee3e2add8615ac81d1d1cf",
     "semantic_hash": ""
   },
   "components/layout/SidebarContext.tsx": {
@@ -2150,8 +2150,8 @@
     "semantic_hash": "29590f1b0f773ebbcd60e9dc314eec58"
   },
   "lib/config/page-permissions.ts": {
-    "mtime": 1795023687.552865,
-    "ast_hash": "616a5464c36e354b6a011fb6cf506f5a",
+    "mtime": 1796745425.8301332,
+    "ast_hash": "44ad69c1af7eda8b5d24dae298cf87fa",
     "semantic_hash": ""
   },
   "lib/constants/columns.ts": {
@@ -2500,8 +2500,8 @@
     "semantic_hash": "e7b25fbf2e0069ee8a6c5a9fdf73a34d"
   },
   "lib/repositories/performance.ts": {
-    "mtime": 1796653753.2828271,
-    "ast_hash": "9bf5acc73d4de27406940d6ad1b928ff",
+    "mtime": 1796663297.2198842,
+    "ast_hash": "be2bf1ac713a0bfbc4a21f0294d8901d",
     "semantic_hash": ""
   },
   "lib/repositories/productDetail.ts": {
@@ -5949,13 +5949,13 @@
     "semantic_hash": ""
   },
   "components/gerador-apresentacoes/PerfilRedeDeck.tsx": {
-    "mtime": 1796649851.249629,
-    "ast_hash": "29060f31ff9a2089d4726cfecfb137c1",
+    "mtime": 1796664884.428871,
+    "ast_hash": "f797363075797c4ecb23c3209048139e",
     "semantic_hash": ""
   },
   "lib/repositories/perfilRedePresentation.ts": {
-    "mtime": 1796653885.6434622,
-    "ast_hash": "41b6e5e2287b3b7f7dce02e1a4c42435",
+    "mtime": 1796664895.8761904,
+    "ast_hash": "425068ec7404dbb0eb99a87f3b6bc2c0",
     "semantic_hash": ""
   },
   "app/(companies)/[company]/romaneios/furto/[id]/page.tsx": {
@@ -6026,6 +6026,46 @@
   "lib/utils/xlsxNativeCharts.ts": {
     "mtime": 1796659647.9393623,
     "ast_hash": "468e5fcded8641811f9c7bf53e9c0155",
+    "semantic_hash": ""
+  },
+  "app/(companies)/[company]/retiradas-ecommerce/page.tsx": {
+    "mtime": 1796745451.3233025,
+    "ast_hash": "cdd72054f2eb0a5df9c2180a0811fe3a",
+    "semantic_hash": ""
+  },
+  "app/api/retiradas-ecommerce/route.ts": {
+    "mtime": 1796745711.4320042,
+    "ast_hash": "8def242be0c0fcc77c1c0b00f131c8b1",
+    "semantic_hash": ""
+  },
+  "components/retiradas/RetiradasEcommercePage.tsx": {
+    "mtime": 1796745533.20973,
+    "ast_hash": "cf2f87e1665e1155bb44b35c0c2af6dd",
+    "semantic_hash": ""
+  },
+  "lib/retiradas/destinos.ts": {
+    "mtime": 1796745290.3346138,
+    "ast_hash": "1d5e1e9a115ea8afc427f2da55376af1",
+    "semantic_hash": ""
+  },
+  "lib/retiradas/escopo.ts": {
+    "mtime": 1796745392.8448927,
+    "ast_hash": "6b659f133c557a9330c18bc3f321fde6",
+    "semantic_hash": ""
+  },
+  "lib/retiradas/store.ts": {
+    "mtime": 1796745333.8429592,
+    "ast_hash": "7076a796f87aae32fd46e4d5ea20236a",
+    "semantic_hash": ""
+  },
+  "lib/retiradas/sync.ts": {
+    "mtime": 1796745833.5064998,
+    "ast_hash": "b42a48fb99ba2ef4c4a3a9e1df4b8d40",
+    "semantic_hash": ""
+  },
+  "scripts/_q-052538.mjs": {
+    "mtime": 1796737269.7800982,
+    "ast_hash": "c4957a5c8377ac41fc235aef55a4d000",
     "semantic_hash": ""
   }
 }

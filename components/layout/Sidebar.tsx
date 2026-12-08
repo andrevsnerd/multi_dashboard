@@ -164,6 +164,8 @@ export default function Sidebar({ companyName }: SidebarProps) {
     basePath && basePath !== "/" ? `${basePath}/romaneios` : "/romaneios";
   const defeitosHref =
     basePath && basePath !== "/" ? `${basePath}/defeitos` : "/defeitos";
+  const retiradasEcommerceHref =
+    basePath && basePath !== "/" ? `${basePath}/retiradas-ecommerce` : "/retiradas-ecommerce";
   const saidasEntradasProdutosHref =
     basePath && basePath !== "/"
       ? `${basePath}/saidas-entradas-produtos`
@@ -293,6 +295,7 @@ export default function Sidebar({ companyName }: SidebarProps) {
     "/distribuicao-matriz",
     "/romaneios",
     "/defeitos",
+    "/retiradas-ecommerce",
     "/saidas-entradas-produtos",
     "/extrato-produto",
     "/ajuste-estoque",
@@ -592,6 +595,20 @@ export default function Sidebar({ companyName }: SidebarProps) {
           permission: "romaneios",
           isActive: (currentPathname) => matchesSegment(currentPathname, "/romaneios", romaneiosHref),
         },
+        // Retiradas do e-commerce (pedido Shopify "Retire na loja"): envio e recebimento sem Linx.
+        // Só a Scarf Me tem retirada na loja.
+        ...(isScarfme
+          ? [
+              {
+                key: "retiradas-ecommerce",
+                label: "Retiradas E-commerce",
+                href: retiradasEcommerceHref,
+                permission: "retiradas-ecommerce" as const,
+                isActive: (currentPathname: string | null) =>
+                  matchesSegment(currentPathname, "/retiradas-ecommerce", retiradasEcommerceHref),
+              },
+            ]
+          : []),
         {
           key: "defeitos",
           label: "Defeitos",
