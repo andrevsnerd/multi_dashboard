@@ -19,8 +19,14 @@ import { withRequest } from '@/lib/db/connection';
  * da trava de entrada duplicada) continuam no texto — este bloco só acrescenta.
  */
 
-export { agoraBrasil, montarObsOperacao, descreverItens } from '@/lib/utils/obs-operacao-texto';
-export type { ObsOperacaoParams } from '@/lib/utils/obs-operacao-texto';
+export {
+  agoraBrasil,
+  montarObsOperacao,
+  descreverItens,
+  montarObsCancelamentoRomaneio,
+  linhaCancelamentoNoRomaneio,
+} from '@/lib/utils/obs-operacao-texto';
+export type { ObsOperacaoParams, ObsCancelamentoParams } from '@/lib/utils/obs-operacao-texto';
 
 function lit(v: string): string {
   return `'${v.replace(/'/g, "''")}'`;

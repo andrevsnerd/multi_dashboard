@@ -164,3 +164,26 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.motivoLabel {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--t-700);
+  margin: 0 0 6px;
+}
+
+.motivo {
+  width: 100%;
+  min-height: 70px;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--b-200);
+  border-radius: 8px;
+  background: var(--s-50);
+  color: var(--t-700);
+  font: inherit;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}

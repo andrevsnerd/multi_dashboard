@@ -930,8 +930,8 @@
     "semantic_hash": "3136877746d42feabbd7abeab02e36c2"
   },
   "app/api/romaneio-confirmar-entrada/route.ts": {
-    "mtime": 1796650889.2194493,
-    "ast_hash": "8f1e8420ae5843387db15e9bd4bf4e2b",
+    "mtime": 1796816692.3762999,
+    "ast_hash": "69fce34266562e70bf94f2bff928c9ee",
     "semantic_hash": ""
   },
   "app/api/romaneios/editar-qtd/route.ts": {
@@ -1589,14 +1589,9 @@
     "ast_hash": "439e7b56f2c9b656e682fca128b1b493",
     "semantic_hash": ""
   },
-  "components/romaneios/RomaneioDeleteModal.tsx": {
-    "mtime": 1781205245.3228767,
-    "ast_hash": "c1db24d3ffabe5b57c07dc935de08446",
-    "semantic_hash": ""
-  },
   "components/romaneios/RomaneioDetalhePage.tsx": {
-    "mtime": 1796650889.2416832,
-    "ast_hash": "a53da8636de7f6c4888bc39e40c8f2e2",
+    "mtime": 1796817187.8869557,
+    "ast_hash": "e6ddb4e8391695fca7c7601f411c2858",
     "semantic_hash": ""
   },
   "components/romaneios/RomaneiosDuplicadosPanel.tsx": {
@@ -1605,8 +1600,8 @@
     "semantic_hash": ""
   },
   "components/romaneios/RomaneiosPage.tsx": {
-    "mtime": 1796651666.1040616,
-    "ast_hash": "e4b5fcc0f478d749683727c1e2323119",
+    "mtime": 1796817106.155997,
+    "ast_hash": "c63ec9228058fb78f7466007422d03ec",
     "semantic_hash": ""
   },
   "components/saidas-entradas-produtos/HistoricoSaidasEntradasPage.tsx": {
@@ -2070,8 +2065,8 @@
     "semantic_hash": ""
   },
   "lib/auth/permissions.ts": {
-    "mtime": 1794918574.8997674,
-    "ast_hash": "a2d5b4fdb3cfcda19b3f6002b1bad714",
+    "mtime": 1796816849.2072275,
+    "ast_hash": "994ad4bce512b7c5d8c814b50efadabb",
     "semantic_hash": ""
   },
   "lib/auth/users-store-neon.ts": {
@@ -2490,8 +2485,8 @@
     "semantic_hash": "a2035ad5498c52867b04eb7e1a7878ca"
   },
   "lib/repositories/logSaidas.ts": {
-    "mtime": 1796650889.5565388,
-    "ast_hash": "c1538f6936a4b01aca2e25dcd008d7b8",
+    "mtime": 1796816692.7054746,
+    "ast_hash": "71430aa838533262aea8c6f528c7093d",
     "semantic_hash": ""
   },
   "lib/repositories/logTransito.ts": {
@@ -4545,8 +4540,8 @@
     "semantic_hash": ""
   },
   "scripts/lib/alias-hooks.mjs": {
-    "mtime": 1796129144.2924142,
-    "ast_hash": "f343ab798f651359104ce6e029976f32",
+    "mtime": 1796816789.890776,
+    "ast_hash": "008f8b7d567252d032456b345a2b59ff",
     "semantic_hash": ""
   },
   "scripts/lib/alias-register.mjs": {
@@ -5020,8 +5015,8 @@
     "semantic_hash": ""
   },
   "lib/server/obs-operacao.ts": {
-    "mtime": 1792003299.075053,
-    "ast_hash": "67b52c55a269af22c0c301d8545b2d25",
+    "mtime": 1796816708.193653,
+    "ast_hash": "b663a869162a43195094837b25676c76",
     "semantic_hash": ""
   },
   "lib/utils/conferencia-divergencia-calculo.ts": {
@@ -5030,8 +5025,8 @@
     "semantic_hash": ""
   },
   "lib/utils/obs-operacao-texto.ts": {
-    "mtime": 1792003299.075053,
-    "ast_hash": "2536feb89cd419bb6ab450f38a353221",
+    "mtime": 1796816704.9257603,
+    "ast_hash": "7ce3918f4730f3231346867cf13b347e",
     "semantic_hash": ""
   },
   "lib/reports/ranking-vendedores.ts": {
@@ -6066,6 +6061,21 @@
   "scripts/_q-052538.mjs": {
     "mtime": 1796737269.7800982,
     "ast_hash": "c4957a5c8377ac41fc235aef55a4d000",
+    "semantic_hash": ""
+  },
+  "app/api/romaneios/cancelar/route.ts": {
+    "mtime": 1796816984.3367608,
+    "ast_hash": "d32b67fd1a15a7b4ece8f617e2ae0741",
+    "semantic_hash": ""
+  },
+  "components/romaneios/RomaneioCancelModal.tsx": {
+    "mtime": 1796817090.8582678,
+    "ast_hash": "af1f3b75e82104b9e3e3ba6ff073907b",
+    "semantic_hash": ""
+  },
+  "lib/server/cancelar-romaneio-saida.ts": {
+    "mtime": 1796816971.9294033,
+    "ast_hash": "c394a87ad88decc2bf38b142218da191",
     "semantic_hash": ""
   }
 }

@@ -334,6 +334,30 @@ export async function POST(request: Request) {
       );
     }
 
+    // SAÍDA CANCELADA não se confirma: o estoque já voltou para a origem por ajuste
+    // (ver montarObsCancelamentoRomaneio). Confirmar daria entrada de peça que não saiu.
+    if (acao !== "desconfirmar") {
+      const origemCancel = (body.filialOrigem || "").trim();
+      const cancelada = await withRequest(async (req) => {
+        req.input("rom", sql.VarChar, String(romaneioId).trim());
+        req.input("origem", sql.VarChar, origemCancel);
+        const r = await req.query<{ N: number }>(`
+          SELECT COUNT(*) AS N FROM LOJA_SAIDAS ls WITH (NOLOCK)
+          LEFT JOIN FILIAIS f WITH (NOLOCK) ON LTRIM(RTRIM(f.FILIAL)) = LTRIM(RTRIM(ls.FILIAL))
+          WHERE LTRIM(RTRIM(ls.ROMANEIO_PRODUTO)) = @rom
+            AND ls.SAIDA_CANCELADA = 1
+            AND (@origem = '' OR LTRIM(RTRIM(ls.FILIAL)) = @origem OR LTRIM(RTRIM(f.COD_FILIAL)) = @origem)
+        `);
+        return Number(r.recordset[0]?.N ?? 0) > 0;
+      });
+      if (cancelada) {
+        return NextResponse.json(
+          { error: `Romaneio ${String(romaneioId).trim()} foi cancelado — o estoque já voltou para a origem. Não pode ser confirmado.` },
+          { status: 409 }
+        );
+      }
+    }
+
     if (acao === "confirmar-lote") {
       const aprovacao = body.aprovacaoRevisao === true;
       if (aprovacao && !canRevisarConferencia(user.role)) {

@@ -6,11 +6,11 @@ import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
 
 import { useAuth } from "@/components/auth/AuthContext";
-import { canRevisarConferencia, isReadOnlyRole } from "@/lib/auth/permissions";
+import { canCancelarRomaneio, canRevisarConferencia, isReadOnlyRole } from "@/lib/auth/permissions";
 import { getDefeitoFilial } from "@/lib/config/filiais-especiais";
 import { formatRomaneioDateTimeBrasilia } from "@/lib/utils/romaneios-date";
 import { planejarItensAgrupados } from "@/lib/utils/romaneio-agrupamento";
-import RomaneioDeleteModal from "./RomaneioDeleteModal";
+import RomaneioCancelModal from "./RomaneioCancelModal";
 import RomaneioBipagemPanel, { type QuantidadesBipadas } from "./RomaneioBipagemPanel";
 import styles from "./RomaneioDetalhePage.module.css";
 
@@ -1493,20 +1493,18 @@ export default function RomaneioDetalhePage({
             >
               Exportar XLSX
             </button>
-            {user?.role === "admin" && !isTransito && (
+            {isSaida && canCancelarRomaneio(user?.username) && (
               <button
                 type="button"
                 className={styles.excluirRomaneioBtn}
                 onClick={() => setDeleteModalAberto(true)}
-                title="Excluir romaneio"
+                title="Cancelar romaneio"
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M3 6h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M6 6l1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M10 11v6M14 11v6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+                  <path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                 </svg>
-                Excluir
+                Cancelar romaneio
               </button>
             )}
           </div>
@@ -2088,14 +2086,15 @@ export default function RomaneioDetalhePage({
         </div>
       )}
 
-      {/* Modal excluir romaneio (admin, saída/entrada) */}
-      {deleteModalAberto && (isSaida || isEntrada) && (
-        <RomaneioDeleteModal
-          tipo={isSaida ? "saida" : "entrada"}
+      {/* Modal cancelar romaneio de saída (logins em CANCELAR_ROMANEIO_USERS) */}
+      {deleteModalAberto && isSaida && (
+        <RomaneioCancelModal
           romaneio={romaneioId}
-          filial={isSaida ? filialOrigem : filialDestino}
+          filialOrigem={filialOrigem}
+          filialDestino={filialDestino}
+          companyKey={companySlug}
           onClose={() => setDeleteModalAberto(false)}
-          onDeleted={() => {
+          onCancelled={() => {
             setDeleteModalAberto(false);
             router.push(backHref);
           }}

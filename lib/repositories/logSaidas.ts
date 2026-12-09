@@ -143,6 +143,14 @@ export async function fetchLogSaidas(
           ON LTRIM(RTRIM(ISNULL(fd.COD_FILIAL, ''))) = LTRIM(RTRIM(ISNULL(es.FILIAL_DESTINO, '')))
           OR LTRIM(RTRIM(ISNULL(fd.FILIAL, ''))) = LTRIM(RTRIM(ISNULL(es.FILIAL_DESTINO, '')))
         WHERE 1 = 1
+          -- Saída cancelada (LOJA_SAIDAS.SAIDA_CANCELADA) sai da lista, igual ao ramo de baixo:
+          -- o estoque já voltou à origem por ajuste e o destino não pode mais confirmar.
+          AND NOT EXISTS (
+            SELECT 1 FROM LOJA_SAIDAS lsc WITH (NOLOCK)
+            WHERE lsc.ROMANEIO_PRODUTO = es.ROMANEIO_PRODUTO
+              AND lsc.FILIAL = es.FILIAL
+              AND lsc.SAIDA_CANCELADA = 1
+          )
           ${dateFilterEstoque}
           ${searchFilterEstoque}
           ${filialFilterEstoque}

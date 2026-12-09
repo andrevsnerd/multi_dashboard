@@ -289,6 +289,20 @@ export function canCorrigirDefeito(role: RoleKey | undefined | null): boolean {
 }
 
 /**
+ * CANCELAR ROMANEIO DE SAIDA (botao "Cancelar romaneio", que substituiu o "Excluir").
+ * Liberado por LOGIN, nao por funcao — pedido do dono (09/12/2026): so estas
+ * pessoas por enquanto. O servidor aceita tambem admin (operacao do dono pela API);
+ * o botao aparece so para a lista.
+ */
+export const CANCELAR_ROMANEIO_USERS: string[] = ["bruna", "fatima", "alecio"];
+
+/** True se o login ve o botao "Cancelar romaneio". */
+export function canCancelarRomaneio(username: string | null | undefined): boolean {
+  const u = (username || "").trim().toLowerCase();
+  return !!u && CANCELAR_ROMANEIO_USERS.includes(u);
+}
+
+/**
  * Funcoes que podem ver o CUSTO (KPIs, colunas, valores, exports).
  * supervisor e gerente NUNCA veem custo.
  */

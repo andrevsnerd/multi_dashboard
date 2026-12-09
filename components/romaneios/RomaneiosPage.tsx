@@ -8,7 +8,8 @@ import {
   formatRomaneioDateTimeBrasilia,
   parseRomaneioDateTime,
 } from "@/lib/utils/romaneios-date";
-import RomaneioDeleteModal from "./RomaneioDeleteModal";
+import { canCancelarRomaneio } from "@/lib/auth/permissions";
+import RomaneioCancelModal from "./RomaneioCancelModal";
 import RomaneiosDuplicadosPanel from "./RomaneiosDuplicadosPanel";
 import TravaInventarioPanel, { fmtDia, type TravaInventarioFilial } from "./TravaInventarioPanel";
 import styles from "./RomaneiosPage.module.css";
@@ -613,7 +614,8 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
               ? getFilialConsideradaSigla(filialConsideradaRaw)
               : "";
 
-            const podeExcluir = isAdmin && !isTransito;
+            // Cancelar (substituiu o Excluir): só saída, só para os logins liberados.
+            const podeCancelar = rom.tipo === "saida" && canCancelarRomaneio(user?.username);
             const travaInventario = getTravaInventario(rom);
             const conferencia = rom.tipo === "saida" ? rom.conferencia : undefined;
             const revisaoPendente = rom.tipo === "saida" ? rom.revisaoPendente : undefined;
@@ -625,12 +627,12 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
                 href={detailUrl}
                 className={`${styles.card} ${todosConfirmados ? styles.cardConfirmado : ""} ${isTransito ? styles.cardTransit : ""}`}
               >
-                {podeExcluir && (
+                {podeCancelar && (
                   <button
                     type="button"
                     className={styles.deleteBtn}
-                    title="Excluir romaneio"
-                    aria-label="Excluir romaneio"
+                    title="Cancelar romaneio"
+                    aria-label="Cancelar romaneio"
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
@@ -638,10 +640,8 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
                     }}
                   >
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M3 6h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                      <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                      <path d="M6 6l1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M10 11v6M14 11v6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+                      <path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                     </svg>
                   </button>
                 )}
@@ -740,13 +740,14 @@ export default function RomaneiosPage({ companySlug }: RomaneiosPageProps) {
         </div>
       )}
 
-      {deleteTarget && (deleteTarget.tipo === "saida" || deleteTarget.tipo === "entrada") && (
-        <RomaneioDeleteModal
-          tipo={deleteTarget.tipo}
+      {deleteTarget && deleteTarget.tipo === "saida" && (
+        <RomaneioCancelModal
           romaneio={deleteTarget.romaneio}
-          filial={deleteTarget.tipo === "saida" ? deleteTarget.filialOrigem : deleteTarget.filialDestino}
+          filialOrigem={deleteTarget.filialOrigem}
+          filialDestino={getDestinoFiltroValue(deleteTarget)}
+          companyKey={companySlug}
           onClose={() => setDeleteTarget(null)}
-          onDeleted={() => handleDeleted(deleteTarget)}
+          onCancelled={() => handleDeleted(deleteTarget)}
         />
       )}
     </div>

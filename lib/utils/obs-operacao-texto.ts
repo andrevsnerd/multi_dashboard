@@ -60,6 +60,55 @@ export function montarObsOperacao(p: ObsOperacaoParams): string {
   return linhas.join('\n');
 }
 
+export interface ObsCancelamentoParams {
+  romaneio: string;
+  /** Filial da saída (para onde o estoque volta). */
+  filialOrigem: string;
+  /** Rótulo do destino da saída original. */
+  filialDestino?: string | null;
+  /** "09/12/2026 08:23" — quando a saída original foi feita. */
+  dataRomaneio?: string | null;
+  /** Quem emitiu a saída original (RESPONSAVEL do Linx). */
+  responsavelRomaneio?: string | null;
+  /** Por que está sendo cancelado. */
+  motivo: string;
+  itens: Array<{ produto: string; corProduto?: string | null; quantidade: number }>;
+  /** Tela/rotina do dashboard que fez o cancelamento. */
+  tela: string;
+  /** Usuário do Linx de quem cancelou. */
+  responsavelLinx: string;
+}
+
+/**
+ * OBS padrão do AJUSTE que devolve ao estoque as peças de um romaneio de saída
+ * cancelado (padrão do dono, 09/12/2026). O romaneio não é apagado — fica com
+ * SAIDA_CANCELADA = 1 e ganha a linha de `linhaCancelamentoNoRomaneio`; o ajuste
+ * (contagem) leva este texto, que é o que aparece no Extrato de Produto.
+ */
+export function montarObsCancelamentoRomaneio(p: ObsCancelamentoParams): string {
+  const produtos = new Set(p.itens.map((i) => `${(i.produto || '').trim()}|${(i.corProduto ?? '').toString().trim()}`)).size;
+  const pecas = p.itens.reduce((s, i) => s + (Math.floor(Number(i.quantidade)) || 0), 0);
+  const original = [
+    `ROMANEIO ORIGINAL: ${p.romaneio.trim()}`,
+    `DE: ${p.filialOrigem.trim()}`,
+    `PARA: ${(p.filialDestino || '').trim() || 'sem destino'}`,
+    p.dataRomaneio ? p.dataRomaneio.trim() : null,
+    p.responsavelRomaneio ? `POR: ${p.responsavelRomaneio.trim()}` : null,
+  ].filter(Boolean).join(' | ');
+  return [
+    `RETORNO DE ESTOQUE - CANCELAMENTO DO ROMANEIO ${p.romaneio.trim()}`,
+    `MOTIVO: ${p.motivo.trim()}`,
+    original,
+    `DEVOLVIDO: ${descreverItens(p.itens)} (${produtos} produto(s), ${pecas} peca(s))`,
+    `VIA DASHBOARD: ${p.tela} | POR: ${p.responsavelLinx} | ${agoraBrasil()}`,
+  ].join('\n');
+}
+
+/** Linha acrescentada ao OBS do romaneio cancelado (via anotarObsRomaneio). */
+export function linhaCancelamentoNoRomaneio(p: { nomeContagem: string; responsavelLinx: string; motivo: string }): string {
+  return `CANCELADO em ${agoraBrasil()} por ${p.responsavelLinx} | estoque devolvido pela contagem ${p.nomeContagem} | MOTIVO: ${p.motivo.trim()}`;
+}
+
 /**
  * "N4.24.0250 cor 23: 2; 96.03.0142 cor 03 tam. M: 1" — lista curta para uma
  * linha de OBS. `rotuloTamanho` traduz a posição da grade (peça P/M/G).
