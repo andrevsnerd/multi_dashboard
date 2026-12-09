@@ -5,7 +5,7 @@
  * banco). Dado próprio do dashboard — nada disso existe no Linx.
  *
  * Excluir é soft-delete (`excluido_em`): mantém o histórico e impede que a regra
- * semente (PAULISTA × CETIM DE POLIESTER, pedido do dono em 09/12/2026) volte sozinha
+ * semente (PAULISTA não envia CETIM DE POLIESTER, pedido do dono em 09/12/2026) volte sozinha
  * depois de apagada — o seed usa `seed_key` com ON CONFLICT DO NOTHING.
  */
 
@@ -40,9 +40,9 @@ const SEEDS: SeedRegra[] = [
     seedKey: "scarfme-paulista-cetim-poliester-2026-12-09",
     companyKey: "scarfme",
     filiais: ["PAULISTA"],
-    papel: "ambos",
+    papel: "origem",
     criterios: { subgrupo: ["CETIM DE POLIESTER"] },
-    observacao: "Paulista fora da conta de transferência do cetim de poliéster (pedido do dono, 09/12/2026).",
+    observacao: "Paulista não envia cetim de poliéster para outras lojas; continua recebendo (pedido do dono, 09/12/2026).",
   },
 ];
 
