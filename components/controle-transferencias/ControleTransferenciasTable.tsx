@@ -4,6 +4,7 @@ import { useMemo, useState, useRef, useEffect, useCallback } from "react";
 import { getActiveFilial, getFilialGroupTag, resolveCompany, type CompanyKey } from "@/lib/config/company";
 import type { ProdutoTransferencia, FilialData } from "@/lib/repositories/controleTransferencias";
 import type { DateRangeValue } from "@/components/filters/DateRangeFilter";
+import type { ExclusaoIndex } from "@/lib/utils/transferencia-exclusoes";
 import { useAuth } from "@/components/auth/AuthContext";
 import { seesAllFiliais } from "@/lib/auth/permissions";
 import { exportTransfersToPDF } from "./exportToPDF";
@@ -67,6 +68,8 @@ interface ControleTransferenciasTableProps {
   cooldownKeys?: Set<string>;
   /** Contadores de itens em "Realizadas" por (origem|destino). Usado para badges nas tabs. */
   realizadasContadores?: Map<string, number>;
+  /** Exclusões ativas do painel do admin (filial × itens fora da conta). */
+  exclusoes?: ExclusaoIndex | null;
   /** Disparado após uma transferência (saída) ser executada com sucesso. Usado pela página
    * para refazer o fetch de /api/controle-transferencias e refletir o novo estoque. */
   onTransferExecuted?: () => void | Promise<void>;
@@ -376,6 +379,7 @@ export default function ControleTransferenciasTable({
   filiaisApi,
   cooldownKeys,
   realizadasContadores,
+  exclusoes,
   onTransferExecuted,
 }: ControleTransferenciasTableProps) {
   const company = resolveCompany(companyKey);
@@ -383,8 +387,8 @@ export default function ControleTransferenciasTable({
   /** Só depende de dados + período + cooldown. Cooldown remove origens que já enviaram
    * esse produto+cor recentemente, evitando sugestões repetidas. */
   const transfersAllOrigins = useMemo(
-    () => calculateTransfers(data, companyKey, dateRange, cooldownKeys),
-    [data, companyKey, dateRange, cooldownKeys]
+    () => calculateTransfers(data, companyKey, dateRange, cooldownKeys, exclusoes),
+    [data, companyKey, dateRange, cooldownKeys, exclusoes]
   );
 
   // Agrupar por origem, e dentro de cada origem, agrupar por destino

@@ -12,7 +12,12 @@ import ControleTransferenciasTable, {
 import type { ProdutoTransferencia } from "@/lib/repositories/controleTransferencias";
 import { resolveCompany, type CompanyKey } from "@/lib/config/company";
 import { useAuth } from "@/components/auth/AuthContext";
-import { seesAllFiliais } from "@/lib/auth/permissions";
+import { canGerenciarExclusoesTransferencia, seesAllFiliais } from "@/lib/auth/permissions";
+import ExclusoesTransferenciaPanel from "@/components/controle-transferencias/ExclusoesTransferenciaPanel";
+import {
+  buildExclusaoIndex,
+  type TransferenciaExclusao,
+} from "@/lib/utils/transferencia-exclusoes";
 
 import styles from "./ControleTransferenciasPage.module.css";
 
@@ -86,6 +91,21 @@ async function fetchCooldownKeys(company: string, days = 7): Promise<Set<string>
     return new Set(json.keys || []);
   } catch {
     return new Set();
+  }
+}
+
+/** Regras do painel de exclusões. Falha NÃO vira "sem regra" calado: devolve null e a tela avisa. */
+async function fetchExclusoes(company: string): Promise<TransferenciaExclusao[] | null> {
+  try {
+    const res = await fetch(
+      `/api/transferencias-exclusoes?company=${encodeURIComponent(company)}`,
+      { cache: "no-store" }
+    );
+    if (!res.ok) return null;
+    const json = (await res.json()) as { data: TransferenciaExclusao[] };
+    return json.data ?? [];
+  } catch {
+    return null;
   }
 }
 
@@ -175,6 +195,33 @@ export default function ControleTransferenciasPage({
   const [error, setError] = useState<string | null>(null);
   const [cooldownKeys, setCooldownKeys] = useState<Set<string>>(new Set());
   const [realizadasContadores, setRealizadasContadores] = useState<Map<string, number>>(new Map());
+  const [exclusoes, setExclusoes] = useState<TransferenciaExclusao[]>([]);
+  const [exclusoesErro, setExclusoesErro] = useState(false);
+  const podeGerenciarExclusoes = canGerenciarExclusoesTransferencia(user?.role, user?.username);
+
+  const loadExclusoes = useCallback(async () => {
+    const regras = await fetchExclusoes(companyKey);
+    if (regras) {
+      setExclusoes(regras);
+      setExclusoesErro(false);
+    } else {
+      setExclusoesErro(true);
+    }
+  }, [companyKey]);
+
+  useEffect(() => {
+    void loadExclusoes();
+  }, [loadExclusoes]);
+
+  const exclusaoIndex = useMemo(() => buildExclusaoIndex(exclusoes), [exclusoes]);
+
+  const filiaisNaConta = useMemo(() => {
+    const set = new Set<string>();
+    for (const item of data) {
+      for (const f of item.filiais) set.add(company?.filialDisplayNames?.[f.filial] || f.filial);
+    }
+    return Array.from(set);
+  }, [data, company]);
 
   // Controle do refetch ao focar a aba: evita disparar a query pesada concorrente
   // ou com frequência alta a cada alt-tab.
@@ -328,8 +375,24 @@ export default function ControleTransferenciasPage({
             <span className={styles.loading}>Carregando dados…</span>
           ) : null}
           {error ? <span className={styles.error}>{error}</span> : null}
+          {exclusoesErro ? (
+            <span className={styles.error}>
+              Não foi possível carregar as exclusões de sugestão — a lista pode incluir itens excluídos.
+            </span>
+          ) : null}
         </div>
       </div>
+
+      {podeGerenciarExclusoes && user?.username ? (
+        <ExclusoesTransferenciaPanel
+          companyKey={companyKey}
+          username={user.username}
+          regras={exclusoes}
+          data={data}
+          filiaisDisponiveis={filiaisNaConta}
+          onChange={loadExclusoes}
+        />
+      ) : null}
 
       <div className={styles.infoBox}>
         <div className={styles.infoIcon}>
@@ -360,6 +423,7 @@ export default function ControleTransferenciasPage({
         filiaisApi={filiais}
         cooldownKeys={cooldownKeys}
         realizadasContadores={realizadasContadores}
+        exclusoes={exclusaoIndex}
         onTransferExecuted={() => loadData()}
       />
     </div>

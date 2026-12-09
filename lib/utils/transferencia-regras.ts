@@ -5,6 +5,7 @@
 import { resolveCompany, type CompanyKey } from "@/lib/config/company";
 import type { ProdutoTransferencia, FilialData } from "@/lib/repositories/controleTransferencias";
 import type { DateRangeValue } from "@/components/filters/DateRangeFilter";
+import { isExcluida, type ExclusaoIndex } from "@/lib/utils/transferencia-exclusoes";
 
 export type CurvaABC = 'A' | 'B' | 'C';
 export type UrgenciaDestinoStatus = "CRITICO" | "ALTO" | "MEDIO" | "OK";
@@ -345,7 +346,12 @@ export function calculateTransfers(
   data: ProdutoTransferencia[],
   companyKey: CompanyKey,
   dateRange?: DateRangeValue,
-  cooldownKeys?: Set<string>
+  cooldownKeys?: Set<string>,
+  /**
+   * Regras do painel de exclusões (admin): tiram a filial da conta como origem e/ou
+   * destino dos itens que casam (ver lib/utils/transferencia-exclusoes.ts).
+   */
+  exclusoes?: ExclusaoIndex | null
 ): TransferByOrigin[] {
   const company = resolveCompany(companyKey);
   if (!company) {
@@ -389,6 +395,16 @@ export function calculateTransfers(
   );
   const isEcommerceFilial = (filial: string): boolean =>
     ecommerceFilialsSet.has((filial || '').trim().toUpperCase());
+
+  // Exclusões casam pelo nome de exibição da filial (estável na troca de CNPJ do grupo).
+  const excluida = (item: ProdutoTransferencia, filial: string, papel: "origem" | "destino"): boolean => {
+    if (!exclusoes) return false;
+    const display = company.filialDisplayNames?.[filial] || filial;
+    return (
+      isExcluida(exclusoes, item, display, papel) ||
+      (display !== filial && isExcluida(exclusoes, item, filial, papel))
+    );
+  };
 
   data.forEach((item) => {
 
@@ -456,6 +472,7 @@ export function calculateTransfers(
     const filiaisQuePrecisam = item.filiais
       .filter(f => {
         if (isBlockedDestinationFilial(f.filial)) return false;
+        if (excluida(item, f.filial, "destino")) return false;
         if (isEcommerceFilial(f.filial) && estoqueAgregadoEcommerce >= 1) return false;
         const demanda = demandaPorFilial.get(f.filial) || 0;
         if (demanda <= 0) return false;
@@ -512,6 +529,7 @@ export function calculateTransfers(
           const chave = cooldownProdutoCorPrefix + (f.filial || '').trim().toUpperCase();
           if (cooldownKeys.has(chave)) return false;
         }
+        if (excluida(item, f.filial, "origem")) return false;
         const demanda   = demandaPorFilial.get(f.filial) || 0;
         const diaria    = getDiaria(demanda, f.vendas12m);
         const estPos    = Math.max(0, f.stock);

@@ -1,16 +1,16 @@
 # Graph Report - multi_dashboard  (2026-12-09)
 
 ## Corpus Check
-- 1207 files · ~1,541,006 words
+- 1212 files · ~1,551,325 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 10950 nodes · 30159 edges · 668 communities (377 shown, 291 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 595 edges (avg confidence: 0.73)
+- 11028 nodes · 30435 edges · 654 communities (364 shown, 290 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 598 edges (avg confidence: 0.73)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0c743254`
+- Built from commit: `ee708929`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -485,43 +485,29 @@
 - SaidasEntradasProdutosPage.tsx
 - comparativoResumido.ts
 - investigar-romaneios-transito.mjs
-- page.tsx
 - DateRangeValue
-- page.tsx
 - investigar_saidas_linx_completo.py
 - AjusteEstoquePage.tsx
 - date.ts
 - distribuicaoMatriz.ts
 - ProjecaoComoFunciona.tsx
 - alias-register.mjs
-- giroCache.ts
 - page.tsx
 - projecaoAviamentos.ts
 - getReportMeta
-- page.tsx
 - report-preset-store.ts
 - planejamentoReceita.ts
-- readGoals
 - exportToXlsx.ts
 - MultiSelectFilter.tsx
 - cadastro-nomes-sensiveis.ts
-- RealizadasPanel.tsx
-- verif-produto-giro-filiais.mjs
-- diag-834279-f.mjs
 - giroCache.ts
-- page.tsx
-- page.tsx
 - page.tsx
 - resolve
 - FaturamentoPage.tsx
 - route.ts
 - route.ts
-- page.tsx
-- page.tsx
 - xlsx
 - components_gerador_apresentacoes_colecaodeck_module
-- calcularDiferencasLocal
-- route.ts
 - page.tsx
 - planejamento-receita.ts
 - embalagens-estoque-store.ts
@@ -529,16 +515,11 @@
 - compra-transito-analytics.ts
 - page.tsx
 - fmtNum
-- exportToPDF.ts
-- page.tsx
 - ShopifyConciliacao.tsx
-- page.tsx
 - novoIdLista
 - permission-normalizer.ts
-- cadastro-nomes-sensiveis.ts
 - ConfirmarTransferenciaModal.tsx
 - ProductsNewPage.tsx
-- produto-curva.ts
 - ShopifyPage.tsx
 - executeQueryWithParams
 - active-filial-detector.ts
@@ -670,15 +651,20 @@
 - lib_server_obs_operacao_descreveritens
 - lib_server_obs_operacao_montarobsoperacao
 - ref_build_projecao_projecao_vendas_js
+- calcularDiferencasLocal
+- novoIdLista
+- diag-extrato.mjs
+- inspecionar-trigger-entradas.mjs
+- pecasDe
 
 ## God Nodes (most connected - your core abstractions)
-1. `withRequest()` - 417 edges
+1. `withRequest()` - 420 edges
 2. `resolveCompany()` - 362 edges
-3. `getNeonSql()` - 317 edges
+3. `getNeonSql()` - 326 edges
 4. `CompanyKey` - 266 edges
-5. `hasPostgres()` - 239 edges
+5. `hasPostgres()` - 247 edges
 6. `useAuth()` - 159 edges
-7. `findUserByUsername()` - 148 edges
+7. `findUserByUsername()` - 150 edges
 8. `resolveCompanyLive()` - 137 edges
 9. `normalizeRangeForQuery()` - 126 edges
 10. `resolveCompanyDynamic()` - 104 edges
@@ -686,14 +672,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `AbaDimensoes()` --indirect_call--> `key()`  [INFERRED]
   components/cadastro/AbaDimensoes.tsx → lib/utils/destino-romaneio-store.ts
+- `parsePercentuais()` --indirect_call--> `n()`  [INFERRED]
+  lib/utils/compra-gastos-agregacao.ts → components/faturamento-ecommerce/FaturamentoAba.tsx
 - `Projeção de Produtos Março/2026 (por produto)` --semantically_similar_to--> `Projeção de Produtos Março/2026 (por produto e cor)`  [INFERRED] [semantically similar]
   projecao_produtos_2026-03-10.txt → projecao_produtos_2026-03-11.txt
-- `generateMetadata()` --calls--> `resolveCompany()`  [EXTRACTED]
-  app/(companies)/[company]/alterar-precos/page.tsx → lib/config/company.ts
-- `AlterarPrecosPageRoute()` --calls--> `resolveCompany()`  [EXTRACTED]
-  app/(companies)/[company]/alterar-precos/page.tsx → lib/config/company.ts
-- `generateMetadata()` --calls--> `resolveCompany()`  [EXTRACTED]
-  app/(companies)/[company]/alterar-produtos-massa/page.tsx → lib/config/company.ts
+- `listarNotasFat()` --indirect_call--> `digits()`  [INFERRED]
+  lib/repositories/faturamentoEcommerce/notas.ts → app/(companies)/[company]/filial/FilialConsultaClient.tsx
+- `RomaneioDetalhePage()` --indirect_call--> `val()`  [INFERRED]
+  components/romaneios/RomaneioDetalhePage.tsx → app/(companies)/[company]/filial/FilialConsultaClient.tsx
 
 ## Import Cycles
 - 3-file cycle: `lib/config/company.ts -> lib/config/filial-config-builder.ts -> lib/config/filial-registry.ts -> lib/config/company.ts`
@@ -701,51 +687,51 @@
 ## Hyperedges (group relationships)
 - **Narrativa diagnóstica do relatório Poliéster** — tmp_scarfme_poliester_pages_curva_abc, tmp_scarfme_poliester_pages_ruptura_estoque, tmp_scarfme_poliester_pages_gargalos_reposicao, tmp_scarfme_poliester_pages_drift_curva [EXTRACTED 0.85]
 
-## Communities (668 total, 291 thin omitted)
+## Communities (654 total, 290 thin omitted)
 
 ### Community 0 - "sales.ts"
-Cohesion: 0.15
-Nodes (31): carregar(), GET(), POST(), GET(), aprovarSolicitacaoFurto(), buscarSaidaJaGravada(), dataHoraBrasil(), descreverItensFurto() (+23 more)
+Cohesion: 0.16
+Nodes (29): carregar(), GET(), POST(), aprovarSolicitacaoFurto(), buscarSaidaJaGravada(), dataHoraBrasil(), descreverItensFurto(), ItemFurtoDescrito (+21 more)
 
 ### Community 1 - "Lista Loja Page & Estoque/Curva Utilities"
 Cohesion: 0.04
-Nodes (107): aggregateEstoqueRowsByDisplayLabel(), aggregateVendasRowsByDisplayLabel(), appendUserToListName(), BarcodeLookupRow, buildCompraIdealPorFilialRows(), buildDefaultListName(), buildEstoqueTooltipRows(), buildEstoqueTooltipText() (+99 more)
+Nodes (108): aggregateEstoqueRowsByDisplayLabel(), aggregateVendasRowsByDisplayLabel(), appendUserToListName(), BarcodeLookupRow, buildCompraIdealPorFilialRows(), buildDefaultListName(), buildEstoqueTooltipText(), buildExportHeaderToken() (+100 more)
 
 ### Community 2 - "Estoque Control API & Filters"
 Cohesion: 0.06
-Nodes (100): GET(), POST(), GET(), GET(), GET(), GET(), GET(), GET() (+92 more)
+Nodes (103): GET(), POST(), GET(), GET(), GET(), GET(), GET(), GET() (+95 more)
 
 ### Community 3 - "Revenue Dashboard Routes & Components"
 Cohesion: 0.09
 Nodes (38): POST(), RequestBody, addDays(), addMonths(), barPctOf(), BlackDescontoCategoria, BlackDescontoParams, BlackKit (+30 more)
 
 ### Community 4 - "Curva ABC Page & Purchase Suggestions"
-Cohesion: 0.05
-Nodes (69): buildCompraIdealFromMetricRow(), buildCompraIdealPorFilialRowsCurvaAbc(), buildCurvaAbcMetricKey(), buildPerFilialCompraSummary(), buildProductDetalhadoHref(), calcQtdSugestaoEInfo(), calcQtdSugestaoS(), calcularCurvas() (+61 more)
+Cohesion: 0.04
+Nodes (74): FilialFilter(), FilialFilterProps, buildCompraIdealFromMetricRow(), buildCompraIdealPorFilialRowsCurvaAbc(), buildCurvaAbcMetricKey(), buildPerFilialCompraSummary(), buildProductDetalhadoHref(), calcQtdSugestaoEInfo() (+66 more)
 
 ### Community 5 - "catalog-store.ts"
-Cohesion: 0.14
-Nodes (31): ACOES, alterarInicio(), GET(), inicioDoDia(), motivoConflito(), POST(), semNeon(), view() (+23 more)
+Cohesion: 0.12
+Nodes (31): ACAO_SQL, acquireRetiradaSyncLock(), aplicarAcao(), DbRow, DDL, definirDestino(), definirRetiradaInicio(), ensureTables() (+23 more)
 
 ### Community 6 - "Clientes API Routes"
-Cohesion: 0.07
-Nodes (64): BarcodeLookupRow, buildItemKey(), buscarPorCodigoBarras(), calcularSugestaoCompletoComTransito(), CompraSalvaDetalhePage(), DESTINO_ATACADO_BADGE_THEME, DESTINO_FILIAL_BADGE_THEMES, destinoBadgeThemeForFilial() (+56 more)
+Cohesion: 0.05
+Nodes (81): buildRows(), formatCurrency(), formatInput(), GoalData, GoalRow, GoalsModal(), GoalsModalProps, loadGoals() (+73 more)
 
 ### Community 7 - "Projeção de Estoque & Compra em Trânsito"
 Cohesion: 0.14
-Nodes (32): GET(), GET(), GET(), GET(), GET(), GET(), registerCategoriasTools(), fetchMultipleProductsStockByColor() (+24 more)
+Nodes (30): GET(), GET(), GET(), GET(), GET(), GET(), registerCategoriasTools(), buildColecaoFilterForProducts() (+22 more)
 
 ### Community 8 - "Controle Estoque Métricas Cache"
 Cohesion: 0.08
-Nodes (50): GET(), POST(), GET(), buildItemCacheKey(), buildScopeKey(), CacheEntry, clientCache, flushPendingBatch() (+42 more)
+Nodes (48): GET(), POST(), GET(), buildItemCacheKey(), buildScopeKey(), CacheEntry, clientCache, flushPendingBatch() (+40 more)
 
 ### Community 9 - "Corporativo Products & Orders"
-Cohesion: 0.06
-Nodes (63): canManage(), DELETE(), GET(), POST(), canManageImagem(), DELETE(), GET(), POST() (+55 more)
+Cohesion: 0.05
+Nodes (71): GET(), canManage(), DELETE(), GET(), POST(), canManageImagem(), DELETE(), GET() (+63 more)
 
 ### Community 10 - "Compra Ideal Purchase Suggestion"
-Cohesion: 0.11
-Nodes (48): POST(), AcessoNegado, confirmarSchema, dataBR(), exigir(), Extra, falha(), itemSchema (+40 more)
+Cohesion: 0.10
+Nodes (48): POST(), Body, GET(), limpar(), POST(), dataBR(), parseQuando(), registerPrecosTools() (+40 more)
 
 ### Community 11 - "Claude Report Generation"
 Cohesion: 0.07
@@ -753,11 +739,11 @@ Nodes (55): POST(), RequestBody, AbcItem, addArrayFilter(), BranchProfileRow, Br
 
 ### Community 12 - "Purchase Suggestion Calculation Logic"
 Cohesion: 0.09
-Nodes (50): calcQtdSugestaoS(), getReposicaoBaseType(), buildSuggestionRuleInput(), calcularSugestaoCompleto(), getSuggestedQtyListaLojaRule(), applyDisponibilidadeCap(), buildDisponibilidadeResumo(), calcQtdSugestaoEInfo() (+42 more)
+Nodes (48): buildSuggestionRuleInput(), calcularSugestaoCompleto(), getSuggestionViewFromListaCompraRule(), getSuggestedQtyListaLojaRule(), applyDisponibilidadeCap(), buildDisponibilidadeResumo(), calcNecessidadeMinimaQtyAdjusted(), calcQtdSugestaoEInfo() (+40 more)
 
 ### Community 13 - "Report Registry & Presets"
-Cohesion: 0.05
-Nodes (78): buildClientesFilialPresets(), CLIENTES_FILIAL_COLUMNS, CLIENTES_FILIAL_PRESETS, clientesFilialMeta, col(), buildCmvPresets(), CMV_COLUMNS, CMV_PRESETS (+70 more)
+Cohesion: 0.06
+Nodes (69): ProductSearchResult, ProdutoDescontinuadoPageProps, CompanyKey, buildClientesFilialPresets(), CLIENTES_FILIAL_COLUMNS, CLIENTES_FILIAL_PRESETS, clientesFilialMeta, col() (+61 more)
 
 ### Community 14 - "App Shell: Auth, Layout & Admin Pages"
 Cohesion: 0.10
@@ -765,27 +751,27 @@ Nodes (39): baseParams(), buildDiferencaSheets(), buildProdutosSheets(), buildRe
 
 ### Community 15 - "CurvaPorProdutoPage.tsx"
 Cohesion: 0.06
-Nodes (57): calcularCurvas(), CurvaRankedRow, normalizeFilialKey(), parseYmd(), POST(), RequestBody, resolveCanonicalFilial(), buildCurveBadgeLabel() (+49 more)
+Nodes (58): calcularCurvas(), CurvaRankedRow, normalizeFilialKey(), parseYmd(), POST(), RequestBody, resolveCanonicalFilial(), buildCurveBadgeLabel() (+50 more)
 
 ### Community 16 - "E-commerce Report Export Script"
-Cohesion: 0.09
-Nodes (45): adicionar_desc_cor(), atualizar_desc_cor_por_produto(), converter_datas(), copiar_arquivos(), desdobrar_colunas_grade(), enriquecer_com_codigo_barra(), exibir_menu(), formatar_tempo_execucao() (+37 more)
+Cohesion: 0.08
+Nodes (50): main(), Lista filiais, linhas e grades em e-commerce fev/2025 para conferir valores no b, run_debug(), adicionar_desc_cor(), atualizar_desc_cor_por_produto(), conectar_banco(), converter_datas(), copiar_arquivos() (+42 more)
 
 ### Community 17 - "Python Transfer Creation Script"
 Cohesion: 0.07
 Nodes (48): buscar_empresa_filial(), buscar_estoque_produto(), buscar_info_produto(), buscar_produto_por_codigo_barras(), buscar_responsaveis_disponiveis(), buscar_tipos_romaneio_disponiveis(), buscar_todas_filiais(), conectar_banco() (+40 more)
 
 ### Community 18 - "filiais.ts"
-Cohesion: 0.10
-Nodes (43): GET(), PATCH(), GET(), POST(), GET(), POST(), GET(), GET() (+35 more)
+Cohesion: 0.09
+Nodes (47): GET(), PATCH(), POST(), GET(), POST(), GET(), GET(), GET() (+39 more)
 
 ### Community 19 - "users-store-neon.ts"
 Cohesion: 0.06
-Nodes (75): NumeroCampo(), n(), buildWorkingColumns(), colTypeOf(), formatCell(), formatKpi(), GeradorRelatoriosPage(), isNumericType() (+67 more)
+Nodes (70): formatCell(), EnrichResult, formatData(), formatDataVenda(), formatDiasAcabar(), formatDiasParado(), ReportCellValue, ReportRow (+62 more)
 
 ### Community 20 - "connection.ts"
-Cohesion: 0.07
-Nodes (44): GET(), GET(), GET(), GET(), GET(), CompanyDashboard(), buildRows(), formatCurrency() (+36 more)
+Cohesion: 0.23
+Nodes (22): registerAllTools(), dataSchema, empresaSchema, listaOpcional(), listaOuNull(), texto(), AINDA_EM_TRANSITO, registerComprasTools() (+14 more)
 
 ### Community 21 - "Products Listing Pages"
 Cohesion: 0.11
@@ -796,52 +782,52 @@ Cohesion: 0.16
 Nodes (25): GET(), boolParam(), GET(), parseFiltro(), empresaFiscalSchema, filtroFrom(), listaOpc(), listaOuNull() (+17 more)
 
 ### Community 23 - "Estoque Detalhado Pages"
-Cohesion: 0.08
-Nodes (26): EstoqueDetalhado01Page(), EstoqueDetalhado01PageProps, formatCurrency(), formatNumber(), ProdutoDetalhesCompleto, ProdutoDetalhesResumo, ProdutoVariacaoDetalhes, EstoqueDetalhado01ProdutoPage() (+18 more)
+Cohesion: 0.06
+Nodes (48): formatCurrency(), formatInteger(), getPositiveStockTotal(), ProductDetailKPIs(), ProductsRecentTable(), ProductsRecentTableProps, computeWeightedAverage(), formatGroupedMemberColors() (+40 more)
 
 ### Community 24 - "config.ts"
-Cohesion: 0.07
-Nodes (59): ApiErro, Campo(), CamposEndereco(), ENDERECO_VAZIO, Escolha(), ClientePjForm(), ClientePjInicial, soDigitos() (+51 more)
+Cohesion: 0.08
+Nodes (42): GET(), Campo(), ENDERECO_VAZIO, Escolha(), ClientePjForm(), ClientePjInicial, soDigitos(), cnpjValido() (+34 more)
 
 ### Community 25 - "Filial Registry & Resolver"
 Cohesion: 0.07
-Nodes (40): addDaysFormatted(), addDaysYmd(), CompraImportada, CompraSalvaOpcao, diasNoMes(), diffDays(), DIM_ENDPOINT, DIM_KEYS (+32 more)
+Nodes (41): addDaysFormatted(), addDaysYmd(), CompraImportada, CompraSalvaOpcao, diasNoMes(), diffDays(), DIM_ENDPOINT, DIM_KEYS (+33 more)
 
 ### Community 26 - "company.ts"
-Cohesion: 0.14
-Nodes (35): ReportFilters, ReportResult, ReportSummaryMetric, fetchItensEcommerce(), fetchItensLoja(), fetchRankingVendedores(), ItemVendedorRaw, normalize() (+27 more)
+Cohesion: 0.06
+Nodes (62): GET(), POST(), POST(), lerItensDoRomaneio(), lerItensDoRomaneio(), choosePreferredBarcode(), compareBarcodePreference(), GET() (+54 more)
 
 ### Community 27 - "compra-ciclo-store.ts"
 Cohesion: 0.10
-Nodes (48): DELETE(), GET(), POST(), GET(), PUT(), CompraCicloPage(), mesmoConteudo(), Props (+40 more)
+Nodes (47): DELETE(), GET(), POST(), GET(), PUT(), CompraCicloPage(), mesmoConteudo(), Props (+39 more)
 
 ### Community 28 - "Lista de Compra Sugerida Page"
 Cohesion: 0.06
-Nodes (61): getNecessidadeMinimaQty(), applyTransitToListaCompraSuggestion(), buildSuggestionKey(), calcQtdSugestaoEInfoFromListaCompraRule(), calcQtdSugestaoSFromListaCompraRule(), calcularCurvas(), Curva, CURVA_BADGE_CLASS (+53 more)
+Nodes (57): getNecessidadeMinimaQty(), applyTransitToListaCompraSuggestion(), buildSuggestionKey(), calcQtdSugestaoEInfoFromListaCompraRule(), calcQtdSugestaoSFromListaCompraRule(), calcularCurvas(), Curva, CURVA_BADGE_CLASS (+49 more)
 
 ### Community 29 - "Extrato de Produto Feature"
 Cohesion: 0.07
-Nodes (59): GET(), janelaLabel(), linhasEscopo(), melhorMesDosUltimos(), MESES_ABREV, metricFromTotals(), resumoVendedores(), round2() (+51 more)
+Nodes (58): GET(), janelaLabel(), linhasEscopo(), melhorMesDosUltimos(), MESES_ABREV, metricFromTotals(), resumoVendedores(), round2() (+50 more)
 
 ### Community 30 - "Performance Control & Curva Categories"
 Cohesion: 0.08
-Nodes (45): Body, POST(), GET(), Body, POST(), LinhaHistoricoCadastro, OpcoesDimensoes, CorCatalogo (+37 more)
+Nodes (43): Body, POST(), POST(), Body, POST(), LinhaHistoricoCadastro, OpcoesDimensoes, CorCatalogo (+35 more)
 
 ### Community 31 - "Transferências & Vendedores API Routes"
-Cohesion: 0.10
-Nodes (40): GET(), companiesFrom(), GET(), POST(), POST(), clearShopifyToken(), companyForShopDomain(), env() (+32 more)
+Cohesion: 0.11
+Nodes (36): companiesFrom(), GET(), POST(), pruneShopifyVariants(), upsertShopifyVariants(), CatalogSyncResult, clean(), GqlVariant (+28 more)
 
 ### Community 32 - "ClientesPage.tsx"
-Cohesion: 0.30
-Nodes (11): GET(), POST(), GET(), POST(), getRedis(), getRedisEnv(), isRedisConfigured(), ensureTable() (+3 more)
+Cohesion: 0.10
+Nodes (36): GET(), GET(), GET(), fetchTamanhosPorGrade(), GET(), gradeColsSql(), LogDetalheItem, fetchDefeitoRomaneioItens() (+28 more)
 
 ### Community 33 - "shared.ts"
-Cohesion: 0.06
-Nodes (97): Budget(), Aba, ABAS, ControleFinanceiroPage(), Props, Dre(), Drill, DrillDre() (+89 more)
+Cohesion: 0.07
+Nodes (76): Budget(), Aba, ABAS, ControleFinanceiroPage(), Props, Dre(), Drill, DrillDre() (+68 more)
 
 ### Community 34 - "texto"
-Cohesion: 0.26
-Nodes (20): registerAllTools(), dataSchema, empresaSchema, listaOpcional(), listaOuNull(), texto(), curvaAbcLeve(), registerCurvaTools() (+12 more)
+Cohesion: 0.05
+Nodes (67): AdminPage(), buildGroupedPermissions(), ClienteBusca, Filial, _filialLabelOverrides, filialOptionLabel(), getFilialLabel(), PERMISSION_GROUPS (+59 more)
 
 ### Community 35 - "Claude Sales Report Page"
 Cohesion: 0.09
@@ -853,11 +839,11 @@ Nodes (38): dependencies, date-fns, exceljs, html2canvas, jspdf-autotable, mcp-h
 
 ### Community 37 - "trava-inventario-store.ts"
 Cohesion: 0.06
-Nodes (55): LiberarTransitoRequest, POST(), GET(), isAdmin(), GET(), ControleTransferenciaItemMeta, entradasEmAndamento, getActiveFilialForRequest() (+47 more)
+Nodes (61): POST(), GET(), ControleTransferenciaItemMeta, entradasEmAndamento, getActiveFilialForRequest(), isDisplayOnlyFilialInput(), isTransferenciaEntreLojas(), ItemOperacao (+53 more)
 
 ### Community 38 - "fornecedor-matcher.ts"
-Cohesion: 0.27
-Nodes (8): generateMetadata(), Props, VendedorProdutoDetalhePageRoute(), fetchVendas(), formatDate(), VendedorProdutoDetalhePage(), VendedorProdutoDetalhePageProps, VendedorProdutoVendaItem
+Cohesion: 0.12
+Nodes (32): GET(), POST(), DELETE(), ensureTable(), GET(), PUT(), ensureTable(), GET() (+24 more)
 
 ### Community 39 - "Fornecedores Management"
 Cohesion: 0.22
@@ -868,8 +854,8 @@ Cohesion: 0.15
 Nodes (23): BLOCK_WIDTHS, bodyFont(), BORDER_HAIR, BORDER_THIN, brl(), colLetter(), ExcelJSCell, ExcelJSSheet (+15 more)
 
 ### Community 41 - "autorizarFaturamentoEcommerce"
-Cohesion: 0.09
-Nodes (45): ExecutarRequest, isValidDate(), POST(), AjustarItemRequest, compactar(), isValidDate(), POST(), ExecutarRequest (+37 more)
+Cohesion: 0.06
+Nodes (81): EstornarRequest, pad(), POST(), ExecutarRequest, isValidDate(), POST(), AjustarItemRequest, compactar() (+73 more)
 
 ### Community 42 - "Stock Entries Investigation Scripts"
 Cohesion: 0.09
@@ -880,36 +866,36 @@ Cohesion: 0.11
 Nodes (32): buscar_custos_produto(), buscar_info_produto(), buscar_tabelas_disponiveis_produtos(), buscar_valores_tabela_produtos(), conectar_banco(), descobrir_tabela_precos(), executar_update(), executar_update_massa() (+24 more)
 
 ### Community 44 - "Filial Stock Fetching APIs"
-Cohesion: 0.12
-Nodes (35): POST(), Body, companyOf(), GET(), outraLoja(), POST(), repassar(), autorizarShopify() (+27 more)
+Cohesion: 0.20
+Nodes (28): DELETE(), exigirAdmin(), GET(), parseCompany(), PATCH(), POST(), PUT(), createExclusao() (+20 more)
 
 ### Community 45 - "Notifications & Confirmation Lock"
 Cohesion: 0.12
 Nodes (31): Body, POST(), Body, POST(), Body, POST(), parseCorCompany(), registrarHistoricoCadastro() (+23 more)
 
 ### Community 46 - "linx-match.ts"
-Cohesion: 0.14
-Nodes (26): ShopifyVariantRow, codesOf(), computeAutoMaps(), CORES, coresBasicas(), esc(), fetchLinxProdutoParaVinculo(), isGiftCard() (+18 more)
+Cohesion: 0.10
+Nodes (45): Body, companyOf(), outraLoja(), POST(), repassar(), deleteVariantMaps(), listAllShopifyVariants(), listVariantMaps() (+37 more)
 
 ### Community 47 - "Ajuste de Estoque por Contagem"
-Cohesion: 0.07
-Nodes (48): AjusteKpis, GET(), montarKpis(), GET(), GET(), POST(), SaldoRequest, POST() (+40 more)
+Cohesion: 0.06
+Nodes (61): AjusteKpis, GET(), montarKpis(), GET(), GET(), POST(), SaldoRequest, POST() (+53 more)
 
 ### Community 48 - "Grouped Product Management"
-Cohesion: 0.07
-Nodes (69): Body, GET(), lista(), POST(), GET(), avisosNomeSensivel(), AcaoHistorico, alternarInativoDimensao() (+61 more)
+Cohesion: 0.06
+Nodes (75): Body, GET(), lista(), POST(), GET(), AVISOS_COPIA_LOCAL, avisosNomeSensivel(), NOMES_SENSIVEIS (+67 more)
 
 ### Community 49 - "Sales & Entries Filter Builders"
 Cohesion: 0.07
 Nodes (48): Aba, arred2(), BlackFridayPage(), brl, brl0, calcularItem(), chaveObs(), comFretePainel() (+40 more)
 
 ### Community 50 - "Transfer Calculation & Allocation"
-Cohesion: 0.16
-Nodes (22): avaliarAjusteLinha(), janelaLonga(), realizadoFechado(), serieDaCategoria(), SinaisLinha, somar(), AnoDaCurva, curvaNeutra() (+14 more)
+Cohesion: 0.13
+Nodes (26): avaliarAjusteLinha(), janelaLonga(), realizadoFechado(), serieDaCategoria(), SinaisLinha, somar(), AnoCategoria, AnoDaCurva (+18 more)
 
 ### Community 51 - "Product Projection Export Script"
-Cohesion: 0.09
-Nodes (37): calendar, build_projecao_mensal(), buscar_estoque_por_produto_cor(), buscar_vendas_ano_por_mes(), buscar_vendas_ecommerce_ano_por_mes(), buscar_vendas_mes_atual(), conectar_banco(), _escrever_sheet_regras() (+29 more)
+Cohesion: 0.08
+Nodes (39): calendar, build_projecao_mensal(), buscar_estoque_por_produto_cor(), buscar_vendas_ano_por_mes(), buscar_vendas_ecommerce_ano_por_mes(), buscar_vendas_mes_atual(), conectar_banco(), _escrever_sheet_regras() (+31 more)
 
 ### Community 52 - "Transfer Structure Investigation Scripts"
 Cohesion: 0.10
@@ -920,40 +906,40 @@ Cohesion: 0.11
 Nodes (22): Props, CodigoCriado, CorCatalogo, ModalAdicionarCor(), normalizar(), Previa, Props, Resultado (+14 more)
 
 ### Community 54 - "clientes.ts"
-Cohesion: 0.21
-Nodes (19): GET(), mesValido(), POST(), GET(), canEditarMetaPainel(), META_PAINEL_ROLES, isShopifyCompany(), brtDateString() (+11 more)
+Cohesion: 0.14
+Nodes (21): GET(), chaveItem(), DefeitoEntradaFilial, DefeitoEntradaItem, DefeitoEntradasResult, DefeitoRomaneio, DefeitoRomaneioItem, DefeitoRomaneiosParams (+13 more)
 
 ### Community 55 - "VmPage.tsx"
-Cohesion: 0.19
-Nodes (24): POST(), POST(), bad(), conflict(), GET(), onlyDigits(), POST(), APPROVE_CADASTRO_ROLES (+16 more)
+Cohesion: 0.18
+Nodes (25): POST(), POST(), GET(), bad(), conflict(), GET(), onlyDigits(), POST() (+17 more)
 
 ### Community 56 - "Entries/Sales/Stock Report Script"
 Cohesion: 0.11
 Nodes (29): logging, carregar_dados_csv(), carregar_entradas_csv(), conectar_banco(), _configurar_log(), estoque_atual_por_produto_cor(), fetch_entradas_banco(), _filiais_por_empresa() (+21 more)
 
 ### Community 57 - "Data Pipeline & Transformation"
-Cohesion: 0.13
-Nodes (32): GET(), estoqueSeries, INVENTORY_COLUMNS_TO_DROP, PRODUCT_COLUMNS_TO_DROP, SALES_COLUMNS_TO_DROP, fetchAllRaw(), fetchCoreColors(), fetchEcommerce() (+24 more)
+Cohesion: 0.16
+Nodes (24): GET(), estoqueSeries, INVENTORY_COLUMNS_TO_DROP, PRODUCT_COLUMNS_TO_DROP, SALES_COLUMNS_TO_DROP, RawData, AnyRecord, buildProductsMap() (+16 more)
 
 ### Community 58 - "Product Detail KPIs & Page"
-Cohesion: 0.16
-Nodes (22): cadastroDe(), CadastroResposta, GET(), PUT(), resposta(), AproveitamentoItem, APROVEITAMENTOS_SEMENTE, FormatoAproveitamento (+14 more)
+Cohesion: 0.14
+Nodes (24): cadastroDe(), CadastroResposta, GET(), PUT(), resposta(), AproveitamentoItem, APROVEITAMENTOS_SEMENTE, FormatoAproveitamento (+16 more)
 
 ### Community 59 - "planejamento-receita-store.ts"
-Cohesion: 0.16
-Nodes (31): anoValido(), POST(), PUT(), GET(), autorizarPlanejamento(), PLANEJAMENTO_EDITOR_ROLES, CanalPlanejamento, getPlanejamentoEmpresa() (+23 more)
+Cohesion: 0.18
+Nodes (27): anoValido(), POST(), PUT(), GET(), CanalPlanejamento, getPlanejamentoEmpresa(), anosEditados(), CANAIS_ORCADO (+19 more)
 
 ### Community 60 - "Saidas Investigation Scripts"
 Cohesion: 0.10
 Nodes (28): collections, buscar_estoque_atual(), buscar_saidas_estoque_prod_sai(), buscar_tabelas_saidas(), buscar_transferencias(), buscar_trocas_devolucoes(), buscar_ultima_saida_por_filial(), buscar_vendas_ecommerce() (+20 more)
 
 ### Community 61 - "Report Generator Modules"
-Cohesion: 0.04
-Nodes (61): GET(), GET(), lib_config_colormapping, filterStockCarryingFilials(), buildFilialFilter(), ControleTransferenciasParams, fetchControleTransferencias(), buildEntriesMap() (+53 more)
+Cohesion: 0.05
+Nodes (57): GET(), GET(), GET(), lib_config_colormapping, filterStockCarryingFilials(), getEcommerceSalesFilials(), buildDerivedFilialConfig(), staticNameOf() (+49 more)
 
 ### Community 62 - "Curva Por Produto Picker"
 Cohesion: 0.09
-Nodes (31): CATEGORIA_KEYS, CategoriaDef, CategoriaEmbalagem, CATEGORIAS, COLECAO, ContagemCategorias, contagemVazia(), ContextoTicket (+23 more)
+Nodes (34): CATEGORIA_KEYS, CategoriaDef, CategoriaEmbalagem, CATEGORIAS, COLECAO, ContagemCategorias, contagemVazia(), ContextoTicket (+26 more)
 
 ### Community 63 - "withRequest"
 Cohesion: 0.23
@@ -972,32 +958,32 @@ Cohesion: 0.12
 Nodes (25): chaveDoItem(), DefeitoItem, DefeitoRomaneio, DefeitosPage(), DefeitosPageProps, EntradaFilial, EntradaItem, EntradasResult (+17 more)
 
 ### Community 68 - "Vendedores Filters & Table"
-Cohesion: 0.10
-Nodes (50): GET(), DELETE(), GET(), PUT(), GET(), formatDefaultTitle(), GET(), POST() (+42 more)
+Cohesion: 0.12
+Nodes (41): DELETE(), GET(), PUT(), formatDefaultTitle(), GET(), POST(), GastoSyncResultado, GastoSyncStatus (+33 more)
 
 ### Community 69 - "Compras em Trânsito Page"
-Cohesion: 0.10
-Nodes (45): acharCabecalho(), arred(), Celula, converter(), ERROS_EXCEL, Grade, lerCelula(), lerDre() (+37 more)
+Cohesion: 0.07
+Nodes (59): Alteracao, Diferencas(), Importacoes(), resumoRegistro(), rotuloCampo(), STATUS, TabelaResumo(), ImportacaoInfo (+51 more)
 
 ### Community 70 - "Report Enrichment Pipeline"
-Cohesion: 0.13
-Nodes (21): ColecaoPanelItem, ColecaoPanelMonthPoint, ColecoesPanelPage(), ColecoesPanelPageProps, coverRefFor(), DetalheState, fetchDetalhe(), fetchPanel() (+13 more)
+Cohesion: 0.10
+Nodes (28): ColecaoDetalheResponse, ColecaoDetalhePanel(), ColecaoDetalhePanelProps, formatCurrency(), formatCurrencyRounded(), formatInt(), formatPct(), ColecaoPanelItem (+20 more)
 
 ### Community 71 - "Grouped Product Aggregation"
-Cohesion: 0.08
-Nodes (55): Body, POST(), GET(), executarCor(), aplicarUpdate(), CampoAlvo, CampoDef, campoKeyProdutos() (+47 more)
+Cohesion: 0.09
+Nodes (50): GET(), executarCor(), aplicarUpdate(), CampoAlvo, CampoDef, campoKeyProdutos(), campoKeyTabela(), CAMPOS_PRECOS (+42 more)
 
 ### Community 72 - "Export Estoque Histórico Script"
 Cohesion: 0.17
 Nodes (26): carregar_entradas_apos_data(), carregar_estoque_atual(), carregar_saidas_apos_data(), carregar_vendas_ecommerce_apos_data(), carregar_vendas_varejo_apos_data(), conectar_banco(), enriquecer_com_codigo_barra(), main() (+18 more)
 
 ### Community 73 - "compra-ideal.ts"
-Cohesion: 0.06
-Nodes (54): addDiasHojeIso(), BarcodeLookupRow, buscarPorCodigoBarras(), ComprasTransitoPickerModal(), fetchProdutosPorColecao(), fetchProdutosPorGrade(), ImportacaoOption, isSomenteDigitosCodigoBarras() (+46 more)
+Cohesion: 0.05
+Nodes (72): buildListaLojaExportRow(), calcQtdSugeridaParaFilial(), itemTemCompraAgora(), RupturaItem, CompraIdealCell(), CompraIdealCellProps, fmt(), MESES_PT (+64 more)
 
 ### Community 74 - "Active Filial Detection & Groups"
-Cohesion: 0.13
-Nodes (39): DELETE(), GET(), PATCH(), GET(), PUT(), GET(), COMPRA_GASTO_CANAIS, CompraGastoItem (+31 more)
+Cohesion: 0.16
+Nodes (34): DELETE(), GET(), PATCH(), GET(), PUT(), GET(), CompraGastoLoteInput, CompraGastoOrcamentoEntry (+26 more)
 
 ### Community 75 - "Transfer Item & Destino Store"
 Cohesion: 0.10
@@ -1005,15 +991,15 @@ Nodes (26): BOOLEANOS, brl, CadastrarProdutoPage(), CAMPOS_COM_PADRAO, CAMPOS_VA
 
 ### Community 76 - "Transfer Products Page"
 Cohesion: 0.06
-Nodes (66): contagemExisteNoLinx(), DELETE(), GET(), getUsername(), POST(), PUT(), resolverSeVencida(), filialDaContagem() (+58 more)
+Nodes (68): contagemExisteNoLinx(), DELETE(), GET(), getUsername(), POST(), PUT(), resolverSeVencida(), abrirInventarioDaFilial() (+60 more)
 
 ### Community 77 - "Sidebar & Layout Navigation"
 Cohesion: 0.20
 Nodes (16): fmtCurrency0(), fmtInt(), fmtPct(), fmtSigned(), GrowthBars(), HEAT_BUCKETS, heatColor(), Logo() (+8 more)
 
 ### Community 78 - "Coleções Panel & Export"
-Cohesion: 0.12
-Nodes (34): capGroups(), CURVA_TONE, ExcelJSCell, exportRelatorioAbasXlsx(), fmtDate(), groupRows(), KpiCell, kpiNumFmt() (+26 more)
+Cohesion: 0.16
+Nodes (19): POST(), POST(), casaCriterio(), CETIM_POLIESTER, lencos(), LINHAS_LENCO, METRAGEM_REGRAS, MetragemClassificacao (+11 more)
 
 ### Community 79 - "Stock Projection History Storage"
 Cohesion: 0.07
@@ -1025,11 +1011,11 @@ Nodes (16): ClienteDetalhePage(), ClienteDetalhePageProps, fetchClienteResumo(),
 
 ### Community 81 - "normalizacao.ts"
 Cohesion: 0.09
-Nodes (47): ehCampo(), GET(), POST(), ACENTOS, ajustarFrases(), ALIASES, CampoNormalizado, CAMPOS_NORMALIZADOS (+39 more)
+Nodes (44): ehCampo(), GET(), POST(), normalizarClassificacao(), ACENTOS, ajustarFrases(), ALIASES, CampoNormalizado (+36 more)
 
 ### Community 82 - "dashboard.ts"
-Cohesion: 0.24
-Nodes (18): atualizar(), empresaShopify, fimSchema, inicioSchema, NOME, periodo(), registerShopifyTools(), semShopify() (+10 more)
+Cohesion: 0.14
+Nodes (31): GET(), atualizar(), empresaShopify, fimSchema, inicioSchema, NOME, periodo(), registerShopifyTools() (+23 more)
 
 ### Community 83 - "Transfer Executor & Server"
 Cohesion: 0.12
@@ -1037,39 +1023,39 @@ Nodes (15): dotenv, dependencies, cors, dotenv, express, mssql, description, dev
 
 ### Community 84 - "Compra em Trânsito Store"
 Cohesion: 0.09
-Nodes (42): formatUtcDate(), GET(), getDefaultRange(), getMonthSpan(), getRequiredMonthlyUnits(), mergeModelRows(), mergeStockRows(), ModelAggRow (+34 more)
+Nodes (43): formatUtcDate(), GET(), getDefaultRange(), getMonthSpan(), getRequiredMonthlyUnits(), mergeModelRows(), mergeStockRows(), ModelAggRow (+35 more)
 
 ### Community 85 - "compra-transito-reconciliacao.ts"
-Cohesion: 0.19
-Nodes (16): CompraTransitoStatusReal, AllocatedEntry, applyAllocation(), buildReconcileKey(), dayDiff(), dayKey(), dayKeyFromDate(), deriveItemStatusReal() (+8 more)
+Cohesion: 0.11
+Nodes (30): GET(), GET(), fetchMatrizEntriesByColor(), buildReconciliacaoResposta(), calcularPendentes(), pendentesEmAndamento, reconcileCompanyCompras(), CompraGastoTipo (+22 more)
 
 ### Community 86 - "Produtos Novos Page"
-Cohesion: 0.21
-Nodes (18): GET(), PUT(), Body, POST(), GET(), autorizarEtiquetas(), parseEtiquetaCompany(), clonarConfig() (+10 more)
+Cohesion: 0.18
+Nodes (19): GET(), PUT(), Body, POST(), GET(), autorizarEtiquetas(), parseEtiquetaCompany(), CAMPOS_DISPONIVEIS (+11 more)
 
 ### Community 87 - "App Logic Documentation Runbook"
 Cohesion: 0.10
 Nodes (20): 10) Lista Loja (`/:company/lista-loja`), 11) Saídas e entradas (`/:company/saidas-entradas-produtos`), 12) Transferência de produtos (`/:company/transferencia-produtos`), 13) Romaneios (`/:company/romaneios` e detalhe), 14) Controle de transferências (`/:company/controle-transferencias`), 15) Performance (`/:company/controle-performance*`), 16) Clientes e vendedores, 17) Mapa de clientes (+12 more)
 
 ### Community 88 - "Manual Stock Adjustment Script"
-Cohesion: 0.15
-Nodes (20): buscar_estoque_produto(), buscar_info_produto(), conectar_banco(), executar_update(), exibir_estoques_disponiveis(), exibir_preview_alteracao(), gerar_sql_update(), main() (+12 more)
+Cohesion: 0.16
+Nodes (19): buscar_estoque_produto(), buscar_info_produto(), conectar_banco(), executar_update(), exibir_estoques_disponiveis(), exibir_preview_alteracao(), gerar_sql_update(), main() (+11 more)
 
 ### Community 89 - "Collection Presentation Data"
-Cohesion: 0.10
-Nodes (37): GET(), POST(), RequestBody, GET(), cleanList(), describeItemFilters(), hasItemFilters(), ITEM_FILTER_KEYS (+29 more)
+Cohesion: 0.11
+Nodes (30): GET(), POST(), RequestBody, GET(), itemFiltersFromSearchParams(), ColecaoDestaqueParams, ColecaoExclusoesResumo, ColecaoProdutoMatch (+22 more)
 
 ### Community 90 - "Filial Options & Active Rules"
 Cohesion: 0.11
-Nodes (29): ExportMensalColecoes(), EMPTY_ITEM_FILTERS, GeradorApresentacoesPage(), GeradorApresentacoesPageProps, ITEM_FILTER_UI, ItemFilterState, ProductPick, readFileAsDataUrl() (+21 more)
+Nodes (30): ExportMensalColecoes(), fmtBRL(), EMPTY_ITEM_FILTERS, GeradorApresentacoesPage(), GeradorApresentacoesPageProps, ITEM_FILTER_UI, ItemFilterState, ProductPick (+22 more)
 
 ### Community 91 - "Estoque Consulta Item Page"
 Cohesion: 0.09
 Nodes (28): buildItemMeta(), DEFAULT_SORT_STATE, DetalhesPorFilialResponse, EMPTY_FILTRO_OPCOES, EstoqueItemPage(), EstoqueItemPageProps, fetchDetalhesPorFilial(), FILTRO_DIMENSOES (+20 more)
 
 ### Community 92 - "ReportRow"
-Cohesion: 0.06
-Nodes (26): CompraSalvaOperacoesDetalheRoute(), Props, CompanyPageProps, EstoqueDetalhado02PageRoute(), CompanyPageProps, ControleEstoquePageRoute(), CurvaPorProdutoRoute(), Props (+18 more)
+Cohesion: 0.21
+Nodes (11): CorporativoLayout(), CorporativoSidebar(), Item, Section, SECTIONS, MainContent(), MainContentProps, SidebarContext (+3 more)
 
 ### Community 93 - "Users & Transfer Persistence Docs"
 Cohesion: 0.07
@@ -1084,12 +1070,12 @@ Cohesion: 0.10
 Nodes (19): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+11 more)
 
 ### Community 96 - "autorizarPrecos"
-Cohesion: 0.13
-Nodes (27): anoValido(), GET(), POST(), GET(), POST(), Body, POST(), Body (+19 more)
+Cohesion: 0.11
+Nodes (29): anoValido(), GET(), POST(), GET(), POST(), Body, POST(), Body (+21 more)
 
 ### Community 97 - "Revenue Chart & Theme Context"
 Cohesion: 0.08
-Nodes (38): BadgeInfo, Bucket, buildRupturaKey(), buildRupturasPorFilialRows(), ComparacaoData, ComparacaoProdutoItem, deltaText(), FilialExportTarget (+30 more)
+Nodes (37): BadgeInfo, Bucket, buildRupturaKey(), buildRupturasPorFilialRows(), ComparacaoData, ComparacaoProdutoItem, deltaText(), FilialExportTarget (+29 more)
 
 ### Community 98 - "ProgramarPrecosPage.tsx"
 Cohesion: 0.07
@@ -1097,35 +1083,35 @@ Nodes (47): Aba, ProgramarPrecosAbas(), calcular(), CampoAlvo, CompanyKey, dataC
 
 ### Community 99 - "Collection Report Page"
 Cohesion: 0.08
-Nodes (25): Props, ProductDetailPageProps, EMPTY_FORM, ProductSearchResult, ProdutoAgrupadoPageProps, ProductSearchResult, ProdutoApostaPageProps, ProductSearchResult (+17 more)
+Nodes (24): DateRangeFilter(), DateRangeFilterProps, DateRangeValue, formatDisplay(), parseYmdToLocalDate(), SelectFilterProps, VendedorFilterProps, VendedorOption (+16 more)
 
 ### Community 100 - "collectionReport.ts"
-Cohesion: 0.16
-Nodes (29): ColecaoDetalheCanal, ColecaoDetalheDestaque, GET(), isEcommerceFilial(), buildEcommerceCollectionFilter(), buildEcommerceFilialFilter(), buildSalesFilialFilter(), CollectionComparativeExtras (+21 more)
+Cohesion: 0.08
+Nodes (49): chartDisp(), ColecaoConfig, ColecaoPanelItem, ColecaoPanelMonthPoint, fetchEcommerceVendasPorColecao(), fetchMonthsByGroup(), fetchSkusCadastradosPorCodigo(), GET() (+41 more)
 
 ### Community 101 - "Performance Export to Excel"
-Cohesion: 0.05
-Nodes (82): GET(), GET(), GET(), GET(), POST(), RequestBody, PATCH(), GET() (+74 more)
+Cohesion: 0.06
+Nodes (73): GET(), GET(), GET(), GET(), POST(), RequestBody, GET(), ProductDetailKPIsProps (+65 more)
 
 ### Community 102 - "Transfer Adjustment Script"
 Cohesion: 0.17
 Nodes (17): ajustar_transferencia(), buscar_regras_entrada_por_tipo(), buscar_responsaveis_disponiveis(), carregar_dados_atual(), conectar_banco(), determinar_cm_operacao_saida(), main(), DataFrame (+9 more)
 
 ### Community 103 - "types.ts"
-Cohesion: 0.08
-Nodes (43): AbaDimensoes(), ItemSelecionavel, ModalCriarProps, ORDEM_DIMENSOES, Props, Aba, AbaProdutoProps, AlterarCadastroPage() (+35 more)
+Cohesion: 0.09
+Nodes (38): AbaDimensoes(), ItemSelecionavel, ModalCriarProps, ORDEM_DIMENSOES, Props, Aba, AbaProdutoProps, AlterarCadastroPage() (+30 more)
 
 ### Community 104 - "Barcode & Recebimento Resolution"
-Cohesion: 0.17
-Nodes (22): chaveItem(), CorEtiqueta, ImprimirEtiquetasPage(), mesmaCor(), montarItem(), ProdutoEtiqueta, SugestaoProduto, BASES_HTTP (+14 more)
+Cohesion: 0.15
+Nodes (26): chaveItem(), CorEtiqueta, ImprimirEtiquetasPage(), mesmaCor(), montarItem(), ProdutoEtiqueta, SugestaoProduto, BASES_HTTP (+18 more)
 
 ### Community 106 - "Fix Romaneio Records Script"
 Cohesion: 0.18
 Nodes (17): buscar_empresa_filial(), conectar_banco(), corrigir_entrada(), corrigir_saida(), determinar_cm_operacao(), determinar_tipo_entrada(), main(), obter_cm_desc_operacao() (+9 more)
 
 ### Community 107 - "Notification Lock Settings Store"
-Cohesion: 0.10
-Nodes (37): AbaMeta, AbaInfo, AcaoAlteracao, AlteracaoRegistro, analisarImportacao(), aplicarImportacao(), calcularPareamento(), carregarParaComparar() (+29 more)
+Cohesion: 0.12
+Nodes (46): montarDicionario(), AcaoAlteracao, AlteracaoRegistro, analisarImportacao(), aplicarImportacao(), calcularPareamento(), carregarDicionario(), carregarParaComparar() (+38 more)
 
 ### Community 108 - "Saida Group Planning Routes"
 Cohesion: 0.06
@@ -1144,44 +1130,44 @@ Cohesion: 0.22
 Nodes (19): ALLOWED_COMPANIES, GET(), isDataUrl(), POST(), VALID_KINDS, ensureDataFile(), ensureTable(), FILE_PATH (+11 more)
 
 ### Community 112 - "Redis Transfer Storage"
-Cohesion: 0.07
-Nodes (71): POST(), DELETE(), ensureTable(), GET(), PUT(), ensureTable(), GET(), POST() (+63 more)
+Cohesion: 0.12
+Nodes (39): GET(), normalizarTamanhos(), POST(), regravarConferencia(), GET(), POST(), GET(), POST() (+31 more)
 
 ### Community 113 - "Stagnant Products Page & Export"
-Cohesion: 0.09
-Nodes (36): calcularDivergenciaItem(), DivergenciaItem, argb(), br0(), brData(), buildContasReceberXlsx(), CENTER, exportContasReceberXlsx() (+28 more)
+Cohesion: 0.11
+Nodes (32): argb(), br0(), brData(), buildContasReceberXlsx(), CENTER, F_BOLD, F_HDR, F_NET (+24 more)
 
 ### Community 114 - ".request"
-Cohesion: 0.18
-Nodes (13): POST(), POST(), fetchMenorCodigoBarra(), BarraRow, limpar(), ProdutoCodigoResolvido, ProdutoRow, resolverProdutosPorCodigo() (+5 more)
+Cohesion: 0.07
+Nodes (34): assumirRascunhoApi(), biparCodigo(), buscarProdutoPorCodigoBarras(), carregarBipagem(), chaveLinha(), defeitoFilialOption(), descontarGravados(), executarOperacaoLote() (+26 more)
 
 ### Community 115 - "Product Extract Investigation Script"
 Cohesion: 0.39
 Nodes (16): conectar(), investigar_coluna_90x90(), investigar_entrada_saida_normal(), investigar_entradas_romaneio(), investigar_estoque_atual(), investigar_filial(), investigar_loja_saida(), investigar_movimentos_estoque() (+8 more)
 
 ### Community 116 - "Saída/Entrada Executor"
-Cohesion: 0.09
-Nodes (45): brl, dataLocal(), fmtBRL(), fmtData(), fmtDataHora(), fmtDoc(), useFatApi(), ClienteDetalheCard() (+37 more)
+Cohesion: 0.06
+Nodes (89): ApiErro, brl, dataLocal(), fmtBRL(), fmtData(), fmtDataHora(), fmtDoc(), useFatApi() (+81 more)
 
 ### Community 117 - "Compra Trânsito Reconciliation"
-Cohesion: 0.12
-Nodes (28): GET(), GET(), GET(), GET(), CepInfo, consultarCep(), FilialNotaExtra, fetchFiliaisNota() (+20 more)
+Cohesion: 0.15
+Nodes (22): GET(), GET(), GET(), CepInfo, consultarCep(), GqlAddress, GqlPedido, GqlResumo (+14 more)
 
 ### Community 118 - "route.ts"
-Cohesion: 0.15
-Nodes (25): GET(), GET(), VendaLoja, addDiasYmd(), hojeBrasilia(), isYmd(), listarDias(), mapWithConcurrency() (+17 more)
+Cohesion: 0.17
+Nodes (23): GET(), GET(), VendaLoja, POST(), addDiasYmd(), hojeBrasilia(), isYmd(), listarDias() (+15 more)
 
 ### Community 119 - "Filial Sync Status Page"
 Cohesion: 0.16
 Nodes (19): addDays(), brl(), delta(), FINANCIAL_LABEL, fmtDate(), FULFILLMENT_LABEL, int(), MESES_TITULO (+11 more)
 
 ### Community 120 - "findUserByUsername"
-Cohesion: 0.08
-Nodes (59): GET(), PUT(), GET(), isValidYmd(), MATRIZ_FILIAIS, PUT(), GET(), GET() (+51 more)
+Cohesion: 0.12
+Nodes (23): cleanDestino(), GET(), getDestinoSalvo(), matchFilial(), normalizeDigits(), normalizeFilialValue(), TipoOperacao, GET() (+15 more)
 
 ### Community 121 - "defeitos.ts"
-Cohesion: 0.10
-Nodes (38): GET(), BarcodeItemLike, canonicalCor(), choosePreferredBarcode(), compareBarcodePreference(), fillMissingBarcodes(), resolveBarcodesMap(), temBarcode() (+30 more)
+Cohesion: 0.20
+Nodes (20): contarItens(), ExclusoesTransferenciaPanel(), Props, Rascunho, RASCUNHO_VAZIO, ProdutoTransferencia, FileShape, SeedRegra (+12 more)
 
 ### Community 122 - "Investigate Stock Entries Script"
 Cohesion: 0.18
@@ -1196,28 +1182,28 @@ Cohesion: 0.18
 Nodes (15): conectar_banco(), main(), Verifica transferências que têm saída mas não têm entrada correspondente, Verifica registros órfãos (itens sem cabeçalho ou vice-versa), Verifica consistência entre LOJA_SAIDAS/LOJA_ENTRADAS e ESTOQUE_PROD_SAI/ENT, Verifica se o estoque está inconsistente (soma de movimentações não bate), Verifica transferências criadas recentemente (últimas 24 horas), Conecta ao SQL Server com timeout e fallback (+7 more)
 
 ### Community 125 - "Relatórios Processing Pipeline"
-Cohesion: 0.32
-Nodes (19): GET(), GET(), Ctx, DELETE(), GET(), POST(), GET(), POST() (+11 more)
+Cohesion: 0.26
+Nodes (22): GET(), GET(), Ctx, DELETE(), GET(), POST(), GET(), POST() (+14 more)
 
 ### Community 126 - "hasPostgres"
-Cohesion: 0.13
-Nodes (26): GET(), ensureCompraCicloRuntime(), CadastroAproveitamento, CorCadastro, AumentosDescontosDetalheResult, AumentosDescontosFilters, AumentosDescontosPorTicketResult, AumentosDescontosResult (+18 more)
+Cohesion: 0.28
+Nodes (14): GET(), AumentosDescontosDetalheResult, AumentosDescontosFilters, AumentosDescontosPorTicketResult, AumentosDescontosResult, fetchAumentosDescontos(), fetchAumentosDescontosDetalhe(), fetchAumentosDescontosPorTicket() (+6 more)
 
 ### Community 127 - "Destino & Log Entradas"
 Cohesion: 0.12
 Nodes (51): DELETE(), GET(), getUsername(), normalizeTipo(), POST(), PUT(), respostaEmUso(), respostaEvento() (+43 more)
 
 ### Community 128 - "normalizeRole"
-Cohesion: 0.24
-Nodes (7): AprovacoesPage(), STATUS_LABEL, ClienteCorporativoCriado, ClienteCorporativoListItem, EnderecoBloco, RegistroPendente, RegistroStatus
+Cohesion: 0.15
+Nodes (17): resolveCompanyDynamic(), EMPRESAS, empresaSchema, registerDiscoveryTools(), texto(), curvaNoPeriodo(), normCodigo(), registerProdutoCurvaTools() (+9 more)
 
 ### Community 129 - "page.tsx"
-Cohesion: 0.16
-Nodes (34): ancora(), EtiquetaSvg(), xDoTexto(), barrasDoBinario(), encodeBarcode(), motivoFalha(), calcularLayout(), ElementoLayout (+26 more)
+Cohesion: 0.18
+Nodes (30): ancora(), EtiquetaSvg(), xDoTexto(), barrasDoBinario(), encodeBarcode(), motivoFalha(), calcularLayout(), ElementoLayout (+22 more)
 
 ### Community 130 - "useAuth"
-Cohesion: 0.05
-Nodes (55): AlterarSenhaPage(), BuscaResult, CatalogoAdminPage(), CatalogoItem, CorProduto, ProdutoImagem, CorporativoLayout(), cicloInitScript() (+47 more)
+Cohesion: 0.03
+Nodes (69): AlterarSenhaPage(), AprovacoesPage(), STATUS_LABEL, BuscaResult, CatalogoAdminPage(), CatalogoItem, CorProduto, ProdutoImagem (+61 more)
 
 ### Community 131 - "normalizeFilialLookupKey"
 Cohesion: 0.13
@@ -1225,15 +1211,15 @@ Nodes (23): ColecaoDeck(), ColecaoDeckProps, fmtCurrency0(), fmtCurrency2(), fmt
 
 ### Community 132 - "Compra Trânsito Reconciliation"
 Cohesion: 0.08
-Nodes (38): POST(), RequestBody, fmtCurrency(), fmtInt(), fmtPct1(), ordinal(), pad2(), TopProdutosDeck() (+30 more)
+Nodes (37): POST(), RequestBody, fmtCurrency(), fmtInt(), fmtPct1(), ordinal(), pad2(), TopProdutosDeck() (+29 more)
 
 ### Community 133 - "Compra Data Fixa Store"
 Cohesion: 0.18
 Nodes (20): BarraRow, buscarProdutosParaEtiqueta(), buscarSugestoesProduto(), condicaoTermo(), CorEtiqueta, CorRow, descNormalizada(), EMPRESA_CODES (+12 more)
 
 ### Community 134 - "Presentation Generator & Filters"
-Cohesion: 0.14
-Nodes (14): buscarProdutoPorCodigoBarras(), executarTransferencia(), fetchLogDetalhes(), fetchLogEntradas(), fetchLogSaidas(), Filial, LogDetalheItem, Produto (+6 more)
+Cohesion: 0.12
+Nodes (17): naFilaDeBipe(), naFilaDeBipe(), buscarProdutoPorCodigoBarras(), executarTransferencia(), fetchLogDetalhes(), fetchLogEntradas(), fetchLogSaidas(), Filial (+9 more)
 
 ### Community 135 - "Romaneio Generation Investigation"
 Cohesion: 0.21
@@ -1248,39 +1234,39 @@ Cohesion: 0.12
 Nodes (16): 1️⃣ ESTOQUE_PROD_SAI (Cabeçalho de Saída), 2️⃣ ESTOQUE_PROD1_SAI (Item de Saída), 3️⃣ ESTOQUE_PROD_ENT (Cabeçalho de Entrada), 4️⃣ ESTOQUE_PROD1_ENT (Item de Entrada), ✅ **A TRANSFERÊNCIA ESTÁ CORRETA E PODE SER EXECUTADA!**, 📊 ANÁLISE VISUAL DA TRANSFERÊNCIA DE TESTE, ✅ CONCLUSÃO, 📋 DADOS DA TRANSFERÊNCIA (+8 more)
 
 ### Community 138 - "vm-store.ts"
-Cohesion: 0.09
-Nodes (56): ConfirmarBody, POST(), GET(), GET(), POST(), PreviewBody, GET(), escopoPermiteFilial() (+48 more)
+Cohesion: 0.05
+Nodes (83): ConfirmarBody, POST(), GET(), GET(), POST(), PreviewBody, GET(), BipeItem (+75 more)
 
 ### Community 139 - "Transfer Control Page"
-Cohesion: 0.12
-Nodes (29): cleanDestinoValue(), conferePorTamanho(), DESTINO_DEFEITO_LIBERADO, editarQtdRomaneio(), executarEntradaEstoqueLote(), fetchConfirmados(), fetchConfirmadosOuNull(), fetchDestinoRomaneio() (+21 more)
+Cohesion: 0.10
+Nodes (35): autorizar(), GET(), POST(), cleanDestinoValue(), conferePorTamanho(), DESTINO_DEFEITO_LIBERADO, editarQtdRomaneio(), executarEntradaEstoqueLote() (+27 more)
 
 ### Community 140 - "Tecido Estoque Matching Script"
-Cohesion: 0.12
-Nodes (22): buscar_entradas_orfas(), buscar_produtos_entrada(), conectar_banco(), criar_registros_estoque_prod_ent(), main(), Cria registros em ESTOQUE_PROD_ENT e ESTOQUE_PROD1_ENT baseado em LOJA_ENTRADAS, Conecta ao SQL Server com timeout e fallback, Busca registros em LOJA_ENTRADAS sem correspondência em ESTOQUE_PROD_ENT (+14 more)
+Cohesion: 0.23
+Nodes (13): difflib, buscar_estoque(), buscar_subgrupos_grades_banco(), conectar_banco(), encontrar_matches(), gerar_excel(), main(), normalizar_grade() (+5 more)
 
 ### Community 141 - "Saídas Linx Investigation Script"
 Cohesion: 0.13
-Nodes (17): DateRangeFilter(), DateRangeFilterProps, DateRangeValue, formatDisplay(), parseYmdToLocalDate(), VendedorFilterProps, VendedorOption, Props (+9 more)
+Nodes (18): fetchClientes(), fetchProdutos(), TabKey, VendedorDetalhePage(), VendedorDetalhePageProps, parseDateRangeFromSearchParams(), VendedoresPage(), VendedoresPageProps (+10 more)
 
 ### Community 142 - "trava-entrada-duplicada.ts"
-Cohesion: 0.11
-Nodes (23): FILTROS, LinxProduto, MapaData, opcoesTexto(), Props, ShopifyMapaLinx(), STATUS_LABEL, STATUS_SHOPIFY (+15 more)
+Cohesion: 0.10
+Nodes (29): GET(), FILTROS, LinxProduto, MapaData, opcoesTexto(), Props, ShopifyMapaLinx(), STATUS_LABEL (+21 more)
 
 ### Community 143 - "GastosCompraPanel.tsx"
-Cohesion: 0.07
-Nodes (70): brl(), codigoDistinto(), compacto(), dataBr(), dataBrCompleta(), dataCurta(), hojeIso(), mesCurto() (+62 more)
+Cohesion: 0.08
+Nodes (41): ATALHOS, Edicao, ParcelasEditor(), Props, renumerar(), COMPRA_GASTO_CANAIS, COMPRA_GASTO_CANAL_LABEL, CompraGastoCanal (+33 more)
 
 ### Community 144 - "Colecao Presentation Deck"
-Cohesion: 0.11
-Nodes (31): GET(), POST(), GastoSyncStatus, moeda(), CompraTransito, adiarDias(), cents(), deslocarVencimento() (+23 more)
+Cohesion: 0.25
+Nodes (14): GET(), POST(), CompraGastoItem, gerarParcelas(), itensTotal(), avisoDeCustoFaltante(), combinarObservacao(), CompraTransitoMaterializada (+6 more)
 
 ### Community 145 - "page.tsx"
-Cohesion: 0.24
-Nodes (12): GET(), SincronizacaoPage(), SincronizacaoPayload, STATUS_LABEL, classificarStatus(), fetchSincronizacaoFiliais(), formatarDelta(), normalizarFilial() (+4 more)
+Cohesion: 0.21
+Nodes (14): GET(), SincronizacaoPage(), SincronizacaoPayload, STATUS_LABEL, classificarStatus(), fetchSincronizacaoFiliais(), formatarDelta(), normalizarFilial() (+6 more)
 
 ### Community 146 - "autorizarCadastro"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (22): GET(), Body, POST(), GET(), Body, lista(), POST(), POST() (+14 more)
 
 ### Community 147 - "Cloudflare/AWS Tunnel Setup Docs"
@@ -1305,7 +1291,7 @@ Nodes (14): Instalação do Proxy na AWS EC2, Uso rápido, Comandos úteis na EC
 
 ### Community 152 - "Stock vs Projection Reconciliation Script"
 Cohesion: 0.07
-Nodes (35): conectar(), get_db_config(), main(), Estoque da categoria: produtos que NÃO venderam nos últimos GIRO_OBSOLETO_DIAS d, Estoque (para a categoria) de produtos que:     - venderam no período [dias_fim, Estoque total por categoria (GRUPO_PRODUTO), sem filtro de giro.     Se categor, run_estoque_giro_faixa_disjunta(), run_estoque_obsoleto() (+27 more)
+Nodes (31): conectar(), get_db_config(), main(), Estoque da categoria: produtos que NÃO venderam nos últimos GIRO_OBSOLETO_DIAS d, Estoque (para a categoria) de produtos que:     - venderam no período [dias_fim, Estoque total por categoria (GRUPO_PRODUTO), sem filtro de giro.     Se categor, run_estoque_giro_faixa_disjunta(), run_estoque_obsoleto() (+23 more)
 
 ### Community 153 - "Transfer SQL Validation Script"
 Cohesion: 0.24
@@ -1313,19 +1299,19 @@ Nodes (11): conectar_banco(), main(), Valida se a tabela SEQUENCIAIS precisa ser
 
 ### Community 154 - "AlterarPrecosPage.tsx"
 Cohesion: 0.27
-Nodes (16): DELETE(), GET(), getCompany(), POST(), deleteProdutoAgrupadoGroup(), ensureDataDir(), ensureTable(), listProdutoAgrupadoGroups() (+8 more)
+Nodes (16): DELETE(), GET(), getCompany(), POST(), deleteProdutoDescontinuado(), ensureDataDir(), ensureTable(), listProdutosDescontinuados() (+8 more)
 
 ### Community 155 - "limpar"
 Cohesion: 0.19
 Nodes (23): DELETE(), PATCH(), sanitizeColumns(), GET(), POST(), sanitizeColumns(), CROSS_COLUMN_KEYS, getReportMeta() (+15 more)
 
 ### Community 156 - "getNeonSql"
-Cohesion: 0.09
-Nodes (42): GET(), guardar(), GET(), GET(), GET(), GET(), fetchTamanhosPorGrade(), GET() (+34 more)
+Cohesion: 0.07
+Nodes (29): abrirFilialApi(), adotarRascunhoApi(), atualizarRascunhoApi(), baseLista(), biparCodigo(), buscarProdutoPorCodigoBarras(), cabecalhoDoServidor(), cabecalhoLocal() (+21 more)
 
 ### Community 157 - "xlsx"
-Cohesion: 0.08
-Nodes (26): naturezaValidada(), naturezaValidadaFilial(), CatalogoNotas, ClienteCandidato, ClienteFatListItem, DevolucaoInput, DevolucaoItemInput, DevolucaoPreviewItem (+18 more)
+Cohesion: 0.18
+Nodes (14): FilialNotaExtra, naturezaValidada(), naturezaValidadaFilial(), CatalogoNotas, PadroesNatureza, cache, cacheSobre4, fetchCatalogoNotas() (+6 more)
 
 ### Community 158 - "InventarioBipagemPage"
 Cohesion: 0.36
@@ -1333,15 +1319,15 @@ Nodes (8): APPLY, base, connect(), envRaw, envVar(), head(), main(), q()
 
 ### Community 159 - "Vendedor Produto Detalhe Page"
 Cohesion: 0.09
-Nodes (50): GET(), GET(), GET(), consumidorFinalPadrao(), naturezaPadrao(), naturezasDoDestino(), FILTROS_STATUS, naturezaSoNfAntiga() (+42 more)
+Nodes (51): GET(), GET(), POST(), FILTROS_STATUS, naturezaSoNfAntiga(), statusNfeLabel(), ImpostoInformado, MaterialFatOpcao (+43 more)
 
 ### Community 160 - "page.tsx"
 Cohesion: 0.08
 Nodes (35): ALLOWED_COMPANIES, POST(), RequestBody, buildProductLabel(), buildStores(), buildSynthesis(), buildWeekly(), fetchCoresAtivas() (+27 more)
 
 ### Community 161 - "types.ts"
-Cohesion: 0.15
-Nodes (24): CR_CATEGORIAS, CR_FORMAS_VENDA, CrCategoriaKey, addDias(), diaUtil(), feriadosCache, feriadosDoAno(), fetchContasReceber() (+16 more)
+Cohesion: 0.13
+Nodes (28): col(), CONTAS_RECEBER_COLUMNS, contasReceberMeta, CR_CATEGORIAS, CR_FORMAS_VENDA, CrCategoriaKey, PRESETS, addDias() (+20 more)
 
 ### Community 162 - "Projeção Estoque Documentation"
 Cohesion: 0.25
@@ -1352,48 +1338,48 @@ Cohesion: 0.29
 Nodes (9): conectar_banco(), investigar_campos_exclusao(), investigar_loja_saidas(), investigar_relacao_romaneio_loja_saidas(), main(), Investiga relação entre romaneio e LOJA_SAIDAS, Investiga campos relacionados a exclusão, Conecta ao SQL Server com timeout e fallback (+1 more)
 
 ### Community 164 - "Stock/Sales SP Investigation Script"
-Cohesion: 0.29
-Nodes (9): conectar_banco(), investigar_exemplos_loja_saidas(), investigar_relacao_estoque_loja_saidas(), investigar_stored_procedure_completa(), main(), Investiga relação entre ESTOQUE_PROD_SAI e LOJA_SAIDAS, Conecta ao SQL Server com timeout e fallback, Investiga a stored procedure completa (+1 more)
+Cohesion: 0.14
+Nodes (26): acumularEntry(), applyClusterCoverageBias(), buildTransferLensIndex(), calcDemandaPonderada(), calcDiaria(), calcDiasAlvo(), calcDiasCobertura(), calculateTransfers() (+18 more)
 
 ### Community 165 - "Sequenciais Table Investigation"
-Cohesion: 0.24
-Nodes (11): POST(), RequestBody, paletteForIndex(), buildOneCard(), chartDisp(), fetchComparativoResumido(), fetchSkusCadastradosPorCodigo(), mapPool() (+3 more)
+Cohesion: 0.21
+Nodes (14): Body, POST(), BlackItem, BlackItensResult, BlackRebaixa, chaveCor(), chunk(), EstoqueProdutoFilialRow (+6 more)
 
 ### Community 166 - "Entry/Exit Type Investigation Script"
 Cohesion: 0.29
 Nodes (9): conectar_banco(), investigar_estrutura_entrada(), investigar_estrutura_saida(), investigar_valores_tipo(), main(), Investiga estrutura de ESTOQUE_PROD_SAI procurando campos de tipo, Investiga valores únicos de campos de tipo nas tabelas, Conecta ao SQL Server com timeout e fallback (+1 more)
 
 ### Community 167 - "Raw Data Fetchers"
-Cohesion: 0.17
-Nodes (21): brtMeiaNoite(), cache, CategoriaDivergencia, classificar(), conciliarShopify(), dashboardPorDia(), dashboardPorPedido(), DiaValores (+13 more)
+Cohesion: 0.15
+Nodes (23): brtMeiaNoite(), cache, CategoriaDivergencia, classificar(), ConciliacaoShopify, conciliarShopify(), dashboardPorDia(), dashboardPorPedido() (+15 more)
 
 ### Community 168 - "Compra Sugerida ABC Report"
 Cohesion: 0.12
 Nodes (15): 1. Instalação Completa, 2. Configurar Firewall (no Google Cloud Shell), 3. Configurar Variáveis de Ambiente, 📁 Arquivos, 🔧 Comandos Úteis, Iniciar servidor, Parar servidor, 📝 Passo a Passo Manual (+7 more)
 
 ### Community 169 - "Stored Procedure Test Script"
-Cohesion: 0.29
-Nodes (9): conectar_banco(), main(), Verifica estado depois da stored procedure, Conecta ao SQL Server com timeout e fallback, Verifica estado antes da stored procedure, Testa a stored procedure, testar_stored_procedure(), verificar_antes() (+1 more)
+Cohesion: 0.09
+Nodes (38): CategoryData, ControlePerformancePage(), FilialRow, formatCompactSignedPctForBadge(), formatCurrency(), formatSignedPct(), getCategoryHeaderLabel(), getCombinedCategoryMetrics() (+30 more)
 
 ### Community 170 - "route.ts"
 Cohesion: 0.08
-Nodes (33): Props, ALINHAMENTOS, ConfiguracaoEtiqueta(), Props, arredondar(), EditorVisualEtiqueta(), EstadoArraste, estimarLarguraTextoMm() (+25 more)
+Nodes (33): Props, ALINHAMENTOS, ConfiguracaoEtiqueta(), NumeroCampo(), Props, arredondar(), EditorVisualEtiqueta(), EstadoArraste (+25 more)
 
 ### Community 171 - "Pedido corporativo → Pedido de Venda Atacado no Linx (form 080201SPK)"
 Cohesion: 0.13
 Nodes (14): 1. Onde e como o Linx cria o pedido, 2. Gatilhos (triggers) — por que inserir é seguro, 3. Cabeçalho `VENDAS` — o que é padronizável (constante em 25.314 pedidos), 4. Itens `VENDAS_PRODUTO` — grade VO/VE, 5. Estado atual do código (o que já existe), 6. Fluxo proposto, 7. Decisões do dono (fechadas), Campos decididos no momento do pedido (não vêm do cadastro) (+6 more)
 
 ### Community 172 - "exportRelatorioAbasXlsx.ts"
-Cohesion: 0.21
-Nodes (17): Body, limpar(), POST(), calcular(), ItemPreco, limpar(), mesmoValor(), MontagemTarefa (+9 more)
+Cohesion: 0.22
+Nodes (11): CachedToken, clearShopifyToken(), credentialsOrThrow(), getAccessToken(), GraphqlResponse, requestToken(), ShopifyError, shopifyGraphql() (+3 more)
 
 ### Community 173 - "Historico Transferencias Page"
 Cohesion: 0.16
 Nodes (12): args, CASOS, config, FILIAIS, filialUnica, main(), medirLargura(), medirProfundidade() (+4 more)
 
 ### Community 174 - "route.ts"
-Cohesion: 0.14
-Nodes (19): aggregateLogicalStock(), ControleTransferenciasTable(), curvaLabelCurto(), fmtDiasPt(), fmtUnPt(), getFilialData(), getTransferItemKey(), QTT_STATUS_LABEL (+11 more)
+Cohesion: 0.07
+Nodes (34): aggregateLogicalStock(), ControleTransferenciasTable(), ControleTransferenciasTableProps, curvaLabelCurto(), fmtDiasPt(), fmtUnPt(), getFilialData(), getTransferItemKey() (+26 more)
 
 ### Community 175 - "Contagem Inventory Investigation"
 Cohesion: 0.47
@@ -1404,28 +1390,28 @@ Cohesion: 0.17
 Nodes (18): barraKey(), casarLista(), ColecaoExclusaoVendas(), ColecaoExclusaoVendasProps, fmtData(), fmtMoeda(), fold(), normalizeCor() (+10 more)
 
 ### Community 177 - "EmbalagensAviamentosPage.tsx"
-Cohesion: 0.08
-Nodes (26): generateMetadata(), VmRoute(), VmRouteProps, BipeItem, BipeOcorrencia, BipeResposta, chaveSku(), CorDisponivel (+18 more)
+Cohesion: 0.29
+Nodes (11): conectar_banco(), estoque_banco_por_filial(), estoque_csv(), main(), normalizar(), normalizar_para_comparacao(), Soma estoque do CSV estoque_tratados considerando apenas as mesmas filiais,, UPPER + trim, e opcionalmente normalizar acentos para comparação. (+3 more)
 
 ### Community 179 - "Report Query Route"
 Cohesion: 0.43
 Nodes (7): base, connect(), env, head(), ledgerItem(), main(), q()
 
 ### Community 181 - "mapDetalhe.ts"
-Cohesion: 0.18
-Nodes (27): GET(), normalizeFilialKey(), produtoAggKey(), resolveCanonicalFilial(), GET(), DELETE(), GET(), getCompany() (+19 more)
+Cohesion: 0.19
+Nodes (19): DELETE(), GET(), getCompany(), POST(), ProductSearchResult, ProdutoApostaPageProps, deleteProdutoAposta(), ensureDataDir() (+11 more)
 
 ### Community 182 - "Romaneio Stored Procedures Investigation"
-Cohesion: 0.05
-Nodes (47): codecs, conectar(), main(), scalar(), secao(), conectar(), main(), scalar() (+39 more)
+Cohesion: 0.06
+Nodes (46): conectar_banco(), main(), Conecta ao SQL Server, Busca tipos de romaneio para saídas e entradas, codecs, conectar_banco(), investigar_estoque_atual(), investigar_estoque_historico() (+38 more)
 
 ### Community 183 - "HTML Export Utility"
 Cohesion: 0.36
 Nodes (5): applyInlineStyles(), exportElementToHtml(), ExportOptions, getAllCssRules(), getComputedStylesString()
 
 ### Community 184 - "CurvaPorProdutoPickerModal.tsx"
-Cohesion: 0.27
-Nodes (16): DELETE(), GET(), getCompany(), POST(), deleteProdutoDescontinuado(), ensureDataDir(), ensureTable(), listProdutosDescontinuados() (+8 more)
+Cohesion: 0.31
+Nodes (10): Canal, MesCalc, ResumoCalc, Props, dinheiroDif(), GrupoTabela, Linha, Props (+2 more)
 
 ### Community 185 - "Galeao Entradas Confirmation Script"
 Cohesion: 0.36
@@ -1436,12 +1422,12 @@ Cohesion: 0.08
 Nodes (48): BASES_PERMITIDAS, GET(), getDataDir(), TIPOS, ArquivoGerado, extrairResultado(), getPythonBin(), getScriptDir() (+40 more)
 
 ### Community 187 - "client.ts"
-Cohesion: 0.28
-Nodes (10): GET(), fetchLoteDetalheMisto(), reverterLoteMisto(), HistoricoLote, loteTemCor(), descricoesProdutos(), descricoesTabelas(), fetchLoteDetalhe() (+2 more)
+Cohesion: 0.24
+Nodes (13): GET(), POST(), fetchHistoricoLotesMisto(), reverterLoteMisto(), fetchHistoricoLinhas(), HistoricoLote, toNumber(), loteTemCor() (+5 more)
 
 ### Community 188 - "TabelaPlanejamento.tsx"
 Cohesion: 0.20
-Nodes (23): brl(), Canal, compacto(), MesCalc, MESES_CURTOS, percentual(), ResumoCalc, variacao() (+15 more)
+Nodes (21): brl(), calcularResumo(), CANAIS, compacto(), percentual(), variacao(), classeAtingimento(), GraficoMensal() (+13 more)
 
 ### Community 190 - "Polyester Fabric Sales Analysis"
 Cohesion: 0.29
@@ -1456,12 +1442,12 @@ Cohesion: 0.13
 Nodes (14): 1) Inventário geral, 2) Matriz de páginas (todas), 3.1 Curva ABC, 3.2 Compras salvas, 3.3 Compra final, 3.4 Produtos comprados e listas, 3.5 Saídas e entradas, 3.6 Controle de estoque e projeção (+6 more)
 
 ### Community 193 - "route.ts"
-Cohesion: 0.83
-Nodes (3): GET(), POST(), resolveCompanyFromRequest()
+Cohesion: 0.20
+Nodes (17): GET(), isValidYmd(), MATRIZ_FILIAIS, PUT(), EMBALAGEM_IDS, estoqueInicialMap(), JANELAS_DIAS, ARQUIVO (+9 more)
 
 ### Community 194 - "pedidoVendaLinx.ts"
-Cohesion: 0.12
-Nodes (25): CachedToken, credentialsOrThrow(), getAccessToken(), GraphqlResponse, requestToken(), ShopifyError, shopifyGraphql(), sleep() (+17 more)
+Cohesion: 0.22
+Nodes (15): fetchBarras(), fetchLinxProdutos(), fetchShopifyCmv(), fetchSkus(), Linha, LinxProd, num(), numKey() (+7 more)
 
 ### Community 195 - "Compras Salvas List Panel"
 Cohesion: 0.13
@@ -1476,32 +1462,32 @@ Cohesion: 0.08
 Nodes (23): 1. O produto precisa ter vendas, 2. Condição básica, 📊 Como a tela está organizada, 🎯 De onde sai cada transferência, 🖱️ Detalhes ao passar o mouse, 🎓 Em resumo, 🚫 Evitar duplicidade, Guia: Página de Transferências (+15 more)
 
 ### Community 198 - "reportCustosDefeitos.ts"
-Cohesion: 0.14
-Nodes (27): AprovarCadastroPage(), EMPTY_OPTIONS, CepTarget, DetalheClienteCorporativoPage(), fmtData(), ClienteCorporativoForm(), ClienteCorporativoFormProps, ComercialOptions (+19 more)
+Cohesion: 0.09
+Nodes (40): CadastroPublicoPage(), CadastroState, initial, AprovarCadastroPage(), EMPTY_OPTIONS, CepTarget, DetalheClienteCorporativoPage(), fmtData() (+32 more)
 
 ### Community 199 - "ClientesPage.tsx"
-Cohesion: 0.12
-Nodes (26): calcularCurvas(), Curva, CURVA_BADGE_CLASS, CURVA_BAR_CLASS, CURVA_LABEL, FilialData, FilialPerformancePage(), fmt() (+18 more)
+Cohesion: 0.36
+Nodes (9): compensarReversaoDeEstoque(), DELETE(), GET(), GradeItemRomaneio, isAdmin(), lerGradeDoRomaneio(), lerItensComEstoque(), PreviewItem (+1 more)
 
 ### Community 200 - "RealizadasPanel.tsx"
-Cohesion: 0.14
-Nodes (23): GET(), isValidYmd(), listDays(), mapWithConcurrency(), MATRIZ_FILIAIS, GET(), isValidYmd(), mapWithConcurrency() (+15 more)
+Cohesion: 0.09
+Nodes (36): Bucket, GET(), inicioDoDia(), MESES_ABREV, segundaDaSemana(), addDaysYmd(), GET(), isValidYmd() (+28 more)
 
 ### Community 201 - "ControleTransferenciasPage.tsx"
-Cohesion: 0.17
-Nodes (14): cache, CurvasCategoriaParams, CurvasCategoriaResultado, DimCategoria, DIMS_CATEGORIA, ItemCategorizavel, mapLimit(), medirCurvas() (+6 more)
+Cohesion: 0.29
+Nodes (9): conectar_banco(), investigar_exemplos_loja_saidas(), investigar_relacao_estoque_loja_saidas(), investigar_stored_procedure_completa(), main(), Investiga relação entre ESTOQUE_PROD_SAI e LOJA_SAIDAS, Conecta ao SQL Server com timeout e fallback, Investiga a stored procedure completa (+1 more)
 
 ### Community 204 - "BlackFridayPage"
-Cohesion: 0.10
-Nodes (33): GET(), GET(), buildDerivedFilialConfig(), staticNameOf(), buildEntradaFilialFilter(), buildScarfmeEcommerceFaturamentoFilialFilter(), normalizeFilialListForMatch(), restrictFiliaisToAllowed() (+25 more)
+Cohesion: 0.24
+Nodes (15): GET(), GET(), buildColecaoFilter(), buildExclusionFilter(), buildFilialFilterEntradas(), buildGradeFilter(), buildGrupoFilter(), buildLinhaFilter() (+7 more)
 
 ### Community 205 - "ProductsTable.tsx"
-Cohesion: 0.09
-Nodes (30): calculateChangePercentage(), ControleMovimentoKPIs, ControleMovimentoPage(), ControleMovimentoPageProps, formatCurrency(), formatNumber(), fetchDetalhes(), formatCurrency() (+22 more)
+Cohesion: 0.29
+Nodes (9): conectar_banco(), main(), Verifica estado depois da stored procedure, Conecta ao SQL Server com timeout e fallback, Verifica estado antes da stored procedure, Testa a stored procedure, testar_stored_procedure(), verificar_antes() (+1 more)
 
 ### Community 206 - "CompanyKey"
-Cohesion: 0.29
-Nodes (11): inteiro(), centavos(), dataHora(), EditorOrcado(), LINHAS, paraTexto(), Props, Rascunho (+3 more)
+Cohesion: 0.36
+Nodes (9): inteiro(), MESES_CURTOS, centavos(), dataHora(), EditorOrcado(), LINHAS, paraTexto(), Rascunho (+1 more)
 
 ### Community 207 - "Date Range Picker Types"
 Cohesion: 0.33
@@ -1512,64 +1498,64 @@ Cohesion: 0.33
 Nodes (5): buildCommand, devCommand, framework, installCommand, regions
 
 ### Community 209 - "exportToPDF.ts"
-Cohesion: 0.07
-Nodes (39): moneyUnit(), parsePrecoUnitario(), parseQtd(), gentilePadrao(), LINHA_VAZIA, LinhaGentile, LinhaLivre, LinhaPremier (+31 more)
+Cohesion: 0.10
+Nodes (48): brl(), codigoDistinto(), compacto(), dataBr(), dataBrCompleta(), dataCurta(), hojeIso(), mesCurto() (+40 more)
 
 ### Community 210 - "ProductDetailPage.tsx"
-Cohesion: 0.18
-Nodes (18): GET(), FILIAIS, FilialDef, getFiliaisByCompany(), MatrizEntryRow, matrizIdForCompany(), matrizNameForCompany(), buildFallbackCache() (+10 more)
+Cohesion: 0.14
+Nodes (20): GET(), FILIAIS, FilialDef, MatrizEntryRow, matrizIdForCompany(), matrizNameForCompany(), buildFallbackCache(), getIdToNameMap() (+12 more)
 
 ### Community 211 - "projecaoAviamentos.ts"
-Cohesion: 0.16
-Nodes (19): POST(), POST(), casaCriterio(), CETIM_POLIESTER, lencos(), LINHAS_LENCO, METRAGEM_REGRAS, MetragemClassificacao (+11 more)
+Cohesion: 0.09
+Nodes (38): buildWorkingColumns(), colTypeOf(), formatKpi(), GeradorRelatoriosPage(), GeradorRelatoriosPageProps, isNumericType(), parseValorReais(), SortDir (+30 more)
 
 ### Community 212 - "PrecoCorPanel.tsx"
-Cohesion: 0.18
-Nodes (20): GET(), POST(), PedidoLinxInput, PedidoLinxItem, PedidoLinxResumo, PedidoLinxStatus, bindFiliais(), detalharPedidoLinx() (+12 more)
+Cohesion: 0.16
+Nodes (32): DELETE(), POST(), PedidoLinxCancelamentoInput, cancelarPorPedidoLinx(), sincronizarItensPorPedidoLinx(), filiaisNotaDaEmpresa(), bindFiliais(), cancelarSaldoPedidoLinx() (+24 more)
 
 ### Community 213 - "projecaoSazonalCategoria.ts"
-Cohesion: 0.28
-Nodes (7): ClienteDetalhePageRoute(), generateMetadata(), Props, ClienteDetalhePage(), ClienteDetalhePageProps, fetchProdutos(), ClienteProdutoItem
+Cohesion: 0.50
+Nodes (4): ClienteDetalhePage(), ClienteDetalhePageProps, fetchProdutos(), ClienteProdutoItem
 
 ### Community 214 - "comparativoResumido.ts"
-Cohesion: 0.18
-Nodes (15): brl0(), brlCompact(), Card(), ComparativoResumidoDeckProps, Cover(), hex(), intBR(), hex() (+7 more)
+Cohesion: 0.19
+Nodes (14): brl0(), brlCompact(), Card(), ComparativoResumidoDeckProps, Cover(), hex(), intBR(), hex() (+6 more)
 
 ### Community 215 - "ProdutoGiroPage.tsx"
-Cohesion: 0.05
-Nodes (68): calcDuracaoDias(), CurvaAbcResponse, diarioHeatClass(), DiarioItem, DiarioResponse, duraClass(), EstoqueFilialEntry, FiliaisResponse (+60 more)
+Cohesion: 0.07
+Nodes (41): calcDuracaoDias(), CurvaAbcResponse, diarioHeatClass(), DiarioItem, DiarioResponse, duraClass(), EstoqueFilialEntry, FiliaisResponse (+33 more)
 
 ### Community 216 - "detectar-transferencias-externas.ts"
-Cohesion: 0.16
-Nodes (19): CompraDataFixaUpsertInput, computeTransitoSig(), fetchComprasDataFixa(), saveComprasDataFixa(), CompraTransitoIndexEntry, CatracaFreeze, useCatracaDataCompra(), CompraDataFixaEntry (+11 more)
+Cohesion: 0.31
+Nodes (8): CacheEntry, GET(), getCachedResponse(), inFlightRequests, ListaCompraResponseData, normalizeSearchParams(), responseCache, setCachedResponse()
 
 ### Community 217 - "PlanejamentoReceitaPage.tsx"
-Cohesion: 0.20
-Nodes (16): aaMesmosDias(), calcularMeses(), calcularResumo(), CANAIS, diasNoMes(), MESES_LONGOS, orcadoCanal(), razao() (+8 more)
+Cohesion: 0.50
+Nodes (7): aaMesmosDias(), calcularMeses(), diasNoMes(), MESES_LONGOS, orcadoCanal(), razao(), valorCanal()
 
 ### Community 218 - "resolveCanonicalFilial"
-Cohesion: 0.07
-Nodes (40): ItemDescrito, Resposta, Solicitacao, STATUS_LABEL, authHeaders(), FilaItem, GrupoPlano, ItemSaida (+32 more)
+Cohesion: 0.08
+Nodes (39): FurtoPendenteDetalhe(), ItemDescrito, Resposta, Solicitacao, STATUS_LABEL, authHeaders(), FilaItem, GrupoPlano (+31 more)
 
 ### Community 219 - "exportTicketsXlsx.ts"
-Cohesion: 0.29
-Nodes (9): conectar_banco(), investigar_dados_sequenciais(), investigar_estrutura_sequenciais(), main(), Verifica se ROMANEIO_PRODUTO é identity nas tabelas, Conecta ao SQL Server, Investiga estrutura da tabela SEQUENCIAIS, Investiga dados da tabela SEQUENCIAIS (+1 more)
+Cohesion: 0.36
+Nodes (6): GET(), executarQueryRelatorio(), FILIAIS_CONSIDERADAS, RELATORIO_QUERIES, RelatorioData, RelatorioType
 
 ### Community 220 - "page.tsx"
 Cohesion: 0.29
 Nodes (9): aggregate(), config, ECOM_FILIAIS, ecomQuery(), main(), POS_FILIAIS, posQuery(), quote() (+1 more)
 
 ### Community 221 - "formatDateForQuery"
-Cohesion: 0.06
-Nodes (89): isAdmin(), POST(), EstornarRequest, pad(), POST(), AcrescentarItemRequest, CorrigirItemRequest, ehRomaneioDeDefeito() (+81 more)
+Cohesion: 0.11
+Nodes (42): AcrescentarItemRequest, CorrigirItemRequest, ehRomaneioDeDefeito(), guardar(), lerEstoqueNoDefeito(), normaliza(), normalizarTamanhos(), POST() (+34 more)
 
 ### Community 222 - "Product Collections & Curve Drift"
 Cohesion: 0.60
 Nodes (5): Coleção Carnaval Adriane Galisteu, Drift de Curva (rotação de catálogo), Coleção Gold City, Ranking por Coleção (Poliéster), Coleção Trend 24
 
 ### Community 223 - "MapaClientesPage.tsx"
-Cohesion: 0.29
-Nodes (9): StateData, BrazilMap(), BrazilMapProps, getHoverColor(), getStateColor(), IBGE_TO_UF, resolveUF(), TooltipState (+1 more)
+Cohesion: 0.15
+Nodes (15): StateData, BrazilMap(), BrazilMapProps, getHoverColor(), getStateColor(), IBGE_TO_UF, resolveUF(), TooltipState (+7 more)
 
 ### Community 225 - "Product Price/Cost Update Route"
 Cohesion: 0.14
@@ -1580,8 +1566,8 @@ Cohesion: 0.17
 Nodes (11): 🔐 Autenticação, Cloudflare Tunnel (Recomendado - Sem Warning Page), ⚙️ Configurar no Vercel, 📡 Endpoints, 🌐 Expor na Internet, ⚠️ Importante, 🚀 Instalação Rápida, ngrok (Alternativa) (+3 more)
 
 ### Community 227 - "blackFriday.ts"
-Cohesion: 0.16
-Nodes (18): RupturaItem, CompraIdealCell(), CompraIdealCellProps, fmt(), MESES_PT, shortDate(), buildPerguntas(), cenario() (+10 more)
+Cohesion: 0.36
+Nodes (7): conectar_banco(), investigar_stored_procedures_transferencia(), investigar_todas_procedures_romaneio(), main(), Busca todas as procedures relacionadas a romaneio, Conecta ao SQL Server com timeout e fallback, Investiga stored procedures específicas de transferência
 
 ### Community 228 - "fix-tipos-romaneio-acento.mjs"
 Cohesion: 0.13
@@ -1592,16 +1578,16 @@ Cohesion: 0.19
 Nodes (15): diasColorClass(), diasLabel(), fetchParados(), formatDate(), MIN_DIAS_OPTIONS, ProdutosParadosPage(), ProdutosParadosPageProps, SortDir (+7 more)
 
 ### Community 230 - "test-projecao.js"
-Cohesion: 0.20
-Nodes (18): encodeRowMembros(), ReportRunContext, fetchCompraSugeridaAbc(), joinDistinct(), mapWithConcurrency(), MATRIZ_BY_COMPANY, mergeTransferLensEntries(), normalizeSet() (+10 more)
+Cohesion: 0.43
+Nodes (6): compactProduto(), escopoLinhaLabel(), linhaNerdSchema, ordenar(), ordenarPorSchema, registerTopProdutosTools()
 
 ### Community 231 - "executeQueryWithParams"
-Cohesion: 0.17
-Nodes (32): aggregateFilialProdutoSalesWithGroups(), aggregateProductDetailsWithGroups(), aggregateProdutoEstoquePorFilialWithGroups(), aggregateProdutoQtdePorFilialWithGroups(), buildEstoqueRowKey(), buildGroupAggregationKey(), buildGroupedMembers(), buildGroupedMembersWithSales() (+24 more)
+Cohesion: 0.09
+Nodes (54): DELETE(), GET(), getCompany(), POST(), EMPTY_FORM, ProductSearchResult, ProdutoAgrupadoPageProps, ProdutoEstoquePorFilialRow (+46 more)
 
 ### Community 232 - "page.tsx"
-Cohesion: 0.25
-Nodes (7): generateMetadata(), HistoricoTransferenciasPageProps, HistoricoTransferenciasPageRoute(), formatarData(), HistoricoTransferenciasPage(), HistoricoTransferenciasPageProps, TransferenciaRow
+Cohesion: 0.50
+Nodes (4): formatarData(), HistoricoTransferenciasPage(), HistoricoTransferenciasPageProps, TransferenciaRow
 
 ### Community 233 - "entradas_nerd_mes.py"
 Cohesion: 0.15
@@ -1612,16 +1598,16 @@ Cohesion: 0.33
 Nodes (5): graphify, ⛔ REGRA OBRIGATÓRIA E ÚNICA — CÁLCULO DE VENDAS / FATURAMENTO, ⛔ REGRA OBRIGATÓRIA — ESTOQUE SE MOVE PELO TRIGGER, NUNCA NA MÃO, ⛔ REGRA OBRIGATÓRIA — RECONSTRUIR ESTOQUE POR MOVIMENTO, ⛔ REGRA OBRIGATÓRIA — TODA PÁGINA NOVA TEM PERMISSÃO PRÓPRIA NO ADMIN
 
 ### Community 235 - "filial-resolver.ts"
-Cohesion: 0.33
-Nodes (5): AlterarPrecosPageProps, AlterarPrecosPageRoute(), generateMetadata(), Aba, AlterarPrecosAbas()
+Cohesion: 0.52
+Nodes (6): calcular(), ItemPreco, limpar(), mesmoValor(), montarTarefaPrecos(), normalizarTabelas()
 
 ### Community 236 - "page.tsx"
-Cohesion: 0.14
-Nodes (14): generateMetadata(), HistoricoSaidasEntradasRoute(), PageProps, fetchHistorico(), formatDate(), HistoricoResponse, HistoricoSaidasEntradasPage(), TipoOperacao (+6 more)
+Cohesion: 0.43
+Nodes (6): analyzeStockActions(), calculateMonthlyProjection(), formatProductDescription(), generateStockActionsPDF(), PurchaseAction, TransferAction
 
 ### Community 237 - "page.tsx"
 Cohesion: 0.06
-Nodes (26): AdminFilialOption, ProdutosAtivosResponse, APELIDO_POR_NOME_DB, badge(), chaveBusca(), DARK, DISPLAY_POR_NOME_DB, ExtratoProdutoPage() (+18 more)
+Nodes (25): AdminFilialOption, APELIDO_POR_NOME_DB, badge(), chaveBusca(), DARK, DISPLAY_POR_NOME_DB, ExtratoProdutoPage(), ExtratoProdutoPageProps (+17 more)
 
 ### Community 238 - "filial-grupos-store.ts"
 Cohesion: 0.15
@@ -1632,8 +1618,8 @@ Cohesion: 0.16
 Nodes (16): Aba, ABA_LABEL, ABA_LABEL_LOJA, abasDoPerfil(), Acao, dataHora(), diaCurto(), diaSaoPaulo() (+8 more)
 
 ### Community 240 - "route.ts"
-Cohesion: 0.05
-Nodes (40): ref_fs, base, defs, env, registry, base, connect(), env (+32 more)
+Cohesion: 0.14
+Nodes (10): ref_fs, base, defs, env, registry, alvos, env, sql (+2 more)
 
 ### Community 241 - "investigar_observacoes_transferencia.py"
 Cohesion: 0.20
@@ -1648,40 +1634,40 @@ Cohesion: 0.43
 Nodes (7): brl(), config, ecomSql(), main(), num(), one(), posSql()
 
 ### Community 244 - "produto-labels-store.ts"
-Cohesion: 0.29
-Nodes (14): buildProdutoLabelLookupKey(), ensureDataDir(), ensureTable(), listProdutoLabelLookupKeys(), listProdutoLabels(), makeCompositeKey(), normalizeIncomingKeys(), normalizeValue() (+6 more)
+Cohesion: 0.14
+Nodes (26): ARQUIVO, ensureTable(), getMetaPainel(), gravarArquivo(), lerArquivo(), mapRow(), mesmaChave(), MetaEscopo (+18 more)
 
 ### Community 246 - "FaturamentoPage.tsx"
-Cohesion: 0.19
-Nodes (17): col(), TICKET_HEADER_KEYS, TICKETS_COLUMNS, TICKETS_PRESETS, ticketsMeta, agruparPorTicket(), brl(), colLetter() (+9 more)
+Cohesion: 0.20
+Nodes (16): col(), TICKET_HEADER_KEYS, TICKETS_COLUMNS, TICKETS_PRESETS, ticketsMeta, agruparPorTicket(), brl(), colLetter() (+8 more)
 
 ### Community 247 - "giroCache.ts"
-Cohesion: 0.10
-Nodes (35): GET(), POST(), BLACK_FRIDAY_OBSERVACOES_FILE, ddl(), ensureTable(), fileKey(), listBlackFridayObservacoes(), mapRow() (+27 more)
+Cohesion: 0.30
+Nodes (12): GET(), POST(), bucketKey(), CompraDataFixaUpsert, ensureDataFile(), ensureTable(), FILE_PATH, FileShape (+4 more)
 
 ### Community 248 - "Product Precos Route"
 Cohesion: 0.20
 Nodes (9): 1. **Padrão de Romaneios de SAÍDA (ESTOQUE_PROD_SAI)**, 2. **Padrão de Romaneios de ENTRADA (ESTOQUE_PROD_ENT)**, 3. **Tabela SEQUENCIAIS - Controle de Numeração**, 📊 DESCOBERTAS, INVESTIGAÇÃO: PADRÃO DE ROMANEIOS NO LINX, Possíveis causas:, ⚠️ PROBLEMA IDENTIFICADO, 🔍 PRÓXIMOS PASSOS (+1 more)
 
 ### Community 249 - "planejamentoReceita.ts"
-Cohesion: 0.22
-Nodes (12): cache, calcularMes(), emLotes(), fetchReceitaRealizadaMensal(), hojeBrasil, mesCheio(), statusDoMes(), Totais (+4 more)
+Cohesion: 0.31
+Nodes (9): cache, calcularMes(), emLotes(), fetchReceitaRealizadaMensal(), hojeBrasil, mesCheio(), statusDoMes(), Totais (+1 more)
 
 ### Community 251 - "TarefaCorEditor.tsx"
-Cohesion: 0.22
-Nodes (18): centavos(), chave(), hojeBrasil(), obterOrcamentoMes(), consultarAba(), consultarLancamentos(), dia(), fmt() (+10 more)
+Cohesion: 0.11
+Nodes (44): GET(), normalizarItens(), POST(), GET(), GET(), cleanDestino(), GET(), getDestinoSalvo() (+36 more)
 
 ### Community 254 - "aviamentos-estoque-store.ts"
-Cohesion: 0.22
-Nodes (13): AproveitamentosMatrizPage(), Cadastro, fmtBRL(), fmtInt(), foraDoTecido(), formatarData(), Formato, FORMATOS (+5 more)
-
-### Community 256 - "embalagens-estoque-store.ts"
 Cohesion: 0.43
 Nodes (6): config, connect(), env, head(), main(), q()
 
+### Community 256 - "embalagens-estoque-store.ts"
+Cohesion: 0.22
+Nodes (16): GET(), PUT(), AVIAMENTO_IDS, estoqueInicialAviamentos(), fetchCadastroPorProduto(), fetchNecessidadeAviamentos(), ARQUIVO, ArquivoEstoque (+8 more)
+
 ### Community 258 - "compra-gasto.ts"
-Cohesion: 0.11
-Nodes (32): ComparativoAno(), diasNoMes(), EmbalagemSerie, fmt(), fmtPct(), LinhaEmbalagem, MES_NOME, MesCelula (+24 more)
+Cohesion: 0.12
+Nodes (29): diasNoMes(), EmbalagemSerie, LinhaEmbalagem, MES_NOME, MesCelula, PedidoEmbalagens, ProjecaoEmbalagensPanel(), Resposta (+21 more)
 
 ### Community 259 - "server.js"
 Cohesion: 0.12
@@ -1692,8 +1678,8 @@ Cohesion: 0.26
 Nodes (13): BlackDescontoDeck(), BlackDescontoDeckProps, coresLabel(), fmtCurrency(), fmtCurto(), fmtData(), fmtDataAno(), fmtInt() (+5 more)
 
 ### Community 262 - "EditorOrcado.tsx"
-Cohesion: 0.25
-Nodes (6): CORPORATIVO_2026, LOJAS_2026, PLANEJAMENTO_RECEITA, PlanejamentoEmpresa, WEB_2026, WEB_2027
+Cohesion: 0.15
+Nodes (14): Props, CenarioPlanejamento, CORPORATIVO_2026, LOJAS_2026, OrcadoAno, PLANEJAMENTO_RECEITA, PlanejamentoEmpresa, WEB_2026 (+6 more)
 
 ### Community 263 - "Gastos de Compra — Fornecedores e calendário de pagamento"
 Cohesion: 0.17
@@ -1704,148 +1690,148 @@ Cohesion: 0.31
 Nodes (10): comparar_com_padroes_historicos(), conectar_banco(), dump_registro_completo(), investigar_loja_saidas(), listar_colunas_tabela(), main(), Investiga LOJA_SAIDAS para o romaneio., Lista todas as colunas de uma tabela. (+2 more)
 
 ### Community 272 - "compra-transito-barcodes.ts"
-Cohesion: 0.18
-Nodes (15): fetchClientes(), fetchProdutos(), TabKey, VendedorDetalhePage(), VendedorDetalhePageProps, VendedorClienteItem, VendedorProdutoItem, exportToCSV() (+7 more)
+Cohesion: 0.43
+Nodes (6): base, connect(), env, head(), main(), q()
 
 ### Community 287 - "corrigir_loja_entradas_orfas.py"
-Cohesion: 0.50
-Nodes (4): generateMetadata(), PlanejamentoReceitaRoute(), Props, anosComPlanejamento()
+Cohesion: 0.43
+Nodes (6): base, connect(), env, head(), main(), q()
 
 ### Community 288 - "verificar_entradas_saidas.py"
 Cohesion: 0.31
 Nodes (9): conectar_banco(), exibir_dataframe(), exibir_estoque_por_filial(), formatar_valor(), main(), Exibe estoque agrupado por produto e filial de forma organizada, Conecta ao SQL Server com timeout e fallback, Formata valores para exibição (+1 more)
 
 ### Community 289 - "users-store-neon.ts"
-Cohesion: 0.26
-Nodes (16): LEGACY_PERMISSION_ALIASES, normalizePermissionKeys(), normalizeRawPermission(), VALID_PERMISSION_KEYS, authenticate(), createUser(), deleteUser(), ensureTable() (+8 more)
+Cohesion: 0.24
+Nodes (17): LEGACY_PERMISSION_ALIASES, normalizePermissionKeys(), normalizeRawPermission(), VALID_PERMISSION_KEYS, authenticate(), createUser(), deleteUser(), ensureTable() (+9 more)
 
 ### Community 290 - "Produção: função Gestor e usuários"
 Cohesion: 0.22
 Nodes (8): 1. Deploy do código, 2.1 Descobrir o nome da constraint (se precisar), 2.2 Atualizar a constraint, 2. Banco Neon (PostgreSQL), 3. Atribuir a função Gestor aos usuários, O que é a função Gestor, Produção: função Gestor e usuários, Resumo
 
 ### Community 291 - "sync.ts"
-Cohesion: 0.20
-Nodes (17): detectarDestino(), ehRetirada(), normalizar(), acquireRetiradaSyncLock(), removerNaoRetiradas(), saveRetiradaSyncState(), upsertRetiradasShopify(), buscarDetalhes() (+9 more)
+Cohesion: 0.18
+Nodes (23): ACOES, alterarInicio(), GET(), inicioDoDia(), motivoConflito(), POST(), semNeon(), view() (+15 more)
 
 ### Community 292 - "🚀 Início Rápido: Cloudflare Tunnel"
 Cohesion: 0.22
 Nodes (8): 1️⃣ Instalar Cloudflared, 2️⃣ Iniciar Proxy + Tunnel, 3️⃣ Configurar no Vercel, 📖 Guia Completo, ⚡ Instalação Rápida (3 passos), 🚀 Início Rápido: Cloudflare Tunnel, ❓ Problemas?, ✅ Pronto!
 
 ### Community 293 - "filial-grupos-store.ts"
-Cohesion: 0.31
-Nodes (14): DELETE(), PUT(), invalidateActiveFilialCache(), deleteFilialGrupo(), ensureDataDir(), ensureTable(), FilialGrupo, GRUPOS_FILE (+6 more)
+Cohesion: 0.43
+Nodes (6): base, connect(), env, head(), main(), q()
 
 ### Community 294 - "📋 O QUE VOCÊ PRECISA FAZER"
 Cohesion: 0.25
 Nodes (7): 1. Verificar se os dados aparecem, 2. Se os dados NÃO aparecerem, 3. Fazer backup (opcional), ✅ O QUE JÁ FOI FEITO, 📋 O QUE VOCÊ PRECISA FAZER, Passos - Recuperar Dados de Transferências, ⚠️ SE AINDA NÃO FUNCIONAR
 
 ### Community 295 - "company-server.ts"
-Cohesion: 0.09
-Nodes (48): GET(), POST(), slugify(), DELETE(), GET(), isAdmin(), POST(), isAdmin() (+40 more)
+Cohesion: 0.08
+Nodes (61): DELETE(), PUT(), GET(), POST(), slugify(), DELETE(), GET(), isAdmin() (+53 more)
 
 ### Community 296 - "ControleGiroPage.tsx"
-Cohesion: 0.14
-Nodes (9): CompanyPageProps, ControleGiroPageRoute(), CategoriaGiro, CategoriaParados, ControleGiroPage(), ControleGiroPageProps, formatNumber(), GiroKPI (+1 more)
+Cohesion: 0.13
+Nodes (12): MultiSelectFilter(), MultiSelectFilterProps, MultiSelectOption, normalizeOption(), Opcoes, CategoriaGiro, CategoriaParados, ControleGiroPage() (+4 more)
 
 ### Community 297 - "exportCompraSugeridaAbcXlsx.ts"
 Cohesion: 0.25
 Nodes (7): APPLY, config, connect(), DESDE, env, main(), ROMANEIO
 
 ### Community 298 - "page.tsx"
-Cohesion: 0.21
-Nodes (12): VmBadge(), ActionRecommendation, calculateActionRecommendation(), calculateMonthlyProjection(), formatProductDescription(), organizeFiliais(), StockByFilialTable(), StockByFilialTableProps (+4 more)
+Cohesion: 0.27
+Nodes (10): VmBadge(), ActionRecommendation, calculateActionRecommendation(), calculateMonthlyProjection(), formatProductDescription(), organizeFiliais(), StockByFilialTable(), StockByFilialTableProps (+2 more)
 
 ### Community 299 - "ref_fs"
 Cohesion: 0.26
 Nodes (17): DELETE(), GET(), PATCH(), POST(), CompraFinalItem, ensureDataFile(), ensureTable(), FILE_PATH (+9 more)
 
 ### Community 300 - "page.tsx"
-Cohesion: 0.25
-Nodes (10): buscaSchema, diasSchema, filiaisDaEmpresa(), filiaisSchema, limiteSchema, mesAtualRange(), produtoSchema, registerRomaneioTools() (+2 more)
+Cohesion: 0.21
+Nodes (10): AviamentoDef, AVIAMENTOS, ItemComprado, LINHAS_SEM_PECA, VendaProjetada, AviamentoNecessidade, CadastroProduto, diaBrasil() (+2 more)
 
 ### Community 301 - "FaturamentoPage.tsx"
 Cohesion: 0.18
 Nodes (11): Aba, brl(), buildParams(), dia(), EmpresaFiltro, FaturamentoPage(), FaturamentoPageProps, FaturamentoDimensoes (+3 more)
 
 ### Community 302 - "GoalsModal.tsx"
-Cohesion: 0.12
-Nodes (39): Body, GET(), POST(), AlteracaoLiquidoCor, alterarLiquidoCor(), AlterarLiquidoCorResult, BlackCorLinha, Cadastro (+31 more)
+Cohesion: 0.11
+Nodes (40): Body, GET(), POST(), AlteracaoLiquidoCor, alterarLiquidoCor(), AlterarLiquidoCorResult, BlackCorLinha, Cadastro (+32 more)
 
 ### Community 303 - "investigar_romaneio_028964_linx.py"
 Cohesion: 0.33
 Nodes (8): comparar_com_romaneios_que_aparecem(), conectar_banco(), investigar_loja_saidas(), investigar_romaneio_problema(), main(), Compara com romaneios que aparecem corretamente na planilha., Investiga LOJA_SAIDAS para o romaneio., Investiga o romaneio 028964 que não aparece na planilha.
 
 ### Community 304 - "transfer-executor.js"
-Cohesion: 0.04
-Nodes (92): GET(), GET(), metrica(), GET(), GET(), GET(), GET(), CompanyDashboardProps (+84 more)
+Cohesion: 0.05
+Nodes (77): GET(), GET(), metrica(), GET(), GET(), GET(), GET(), CompanyDashboardProps (+69 more)
 
 ### Community 305 - "page.tsx"
-Cohesion: 0.15
-Nodes (13): ExportarRelatoriosPageProps, ExportarRelatoriosPageRoute(), generateMetadata(), ArquivoGerado, ArquivoInfo, criarRelatoriosIniciais(), ExportarRelatoriosPage(), formatarTamanho() (+5 more)
+Cohesion: 0.21
+Nodes (10): ArquivoGerado, ArquivoInfo, criarRelatoriosIniciais(), ExportarRelatoriosPage(), formatarTamanho(), formatarTempo(), RELATORIO_INFO, RelatorioExportavel (+2 more)
 
 ### Community 306 - "investigar-entradas-presas.mjs"
-Cohesion: 0.36
-Nodes (11): DELETE(), POST(), cache, companyNorm(), DATA_FILE, ensureTable(), getTravasInventario(), readFile() (+3 more)
+Cohesion: 0.32
+Nodes (14): DELETE(), GET(), isAdmin(), POST(), listarUltimosInventariosLinx(), cache, companyNorm(), DATA_FILE (+6 more)
 
 ### Community 308 - "investigar-romaneios-transito.mjs"
-Cohesion: 0.31
-Nodes (8): CacheEntry, GET(), getCachedResponse(), inFlightRequests, ListaCompraResponseData, normalizeSearchParams(), responseCache, setCachedResponse()
+Cohesion: 0.23
+Nodes (14): addDiasHojeIso(), BarcodeLookupRow, buscarPorCodigoBarras(), ComprasTransitoPickerModal(), fetchProdutosPorColecao(), fetchProdutosPorGrade(), ImportacaoOption, isSomenteDigitosCodigoBarras() (+6 more)
 
 ### Community 311 - "limpar-transitos-fake.mjs"
-Cohesion: 0.21
-Nodes (11): AjustarItemPanel(), chave(), chaveLinha(), DetalheExecucao, FilialAlvo, hojeISO(), ItemCandidato, ItemFilial (+3 more)
+Cohesion: 0.60
+Nodes (5): ComprasSalvasListPanel(), fmt(), fmtBRL(), fmtData(), fmtHora()
 
 ### Community 316 - "estoque-inventario.ts"
-Cohesion: 0.23
-Nodes (10): EstoqueInventarioPanel(), EstoqueInventarioPanelProps, ESTOQUE_INVENTARIO_COLUMNS, ESTOQUE_INVENTARIO_PRESETS, estoqueInventarioMeta, getLojasInventario(), InventarioLojaResumo, LojaInventarioDef (+2 more)
+Cohesion: 0.08
+Nodes (34): parsePrecoUnitario(), parseQtd(), Props, gentilePadrao(), LINHA_VAZIA, LinhaGentile, LinhaLivre, LinhaPremier (+26 more)
 
 ### Community 328 - "layout.tsx"
-Cohesion: 0.13
-Nodes (16): APPROVE_ROLES, brl(), Endereco, Pedido, PedidoItem, PedidosAdminPage(), STATUS, STATUS_LABEL (+8 more)
+Cohesion: 0.40
+Nodes (5): AviamentoNecessidade, fmt(), ProjecaoAviamentosPanel(), Props, Resposta
 
 ### Community 420 - "RomaneioDeleteModal.tsx"
-Cohesion: 0.42
-Nodes (9): GET(), POST(), ensureTable(), fetchHistoricoByCategoria(), fetchHistoricoBySnapshot(), fetchSnapshotDates(), fetchSnapshotRealPorMes(), ProjecaoHistoricoRow (+1 more)
+Cohesion: 0.47
+Nodes (5): dataSchema, empresaSchema, listaOpcional(), metrica(), registerVendasTools()
 
 ### Community 422 - "detectar-transferencias-externas.ts"
 Cohesion: 0.29
 Nodes (8): parseDias(), POST(), fetchTransferenciasExternasLinx(), TransferenciaExternaDetectada, coletarEscopoFiliais(), detectarERegistrarTransferenciasExternas(), DetectarResultado, TransferenciaDetectadaRegistro
 
 ### Community 427 - "calcularDiferencasLocal"
-Cohesion: 0.10
-Nodes (40): GET(), GET(), GET(), getOperationalFilials(), SourceId, enrichCadastro(), enrichEstoque(), enrichParados() (+32 more)
+Cohesion: 0.05
+Nodes (79): ColecaoDetalheCanal, ColecaoDetalheDestaque, GET(), GET(), getOperationalFilials(), getFiliaisByCompany(), enrichCadastro(), enrichEstoque() (+71 more)
 
 ### Community 444 - "investigar_stored_procedures_romaneio.py"
 Cohesion: 0.05
-Nodes (37): analisar_transferencia(), conectar_banco(), Conecta ao SQL Server, Analisa a transferência do teste, conectar_banco(), main(), Conecta ao SQL Server, Busca tipos de romaneio para saídas e entradas (+29 more)
+Nodes (35): analisar_transferencia(), conectar_banco(), Conecta ao SQL Server, Analisa a transferência do teste, conectar(), main(), Conecta ao SQL Server., conectar_banco() (+27 more)
 
 ### Community 447 - "giroCache.ts"
 Cohesion: 0.11
 Nodes (29): AggResult, AumentosDescontosPage(), AumentosDescontosPageProps, BRL(), Column, DetResult, INT(), OptKind (+21 more)
 
 ### Community 448 - "filial-registry.ts"
-Cohesion: 0.12
-Nodes (27): DerivedFilialConfig, NameOf, BY_ID, BY_NORM_ID, COMPANY_LEAD_TIME_DEFAULT, ESTOQUE_FILIAL_ORDER, FILIAL_GROUPS, FilialGroupDef (+19 more)
+Cohesion: 0.17
+Nodes (18): DerivedFilialConfig, NameOf, BY_ID, BY_NORM_ID, COMPANY_LEAD_TIME_DEFAULT, ESTOQUE_FILIAL_ORDER, FilialGroupDef, FilialModule (+10 more)
 
 ### Community 449 - "exportCmvXlsx.ts"
 Cohesion: 0.33
 Nodes (8): CmvLinhaTipo, brl(), Cell, exportCmvXlsx(), fmtDate(), MESES, periodoTitulo(), Sheet
 
 ### Community 450 - "page.tsx"
-Cohesion: 0.18
-Nodes (21): chave(), chaveFrouxa(), diasNoMes(), DicaCompra(), fmt(), fmtDec(), fmtPct(), LinhaItem (+13 more)
+Cohesion: 0.19
+Nodes (20): chave(), chaveFrouxa(), diasNoMes(), DicaCompra(), fmt(), fmtDec(), fmtPct(), LinhaItem (+12 more)
 
 ### Community 451 - "ajuste-estoque-kpis-store.ts"
 Cohesion: 0.42
 Nodes (8): AjusteKpisSnapshot, chave(), DATA_FILE, ensureTable(), obterKpisAjuste(), readFile(), salvarKpisAjuste(), writeFile()
 
 ### Community 452 - "ColecaoDetalhePanel.tsx"
-Cohesion: 0.43
-Nodes (7): ColecaoDetalheResponse, ColecaoDetalhePanel(), ColecaoDetalhePanelProps, formatCurrency(), formatCurrencyRounded(), formatInt(), formatPct()
+Cohesion: 0.27
+Nodes (13): BLACK_FRIDAY_OBSERVACOES_FILE, BlackFridayObservacaoRecord, ddl(), ensureTable(), fileKey(), listBlackFridayObservacoes(), mapRow(), normalizeValue() (+5 more)
 
 ### Community 453 - "distribuicao-minimos.ts"
-Cohesion: 0.12
-Nodes (33): GET(), GET(), POST(), GET(), GET(), atualizarClienteCorporativo(), buildInsertBatch(), buildUpdateBatch() (+25 more)
+Cohesion: 0.09
+Nodes (41): GET(), PUT(), GET(), POST(), GET(), GET(), GET(), POST() (+33 more)
 
 ### Community 454 - "permissions.ts"
 Cohesion: 0.50
@@ -1853,43 +1839,43 @@ Nodes (3): headers, targets, withAccents
 
 ### Community 455 - "CartContext.tsx"
 Cohesion: 0.10
-Nodes (22): CarrinhoPage(), CartContext, CartContextValue, CartItem, CartProvider(), formatBRL(), keyOf(), useCart() (+14 more)
+Nodes (24): CarrinhoPage(), CartContext, CartContextValue, CartItem, CartProvider(), formatBRL(), keyOf(), useCart() (+16 more)
 
 ### Community 456 - "filial-label-curta.ts"
 Cohesion: 0.36
 Nodes (7): base, connect(), env, head(), main(), q(), TABELAS
 
 ### Community 457 - "ProdutoTransferencia"
-Cohesion: 0.21
-Nodes (7): ControleTransferenciasTableProps, TransferByDestinationGroup, TransferenciaConfirmModal(), TransferenciaConfirmModalItem, TransferenciaConfirmModalProps, ProdutoTransferencia, TransferItem
+Cohesion: 0.13
+Nodes (20): GET(), GET(), GET(), ALL_DEFS, columnSource, getEditorExtraColumns(), NATIVE_SOURCE, SOURCE_CROSS_KEYS (+12 more)
 
 ### Community 458 - "corrigir_tipo_romaneio_n4a50012.py"
-Cohesion: 0.36
-Nodes (7): buscar_registros_produto(), buscar_tipos_romaneio_disponiveis(), conectar_banco(), main(), Conecta ao SQL Server, Busca TODOS os tipos de romaneio disponíveis (saídas e entradas), Busca registros de entrada e saída do produto, opcionalmente filtrado por data
+Cohesion: 0.47
+Nodes (5): base, connect(), env, main(), q()
 
 ### Community 459 - "filial-resolver.ts"
-Cohesion: 0.10
-Nodes (24): MultiSelectFilter(), MultiSelectFilterProps, MultiSelectOption, normalizeOption(), AlterarPrecosPage(), CampoAlvo, chaveValor(), CompanyKey (+16 more)
+Cohesion: 0.13
+Nodes (19): AlterarPrecosPage(), CampoAlvo, chaveValor(), CompanyKey, dataCurta(), fmt(), HistoricoLote, LinhaCusto (+11 more)
 
 ### Community 460 - "top-produtos.ts"
-Cohesion: 0.43
-Nodes (6): compactProduto(), escopoLinhaLabel(), linhaNerdSchema, ordenar(), ordenarPorSchema, registerTopProdutosTools()
+Cohesion: 0.47
+Nodes (5): base, connect(), env, main(), q()
 
 ### Community 461 - "ajuste-estoque-executor.ts"
-Cohesion: 0.22
-Nodes (10): GrupoOrcamento, GRUPOS_ORCAMENTO, indiceMesOrcado(), LinhaOrcamento, LINHAS_ORCAMENTO, MESES_ORCADO, ItemOrcamento, LinhaOrcamentoMes (+2 more)
+Cohesion: 0.12
+Nodes (23): diaMes(), nomeMes(), OrcamentoMes(), pad(), Props, somar(), Totais, GrupoOrcamento (+15 more)
 
 ### Community 462 - "migrar-destino-galeao.mjs"
 Cohesion: 0.21
 Nodes (11): EMPTY_FORM, Props, SearchResult, FornecedorItem, FornecedorModo, matchExplicito(), normalizeCorKey(), normalizeProdutoKey() (+3 more)
 
 ### Community 464 - "FilialPerformancePage.tsx"
-Cohesion: 0.11
-Nodes (30): CategoryData, ControlePerformancePage(), FilialRow, formatCompactSignedPctForBadge(), formatCurrency(), formatSignedPct(), getCategoryHeaderLabel(), getCombinedCategoryMetrics() (+22 more)
+Cohesion: 0.16
+Nodes (17): autoWidth(), buildProdutoVendedorIndex(), ComparisonMode, ControlePerformanceSummaryResponse, exportControlePerformanceXlsx(), ExportControlePerformanceXlsxOptions, fetchFilial(), fetchFilialProdutosVendedores() (+9 more)
 
 ### Community 465 - "financeiro.ts"
-Cohesion: 0.47
-Nodes (5): dataSchema, empresaSchema, listaOpcional(), metrica(), registerVendasTools()
+Cohesion: 0.40
+Nodes (5): baseConfig, connect(), env, main(), servers
 
 ### Community 466 - "projecao-realista.ts"
 Cohesion: 0.16
@@ -1900,44 +1886,44 @@ Cohesion: 0.67
 Nodes (3): FILIAIS_SAIDA_NEGATIVA_POR_EMPRESA, normalizeNome(), permiteSaidaEstoqueNegativo()
 
 ### Community 468 - "registroDefaults.ts"
-Cohesion: 0.26
-Nodes (10): CadastroPublicoPage(), CadastroState, initial, regiaoFromUf(), norm(), pickByLabelIncludes(), pickByValue(), RegistroComercialPadrao (+2 more)
+Cohesion: 0.83
+Nodes (3): GET(), POST(), resolveCompanyFromRequest()
 
 ### Community 469 - "page.tsx"
-Cohesion: 0.43
-Nodes (6): analyzeStockActions(), calculateMonthlyProjection(), formatProductDescription(), generateStockActionsPDF(), PurchaseAction, TransferAction
+Cohesion: 0.67
+Nodes (3): Lista, LISTAS, main()
 
 ### Community 470 - "ControleTransferenciasPage.tsx"
-Cohesion: 0.26
-Nodes (12): ControleTransferenciasPage(), ControleTransferenciasPageProps, detectarTransferenciasExternas(), fetchControleTransferencias(), fetchCooldownKeys(), fetchFiliais(), fetchPermissoes(), fetchRealizadasContadores() (+4 more)
+Cohesion: 0.24
+Nodes (13): ControleTransferenciasPage(), ControleTransferenciasPageProps, detectarTransferenciasExternas(), fetchControleTransferencias(), fetchCooldownKeys(), fetchExclusoes(), fetchFiliais(), fetchPermissoes() (+5 more)
 
 ### Community 471 - "discovery.ts"
-Cohesion: 0.50
-Nodes (4): EMPRESAS, empresaSchema, registerDiscoveryTools(), texto()
+Cohesion: 0.24
+Nodes (10): alemDaBase(), assinaturaLista(), chaveSync(), itemParaServidor(), linhaDoServidor(), mesmoCabecalho(), montarEnvio(), novoIdBipe() (+2 more)
 
 ### Community 472 - "react-simple-maps.d.ts"
 Cohesion: 0.40
 Nodes (4): ComposableMapProps, GeographiesProps, GeographyProps, react-simple-maps
 
 ### Community 473 - "ComprasTransitoPickerModal.tsx"
-Cohesion: 0.04
-Nodes (81): abrirFilialApi(), adotarRascunhoApi(), AjusteDetalhe, AjusteDetalheItem, AjusteKpis, AjusteKpisResumo(), AjusteRecente, alemDaBase() (+73 more)
+Cohesion: 0.06
+Nodes (35): AjusteDetalhe, AjusteDetalheItem, AjusteKpis, AjusteKpisResumo(), AjusteRecente, BIPAGEM_VAZIA, BipagemDiario, BipeItem (+27 more)
 
 ### Community 474 - "insumos-estoque-store.ts"
-Cohesion: 0.06
-Nodes (63): GET(), PUT(), GET(), PUT(), AVIAMENTO_IDS, AviamentoDef, AVIAMENTOS, estoqueInicialAviamentos() (+55 more)
+Cohesion: 0.15
+Nodes (24): GET(), PUT(), ARQUIVO_AVIAMENTOS, ARQUIVO_EMBALAGENS, ArquivoEstoque, ARQUIVOS, carregarCorporativo(), carregarEstoqueInsumos() (+16 more)
 
 ### Community 475 - "investigar-entradas-presas.mjs"
 Cohesion: 0.60
 Nodes (4): config, main(), printRows(), q()
 
 ### Community 476 - "fetchFilialProdutoSales"
-Cohesion: 0.32
-Nodes (9): digits(), EmpresaGroup, FilialConsultaClient(), formatCep(), formatCnpj(), formatDate(), formatPhone(), val() (+1 more)
+Cohesion: 0.17
+Nodes (14): GET(), digits(), EmpresaGroup, FilialConsultaClient(), formatCep(), formatCnpj(), formatDate(), formatPhone() (+6 more)
 
 ### Community 477 - "SaidasEntradasProdutosPage.tsx"
-Cohesion: 0.04
-Nodes (77): assumirRascunhoApi(), BIPAGEM_VAZIA, BipagemDiario, biparCodigo(), BipeItem, BipeOcorrencia, BipeResposta, BipeStatus (+69 more)
+Cohesion: 0.06
+Nodes (35): BIPAGEM_VAZIA, BipagemDiario, BipeItem, BipeOcorrencia, BipeResposta, BipeStatus, DefeitoDoDia, EntradaDiretaRepetida (+27 more)
 
 ### Community 478 - "comparativoResumido.ts"
 Cohesion: 0.21
@@ -1947,41 +1933,29 @@ Nodes (21): GET(), PATCH(), POST(), sessaoDe(), usuarioQuePodeBipar(), DATA_FILE
 Cohesion: 0.43
 Nodes (6): base, connect(), env, head(), main(), q()
 
-### Community 480 - "page.tsx"
-Cohesion: 0.43
-Nodes (6): base, connect(), env, head(), main(), q()
-
 ### Community 481 - "DateRangeValue"
-Cohesion: 0.04
-Nodes (75): GET(), GET(), GET(), GET(), GET(), GET(), POST(), runFetchDetalhes() (+67 more)
-
-### Community 482 - "page.tsx"
-Cohesion: 0.43
-Nodes (6): base, connect(), env, head(), main(), q()
+Cohesion: 0.05
+Nodes (70): GET(), GET(), GET(), GET(), GET(), GET(), GET(), POST() (+62 more)
 
 ### Community 483 - "investigar_saidas_linx_completo.py"
 Cohesion: 0.23
 Nodes (12): conectar_banco(), investigar_empresas_filiais(), investigar_regra_empresa_diferente(), investigar_saidas_do_estoque(), investigar_saidas_por_transferencia(), listar_colunas_tabela(), main(), Investiga saídas que aparecem na tabela 'Saída de produto acabado do estoque'. (+4 more)
 
 ### Community 484 - "AjusteEstoquePage.tsx"
-Cohesion: 0.10
-Nodes (25): AjusteDetalhe, AjusteDetalheItem, AjusteEstoquePage(), AjusteKpis, AjusteRecente, DiferencaLinha, FilialAjuste, fmtDataLinx() (+17 more)
+Cohesion: 0.07
+Nodes (36): AjustarItemPanel(), chave(), chaveLinha(), DetalheExecucao, FilialAlvo, hojeISO(), ItemCandidato, ItemFilial (+28 more)
 
 ### Community 485 - "date.ts"
-Cohesion: 0.17
-Nodes (15): buildNormalizedFilialSqlExpr(), fetchProdutoEstoqueDetalhadoPorFilial(), fetchProdutoEstoquePorFilial(), filialProdutoMergeKey(), FilialProdutoSalesRow, FilialProdutoVendedorSalesRow, MATRIZ_FILIAIS, normalizeFilialFilterValue() (+7 more)
+Cohesion: 0.06
+Nodes (67): GET(), normalizeFilialKey(), resolveCanonicalFilial(), GET(), normalizeFilialKey(), resolveCanonicalFilial(), GET(), normalizeFilialKey() (+59 more)
 
 ### Community 486 - "distribuicaoMatriz.ts"
 Cohesion: 0.05
 Nodes (56): GET(), DistribuicaoMatrizPage(), DistribuicaoMatrizPageProps, EMPTY_RESULT, fetchDistribuicao(), IconProps, Icons, normalize() (+48 more)
 
 ### Community 487 - "ProjecaoComoFunciona.tsx"
-Cohesion: 0.17
-Nodes (18): fmt(), fmtDec(), fmtPct(), JANELAS_DIAS, MES_LONGO, MES_NOME, ProjecaoComoFunciona(), Props (+10 more)
-
-### Community 489 - "giroCache.ts"
-Cohesion: 0.47
-Nodes (5): cache, cacheKey(), getGiroCache(), GiroCacheEntry, setGiroCache()
+Cohesion: 0.16
+Nodes (19): fmt(), fmtDec(), fmtPct(), JANELAS_DIAS, MES_LONGO, MES_NOME, ProjecaoComoFunciona(), Props (+11 more)
 
 ### Community 490 - "page.tsx"
 Cohesion: 0.31
@@ -1991,10 +1965,6 @@ Nodes (8): APPLY, base, connect(), env, FORCE, head(), main(), q()
 Cohesion: 0.14
 Nodes (13): 0. Como a venda chega da loja ao central, 10. Riscos conhecidos e pendências, 1. Conferir (só leitura), 2. Diagnosticar por que não subiu (só leitura), 3. Corrigir a causa: código de barra apagado (grava), 4. Foto antes de reprocessar (só leitura, obrigatório), 5. Reprocessar (grava), 6. Comparar e restaurar o que foi sobrescrito (grava, se precisar) (+5 more)
 
-### Community 493 - "page.tsx"
-Cohesion: 0.40
-Nodes (4): ALLOWED_COMPANIES, generateMetadata(), GeradorApresentacoesPageProps, GeradorApresentacoesPageRoute()
-
 ### Community 494 - "report-preset-store.ts"
 Cohesion: 0.28
 Nodes (11): POST(), analisarPacotesLojas(), AnalisePacotes, limpar(), PacoteLoja, PacoteProduto, padraoCodigo(), produtosDoLote() (+3 more)
@@ -2003,49 +1973,25 @@ Nodes (11): POST(), analisarPacotesLojas(), AnalisePacotes, limpar(), PacoteLoja
 Cohesion: 0.39
 Nodes (13): POST(), COLS_REMOVER, converterDatas(), enriquecerComCodigoBarra(), enriquecerComCodigoBarraAtualizado(), processarEcommerce(), processarEntradas(), processarEstoque() (+5 more)
 
-### Community 496 - "readGoals"
-Cohesion: 0.39
-Nodes (10): GET(), POST(), ensureGoalsFile(), getRedis(), getRedisEnv(), GoalData, GOALS_FILE_PATH, readGoals() (+2 more)
-
 ### Community 497 - "exportToXlsx.ts"
 Cohesion: 0.27
 Nodes (10): CURVA_STYLE, exportTransfersToXlsx(), HAIR, hojeBr(), nomeAba(), nomeProduto(), stamp(), TransferXlsxGroup (+2 more)
 
 ### Community 498 - "MultiSelectFilter.tsx"
-Cohesion: 0.40
-Nodes (4): FurtoDetalheRoute(), FurtoDetalheRouteProps, generateMetadata(), FurtoPendenteDetalhe()
+Cohesion: 0.33
+Nodes (8): conectar_banco(), listar_combinacoes_tipo_operacao(), listar_empresas_filiais(), listar_responsaveis_entradas(), main(), Lista combinações distintas de:     - TIPO_ROMANEIO     - TIPO_ENTRADA     -, Lista responsáveis mais usados em ESTOQUE_PROD_ENT     filtrando apenas filiais, Lista empresas e filiais relacionadas a Nerd / Scarfme     para mapear agrupame
 
 ### Community 499 - "cadastro-nomes-sensiveis.ts"
-Cohesion: 0.07
-Nodes (38): GET(), isAdmin(), GET(), GET(), lit(), POST(), compensarReversaoDeEstoque(), DELETE() (+30 more)
-
-### Community 500 - "RealizadasPanel.tsx"
-Cohesion: 0.50
-Nodes (4): formatarData(), RealizadasPanel(), RealizadasPanelProps, RealizadasPanelRow
-
-### Community 501 - "verif-produto-giro-filiais.mjs"
-Cohesion: 0.50
-Nodes (3): AlterarProdutosMassaPageProps, AlterarProdutosMassaPageRoute(), generateMetadata()
-
-### Community 502 - "diag-834279-f.mjs"
-Cohesion: 0.50
-Nodes (3): BlackFridayRoute(), generateMetadata(), Props
+Cohesion: 0.10
+Nodes (27): isAdmin(), POST(), GET(), isAdmin(), lit(), POST(), FilialOption, GET() (+19 more)
 
 ### Community 503 - "giroCache.ts"
 Cohesion: 0.11
 Nodes (28): formatLongDate(), formatShortDate(), isSameSelection(), lastNDaysRange(), nf0, nf2, periodLabel(), ProductPerformancePage() (+20 more)
 
-### Community 504 - "page.tsx"
-Cohesion: 0.50
-Nodes (3): ComprasSalvasRoute(), generateMetadata(), Props
-
-### Community 505 - "page.tsx"
-Cohesion: 0.50
-Nodes (3): DistribuicaoMatrizPageProps, DistribuicaoMatrizRoute(), generateMetadata()
-
 ### Community 506 - "page.tsx"
-Cohesion: 0.50
-Nodes (3): ExtratoProdutoPageProps, ExtratoProdutoPageRoute(), generateMetadata()
+Cohesion: 0.46
+Nodes (6): GET(), POST(), ensureTable(), QuantidadesReaisMap, readQuantidadesReais(), writeQuantidadesReais()
 
 ### Community 507 - "resolve"
 Cohesion: 0.08
@@ -2056,128 +2002,116 @@ Cohesion: 0.13
 Nodes (12): arr, comTeto, idx, p, proj, projSaz, r, semDados (+4 more)
 
 ### Community 509 - "route.ts"
-Cohesion: 0.33
-Nodes (9): autorizar(), GET(), lerNomes(), normalizarNome(), PATCH(), ProdutoNomes, ProductDetailPage(), canRenomearProduto() (+1 more)
+Cohesion: 0.52
+Nodes (6): autorizar(), GET(), lerNomes(), normalizarNome(), PATCH(), ProdutoNomes
 
 ### Community 510 - "route.ts"
-Cohesion: 0.15
-Nodes (13): exported, handler, exported, handler, authedHandler, exported, handler, digest() (+5 more)
-
-### Community 511 - "page.tsx"
-Cohesion: 0.50
-Nodes (3): FaturamentoPageProps, FaturamentoPageRoute(), generateMetadata()
-
-### Community 512 - "page.tsx"
-Cohesion: 0.50
-Nodes (3): generateMetadata(), ListaLojaPageProps, ListaLojaRoute()
+Cohesion: 0.13
+Nodes (17): exported, handler, exported, handler, authedHandler, exported, handler, digest() (+9 more)
 
 ### Community 513 - "xlsx"
-Cohesion: 0.15
-Nodes (35): DELETE(), GET(), PATCH(), GET(), POST(), ComprasSalvasListPanel(), fmt(), fmtBRL() (+27 more)
-
-### Community 515 - "calcularDiferencasLocal"
-Cohesion: 0.50
-Nodes (3): generateMetadata(), ProductsRecentPageProps, ProductsRecentPageRoute()
-
-### Community 516 - "route.ts"
-Cohesion: 0.67
-Nodes (3): naFilaDeBipe(), naFilaDeBipe(), resolve()
+Cohesion: 0.19
+Nodes (30): DELETE(), GET(), PATCH(), GET(), POST(), fetchCustosPorProdutos(), CompraSalva, CompraSalvaDailyTotal (+22 more)
 
 ### Community 517 - "page.tsx"
-Cohesion: 0.08
-Nodes (40): lerEstoqueNoDefeito(), chartDisp(), ColecaoConfig, ColecaoPanelItem, ColecaoPanelMonthPoint, fetchEcommerceVendasPorColecao(), fetchMonthsByGroup(), fetchSkusCadastradosPorCodigo() (+32 more)
+Cohesion: 0.43
+Nodes (6): base, connect(), env, head(), main(), q()
 
 ### Community 518 - "planejamento-receita.ts"
-Cohesion: 0.20
-Nodes (19): POST(), Barra, buildInventarioXlsx(), carregarBarras(), carregarEstoque(), carregarFiliais(), carregarProdutos(), cmp() (+11 more)
+Cohesion: 0.12
+Nodes (30): POST(), EstoqueInventarioPanel(), EstoqueInventarioPanelProps, ESTOQUE_INVENTARIO_COLUMNS, ESTOQUE_INVENTARIO_PRESETS, estoqueInventarioMeta, getLojasInventario(), InventarioLojaResumo (+22 more)
 
 ### Community 519 - "embalagens-estoque-store.ts"
-Cohesion: 0.10
-Nodes (18): CategoriaEstoque, ControleEstoquePage(), ControleEstoquePageProps, EstoqueKPI, EvolucaoEstoqueData, formatCurrency(), formatNumber(), PrevisaoEstoque (+10 more)
+Cohesion: 0.08
+Nodes (22): CategoriaEstoque, ControleEstoquePage(), ControleEstoquePageProps, EstoqueKPI, EvolucaoEstoqueData, formatCurrency(), formatNumber(), PrevisaoEstoque (+14 more)
 
 ### Community 520 - "comparativoColecoes.ts"
-Cohesion: 0.10
-Nodes (31): POST(), RequestBody, Box(), CollectionSlide(), ComparativoDeckProps, Cover(), hex(), pt() (+23 more)
+Cohesion: 0.07
+Nodes (44): POST(), RequestBody, POST(), RequestBody, Box(), CollectionSlide(), ComparativoDeckProps, Cover() (+36 more)
 
 ### Community 522 - "page.tsx"
-Cohesion: 0.50
-Nodes (3): generateMetadata(), ProgramarPrecosPageProps, ProgramarPrecosPageRoute()
+Cohesion: 0.38
+Nodes (5): APPLY, log(), main(), sql, url
 
 ### Community 523 - "fmtNum"
-Cohesion: 0.50
-Nodes (3): generateMetadata(), RelatorioClaudePageProps, RelatorioClaudeRoute()
-
-### Community 524 - "exportToPDF.ts"
-Cohesion: 0.50
-Nodes (4): exportTransfersToPDF(), getItemKey(), TransferByOriginAndDestination, TransferItemExport
-
-### Community 525 - "page.tsx"
-Cohesion: 0.50
-Nodes (3): generateMetadata(), SincronizacaoRoute(), SincronizacaoRouteProps
+Cohesion: 0.47
+Nodes (5): BuscaProdutoCadastro(), destacar(), normalizar(), ProdutoBusca, Props
 
 ### Community 526 - "ShopifyConciliacao.tsx"
 Cohesion: 0.24
 Nodes (11): brl(), brlSinal(), Categoria, Conciliacao, dataBr(), diaBr(), Item, Props (+3 more)
 
-### Community 527 - "page.tsx"
-Cohesion: 0.50
-Nodes (3): generateMetadata(), TransferenciaProdutosPageProps, TransferenciaProdutosPageRoute()
-
 ### Community 528 - "novoIdLista"
-Cohesion: 0.50
-Nodes (3): generateMetadata(), VendedorDetalhePageRoute(), VendedorDetalhePageRouteProps
+Cohesion: 0.40
+Nodes (5): getFilialMatchTokens(), matchesFilialOption(), matchFilial(), normalizeDigits(), normalizeFilialValue()
 
 ### Community 529 - "permission-normalizer.ts"
-Cohesion: 0.04
-Nodes (111): AdminPage(), buildGroupedPermissions(), ClienteBusca, Filial, _filialLabelOverrides, filialOptionLabel(), getFilialLabel(), PERMISSION_GROUPS (+103 more)
-
-### Community 530 - "cadastro-nomes-sensiveis.ts"
-Cohesion: 0.50
-Nodes (3): AVISOS_COPIA_LOCAL, NOMES_SENSIVEIS, NomeSensivel
+Cohesion: 0.06
+Nodes (83): isAdmin(), POST(), DELETE(), GET(), isAdmin(), PATCH(), GET(), isAdmin() (+75 more)
 
 ### Community 532 - "ProductsNewPage.tsx"
-Cohesion: 0.18
-Nodes (15): generateMetadata(), ProdutosNovosPageProps, ProdutosNovosPageRoute(), currencyFormatter, formatDate(), getDaysLabel(), getDaysSince(), ORIGEM_LABEL (+7 more)
-
-### Community 533 - "produto-curva.ts"
-Cohesion: 0.83
-Nodes (3): curvaNoPeriodo(), normCodigo(), registerProdutoCurvaTools()
+Cohesion: 0.26
+Nodes (11): currencyFormatter, formatDate(), getDaysLabel(), getDaysSince(), ORIGEM_LABEL, parseLocalDate(), ProductsNewPage(), ProductsNewPageProps (+3 more)
 
 ### Community 534 - "ShopifyPage.tsx"
 Cohesion: 0.11
-Nodes (19): DailyRevenueChart(), DailyRevenueChartProps, DailyRevenueData, formatCurrency(), formatDate(), GoalCard(), GoalCardProps, fmtBRL() (+11 more)
+Nodes (20): DailyRevenueChart(), DailyRevenueChartProps, DailyRevenueData, formatCurrency(), formatDate(), GoalCard(), GoalCardProps, Timeline() (+12 more)
+
+### Community 535 - "executeQueryWithParams"
+Cohesion: 0.50
+Nodes (4): APPLY, config, main(), q()
 
 ### Community 536 - "active-filial-detector.ts"
-Cohesion: 0.02
-Nodes (135): AjusteEstoquePageProps, AjusteEstoquePageRoute(), generateMetadata(), AlterarCadastroPageProps, AlterarCadastroPageRoute(), generateMetadata(), AproveitamentosMatrizRoute(), generateMetadata() (+127 more)
+Cohesion: 0.01
+Nodes (245): AjusteEstoquePageProps, AjusteEstoquePageRoute(), generateMetadata(), AlterarCadastroPageProps, AlterarCadastroPageRoute(), generateMetadata(), AlterarPrecosPageProps, AlterarPrecosPageRoute() (+237 more)
 
 ### Community 541 - "compra-transito-analytics.ts"
-Cohesion: 0.09
-Nodes (41): applyTransitToProjectionSuggestion(), buildProdutoCorKey(), calcDiasAteAcabar(), computeReposicaoScope(), ExcelJSCell, fetchProjecao(), fmt(), fmtBRL() (+33 more)
+Cohesion: 0.07
+Nodes (52): applyTransitToProjectionSuggestion(), buildProdutoCorKey(), calcDiasAteAcabar(), computeReposicaoScope(), ExcelJSCell, fetchProjecao(), fmt(), fmtBRL() (+44 more)
 
 ### Community 542 - "page.tsx"
-Cohesion: 0.27
-Nodes (10): brl(), MESES, MetaResposta, parseValorBR(), pct(), Props, SEMANA, ShopifyVendaDia() (+2 more)
+Cohesion: 0.20
+Nodes (13): brl(), MESES, MetaResposta, parseValorBR(), pct(), Props, SEMANA, ShopifyVendaDia() (+5 more)
+
+### Community 685 - "calcularDiferencasLocal"
+Cohesion: 0.50
+Nodes (4): calcularDiferencasLocal(), chaveNorm(), mesmosTamanhos(), normCor()
+
+### Community 686 - "novoIdLista"
+Cohesion: 0.50
+Nodes (4): novoIdLista(), obterTelaId(), removerRascunhoApi(), trocarTelaId()
+
+### Community 688 - "diag-extrato.mjs"
+Cohesion: 0.67
+Nodes (3): config, main(), run()
+
+### Community 689 - "inspecionar-trigger-entradas.mjs"
+Cohesion: 0.67
+Nodes (3): config, main(), q()
+
+### Community 692 - "pecasDe"
+Cohesion: 0.67
+Nodes (3): pecasDe(), rotuloPeca(), textoCorProduto()
 
 ## Knowledge Gaps
-- **2513 isolated node(s):** `AjusteEstoquePageProps`, `AlterarCadastroPageProps`, `AlterarPrecosPageProps`, `AlterarProdutosMassaPageProps`, `Props` (+2508 more)
+- **2521 isolated node(s):** `AjusteEstoquePageProps`, `AlterarCadastroPageProps`, `AlterarPrecosPageProps`, `AlterarProdutosMassaPageProps`, `Props` (+2516 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **291 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **290 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `CompanyKey` connect `Collection Report Page` to `Lista Loja Page & Estoque/Curva Utilities`, `xlsx`, `Curva ABC Page & Purchase Suggestions`, `page.tsx`, `Clientes API Routes`, `embalagens-estoque-store.ts`, `catalog-store.ts`, `exportToPDF.ts`, `Report Registry & Presets`, `App Shell: Auth, Layout & Admin Pages`, `CurvaPorProdutoPage.tsx`, `permission-normalizer.ts`, `users-store-neon.ts`, `connection.ts`, `produto-curva.ts`, `ShopifyPage.tsx`, `Estoque Detalhado Pages`, `Filial Registry & Resolver`, `Lista de Compra Sugerida Page`, `compra-transito-analytics.ts`, `page.tsx`, `Extrato de Produto Feature`, `texto`, `Claude Sales Report Page`, `fornecedor-matcher.ts`, `Ajuste de Estoque por Contagem`, `Sales & Entries Filter Builders`, `Report Generator Modules`, `Barcode & DB Connection Utilities`, `Vendedores Filters & Table`, `Report Enrichment Pipeline`, `compra-ideal.ts`, `exportToXlsx.ts`, `Compra em Trânsito Store`, `Collection Presentation Data`, `Filial Options & Active Rules`, `Estoque Consulta Item Page`, `ReportRow`, `Revenue Chart & Theme Context`, `collectionReport.ts`, `Performance Export to Excel`, `Curva ABC Observations Store`, `Filial Sync Status Page`, `findUserByUsername`, `hasPostgres`, `normalizeFilialLookupKey`, `Presentation Generator & Filters`, `vm-store.ts`, `Saídas Linx Investigation Script`, `trava-entrada-duplicada.ts`, `AlterarPrecosPage.tsx`, `page.tsx`, `types.ts`, `route.ts`, `Responsáveis/Empresas Investigation Script`, `EmbalagensAviamentosPage.tsx`, `mapDetalhe.ts`, `CurvaPorProdutoPickerModal.tsx`, `ClientesPage.tsx`, `RealizadasPanel.tsx`, `ControleTransferenciasPage.tsx`, `BlackFridayPage`, `ProductsTable.tsx`, `ProductDetailPage.tsx`, `projecaoAviamentos.ts`, `projecaoSazonalCategoria.ts`, `ProdutoGiroPage.tsx`, `ProdutosParadosPage.tsx`, `test-projecao.js`, `executeQueryWithParams`, `page.tsx`, `page.tsx`, `page.tsx`, `ControleGiroPage.tsx`, `produto-labels-store.ts`, `giroCache.ts`, `compra-gasto.ts`, `compra-transito-barcodes.ts`, `users-store-neon.ts`, `sync.ts`, `ControleGiroPage.tsx`, `page.tsx`, `FaturamentoPage.tsx`, `transfer-executor.js`, `limpar-transitos-fake.mjs`, `estoque-inventario.ts`, `calcularDiferencasLocal`, `giroCache.ts`, `filial-registry.ts`, `ProdutoTransferencia`, `migrar-destino-galeao.mjs`, `FilialPerformancePage.tsx`, `page.tsx`, `ControleTransferenciasPage.tsx`, `ComprasTransitoPickerModal.tsx`, `SaidasEntradasProdutosPage.tsx`, `DateRangeValue`, `AjusteEstoquePage.tsx`, `date.ts`, `distribuicaoMatriz.ts`, `ProjecaoComoFunciona.tsx`, `exportToXlsx.ts`, `giroCache.ts`?**
-  _High betweenness centrality (0.072) - this node is a cross-community bridge._
-- **Why does `withRequest()` connect `page.tsx` to `xlsx`, `Estoque Control API & Filters`, `Revenue Dashboard Routes & Components`, `Compra Trânsito Reconciliation`, `planejamento-receita.ts`, `Projeção de Estoque & Compra em Trânsito`, `Controle Estoque Métricas Cache`, `Corporativo Products & Orders`, `Claude Report Generation`, `permission-normalizer.ts`, `autorizarCadastro`, `filiais.ts`, `page.tsx`, `Products Listing Pages`, `Faturamento & Notas Fiscais`, `connection.ts`, `config.ts`, `company.ts`, `getNeonSql`, `xlsx`, `Extrato de Produto Feature`, `Vendedor Produto Detalhe Page`, `page.tsx`, `Performance Control & Curva Categories`, `texto`, `types.ts`, `Sequenciais Table Investigation`, `detectar-transferencias-externas.ts`, `company-server.ts`, `trava-inventario-store.ts`, `calcularDiferencasLocal`, `page.tsx`, `Notifications & Confirmation Lock`, `GoalsModal.tsx`, `Grouped Product Management`, `transfer-executor.js`, `mapDetalhe.ts`, `Product Detail KPIs & Page`, `client.ts`, `Report Generator Modules`, `Curva Por Produto Picker`, `pedidoVendaLinx.ts`, `Vendedores Filters & Table`, `distribuicao-minimos.ts`, `Grouped Product Aggregation`, `RealizadasPanel.tsx`, `BlackFridayPage`, `ProductDetailPage.tsx`, `projecaoAviamentos.ts`, `PrecoCorPanel.tsx`, `Collection Presentation Data`, `insumos-estoque-store.ts`, `formatDateForQuery`, `autorizarPrecos`, `DateRangeValue`, `collectionReport.ts`, `date.ts`, `Performance Export to Excel`, `Saida Group Planning Routes`, `report-preset-store.ts`, `Redis Transfer Storage`, `embalagens.ts`, `cadastro-nomes-sensiveis.ts`, `.request`, `Compra Trânsito Reconciliation`, `route.ts`, `findUserByUsername`, `defeitos.ts`, `hasPostgres`?**
-  _High betweenness centrality (0.064) - this node is a cross-community bridge._
-- **Why does `resolveCompany()` connect `active-filial-detector.ts` to `page.tsx`, `Lista Loja Page & Estoque/Curva Utilities`, `Estoque Control API & Filters`, `calcularDiferencasLocal`, `Curva ABC Page & Purchase Suggestions`, `page.tsx`, `Clientes API Routes`, `embalagens-estoque-store.ts`, `Presentation Generator & Filters`, `Controle Estoque Métricas Cache`, `vm-store.ts`, `page.tsx`, `fmtNum`, `page.tsx`, `exportToPDF.ts`, `page.tsx`, `novoIdLista`, `CurvaPorProdutoPage.tsx`, `Saídas Linx Investigation Script`, `users-store-neon.ts`, `ProductsNewPage.tsx`, `connection.ts`, `Filial Registry & Resolver`, `Lista de Compra Sugerida Page`, `compra-transito-analytics.ts`, `corrigir_loja_entradas_orfas.py`, `Claude Sales Report Page`, `fornecedor-matcher.ts`, `ControleGiroPage.tsx`, `autorizarFaturamentoEcommerce`, `page.tsx`, `Filial Stock Fetching APIs`, `route.ts`, `Ajuste de Estoque por Contagem`, `transfer-executor.js`, `page.tsx`, `EmbalagensAviamentosPage.tsx`, `Report Generator Modules`, `route.ts`, `Report Enrichment Pipeline`, `BlackFridayPage`, `ProductsTable.tsx`, `Compra em Trânsito Store`, `projecaoSazonalCategoria.ts`, `ControleTransferenciasPage.tsx`, `page.tsx`, `ProdutoGiroPage.tsx`, `Estoque Consulta Item Page`, `ReportRow`, `SaidasEntradasProdutosPage.tsx`, `Revenue Chart & Theme Context`, `collectionReport.ts`, `Performance Export to Excel`, `distribuicaoMatriz.ts`, `planejamentoReceita.ts`, `page.tsx`, `filial-resolver.ts`, `page.tsx`, `page.tsx`, `MultiSelectFilter.tsx`, `verif-produto-giro-filiais.mjs`, `diag-834279-f.mjs`, `page.tsx`, `page.tsx`, `page.tsx`, `Relatórios Processing Pipeline`, `page.tsx`?**
+- **Why does `CompanyKey` connect `Report Registry & Presets` to `Lista Loja Page & Estoque/Curva Utilities`, `Curva ABC Page & Purchase Suggestions`, `catalog-store.ts`, `Clientes API Routes`, `planejamento-receita.ts`, `embalagens-estoque-store.ts`, `App Shell: Auth, Layout & Admin Pages`, `CurvaPorProdutoPage.tsx`, `permission-normalizer.ts`, `connection.ts`, `ShopifyPage.tsx`, `Estoque Detalhado Pages`, `active-filial-detector.ts`, `Filial Registry & Resolver`, `Lista de Compra Sugerida Page`, `compra-transito-analytics.ts`, `page.tsx`, `Extrato de Produto Feature`, `texto`, `Claude Sales Report Page`, `Ajuste de Estoque por Contagem`, `Sales & Entries Filter Builders`, `Report Generator Modules`, `Barcode & DB Connection Utilities`, `Report Enrichment Pipeline`, `compra-ideal.ts`, `Coleções Panel & Export`, `exportToXlsx.ts`, `Compra em Trânsito Store`, `compra-transito-reconciliacao.ts`, `Collection Presentation Data`, `Filial Options & Active Rules`, `Estoque Consulta Item Page`, `Revenue Chart & Theme Context`, `Collection Report Page`, `collectionReport.ts`, `Performance Export to Excel`, `Curva ABC Observations Store`, `Filial Sync Status Page`, `normalizeRole`, `useAuth`, `normalizeFilialLookupKey`, `Presentation Generator & Filters`, `vm-store.ts`, `Saídas Linx Investigation Script`, `trava-entrada-duplicada.ts`, `AlterarPrecosPage.tsx`, `page.tsx`, `types.ts`, `Stock/Sales SP Investigation Script`, `Stored Procedure Test Script`, `route.ts`, `Responsáveis/Empresas Investigation Script`, `mapDetalhe.ts`, `route.ts`, `RealizadasPanel.tsx`, `ProductDetailPage.tsx`, `projecaoAviamentos.ts`, `projecaoSazonalCategoria.ts`, `ProdutoGiroPage.tsx`, `MapaClientesPage.tsx`, `ProdutosParadosPage.tsx`, `executeQueryWithParams`, `page.tsx`, `page.tsx`, `page.tsx`, `ControleGiroPage.tsx`, `produto-labels-store.ts`, `compra-gasto.ts`, `users-store-neon.ts`, `sync.ts`, `ControleGiroPage.tsx`, `page.tsx`, `FaturamentoPage.tsx`, `transfer-executor.js`, `investigar-romaneios-transito.mjs`, `limpar-transitos-fake.mjs`, `layout.tsx`, `calcularDiferencasLocal`, `giroCache.ts`, `filial-registry.ts`, `ColecaoDetalhePanel.tsx`, `migrar-destino-galeao.mjs`, `FilialPerformancePage.tsx`, `ControleTransferenciasPage.tsx`, `ComprasTransitoPickerModal.tsx`, `SaidasEntradasProdutosPage.tsx`, `AjusteEstoquePage.tsx`, `date.ts`, `distribuicaoMatriz.ts`, `ProjecaoComoFunciona.tsx`, `exportToXlsx.ts`, `giroCache.ts`?**
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
+- **Why does `withRequest()` connect `DateRangeValue` to `normalizeRole`, `xlsx`, `Estoque Control API & Filters`, `Revenue Dashboard Routes & Components`, `embalagens-estoque-store.ts`, `planejamento-receita.ts`, `Projeção de Estoque & Compra em Trânsito`, `comparativoColecoes.ts`, `Corporativo Products & Orders`, `Claude Report Generation`, `permission-normalizer.ts`, `autorizarCadastro`, `filiais.ts`, `page.tsx`, `Products Listing Pages`, `Faturamento & Notas Fiscais`, `config.ts`, `company.ts`, `xlsx`, `Extrato de Produto Feature`, `Vendedor Produto Detalhe Page`, `ClientesPage.tsx`, `page.tsx`, `texto`, `Performance Control & Curva Categories`, `types.ts`, `Sequenciais Table Investigation`, `detectar-transferencias-externas.ts`, `trava-inventario-store.ts`, `company-server.ts`, `autorizarFaturamentoEcommerce`, `calcularDiferencasLocal`, `page.tsx`, `Notifications & Confirmation Lock`, `GoalsModal.tsx`, `Grouped Product Management`, `transfer-executor.js`, `clientes.ts`, `Product Detail KPIs & Page`, `client.ts`, `Report Generator Modules`, `Curva Por Produto Picker`, `pedidoVendaLinx.ts`, `Vendedores Filters & Table`, `distribuicao-minimos.ts`, `ClientesPage.tsx`, `Grouped Product Aggregation`, `RealizadasPanel.tsx`, `BlackFridayPage`, `Coleções Panel & Export`, `ProductDetailPage.tsx`, `PrecoCorPanel.tsx`, `compra-transito-reconciliacao.ts`, `Collection Presentation Data`, `formatDateForQuery`, `autorizarPrecos`, `collectionReport.ts`, `Performance Export to Excel`, `date.ts`, `Saida Group Planning Routes`, `report-preset-store.ts`, `Redis Transfer Storage`, `embalagens.ts`, `cadastro-nomes-sensiveis.ts`, `Compra Trânsito Reconciliation`, `findUserByUsername`, `TarefaCorEditor.tsx`, `hasPostgres`?**
   _High betweenness centrality (0.048) - this node is a cross-community bridge._
+- **Why does `useAuth()` connect `useAuth` to `Lista Loja Page & Estoque/Curva Utilities`, `normalizeFilialLookupKey`, `Curva ABC Page & Purchase Suggestions`, `Clientes API Routes`, `embalagens-estoque-store.ts`, `Presentation Generator & Filters`, `vm-store.ts`, `Transfer Control Page`, `trava-entrada-duplicada.ts`, `Estoque Detalhado Pages`, `Filial Registry & Resolver`, `compra-ciclo-store.ts`, `getNeonSql`, `Lista de Compra Sugerida Page`, `compra-transito-analytics.ts`, `shared.ts`, `texto`, `Stored Procedure Test Script`, `route.ts`, `transfer-executor.js`, `Sales & Entries Filter Builders`, `TabelaPlanejamento.tsx`, `withRequest`, `Barcode & DB Connection Utilities`, `Stock Control Dashboard Page`, `reportCustosDefeitos.ts`, `CartContext.tsx`, `filial-resolver.ts`, `Transfer Item & Destino Store`, `exportToPDF.ts`, `projecaoAviamentos.ts`, `ControleTransferenciasPage.tsx`, `ComprasTransitoPickerModal.tsx`, `Filial Options & Active Rules`, `resolveCanonicalFilial`, `ReportRow`, `SaidasEntradasProdutosPage.tsx`, `Revenue Chart & Theme Context`, `ProgramarPrecosPage.tsx`, `AjusteEstoquePage.tsx`, `date.ts`, `Performance Export to Excel`, `types.ts`, `Barcode & Recebimento Resolution`, `page.tsx`, `ControleGiroPage.tsx`, `.request`, `Saída/Entrada Executor`, `Filial Sync Status Page`?**
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **What connects `Busca responsáveis já utilizados em ESTOQUE_PROD_ENT (Nerd / Scarfme).`, `Permite escolher um responsável real, mostrando o valor atual.`, `Busca combinações (TIPO_ENTRADA, CM_OPERACAO) usadas para um TIPO_ROMANEIO.` to the rest of the system?**
-  _2839 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2847 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Lista Loja Page & Estoque/Curva Utilities` be split into smaller, more focused modules?**
-  _Cohesion score 0.04124525916561315 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03788231641049526 - nodes in this community are weakly interconnected._
 - **Should `Estoque Control API & Filters` be split into smaller, more focused modules?**
-  _Cohesion score 0.06274131274131274 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06193745232646834 - nodes in this community are weakly interconnected._
 - **Should `Revenue Dashboard Routes & Components` be split into smaller, more focused modules?**
   _Cohesion score 0.09102564102564102 - nodes in this community are weakly interconnected._

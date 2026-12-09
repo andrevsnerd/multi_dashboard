@@ -303,6 +303,23 @@ export function canCancelarRomaneio(username: string | null | undefined): boolea
 }
 
 /**
+ * EXCLUSOES DE SUGESTAO do Controle de Transferencias (painel no topo da tela).
+ * Admin sempre; alem dele, so estes logins — pedido do dono (09/12/2026).
+ * Vale para ver o painel E para gravar (a rota /api/transferencias-exclusoes usa o mesmo teste).
+ */
+export const EXCLUSOES_TRANSFERENCIA_USERS: string[] = ["bruna"];
+
+/** True se o usuario ve e altera o painel de exclusoes de transferencia. */
+export function canGerenciarExclusoesTransferencia(
+  role: RoleKey | string | undefined | null,
+  username: string | null | undefined
+): boolean {
+  if (role === "admin") return true;
+  const u = (username || "").trim().toLowerCase();
+  return !!u && EXCLUSOES_TRANSFERENCIA_USERS.includes(u);
+}
+
+/**
  * Funcoes que podem ver o CUSTO (KPIs, colunas, valores, exports).
  * supervisor e gerente NUNCA veem custo.
  */

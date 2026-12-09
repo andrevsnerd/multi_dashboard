@@ -50,10 +50,33 @@ export interface ProdutoTransferencia {
   codigoBarra?: string;
   subgrupo?: string;
   grade?: string;
+  /**
+   * Cadastro do produto (PRODUTOS + COLECOES), para as duas empresas. Base das
+   * exclusões de sugestão (lib/utils/transferencia-exclusoes.ts). O `subgrupo` acima
+   * continua só scarfme (é coluna da tabela); este vale para todas.
+   */
+  atributos?: ProdutoTransferenciaAtributos;
   filiais: FilialData[];
   totalVendas: number;
   totalEstoque: number;
 }
+
+export interface ProdutoTransferenciaAtributos {
+  grupo?: string;
+  subgrupo?: string;
+  colecao?: string;
+  linha?: string;
+  griffe?: string;
+  tipo?: string;
+}
+
+const ATRIBUTOS_SQL = `
+        , ISNULL(p.GRUPO_PRODUTO, '') AS attrGrupo
+        , ISNULL(p.SUBGRUPO_PRODUTO, '') AS attrSubgrupo
+        , ISNULL(col.DESC_COLECAO, ISNULL(p.COLECAO, '')) AS attrColecao
+        , ISNULL(p.LINHA, '') AS attrLinha
+        , ISNULL(p.GRIFFE, '') AS attrGriffe
+        , ISNULL(p.TIPO_PRODUTO, '') AS attrTipo`;
 
 /**
  * `scope` decide como grupos multi-CNPJ entram no filtro:
@@ -390,8 +413,10 @@ export async function fetchControleTransferencias({
         ISNULL(p.DESC_PRODUTO, '') AS descricao
         ${subgrupoFieldEstoque}
         ${gradeFieldEstoque}
+        ${ATRIBUTOS_SQL}
       FROM ESTOQUE_PRODUTOS e WITH (NOLOCK)
       LEFT JOIN PRODUTOS p WITH (NOLOCK) ON e.PRODUTO = p.PRODUTO
+      LEFT JOIN COLECOES col WITH (NOLOCK) ON col.COLECAO = p.COLECAO
       LEFT JOIN (
         SELECT PRODUTO, COR_PRODUTO, MAX(DESC_COR_PRODUTO) AS DESC_COR
         FROM PRODUTO_CORES WITH (NOLOCK)
@@ -410,8 +435,10 @@ export async function fetchControleTransferencias({
         ISNULL(vp.DESC_PRODUTO, '') AS descricao
         ${subgrupoFieldVendas}
         ${gradeFieldVendas}
+        ${ATRIBUTOS_SQL}
       FROM W_CTB_LOJA_VENDA_PEDIDO_PRODUTO vp WITH (NOLOCK)
       LEFT JOIN PRODUTOS p WITH (NOLOCK) ON vp.PRODUTO = p.PRODUTO
+      LEFT JOIN COLECOES col WITH (NOLOCK) ON col.COLECAO = p.COLECAO
       LEFT JOIN (
         SELECT PRODUTO, COR_PRODUTO, MAX(DESC_COR_PRODUTO) AS DESC_COR
         FROM PRODUTO_CORES WITH (NOLOCK)
@@ -502,6 +529,12 @@ export async function fetchControleTransferencias({
         descricao: string;
         subgrupo?: string;
         grade?: string;
+        attrGrupo?: string;
+        attrSubgrupo?: string;
+        attrColecao?: string;
+        attrLinha?: string;
+        attrGriffe?: string;
+        attrTipo?: string;
       }>(produtoInfoQuery),
       request.query<{
         produto: string;
@@ -603,7 +636,7 @@ export async function fetchControleTransferencias({
     const vendas60dMap          = new Map<string, Map<string, number>>();
     const vendas12mMap          = new Map<string, Map<string, number>>();
     const ultimaEntradaMap      = new Map<string, Map<string, Date | null>>();
-    const produtoInfoMap        = new Map<string, { descricao: string; cor: string; subgrupo?: string; grade?: string }>();
+    const produtoInfoMap        = new Map<string, { descricao: string; cor: string; subgrupo?: string; grade?: string; atributos?: ProdutoTransferenciaAtributos }>();
     const codigoBarraMap        = new Map<string, string>();
 
     // Processar estoque por componentes para aplicar a regra correta também
@@ -710,14 +743,27 @@ export async function fetchControleTransferencias({
       const corDisplay = getColorDescription(row.corProduto, row.corBanco);
       
       const existente = produtoInfoMap.get(chave);
+      const atributosRow: ProdutoTransferenciaAtributos = {
+        grupo: row.attrGrupo?.trim() || undefined,
+        subgrupo: row.attrSubgrupo?.trim() || undefined,
+        colecao: row.attrColecao?.trim() || undefined,
+        linha: row.attrLinha?.trim() || undefined,
+        griffe: row.attrGriffe?.trim() || undefined,
+        tipo: row.attrTipo?.trim() || undefined,
+      };
       if (!existente) {
         produtoInfoMap.set(chave, {
           descricao,
           cor: corDisplay,
           subgrupo: isScarfme ? (row.subgrupo?.trim() || undefined) : undefined,
           grade: isScarfme ? (row.grade?.trim() || undefined) : undefined,
+          atributos: atributosRow,
         });
       } else {
+        const acc = (existente.atributos ??= {});
+        for (const k of Object.keys(atributosRow) as (keyof ProdutoTransferenciaAtributos)[]) {
+          if (atributosRow[k] && !acc[k]) acc[k] = atributosRow[k];
+        }
         // Mesclar: preferir descrição e cor não vazias
         if (descricao && !existente.descricao) existente.descricao = descricao;
         if (corDisplay && !existente.cor) existente.cor = corDisplay;
@@ -829,6 +875,7 @@ export async function fetchControleTransferencias({
         codigoBarra,
         subgrupo: produtoInfo.subgrupo,
         grade: produtoInfo.grade,
+        atributos: produtoInfo.atributos,
         filiais,
         totalVendas,
         totalEstoque,
@@ -885,6 +932,7 @@ export async function fetchControleTransferencias({
         codigoBarra: existente.codigoBarra || item.codigoBarra,
         subgrupo: existente.subgrupo || item.subgrupo,
         grade: existente.grade || item.grade,
+        atributos: existente.atributos ?? item.atributos,
         filiais: Array.from(filiaisMap.values()),
         totalVendas: existente.totalVendas + item.totalVendas,
         totalEstoque: existente.totalEstoque + item.totalEstoque,

@@ -1280,13 +1280,13 @@
     "semantic_hash": "1a36a1a3caea82ab73bcbada09227d67"
   },
   "components/controle-transferencias/ControleTransferenciasPage.tsx": {
-    "mtime": 1787659663.3900912,
-    "ast_hash": "534794b93de74f7710792a0619b56ad7",
+    "mtime": 1796837631.1547604,
+    "ast_hash": "bb95d3ed1992d3a950222fae07374727",
     "semantic_hash": ""
   },
   "components/controle-transferencias/ControleTransferenciasTable.tsx": {
-    "mtime": 1792003063.225086,
-    "ast_hash": "8e4fd69ca8b510c4f46087ff694667d5",
+    "mtime": 1796837534.5352116,
+    "ast_hash": "b298491fdc775e71efbfb65e14becce8",
     "semantic_hash": ""
   },
   "components/controle-transferencias/RealizadasPanel.tsx": {
@@ -2435,8 +2435,8 @@
     "semantic_hash": "17a7b28fb86fc1dc52680809ef8ddcee"
   },
   "lib/repositories/controleTransferencias.ts": {
-    "mtime": 1796650889.5502026,
-    "ast_hash": "f16437be93877ebd24ec678346961650",
+    "mtime": 1796837415.4833024,
+    "ast_hash": "577ccb0bc1dcf839d19e73b7ee23d0d7",
     "semantic_hash": ""
   },
   "lib/repositories/corporativoProdutos.ts": {
@@ -2445,8 +2445,8 @@
     "semantic_hash": ""
   },
   "lib/repositories/corporativoStore.ts": {
-    "mtime": 1783960083.9166687,
-    "ast_hash": "d494b39da9238f3c804753d696c21b4a",
+    "mtime": 1796829002.5733953,
+    "ast_hash": "88a25402432ec23746b3df22e19c8509",
     "semantic_hash": ""
   },
   "lib/repositories/ecommerce.ts": {
@@ -3540,8 +3540,8 @@
     "semantic_hash": ""
   },
   "lib/utils/transferencia-regras.ts": {
-    "mtime": 1784046983.5969415,
-    "ast_hash": "da681acfe24791a644e9897279bb0b37",
+    "mtime": 1796837449.5119512,
+    "ast_hash": "58f3dc5113fe1cc9a7f70686b151da2b",
     "semantic_hash": ""
   },
   "app/(companies)/[company]/distribuicao-matriz/page.tsx": {
@@ -5625,8 +5625,8 @@
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/FaturamentoAba.tsx": {
-    "mtime": 1796826674.0068834,
-    "ast_hash": "6937ea81a45c9013c879cc433ceb6662",
+    "mtime": 1796829584.370186,
+    "ast_hash": "cbec71d9aca832585cdcd4ee662829e0",
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/FaturamentoEcommercePage.tsx": {
@@ -5645,8 +5645,8 @@
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/api.ts": {
-    "mtime": 1796826270.286874,
-    "ast_hash": "e544974886ec4d33143e220dd7fffe16",
+    "mtime": 1796829219.3259616,
+    "ast_hash": "0826835a18e64ac914a28d87ed25b845",
     "semantic_hash": ""
   },
   "lib/auth/faturamento-ecommerce-guard.ts": {
@@ -5660,8 +5660,8 @@
     "semantic_hash": ""
   },
   "lib/faturamento-ecommerce/types.ts": {
-    "mtime": 1796826379.4686923,
-    "ast_hash": "192fc16c5f0d454c6ded921ce90f4fe3",
+    "mtime": 1796829405.8283215,
+    "ast_hash": "f508d9cc9aa87e38481ffdf207da9663",
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/clientes.ts": {
@@ -5670,13 +5670,13 @@
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/notas.ts": {
-    "mtime": 1796826379.342951,
-    "ast_hash": "0002a57af3621be226391041d370f735",
+    "mtime": 1796828881.7439961,
+    "ast_hash": "6370cc290b6e30ed2ea718ba0a697580",
     "semantic_hash": ""
   },
   "docs/FATURAMENTO_SHOPIFY_LINX.md": {
-    "mtime": 1796826964.0550241,
-    "ast_hash": "7496fba9968cf8e9b7d1bd678aa7620d",
+    "mtime": 1796829840.1137285,
+    "ast_hash": "e7b275a3cdde2d645d3165494384aade",
     "semantic_hash": ""
   },
   "app/api/faturamento-ecommerce/shopify/pedido/route.ts": {
@@ -6089,13 +6089,38 @@
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/PedidosAba.tsx": {
-    "mtime": 1796826906.7263885,
-    "ast_hash": "edbb8cbf269b98bc7ba118862b123f1e",
+    "mtime": 1796829695.3173628,
+    "ast_hash": "cfe58ead485e3d16e8247c040b5eb19c",
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/pedidos.ts": {
-    "mtime": 1796826392.7691393,
-    "ast_hash": "2d65e15545d19afd3c05e504ec94187d",
+    "mtime": 1796829405.547908,
+    "ast_hash": "cb4523dd5afee36f0ab9aeeb1f367d44",
+    "semantic_hash": ""
+  },
+  "app/api/faturamento-ecommerce/pedidos/[pedido]/cancelamento/route.ts": {
+    "mtime": 1796829415.6899178,
+    "ast_hash": "380d6645c852b84fb1059e59cbc8dc24",
+    "semantic_hash": ""
+  },
+  "app/api/transferencias-exclusoes/route.ts": {
+    "mtime": 1796837515.9974146,
+    "ast_hash": "65308c1548789c60de43b87db98a1e6f",
+    "semantic_hash": ""
+  },
+  "components/controle-transferencias/ExclusoesTransferenciaPanel.tsx": {
+    "mtime": 1796837586.7918653,
+    "ast_hash": "e0dc0c7f927ebf263400eaefedca7fe1",
+    "semantic_hash": ""
+  },
+  "lib/utils/transferencia-exclusao-store.ts": {
+    "mtime": 1796837498.215162,
+    "ast_hash": "5c1d2a31f5caf46249b0c15f9a2b3285",
+    "semantic_hash": ""
+  },
+  "lib/utils/transferencia-exclusoes.ts": {
+    "mtime": 1796837350.8415658,
+    "ast_hash": "5293edc2dce80dd08cdd7956e06404d7",
     "semantic_hash": ""
   }
 }

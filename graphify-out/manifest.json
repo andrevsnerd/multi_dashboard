@@ -1280,13 +1280,13 @@
     "semantic_hash": "1a36a1a3caea82ab73bcbada09227d67"
   },
   "components/controle-transferencias/ControleTransferenciasPage.tsx": {
-    "mtime": 1787659663.3900912,
-    "ast_hash": "534794b93de74f7710792a0619b56ad7",
+    "mtime": 1796838330.785014,
+    "ast_hash": "9171b319252a177fc22017d202f58fc5",
     "semantic_hash": ""
   },
   "components/controle-transferencias/ControleTransferenciasTable.tsx": {
-    "mtime": 1792003063.225086,
-    "ast_hash": "8e4fd69ca8b510c4f46087ff694667d5",
+    "mtime": 1796837534.5352116,
+    "ast_hash": "b298491fdc775e71efbfb65e14becce8",
     "semantic_hash": ""
   },
   "components/controle-transferencias/RealizadasPanel.tsx": {
@@ -2065,8 +2065,8 @@
     "semantic_hash": ""
   },
   "lib/auth/permissions.ts": {
-    "mtime": 1796816849.2072275,
-    "ast_hash": "994ad4bce512b7c5d8c814b50efadabb",
+    "mtime": 1796838318.7262714,
+    "ast_hash": "c052a9e991544e0e209a0587be0605fd",
     "semantic_hash": ""
   },
   "lib/auth/users-store-neon.ts": {
@@ -2435,8 +2435,8 @@
     "semantic_hash": "17a7b28fb86fc1dc52680809ef8ddcee"
   },
   "lib/repositories/controleTransferencias.ts": {
-    "mtime": 1796650889.5502026,
-    "ast_hash": "f16437be93877ebd24ec678346961650",
+    "mtime": 1796837415.4833024,
+    "ast_hash": "577ccb0bc1dcf839d19e73b7ee23d0d7",
     "semantic_hash": ""
   },
   "lib/repositories/corporativoProdutos.ts": {
@@ -3540,8 +3540,8 @@
     "semantic_hash": ""
   },
   "lib/utils/transferencia-regras.ts": {
-    "mtime": 1784046983.5969415,
-    "ast_hash": "da681acfe24791a644e9897279bb0b37",
+    "mtime": 1796837449.5119512,
+    "ast_hash": "58f3dc5113fe1cc9a7f70686b151da2b",
     "semantic_hash": ""
   },
   "app/(companies)/[company]/distribuicao-matriz/page.tsx": {
@@ -6101,6 +6101,26 @@
   "app/api/faturamento-ecommerce/pedidos/[pedido]/cancelamento/route.ts": {
     "mtime": 1796829415.6899178,
     "ast_hash": "380d6645c852b84fb1059e59cbc8dc24",
+    "semantic_hash": ""
+  },
+  "app/api/transferencias-exclusoes/route.ts": {
+    "mtime": 1796838330.78387,
+    "ast_hash": "be615364487d8d4fd05d5ee104d65438",
+    "semantic_hash": ""
+  },
+  "components/controle-transferencias/ExclusoesTransferenciaPanel.tsx": {
+    "mtime": 1796838330.785014,
+    "ast_hash": "b4817f0b17849a418202b0885c17c412",
+    "semantic_hash": ""
+  },
+  "lib/utils/transferencia-exclusao-store.ts": {
+    "mtime": 1796837498.215162,
+    "ast_hash": "5c1d2a31f5caf46249b0c15f9a2b3285",
+    "semantic_hash": ""
+  },
+  "lib/utils/transferencia-exclusoes.ts": {
+    "mtime": 1796837350.8415658,
+    "ast_hash": "5293edc2dce80dd08cdd7956e06404d7",
     "semantic_hash": ""
   }
 }
