@@ -16,6 +16,7 @@ import type {
   NotaCriada,
   NotaDetalhe,
   NotaInput,
+  NotaItemInput,
   NotaListItem,
   NotaPreview,
   NotaPreviewItem,
@@ -154,6 +155,10 @@ export async function buscarProdutosFat(params: {
 interface LinhaFiscal {
   /** Linha da NF (FATURAMENTO_PROD / VENDAS_PRODUTO) a que este tamanho pertence. */
   linha: string;
+  /** NF de pedido: "S" (avulsa → "NF SEM PEDIDO") ou "P:…" (linha do pedido). Nulo nas demais NFs. */
+  origemPedido: string | null;
+  /** Linha do pedido de venda que esta linha fatura (chave de VENDAS_PRODUTO). Nulo = "NF SEM PEDIDO". */
+  pedidoChave: { entrega: string; itemPedido: string } | null;
   /** Ordem digitada da linha (ITEM_IMPRESSAO de FATURAMENTO_PROD), 1 = primeira. */
   ordemLinha: number;
   /** ITEM_IMPRESSAO do item fiscal (e da linha de FATURAMENTO_PROD que ele agrupa). */
@@ -246,6 +251,8 @@ interface Plano {
   fiscais: LinhaFiscal[];
   /** Devolução de compra (NF a partir da NF de entrada). Nulo nas demais NFs. */
   devolucao: PlanoDevolucao | null;
+  /** NF de um pedido de venda que já existe (VENDAS): baixa o saldo dele. Nulo = "NF SEM PEDIDO". */
+  pedidoLinx: PlanoPedidoLinx | null;
   /** NF de material (itens avulsos do cadastro de materiais, sem estoque). */
   material: boolean;
   /** Impostos que somam ao total da NF (IPI na devolução): FATURAMENTO.VALOR_IMPOSTO_AGREGAR. */
@@ -269,6 +276,17 @@ interface Plano {
   input: NotaInput;
   bloqueios: string[];
   avisos: string[];
+}
+
+interface PlanoPedidoLinx {
+  pedido: string;
+  /** Desconto do cabeçalho do pedido (% — raro; o a entregar do pedido é líquido dele). */
+  porcDesconto: number;
+  /**
+   * Linha do pedido que cada linha da NF fatura: `${produto}|${cor}|${origem}` → chave de
+   * VENDAS_PRODUTO (ENTREGA em ISO 8601, ITEM_PEDIDO). Linhas avulsas ("S") não entram.
+   */
+  chaves: Map<string, { entrega: string; itemPedido: string }>;
 }
 
 interface PlanoDevolucao {
@@ -447,7 +465,11 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
   }
 
   // Itens (agrupa linhas repetidas do mesmo produto/cor/tamanho)
-  const agrupados = new Map<string, { produto: string; cor: string; tamanho: number; qtde: number; preco: number; linha: string; obs: string }>();
+  const agrupados = new Map<
+    string,
+    { produto: string; cor: string; tamanho: number; qtde: number; preco: number; linha: string; obs: string; origem: string | null }
+  >();
+  const comPedido = Boolean(trim(input.pedidoLinx).replace(/\D/g, "")) && !input.devolucao && !ehMaterial;
   for (const it of itensDigitados) {
     const produto = trim(it.produto).toUpperCase();
     const cor = trim(it.cor).toUpperCase();
@@ -465,7 +487,16 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
     // Linha da NF: a informada (estrutura digitada) ou uma por produto × cor × preço — o mesmo
     // produto × cor em dois preços vira duas linhas, como o operador digita no Linx (AKS 3964,
     // CMS 1123; pedido #67487: organizador com e sem bordado).
-    const linha = it.linha !== undefined && it.linha !== null ? `L${Number(it.linha)}` : `${produto}|${cor}|${preco}`;
+    // NF de pedido: de onde vem a linha — "S" = avulsa (vai no "NF SEM PEDIDO", como o Linx faz na
+    // NF 0043367), "P:<entrega>|<item>" = linha do pedido. Entra na chave da linha: a mesma peça do
+    // pedido e avulsa são linhas diferentes de FATURAMENTO_PROD.
+    const origem = !comPedido
+      ? null
+      : (it as NotaItemInput).avulso
+        ? "S"
+        : `P:${trim((it as NotaItemInput).pedidoEntrega) || "?"}|${trim((it as NotaItemInput).pedidoItem) || "?"}`;
+    const linhaBase = it.linha !== undefined && it.linha !== null ? `L${Number(it.linha)}` : `${produto}|${cor}|${preco}`;
+    const linha = origem ? `${linhaBase}|${origem}` : linhaBase;
     const k = `${linha}|${tamanho}`;
     const atual = agrupados.get(k);
     if (atual) {
@@ -473,7 +504,7 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
       atual.qtde += qtde;
       if (!atual.obs) atual.obs = obsItem;
     } else {
-      agrupados.set(k, { produto, cor, tamanho, qtde, preco, linha, obs: obsItem });
+      agrupados.set(k, { produto, cor, tamanho, qtde, preco, linha, obs: obsItem, origem });
     }
   }
   if (agrupados.size === 0) bloqueios.push("Inclua ao menos um produto.");
@@ -696,6 +727,8 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
     const descCor = trim(p.descCor);
     linhas.push({
       linha: a.linha,
+      origemPedido: a.origem,
+      pedidoChave: null,
       ordemLinha: 0,
       itemImpressao: "",
       subItem: a.tamanho,
@@ -740,6 +773,23 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
       frete: 0,
       seguro: 0,
     });
+  }
+
+  const pedidoLinx = trim(input.pedidoLinx).replace(/\D/g, "")
+    ? await carregarPedidoLinx(req, {
+        pedido: trim(input.pedidoLinx).replace(/\D/g, ""),
+        filial,
+        nomeCliente: String(cli.nome).trimEnd(),
+        itens: [...agrupados.values()],
+        semItensProduto: Boolean(input.devolucao) || ehMaterial,
+        bloqueios,
+        avisos,
+      })
+    : null;
+  if (pedidoLinx) {
+    for (const l of linhas) {
+      if (l.origemPedido?.startsWith("P:")) l.pedidoChave = pedidoLinx.chaves.get(`${l.produto}|${l.cor}|${l.origemPedido}`) ?? null;
+    }
   }
 
   // Ordem das linhas fiscais (ITEM_NFE), medida em 19/11/2026 nas NFs desde 24/10 (576 de 582
@@ -904,7 +954,7 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
       if (input.confirmarDuplicidade) avisos.push(msg);
       else bloqueios.push(`${msg} Marque "faturar mesmo assim" se for outra NF do mesmo pedido.`);
     }
-  } else if (!devolucao) {
+  } else if (!devolucao && !pedidoLinx) {
     avisos.push("OBS sem o nº do pedido do site (#1234) — fica mais difícil conferir depois.");
   }
 
@@ -965,6 +1015,7 @@ async function montarPlano(request: sql.Request | RequestLike, input: NotaInput)
     agrupamento,
     fiscais,
     devolucao,
+    pedidoLinx,
     material: ehMaterial,
     impostoAgregar,
     responsavel: trim(input.responsavel) || "LOGISTICA",
@@ -1012,6 +1063,162 @@ function ratear(linhas: LinhaFiscal[], totalValor: number, campo: "desconto" | "
     for (const l of linhas) l[campo] = round2((totalValor * l.pct) / 100);
     linhas[0][campo] = round2(linhas[0][campo] + (totalValor - linhas.reduce((s, l) => s + l[campo], 0)));
   }
+}
+
+// ── NF de pedido de venda ───────────────────────────────────────────────────
+//
+// Como o form do Linx fatura um pedido (medido nas NFs da Matriz de 12/2026, ex. 0043793 do
+// pedido 94279, faturado em parte): FATURAMENTO_PROD aponta para a linha do pedido (PEDIDO,
+// ENTREGA 01/01/1990, ITEM_PEDIDO) com ORIGEM 'P', e o próprio form baixa o saldo — nenhum
+// trigger mexe em entregue/a entregar: por item, QTDE_ENTREGUE += qtde, QTDE_ENTREGAR −= qtde,
+// VEn −= qtde do tamanho, VALOR_ENTREGUE/ENTREGUE_MOEDA_PADRAO = entregue × PRECO1,
+// VALOR_ENTREGAR = a entregar × PRECO1; no cabeçalho, TOT_BRUTO_ENTREGUE += bruto,
+// TOT_VALOR_ENTREGUE += líquido do desconto da NF (pedido 86068), TOT_VALOR_ENTREGAR −= bruto.
+
+async function carregarPedidoLinx(
+  req: Req,
+  ctx: {
+    pedido: string;
+    filial: string;
+    nomeCliente: string;
+    itens: { produto: string; cor: string; tamanho: number; qtde: number; preco: number; origem: string | null }[];
+    semItensProduto: boolean;
+    bloqueios: string[];
+    avisos: string[];
+  }
+): Promise<PlanoPedidoLinx | null> {
+  const { bloqueios, avisos } = ctx;
+  if (ctx.semItensProduto) {
+    bloqueios.push("Devolução e NF de material não saem de pedido de venda — descarte o pedido.");
+    return null;
+  }
+  req.input("plPed", sql.VarChar(12), ctx.pedido);
+  const [cab] = await q(req, `
+    SELECT RTRIM(FILIAL) AS filial, RTRIM(CLIENTE_ATACADO) AS cliente, RTRIM(APROVADO_POR) AS criadoPor,
+           ISNULL(TABELA_FILHA, '') AS tabelaFilha, ISNULL(PORC_DESCONTO, 0) AS porcDesconto, ISNULL(TOT_QTDE_ENTREGAR, 0) AS entregar
+      FROM VENDAS WITH (NOLOCK) WHERE PEDIDO = @plPed`);
+  if (!cab) throw new Error(`Pedido ${ctx.pedido} não encontrado no Linx.`);
+  if (trim(cab.criadoPor) === "NF SEM PEDIDO") {
+    bloqueios.push(`O pedido ${ctx.pedido} é o pedido interno de uma NF avulsa — não é um pedido de venda.`);
+    return null;
+  }
+  if (trim(cab.tabelaFilha) !== "VENDAS_PRODUTO") bloqueios.push(`O pedido ${ctx.pedido} não é de produto acabado — fature pelo Linx.`);
+  if (trim(cab.filial) !== ctx.filial) bloqueios.push(`O pedido ${ctx.pedido} é da filial ${trim(cab.filial)}: a NF tem de sair por ela.`);
+  if (String(cab.cliente).trimEnd() !== ctx.nomeCliente) {
+    bloqueios.push(`O pedido ${ctx.pedido} é do cliente ${trim(cab.cliente)}, não de ${ctx.nomeCliente}.`);
+  }
+  const porcDesconto = Number(cab.porcDesconto) || 0;
+  if (porcDesconto > 0) avisos.push(`O pedido ${ctx.pedido} tem ${porcDesconto}% de desconto no cabeçalho — confira o desconto da NF.`);
+
+  // Linhas do pedido — a chave é produto × cor × ENTREGA × ITEM_PEDIDO (o Linx cria uma linha nova,
+  // com a data da NF, quando fatura além do pedido: 90022, 13.46.0476/10).
+  const linhasPed = await q(req, `
+    SELECT LTRIM(RTRIM(PRODUTO)) AS produto, LTRIM(RTRIM(COR_PRODUTO)) AS cor, PRECO1 AS preco,
+           CONVERT(VARCHAR(23), ENTREGA, 126) AS entrega, LTRIM(RTRIM(ITEM_PEDIDO)) AS itemPedido,
+           ${Array.from({ length: MAX_GRADE }, (_, i) => `ISNULL(VE${i + 1}, 0) AS ve${i + 1}`).join(", ")}
+      FROM VENDAS_PRODUTO WITH (NOLOCK) WHERE PEDIDO = @plPed`);
+  const chaveLinha = (produto: string, cor: string, entrega: string, item: string) => `${produto}|${cor}|${entrega}|${item}`;
+  const porChave = new Map<string, Record<string, unknown>>();
+  const porProdCor = new Map<string, Record<string, unknown>[]>();
+  for (const l of linhasPed) {
+    porChave.set(chaveLinha(trim(l.produto), trim(l.cor), trim(l.entrega), trim(l.itemPedido)), l);
+    const k = `${trim(l.produto)}|${trim(l.cor)}`;
+    porProdCor.set(k, [...(porProdCor.get(k) ?? []), l]);
+  }
+
+  const chaves = new Map<string, { entrega: string; itemPedido: string }>();
+  const porTamanho = new Map<string, { qtde: number; saldo: number; rotulo: string }>();
+  let qtdePedido = 0;
+  let qtdeAvulsa = 0;
+  for (const it of ctx.itens) {
+    if (it.origem === "S") {
+      qtdeAvulsa += it.qtde;
+      continue;
+    }
+    if (!it.origem?.startsWith("P:")) continue;
+    const [entregaIn, itemIn] = it.origem.slice(2).split("|");
+    let linha: Record<string, unknown> | undefined;
+    if (entregaIn && entregaIn !== "?") {
+      linha = porChave.get(chaveLinha(it.produto, it.cor, entregaIn, itemIn && itemIn !== "?" ? itemIn : "0000"));
+    } else {
+      const doProduto = porProdCor.get(`${it.produto}|${it.cor}`) ?? [];
+      if (doProduto.length > 1) {
+        bloqueios.push(`${it.produto} ${it.cor} tem mais de uma entrega no pedido ${ctx.pedido} — escolha a linha do pedido.`);
+        continue;
+      }
+      linha = doProduto[0];
+    }
+    if (!linha) {
+      bloqueios.push(`${it.produto} ${it.cor} não está no pedido ${ctx.pedido} — inclua como item fora do pedido.`);
+      continue;
+    }
+    if (Math.abs(Number(linha.preco) - it.preco) > 0.005) {
+      bloqueios.push(`${it.produto} ${it.cor}: o preço do pedido é ${Number(linha.preco).toFixed(2)} (na NF ${it.preco.toFixed(2)}).`);
+    }
+    const entrega = trim(linha.entrega);
+    const itemPedido = trim(linha.itemPedido) || "0000";
+    chaves.set(`${it.produto}|${it.cor}|${it.origem}`, { entrega, itemPedido });
+    const kt = `${chaveLinha(it.produto, it.cor, entrega, itemPedido)}|${it.tamanho}`;
+    const atual = porTamanho.get(kt) ?? { qtde: 0, saldo: Number(linha[`ve${it.tamanho}`]) || 0, rotulo: `${it.produto} ${it.cor} tamanho ${it.tamanho}` };
+    atual.qtde += it.qtde;
+    porTamanho.set(kt, atual);
+    qtdePedido += it.qtde;
+  }
+  for (const t of porTamanho.values()) {
+    if (t.qtde > t.saldo) bloqueios.push(`${t.rotulo}: o pedido tem ${t.saldo} a faturar, a NF tem ${t.qtde}.`);
+  }
+  if (qtdePedido === 0) {
+    bloqueios.push(`Nenhum item do pedido ${ctx.pedido} nesta NF — descarte o pedido para fazer uma NF avulsa.`);
+  } else {
+    const restante = Number(cab.entregar) - qtdePedido;
+    if (restante > 0) avisos.push(`Pedido ${ctx.pedido}: a NF fatura ${qtdePedido} peça(s); ${restante} continuam a faturar no pedido.`);
+  }
+  if (qtdeAvulsa > 0) {
+    avisos.push(`${qtdeAvulsa} peça(s) fora do pedido saem nesta NF como avulsas (pedido interno "NF SEM PEDIDO"), como o Linx faz.`);
+  }
+  return { pedido: ctx.pedido, porcDesconto, chaves };
+}
+
+type LinhaBaixa = { produto: string; cor: string; entrega: string; itemPedido: string; preco: number; qtde: number; grade: Map<number, number> };
+
+/** Baixa do saldo do pedido (linhas faturadas + cabeçalho), dentro da transação da NF. */
+function sqlBaixaPedido(p: Plano, linhasPedido: LinhaBaixa[], valorEntregue: number): string {
+  const ped = p.pedidoLinx!;
+  const partes: string[] = [];
+  let bruto = 0;
+  let qtdeTotal = 0;
+  for (const v of linhasPedido) {
+    bruto = round2(bruto + round2(v.preco * v.qtde));
+    qtdeTotal += v.qtde;
+    const tams = [...v.grade.entries()];
+    partes.push(`
+  UPDATE VENDAS_PRODUTO
+     SET QTDE_ENTREGUE = ISNULL(QTDE_ENTREGUE, 0) + ${v.qtde},
+         QTDE_ENTREGAR = CASE WHEN ISNULL(QTDE_ENTREGAR, 0) > ${v.qtde} THEN QTDE_ENTREGAR - ${v.qtde} ELSE 0 END,
+         ${tams.map(([t, q]) => `VE${t} = ISNULL(VE${t}, 0) - ${q}`).join(", ")},
+         VALOR_ENTREGUE = ROUND((ISNULL(QTDE_ENTREGUE, 0) + ${v.qtde}) * PRECO1, 2),
+         ENTREGUE_MOEDA_PADRAO = ROUND((ISNULL(QTDE_ENTREGUE, 0) + ${v.qtde}) * PRECO1, 2),
+         VALOR_ENTREGAR = ROUND(CASE WHEN ISNULL(QTDE_ENTREGAR, 0) > ${v.qtde} THEN QTDE_ENTREGAR - ${v.qtde} ELSE 0 END * PRECO1, 2),
+         DATA_PARA_TRANSFERENCIA = @AGORA
+   WHERE PEDIDO = @PEDIDO_VENDA AND PRODUTO = ${lit(v.produto)} AND COR_PRODUTO = ${lit(v.cor)}
+     AND ENTREGA = ${lit(v.entrega)} AND ITEM_PEDIDO = ${lit(v.itemPedido)}
+     AND ${tams.map(([t, q]) => `ISNULL(VE${t}, 0) >= ${q}`).join(" AND ")};
+  IF @@ROWCOUNT <> 1 BEGIN ;THROW 51110, 'O saldo do pedido mudou (outra NF faturou antes?). Recarregue o pedido.', 1; END`);
+  }
+  // A entregar do cabeçalho é líquido do desconto do pedido (quando houver).
+  const entregarDelta = round2(bruto * (1 - ped.porcDesconto / 100));
+  partes.push(`
+  UPDATE VENDAS
+     SET TOT_QTDE_ENTREGUE = ISNULL(TOT_QTDE_ENTREGUE, 0) + ${qtdeTotal},
+         TOT_QTDE_ENTREGAR = CASE WHEN ISNULL(TOT_QTDE_ENTREGAR, 0) > ${qtdeTotal} THEN TOT_QTDE_ENTREGAR - ${qtdeTotal} ELSE 0 END,
+         TOT_BRUTO_ENTREGUE = ISNULL(TOT_BRUTO_ENTREGUE, 0) + ${num(bruto)},
+         TOT_VALOR_ENTREGUE = ISNULL(TOT_VALOR_ENTREGUE, 0) + ${num(valorEntregue)},
+         TOT_ENTREGUE_MOEDA_PADRAO = ISNULL(TOT_ENTREGUE_MOEDA_PADRAO, 0) + ${num(valorEntregue)},
+         TOT_VALOR_ENTREGAR = CASE WHEN ISNULL(TOT_VALOR_ENTREGAR, 0) > ${num(entregarDelta)} THEN TOT_VALOR_ENTREGAR - ${num(entregarDelta)} ELSE 0 END,
+         DATA_PARA_TRANSFERENCIA = @AGORA
+   WHERE PEDIDO = @PEDIDO_VENDA;
+  IF @@ROWCOUNT <> 1 BEGIN ;THROW 51111, 'Pedido não encontrado ao baixar o saldo.', 1; END`);
+  return partes.join("\n");
 }
 
 // ── Devolução de compra ─────────────────────────────────────────────────────
@@ -1376,29 +1583,62 @@ function montarBatch(p: Plano, cNF: string, final: "commit" | "rollback" | "debu
   const dev = p.devolucao;
   // Devolução e NF de material não têm pedido "NF SEM PEDIDO" nem FATURAMENTO_PROD.
   const semPedido = Boolean(dev) || p.material;
+  // NF de pedido de venda que já existe: as linhas do pedido apontam para ele (@PEDIDO_VENDA) e baixam
+  // o saldo; as avulsas da mesma NF vão num "NF SEM PEDIDO" próprio (@PEDIDO), como na NF 0043367.
+  const ped = semPedido ? null : p.pedidoLinx;
   // Linhas de FATURAMENTO_PROD (produto × cor) com grade
-  const prods = new Map<string, { produto: string; cor: string; preco: number; qtde: number; custo: number; cfop: string; grade: Map<number, number>; item: string; obs: string }>();
+  const prods = new Map<
+    string,
+    {
+      produto: string;
+      cor: string;
+      preco: number;
+      qtde: number;
+      custo: number;
+      cfop: string;
+      grade: Map<number, number>;
+      item: string;
+      obs: string;
+      pedidoChave: { entrega: string; itemPedido: string } | null;
+    }
+  >();
   // FATURAMENTO_PROD segue a ordem digitada (ITEM_IMPRESSAO); FATURAMENTO_ITEM, a ordem fiscal.
   for (const l of [...p.linhas].sort((a, b) => a.ordemLinha - b.ordemLinha)) {
     const k = l.linha;
     let g = prods.get(k);
     if (!g) {
-      g = { produto: l.produto, cor: l.cor, preco: l.preco, qtde: 0, custo: l.custo, cfop: l.cfopProd, grade: new Map(), item: l.itemImpressao, obs: l.obsItem };
+      if (ped && l.origemPedido?.startsWith("P:") && !l.pedidoChave) throw new Error(`${l.produto} ${l.cor} não está no pedido ${ped.pedido}.`);
+      g = {
+        produto: l.produto,
+        cor: l.cor,
+        preco: l.preco,
+        qtde: 0,
+        custo: l.custo,
+        cfop: l.cfopProd,
+        grade: new Map(),
+        item: l.itemImpressao,
+        obs: l.obsItem,
+        pedidoChave: ped ? l.pedidoChave : null,
+      };
       prods.set(k, g);
     }
     g.qtde += l.qtde;
     g.grade.set(l.tamanho, (g.grade.get(l.tamanho) ?? 0) + l.qtde);
   }
+  const avulsas = [...prods.values()].filter((g) => !g.pedidoChave);
+  const doPedido = [...prods.values()].filter((g) => g.pedidoChave);
+  // "NF SEM PEDIDO" só quando há linha avulsa (NF sem pedido: todas são).
+  const temAvulsa = !semPedido && avulsas.length > 0;
 
   // TIMESTAMP = preço codificado pelo Linx com 5 casas, completado à esquerda até 20 (o "111" final
   // que se via nos preços de 2 casas é a codificação dos zeros; devolução 1505: 121,4371 → …54931).
   const tsExpr = (preco: number) =>
     `REPLICATE(NCHAR(198), 20 - LEN(dbo.FX_PRODUCAO_PRECO(CAST(${num(preco, 5)} AS NUMERIC(14,5)),'T'))) + dbo.FX_PRODUCAO_PRECO(CAST(${num(preco, 5)} AS NUMERIC(14,5)),'T')`;
 
-  // VENDAS_PRODUTO: uma linha por produto × cor (é a chave dela) — linhas repetidas da NF somam
-  // (NF 0043673 da Matriz: 2 linhas de 13.46.0129/10 → 1 item do pedido com 5 peças).
+  // VENDAS_PRODUTO do "NF SEM PEDIDO": uma linha por produto × cor (é a chave dela) — linhas repetidas
+  // da NF somam (NF 0043673 da Matriz: 2 linhas de 13.46.0129/10 → 1 item do pedido com 5 peças).
   const pedidoProds = new Map<string, { produto: string; cor: string; preco: number; qtde: number; grade: Map<number, number> }>();
-  for (const g of prods.values()) {
+  for (const g of avulsas) {
     const k = `${g.produto}|${g.cor}`;
     const v = pedidoProds.get(k) ?? { produto: g.produto, cor: g.cor, preco: g.preco, qtde: 0, grade: new Map<number, number>() };
     // Linhas em preços diferentes: o Linx grava o pedido com o preço da ÚLTIMA linha × a soma
@@ -1409,13 +1649,25 @@ function montarBatch(p: Plano, cNF: string, final: "commit" | "rollback" | "debu
     pedidoProds.set(k, v);
   }
   const vendasProd: string[] = [];
-  for (const v of pedidoProds.values()) {
-    const valor = round2(v.preco * v.qtde);
-    vendasProd.push(`
+  if (temAvulsa) {
+    for (const v of pedidoProds.values()) {
+      const valor = round2(v.preco * v.qtde);
+      vendasProd.push(`
   INSERT INTO VENDAS_PRODUTO (PEDIDO, PRODUTO, COR_PRODUTO, ENTREGA, ITEM_PEDIDO, QTDE_ORIGINAL, QTDE_ENTREGAR, QTDE_ENTREGUE,
     PRECO1, VALOR_ORIGINAL, VALOR_ENTREGAR, VALOR_ENTREGUE, ENTREGUE_MOEDA_PADRAO, DATA_PARA_TRANSFERENCIA, ${[...v.grade.keys()].map((n) => `VO${n}`).join(", ")})
   VALUES (@PEDIDO, ${lit(v.produto)}, ${lit(v.cor)}, @HOJE, '0000', ${v.qtde}, 0, ${v.qtde},
     ${num(v.preco)}, ${num(valor)}, 0, ${num(valor)}, ${num(valor)}, @AGORA, ${[...v.grade.values()].join(", ")});`);
+    }
+  }
+  // Baixa do pedido de venda: por linha do pedido (produto × cor × entrega × item).
+  const linhasBaixa = new Map<string, LinhaBaixa>();
+  for (const g of doPedido) {
+    const c = g.pedidoChave!;
+    const k = `${g.produto}|${g.cor}|${c.entrega}|${c.itemPedido}`;
+    const v = linhasBaixa.get(k) ?? { produto: g.produto, cor: g.cor, entrega: c.entrega, itemPedido: c.itemPedido, preco: g.preco, qtde: 0, grade: new Map<number, number>() };
+    v.qtde += g.qtde;
+    for (const [t, q] of g.grade) v.grade.set(t, (v.grade.get(t) ?? 0) + q);
+    linhasBaixa.set(k, v);
   }
   const fatProd: string[] = [];
   let seqItem = 0;
@@ -1423,16 +1675,19 @@ function montarBatch(p: Plano, cNF: string, final: "commit" | "rollback" | "debu
     seqItem += 1;
     const fCols = [...g.grade.keys()].map((n) => `F${n}`);
     const valor = round2(g.preco * g.qtde);
+    // Linha de pedido: o pedido de venda, a ENTREGA/ITEM_PEDIDO da linha dele e ORIGEM 'P'; a do
+    // "NF SEM PEDIDO" é 'S'.
+    const cp = g.pedidoChave;
     fatProd.push(`
   INSERT INTO FATURAMENTO_PROD (FILIAL, NF_SAIDA, SERIE_NF, PRODUTO, COR_PRODUTO, ITEM, PEDIDO, PEDIDO_PRODUTO, PEDIDO_COR, ENTREGA,
     IPI, ICMS, DESCONTO_ITEM, QTDE, PRECO, VALOR, MATA_SALDO, ${fCols.join(", ")}, FAIXA, ORIGEM, CUSTO_NA_DATA, TIMESTAMP,
     MOEDA, CAMBIO_NA_DATA, DATA_PARA_TRANSFERENCIA, CODIGO_FISCAL_OPERACAO, COD_FILIAL_ESTOQUE,
     CUSTO_NA_DATA_2, CUSTO_NA_DATA_3, CUSTO_NA_DATA_4, ITEM_IMPRESSAO, ITEM_IMPRESSAO_FATURA, ITEM_PEDIDO,
     PRECO_2, PRECO_3, PRECO_4, VALOR_DIFERENCA_GUIA_FATURA_ITEM, LICENCIADO_ROYALTIES, DESC_VENDA_CLIENTE)
-  VALUES (@FILIAL, @NF, @SERIE, ${lit(g.produto)}, ${lit(g.cor)}, ${lit(String(seqItem).padStart(6, "0"))}, @PEDIDO, ${lit(g.produto)}, ${lit(g.cor)}, @HOJE,
-    0, 0, 0, ${g.qtde}, ${num(g.preco)}, ${num(valor)}, 0, ${[...g.grade.values()].join(", ")}, '1', 'S', ${num(g.custo)}, ${tsExpr(g.preco)},
+  VALUES (@FILIAL, @NF, @SERIE, ${lit(g.produto)}, ${lit(g.cor)}, ${lit(String(seqItem).padStart(6, "0"))}, ${cp ? "@PEDIDO_VENDA" : "@PEDIDO"}, ${lit(g.produto)}, ${lit(g.cor)}, ${cp ? lit(cp.entrega) : "@HOJE"},
+    0, 0, 0, ${g.qtde}, ${num(g.preco)}, ${num(valor)}, 0, ${[...g.grade.values()].join(", ")}, '1', ${cp ? "'P'" : "'S'"}, ${num(g.custo)}, ${tsExpr(g.preco)},
     'R$', 1, @AGORA, ${lit(g.cfop)}, @COD_FILIAL,
-    0, 0, 0, ${lit(g.item)}, ${lit(g.item)}, '0000',
+    0, 0, 0, ${lit(g.item)}, ${lit(g.item)}, ${cp ? lit(cp.itemPedido) : "'0000'"},
     0, 0, 0, 0, 0, ${g.obs ? `LEFT(${lit(g.obs)} + SPACE(80), 80)` : "NULL"});`);
   }
   // Devolução não tem pedido nem FATURAMENTO_PROD: o estoque sai pelo romaneio (sqlDevolucao).
@@ -1448,9 +1703,11 @@ function montarBatch(p: Plano, cNF: string, final: "commit" | "rollback" | "debu
   const qtdeRetornar = (l: LinhaFiscal) => (p.tipoNatureza === "R" ? l.qtde : 0);
   // Agrupamentos 3–5 ("por pedido"): nº do pedido (gerado aqui no batch) na frente do código e da descrição.
   const porPedido = p.agrupamento >= 3 && !semPedido; // sem pedido (material, devolução) não há prefixo
-  const codigoItemSql = (l: LinhaFiscal) => (porPedido ? `RTRIM(@PEDIDO) + ${lit(l.codigoItem)}` : lit(l.codigoItem));
+  // O prefixo é o pedido da linha: o de venda (linha do pedido) ou o "NF SEM PEDIDO" (avulsa).
+  const pedidoDaLinha = (l: LinhaFiscal) => (ped && l.pedidoChave ? "@PEDIDO_VENDA" : "@PEDIDO");
+  const codigoItemSql = (l: LinhaFiscal) => (porPedido ? `RTRIM(${pedidoDaLinha(l)}) + ${lit(l.codigoItem)}` : lit(l.codigoItem));
   const descricaoItemSql = (l: LinhaFiscal) =>
-    porPedido ? `LEFT(RTRIM(@PEDIDO) + ' ' + ${lit(l.descricao)}, 80)` : lit(l.descricao);
+    porPedido ? `LEFT(RTRIM(${pedidoDaLinha(l)}) + ' ' + ${lit(l.descricao)}, 80)` : lit(l.descricao);
   const fatItem: string[] = [];
   const fatImp: string[] = [];
   p.fiscais.forEach((l, i) => {
@@ -1476,7 +1733,7 @@ function montarBatch(p: Plano, cNF: string, final: "commit" | "rollback" | "debu
     ${i + 1}, ${num(l.seguro)}, ${num(l.frete)}, 0, ${num(ibptFed)}, ${p.material ? "'M'" : "'P'"}, @COD_FILIAL,
     ${p.material ? "NULL" : "@CENTRO_CUSTO"}, 0, ${num(l.preco, casasPreco)}, ${num(ibptMun)}, ${num(ibptEst)}, ${l.idCest ?? "NULL"},
     ${lit(l.cstIbsCbs || null)}, ${lit(l.cClassTrib || null)},
-    ${l.obsItem ? `LEFT(${lit(l.obsItem)} + SPACE(254), 254)` : "NULL"}, ${dev ? "@DEV_NF_ENTRADA" : porPedido ? "@PEDIDO" : "NULL"});`);
+    ${l.obsItem ? `LEFT(${lit(l.obsItem)} + SPACE(254), 254)` : "NULL"}, ${dev ? "@DEV_NF_ENTRADA" : porPedido ? pedidoDaLinha(l) : "NULL"});`);
     if (l.informados) {
       // Devolução: os impostos da NF do fornecedor, como informados; incidência/agrega da exceção
       // (ou do tipo do imposto). BASE_IMPOSTO_CALC: 0 no Simples (NERD), a base no regime normal.
@@ -1530,26 +1787,39 @@ function montarBatch(p: Plano, cNF: string, final: "commit" | "rollback" | "debu
   // (1.112 de 1.112 NFs "sem pedido" desde 24/10/2026 — com e sem desconto na condição).
   const fatorLiquido = p.subtotal > 0 ? 1 - (p.desconto + p.descontoCond) / p.subtotal : 1;
   const valorEntregue = round2([...pedidoProds.values()].reduce((s, g) => s + round2(round2(g.preco * g.qtde) * fatorLiquido), 0));
+  // Mesma regra para o que a NF entrega do pedido de venda (pedido 86068: 2.458,08 − 5% → 2.334,96).
+  const valorEntreguePedido = round2([...linhasBaixa.values()].reduce((s, g) => s + round2(round2(g.preco * g.qtde) * fatorLiquido), 0));
+  const qtdeAvulsa = avulsas.reduce((s, g) => s + g.qtde, 0);
+  const subtotalAvulso = round2(avulsas.reduce((s, g) => s + round2(g.preco * g.qtde), 0));
 
+  // NF de pedido: como o pedido fica depois da baixa (2º resultado; VE somado confere o a entregar).
+  const saldoPedido = ped
+    ? `
+  SELECT ISNULL(V.TOT_QTDE_ENTREGUE, 0) AS qtdeEntregue, ISNULL(V.TOT_QTDE_ENTREGAR, 0) AS qtdeEntregar,
+         ISNULL(V.TOT_VALOR_ENTREGUE, 0) AS valorEntregue, ISNULL(V.TOT_VALOR_ENTREGAR, 0) AS valorEntregar,
+         (SELECT SUM(${Array.from({ length: MAX_GRADE }, (_, i) => `ISNULL(VP.VE${i + 1}, 0)`).join(" + ")})
+            FROM VENDAS_PRODUTO VP WHERE VP.PEDIDO = V.PEDIDO) AS veTotal
+    FROM VENDAS V WHERE V.PEDIDO = @PEDIDO_VENDA;`
+    : "";
   const fim =
     final === "commit"
-      ? "COMMIT;\n  SELECT LTRIM(RTRIM(@NF)) AS nf, @CHAVE AS chave, LTRIM(RTRIM(@PEDIDO)) AS pedido;"
+      ? `COMMIT;\n  SELECT LTRIM(RTRIM(@NF)) AS nf, @CHAVE AS chave, LTRIM(RTRIM(ISNULL(@PEDIDO_VENDA, @PEDIDO))) AS pedido;${saldoPedido}`
       : final === "xml"
         ? // Gera o XML da NF-e com a MESMA procedure que o Linx usa no envio e desfaz tudo.
           // Testado: LX_GERA_NFE_SEFAZ_4_00 não faz COMMIT nem altera a NF. (Nunca usar
           // LX_EXECUTE_PROCESS aqui: ele faz COMMIT de qualquer transação aberta.)
           `EXEC LX_GERA_NFE_SEFAZ_4_00 @NFLX, @SERIE, @FILIAL;
-  SELECT LTRIM(RTRIM(@NF)) AS nf, @CHAVE AS chave, LTRIM(RTRIM(@PEDIDO)) AS pedido;
+  SELECT LTRIM(RTRIM(@NF)) AS nf, @CHAVE AS chave, LTRIM(RTRIM(ISNULL(@PEDIDO_VENDA, @PEDIDO))) AS pedido;
   ROLLBACK;`
       : final === "rollback"
-        ? "SELECT LTRIM(RTRIM(@NF)) AS nf, @CHAVE AS chave, LTRIM(RTRIM(@PEDIDO)) AS pedido;\n  ROLLBACK;"
+        ? `SELECT LTRIM(RTRIM(@NF)) AS nf, @CHAVE AS chave, LTRIM(RTRIM(ISNULL(@PEDIDO_VENDA, @PEDIDO))) AS pedido;${saldoPedido}\n  ROLLBACK;`
         : `SELECT 'FATURAMENTO' AS t, * FROM FATURAMENTO WHERE FILIAL=@FILIAL AND NF_SAIDA=@NF AND SERIE_NF=@SERIE;
   SELECT 'FATURAMENTO_PROD' AS t, * FROM FATURAMENTO_PROD WHERE FILIAL=@FILIAL AND NF_SAIDA=@NF AND SERIE_NF=@SERIE;
   SELECT 'FATURAMENTO_ITEM' AS t, * FROM FATURAMENTO_ITEM WHERE FILIAL=@FILIAL AND NF_SAIDA=@NF AND SERIE_NF=@SERIE;
   SELECT 'FATURAMENTO_IMPOSTO' AS t, * FROM FATURAMENTO_IMPOSTO WHERE FILIAL=@FILIAL AND NF_SAIDA=@NF AND SERIE_NF=@SERIE ORDER BY ITEM_IMPRESSAO, ID_IMPOSTO;
   SELECT 'FATURAMENTO_OBSERVACAO' AS t, * FROM FATURAMENTO_OBSERVACAO WHERE FILIAL=@FILIAL AND NF_SAIDA=@NF AND SERIE_NF=@SERIE ORDER BY TIPO_OBS;
-  SELECT 'VENDAS' AS t, * FROM VENDAS WHERE PEDIDO=@PEDIDO;
-  SELECT 'VENDAS_PRODUTO' AS t, * FROM VENDAS_PRODUTO WHERE PEDIDO=@PEDIDO;
+  SELECT 'VENDAS' AS t, * FROM VENDAS WHERE PEDIDO IN (@PEDIDO, @PEDIDO_VENDA);
+  SELECT 'VENDAS_PRODUTO' AS t, * FROM VENDAS_PRODUTO WHERE PEDIDO IN (@PEDIDO, @PEDIDO_VENDA);
   SELECT 'ESTOQUE_PROD_SAI' AS t, * FROM ESTOQUE_PROD_SAI WHERE NF_FILIAL=@FILIAL AND NF_SAIDA=@NF AND SERIE_NF=@SERIE;
   SELECT 'ESTOQUE_PROD1_SAI' AS t, R1.* FROM ESTOQUE_PROD1_SAI R1 JOIN ESTOQUE_PROD_SAI R ON R.ROMANEIO_PRODUTO = R1.ROMANEIO_PRODUTO AND R.FILIAL = R1.FILIAL
     WHERE R.NF_FILIAL=@FILIAL AND R.NF_SAIDA=@NF AND R.SERIE_NF=@SERIE;
@@ -1566,9 +1836,10 @@ BEGIN TRY
   DECLARE @AGORA DATETIME = GETDATE();
   DECLARE @HOJE DATETIME = CAST(CAST(@AGORA AS DATE) AS DATETIME);
 
-  -- Nº do pedido "NF SEM PEDIDO" (devolução não tem pedido)
+  -- Nº do pedido "NF SEM PEDIDO" (devolução não tem pedido; NF de pedido usa o dele)
   DECLARE @novoPed INT;
-  ${semPedido ? "DECLARE @PEDIDO CHAR(12) = NULL;" : `
+  DECLARE @PEDIDO_VENDA CHAR(12) = ${ped ? lit(ped.pedido) : "NULL"};
+  ${!temAvulsa ? "DECLARE @PEDIDO CHAR(12) = NULL;" : `
   UPDATE SEQUENCIAIS WITH (UPDLOCK, HOLDLOCK)
      SET @novoPed = CAST(SEQUENCIA AS INT) + 1, SEQUENCIA = CAST(CAST(SEQUENCIA AS INT) + 1 AS VARCHAR(12))
    WHERE TABELA_COLUNA = 'VENDAS.PEDIDO';
@@ -1606,17 +1877,17 @@ BEGIN TRY
   -- ENTREGA_CIF = TIPO_FRETE.FRETE_PAGO (conferido em todas as NFs desde 2025: '2'→0, '01'→1, '04'→9, '05'→3).
   DECLARE @ENTREGA_CIF INT = ISNULL((SELECT TOP 1 FRETE_PAGO FROM TIPO_FRETE WITH (NOLOCK) WHERE TIPO_FRETE = @TIPO_FRETE), 0);
 
-${semPedido ? "" : `
+${!temAvulsa ? "" : `
   INSERT INTO VENDAS (PEDIDO, COLECAO, CODIGO_TAB_PRECO, TIPO, CONDICAO_PGTO, FILIAL, CLIENTE_ATACADO, TRANSPORTADORA, MOEDA,
     REPRESENTANTE, GERENTE, EMISSAO, CADASTRAMENTO, TOT_QTDE_ORIGINAL, TOT_QTDE_ENTREGUE, TOT_QTDE_ENTREGAR,
     TOT_VALOR_ORIGINAL, TOT_VALOR_ENTREGUE, TOT_VALOR_ENTREGAR, APROVADO_POR, TABELA_FILHA, TOT_BRUTO_ENTREGUE,
     ACEITA_PECAS_PEQUENAS, ACEITA_PECAS_COM_CORTE, DATA_PARA_TRANSFERENCIA, TOT_ENTREGUE_MOEDA_PADRAO,
     NOME_CLIFOR_ENTREGA, TIPO_RATEIO, TRANSP_REDESPACHO, VALOR_SUB_ITENS, INDICADOR_VENDA)
   VALUES (@PEDIDO, '${COLECAO_PEDIDO}', @TAB_PRECO, 'VENDA ATACADO', @COND_PGTO_PEDIDO, @FILIAL, @CLIENTE, @TRANSP, 'R$',
-    @REPRESENTANTE, @REPRESENTANTE, @HOJE, @HOJE, ${p.qtdeTotal}, ${p.qtdeTotal}, 0,
-    ${num(p.subtotal)}, ${num(valorEntregue)}, 0, 'NF SEM PEDIDO', 'VENDAS_PRODUTO', ${num(p.subtotal)},
+    @REPRESENTANTE, @REPRESENTANTE, @HOJE, @HOJE, ${qtdeAvulsa}, ${qtdeAvulsa}, 0,
+    ${num(subtotalAvulso)}, ${num(valorEntregue)}, 0, 'NF SEM PEDIDO', 'VENDAS_PRODUTO', ${num(subtotalAvulso)},
     100, 100, @AGORA, ${num(valorEntregue)},
-    @CLIENTE, 0, @TRANSP_REDESP, ${num(p.subtotal)}, @INDICADOR_VENDA);`}
+    @CLIENTE, 0, @TRANSP_REDESP, ${num(subtotalAvulso)}, @INDICADOR_VENDA);`}
 ${vendasProd.join("\n")}
 
   INSERT INTO FATURAMENTO (FILIAL, NF_SAIDA, SERIE_NF, TIPO_FATURAMENTO, NOME_CLIFOR, CONDICAO_PGTO, NATUREZA_SAIDA,
@@ -1658,6 +1929,7 @@ ${vendasProd.join("\n")}
     0, 0, 0, 0, 0, 0, ${dev ? "NULL" : "@HOJE"},
     NULLIF(@UF_EMBARQUE, ''), NULLIF(@LOCAL_EMBARQUE, ''));
 ${fatProd.join("\n")}
+${ped && linhasBaixa.size > 0 ? sqlBaixaPedido(p, [...linhasBaixa.values()], valorEntreguePedido) : ""}
 ${fatItem.join("\n")}
 ${fatImp.join("\n")}
 ${dev ? sqlDevolucao(p) : ""}
@@ -1739,6 +2011,8 @@ export async function gravarNota(input: NotaInput, opts: { simular: boolean }): 
     }
     const row = (result.recordset as { nf: string; chave: string; pedido: string }[])[0];
     if (!row?.nf) throw new Error("A gravação não retornou o número da NF.");
+    const sets = (result as unknown as { recordsets: Record<string, unknown>[][] }).recordsets ?? [];
+    const saldo = plano.pedidoLinx ? sets[1]?.[0] : undefined;
     return {
       filial: plano.filial,
       nf: trim(row.nf),
@@ -1747,6 +2021,15 @@ export async function gravarNota(input: NotaInput, opts: { simular: boolean }): 
       pedido: trim(row.pedido),
       total: plano.total,
       simulacao: opts.simular,
+      pedidoSaldo: saldo
+        ? {
+            qtdeEntregue: Number(saldo.qtdeEntregue) || 0,
+            qtdeEntregar: Number(saldo.qtdeEntregar) || 0,
+            valorEntregue: Number(saldo.valorEntregue) || 0,
+            valorEntregar: Number(saldo.valorEntregar) || 0,
+            veTotal: Number(saldo.veTotal) || 0,
+          }
+        : undefined,
     };
   });
 }

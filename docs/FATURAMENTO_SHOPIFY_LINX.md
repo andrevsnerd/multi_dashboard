@@ -485,8 +485,40 @@ em `lib/faturamento-ecommerce/config.ts` (`PADROES`).
 | Aba | O que faz | Código |
 |---|---|---|
 | 1. Clientes | Busca por CPF/código/nome (escopo da empresa; opção "outras empresas"); cadastro com padrões editáveis + CEP→IBGE; aviso de CPF repetido (409); atualizar endereço/contato nas 3 vias | `lib/repositories/faturamentoEcommerce/clientes.ts` |
-| 2. Faturamento | Nova NF: cliente, filial (Scarf Me: ativa do rodízio), natureza pela UF, padrões editáveis, itens por SKU/código/descrição com estoque; **Conferir** (exceção fiscal, CFOP, CSOSN, totais, bloqueios), **Simular** (grava e desfaz) e **Gravar** (STATUS_NFE=1). Encontrar NF por nº/cliente/CPF/chave/#pedido | `lib/repositories/faturamentoEcommerce/notas.ts` |
-| 3. Monitor NF-e | Status igual ao monitor do Linx, motivo da rejeição (Fiscal Flow ou log de processos), XML autorizado; atualiza a cada minuto | idem (`listarNotasFat`, `fetchXmlNota`) |
+| 2. Pedidos | Pedido de venda do Linx (form 080201SPK, `VENDAS`/`VENDAS_PRODUTO`): lista (a faturar / faturados / com saldo cancelado / todos, inclusive os digitados no Linx e os do Corporativo), **novo**, **alterar** (o já faturado/cancelado fica), **excluir** sem NF, **cancelar saldo** e desfazer, **Faturar** (leva para a aba 3 com o saldo) | `lib/repositories/faturamentoEcommerce/pedidos.ts` |
+| 3. Faturamento | Nova NF: cliente, filial (Scarf Me: ativa do rodízio), natureza pela UF, padrões editáveis, itens por SKU/código/descrição com estoque; ou **NF de pedido de venda** (cliente, filial, cabeçalho e itens = saldo do pedido; quantidade até o saldo, preço do pedido); **Conferir** (exceção fiscal, CFOP, CSOSN, totais, bloqueios), **Simular** (grava e desfaz) e **Gravar** (STATUS_NFE=1). Encontrar NF por nº/cliente/CPF/chave/#pedido | `lib/repositories/faturamentoEcommerce/notas.ts` |
+| 4. Monitor NF-e | Status igual ao monitor do Linx, motivo da rejeição (Fiscal Flow ou log de processos), XML autorizado; atualiza a cada minuto | idem (`listarNotasFat`, `fetchXmlNota`) |
+
+**Pedido de venda e NF de pedido** (medido em 09/12/2026 nos pedidos digitados na Matriz da Scarf Me):
+- Pedido como o form grava: nº de `SEQUENCIAIS 'VENDAS.PEDIDO'`, `APROVACAO 'A'`, `CONFERIDO 1`,
+  `APROVADO_POR`/`CONFERIDO_POR` = "USUÁRIO LINX / DASHBOARD", `TIPO_CAIXA '01'`, `CTRL_MULT_ENTREGAS 1`;
+  itens com `ENTREGA 1990-01-01`, `LIMITE_ENTREGA 2099-12-31`, `ITEM_PEDIDO '0000'`, grade em VO e VE,
+  % de rateio com 5 casas e a sobra no 1º item. `VENDAS_PRODUTO.TIMESTAMP` é rowversion (não se grava).
+  Pedido aberto não move estoque (sem trigger de INSERT em VENDAS_PRODUTO).
+- NF de pedido: `FATURAMENTO_PROD` aponta para a linha do pedido (ENTREGA/ITEM_PEDIDO dela) com
+  **ORIGEM 'P'** (o "NF SEM PEDIDO" é 'S'); nenhum trigger baixa o saldo — o gravador faz como o form:
+  item `QTDE_ENTREGUE += q`, `QTDE_ENTREGAR −= q`, `VEn −= q`, `VALOR_ENTREGUE` = entregue × PRECO1,
+  `VALOR_ENTREGAR` = a entregar × PRECO1; cabeçalho `TOT_BRUTO_ENTREGUE += bruto`, `TOT_VALOR_ENTREGUE +=`
+  líquido do desconto da NF, `TOT_VALOR_ENTREGAR −= bruto` (conferido nos pedidos 94279, 94287, 86068).
+  Simulação do 94287 (40 de 100): 140/60, valor a entregar 3.594,00, VE somado = 60.
+- **NF mista** (como a 0043367): item buscado na NF de pedido entra "fora do pedido" — vai num
+  "NF SEM PEDIDO" próprio (VENDAS/VENDAS_PRODUTO com ENTREGA = data da NF, ORIGEM 'S'), e as linhas do
+  pedido baixam o saldo dele. Mesmo produto × cor × tamanho × preço nas duas vira um item fiscal só.
+- **Várias entregas**: a linha do pedido é produto × cor × ENTREGA × ITEM_PEDIDO (o Linx cria linha nova com a
+  data da NF quando fatura além do pedido — 90022). Cada item da NF leva `pedidoEntrega`/`pedidoItem`.
+- **Alterar** a qualquer tempo: por tamanho, o mínimo é o travado (VO − VE = faturado + cancelado); linha com
+  algo travado mantém o preço; cliente e filial só mudam sem NF/cancelamento. Concorrência otimista: cada
+  UPDATE/DELETE confere QTDE_ENTREGUE, QTDE_CANCELADA e VE lidos. **Excluir** só sem NF.
+- **Cancelar saldo** (pedido 02772, de 2013, é o único exemplo): cabeçalho `VENDAS_CANCELAMENTO` (nº de
+  `SEQUENCIAIS 'VENDAS_CANCELAMENTO.NUM_CANCELAMENTO'`, largura mantida; motivo DESISTENCIA/DIVERGENCIA de
+  VENDAS_TIPO_CANC) + `VENDAS_CANC_PROD` por linha (grade cancelada em VOn); no item QTDE_CANCELADA/VALOR_CANCELADO
+  sobem e QTDE_ENTREGAR/VE/VALOR_ENTREGAR descem (VO fica); TOT_* no cabeçalho. O trigger de UPDATE de
+  QTDE_CANCELADA só age em venda entrega futura — testado em transação desfeita, nada em LOJA_VENDA.
+  **Desfazer** devolve a grade e apaga as linhas (e o cabeçalho, se ficar vazio).
+- **Corporativo** (`CORP WEB`): alterar reescreve itens/subtotal do espelho no Neon (`sincronizarItensPorPedidoLinx`);
+  excluir deixa o pedido de lá como `cancelado` (`cancelarPorPedidoLinx`). Sem pedido CORP WEB no Linx em 12/2026
+  para testar ao vivo.
+- Envio da NF-e à SEFAZ continua no Linx.
 
 **Validação da gravação** (transação desfeita, nada persistido): NFs reais 1560, 1559, 1549,
 1556 (NERD) e 4493, 4474 (AKS) reproduzidas pelo gravador e comparadas coluna a coluna em

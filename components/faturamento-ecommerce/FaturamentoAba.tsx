@@ -11,6 +11,7 @@ import type {
   NotaInput,
   NotaListItem,
   NotaPreview,
+  PedidoLinxDetalhe,
   PedidoShopifyImport,
   ProdutoFatOpcao,
 } from "@/lib/faturamento-ecommerce/types";
@@ -34,6 +35,12 @@ interface Props {
   onImportarPedido: (nome: string) => Promise<void>;
   onDescartarPedido: () => void;
   onNotaGravada: () => void;
+  /** Pedido de venda do Linx sendo faturado: cliente, filial, cabeçalho e itens (saldo) vêm dele. */
+  pedidoLinx: PedidoLinxDetalhe | null;
+  /** Muda só ao carregar/descartar um pedido de venda — não ao gravar, para a NF gravada continuar na tela. */
+  chavePedidoLinx: string | null;
+  onCarregarPedidoLinx: (pedido: string) => Promise<void>;
+  onDescartarPedidoLinx: () => void;
 }
 
 export default function FaturamentoAba(props: Props) {
@@ -57,7 +64,7 @@ export default function FaturamentoAba(props: Props) {
         </button>
       </div>
       <div hidden={sub !== "nova"}>
-        <NovaNota key={props.pedido?.nome ?? "manual"} {...props} />
+        <NovaNota key={props.chavePedidoLinx ? `pv${props.chavePedidoLinx}` : props.pedido?.nome ?? "manual"} {...props} />
       </div>
       <div hidden={sub !== "buscar"}>
         <BuscarNotas empresa={props.empresa} lookups={props.lookups} />
@@ -68,7 +75,7 @@ export default function FaturamentoAba(props: Props) {
 
 // ── Nova NF ─────────────────────────────────────────────────────────────────
 
-interface ItemTela {
+export interface ItemTela {
   chave: string;
   produto: string;
   descricao: string;
@@ -81,15 +88,47 @@ interface ItemTela {
   estoque: number | null;
   /** Observação do item (FATURAMENTO_PROD.DESC_VENDA_CLIENTE / FATURAMENTO_ITEM.OBS_ITEM), por produto × cor. */
   obs?: string;
+  /** NF de pedido de venda: o que o pedido ainda tem a faturar neste tamanho (teto da quantidade). */
+  saldo?: number;
+  /** Linha do pedido (ENTREGA ISO 8601 + ITEM_PEDIDO): na NF, a linha que o item fatura; no pedido, a que ele altera. */
+  pedidoEntrega?: string;
+  pedidoItem?: string;
+  /** Edição de pedido: já faturado + cancelado neste tamanho — a quantidade não desce disso e o preço fica. */
+  minimo?: number;
+}
+
+/** "1990-01-01…" = sem data (o padrão do form do Linx); senão dd/mm/aaaa. */
+export const rotuloEntrega = (entrega?: string) =>
+  !entrega || entrega.startsWith("1990-01-01") ? "" : entrega.slice(0, 10).split("-").reverse().join("/");
+
+/** Itens da NF a partir do saldo de um pedido de venda (preço do pedido, quantidade = saldo). */
+export function itensDoPedido(p: PedidoLinxDetalhe): ItemTela[] {
+  return p.itens
+    .filter((i) => i.saldo > 0)
+    .map((i, k) => ({
+      chave: `${i.produto}|${i.cor}|${i.entrega}|${i.itemPedido}|${i.tamanho}|${k}`,
+      produto: i.produto,
+      descricao: i.descricao,
+      cor: i.cor,
+      descCor: i.descCor,
+      tamanho: i.tamanho,
+      tamanhoLabel: i.tamanhoLabel,
+      qtde: i.saldo,
+      preco: i.preco,
+      estoque: i.estoque,
+      saldo: i.saldo,
+      pedidoEntrega: i.entrega,
+      pedidoItem: i.itemPedido,
+    }));
 }
 
 /** "1.234,56" e "1234,56" → vírgula decimal; "198.00" → ponto decimal. */
-const n = (v: string) => {
+export const n = (v: string) => {
   const s = String(v).trim();
   const x = Number(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s);
   return Number.isFinite(x) ? x : 0;
 };
-const numTxt = (v: number) => (Number.isFinite(v) ? String(v).replace(".", ",") : "");
+export const numTxt = (v: number) => (Number.isFinite(v) ? String(v).replace(".", ",") : "");
 
 function NovaNota({
   empresa,
@@ -103,11 +142,15 @@ function NovaNota({
   onImportarPedido,
   onDescartarPedido,
   onNotaGravada,
+  pedidoLinx,
+  onCarregarPedidoLinx,
+  onDescartarPedidoLinx,
 }: Props) {
   const api = useFatApi(empresa);
   const padrao = PADROES[empresa].nota;
 
-  const [filial, setFilialEscolhida] = useState(lookups.filialNotaPadrao);
+  // NF de pedido de venda: a filial é a do pedido (o Linx fatura o pedido pela filial dele).
+  const [filial, setFilialEscolhida] = useState(pedidoLinx?.filial ?? lookups.filialNotaPadrao);
   const filialInfo = lookups.filiaisNota.find((f) => f.filial === filial) ?? null;
   const matrizExtra = lookups.filiaisNota.find((f) => f.extra) ?? null;
   const ufFilial = filialInfo?.uf ?? "SP";
@@ -134,12 +177,15 @@ function NovaNota({
   const [volumes, setVolumes] = useState(String(padrao.volumes));
   const [tipoVolume, setTipoVolume] = useState(padrao.tipoVolume);
   const [infoPgto, setInfoPgto] = useState(padrao.infoPgto);
-  const [obs, setObs] = useState(pedido ? pedido.nome : "#");
+  // NF de pedido de venda: o Linx leva a OBS do pedido para a NF (pedido 94156 → NF 0043766).
+  const [obs, setObs] = useState(pedidoLinx ? pedidoLinx.obs : pedido ? pedido.nome : "#");
   const [itens, setItens] = useState<ItemTela[]>(() =>
-    // Chave por LINHA, não por SKU: o mesmo SKU pode vir em duas linhas do pedido com preços
-    // diferentes (#67487: organizador com e sem bordado, R$ 198 e R$ 298) — com chave por SKU,
-    // editar uma linha gravava o preço nas duas.
-    (pedido?.itens ?? []).map((i, k) => ({
+    pedidoLinx
+      ? itensDoPedido(pedidoLinx)
+      : // Chave por LINHA, não por SKU: o mesmo SKU pode vir em duas linhas do pedido com preços
+        // diferentes (#67487: organizador com e sem bordado, R$ 198 e R$ 298) — com chave por SKU,
+        // editar uma linha gravava o preço nas duas.
+        (pedido?.itens ?? []).map((i, k) => ({
       chave: `${i.produto}|${i.cor}|${i.tamanho}|${k}`,
       produto: i.produto,
       descricao: i.descricao,
@@ -153,6 +199,7 @@ function NovaNota({
     }))
   );
   const [pedidoBusca, setPedidoBusca] = useState("");
+  const [pedidoLinxBusca, setPedidoLinxBusca] = useState("");
   const [importando, setImportando] = useState(false);
   const [confirmarDup, setConfirmarDup] = useState(false);
   // Agrupamento dos itens na NF (opção do form do Linx): 2 = por tamanho é o de ~99% das NFs.
@@ -208,6 +255,13 @@ function NovaNota({
       setInfoPgto(pd.infoPgto || padrao.infoPgto);
       setTipoVolume(pd.tipoVolume || padrao.tipoVolume);
     }
+    // NF de pedido: condição, frete e transportadora são os do pedido (o form do Linx os traz dele).
+    if (pedidoLinx) {
+      if (pedidoLinx.condicaoPgto) setCondicao(pedidoLinx.condicaoPgto);
+      if (pedidoLinx.tipoFrete) setTipoFrete(pedidoLinx.tipoFrete);
+      if (pedidoLinx.transportadora) setTransp(pedidoLinx.transportadora);
+      if (pedidoLinx.transpRedespacho || pedidoLinx.transportadora) setRedesp(pedidoLinx.transpRedespacho || pedidoLinx.transportadora);
+    }
     setCfManual(null);
   }
   const pd = naturezaInfo?.padroes;
@@ -245,7 +299,23 @@ function NovaNota({
       materiais: ehMaterial
         ? materiais.map((m) => ({ material: m.material, descricao: m.descricao, qtde: materialNum(m.qtde), preco: materialNum(m.preco) }))
         : undefined,
-      itens: ehDevolucao || ehMaterial ? [] : itens.map((i) => ({ produto: i.produto, cor: i.cor, tamanho: i.tamanho, qtde: i.qtde, preco: i.preco, obs: i.obs ?? "" })),
+      itens:
+        ehDevolucao || ehMaterial
+          ? []
+          : itens.map((i) => ({
+              produto: i.produto,
+              cor: i.cor,
+              tamanho: i.tamanho,
+              qtde: i.qtde,
+              preco: i.preco,
+              obs: i.obs ?? "",
+              // NF de pedido: a linha do pedido que o item fatura; sem saldo = item fora do pedido (avulso).
+              ...(pedidoLinx
+                ? i.saldo !== undefined
+                  ? { pedidoEntrega: i.pedidoEntrega, pedidoItem: i.pedidoItem }
+                  : { avulso: true }
+                : {}),
+            })),
       devolucao:
         ehDevolucao && dev.entrada
           ? {
@@ -263,8 +333,9 @@ function NovaNota({
       consumidorFinal,
       // NF de material: o Linx grava agrupamento 1 (187 de 206 NFs 130.01 desde 2025).
       agrupamento: ehMaterial ? 1 : agrupamento,
+      pedidoLinx: pedidoLinx?.pedido,
     }),
-    [empresa, filial, natureza, cliente, condicao, tipoFrete, transp, redesp, frete, seguro, descModo, desc, descCondModo, descCond, pesoLiq, pesoBruto, volumes, tipoVolume, infoPgto, obs, itens, confirmarDup, consumidorFinal, agrupamento, ehDevolucao, dev, ehMaterial, materiais]
+    [empresa, filial, natureza, cliente, condicao, tipoFrete, transp, redesp, frete, seguro, descModo, desc, descCondModo, descCond, pesoLiq, pesoBruto, volumes, tipoVolume, infoPgto, obs, itens, confirmarDup, consumidorFinal, agrupamento, ehDevolucao, dev, ehMaterial, materiais, pedidoLinx]
   );
   const assinatura = JSON.stringify(nota);
   const previaValida = previa !== null && previaAssinatura === assinatura;
@@ -330,6 +401,14 @@ function NovaNota({
             NF {gravada.nf} série {gravada.serie} gravada na filial {gravada.filial} — {fmtBRL(gravada.total)}.
           </strong>
           <div className={styles.mono}>Chave: {gravada.chave}</div>
+          {gravada.pedidoSaldo && (
+            <div>
+              Pedido {gravada.pedido}:{" "}
+              {gravada.pedidoSaldo.qtdeEntregar > 0
+                ? `${gravada.pedidoSaldo.qtdeEntregar} peça(s) continuam a faturar (${fmtBRL(gravada.pedidoSaldo.valorEntregar)}).`
+                : "todo faturado."}
+            </div>
+          )}
           <div>
             Próximo passo: enviar para a SEFAZ (aqui, ou no Monitor de NF-e do Linx).
           </div>
@@ -349,8 +428,62 @@ function NovaNota({
         </div>
       )}
 
-      {/* Pedido importado */}
+      {/* Pedido de venda do Linx */}
       <div className={styles.card}>
+        <div className={styles.cardHead}>
+          <h2 className={styles.cardTitle}>Pedido de venda (Linx)</h2>
+          {pedidoLinx && (
+            <button type="button" className={styles.btnTexto} onClick={onDescartarPedidoLinx}>
+              descartar e faturar sem pedido
+            </button>
+          )}
+        </div>
+        {pedidoLinx ? (
+          <div className={styles.clienteResumo}>
+            <span>
+              <strong>Pedido {pedidoLinx.pedido}</strong> — {pedidoLinx.cliente}
+            </span>
+            <span>{pedidoLinx.filial}</span>
+            <span>emitido {fmtData(pedidoLinx.emissao)}</span>
+            <span>
+              a faturar: <strong>{pedidoLinx.qtdeEntregar}</strong> de {pedidoLinx.qtdeOriginal} peça(s)
+            </span>
+            {pedidoLinx.notas.length > 0 && (
+              <span className={styles.muted}>já faturado nas NFs {pedidoLinx.notas.map((x) => x.nf).join(", ")}</span>
+            )}
+          </div>
+        ) : (
+          <form
+            className={styles.linhaBusca}
+            onSubmit={async (ev) => {
+              ev.preventDefault();
+              setImportando(true);
+              setErro(null);
+              try {
+                await onCarregarPedidoLinx(pedidoLinxBusca.trim());
+              } catch (err) {
+                setErro((err as Error).message);
+              } finally {
+                setImportando(false);
+              }
+            }}
+          >
+            <input
+              className={styles.input}
+              placeholder="nº do pedido de venda do Linx para faturar (ex.: 94468) — ou escolha na aba Pedidos"
+              value={pedidoLinxBusca}
+              onChange={(e) => setPedidoLinxBusca(e.target.value)}
+              inputMode="numeric"
+            />
+            <button type="submit" className={styles.btn} disabled={importando || !pedidoLinxBusca.trim()}>
+              {importando ? "Carregando…" : "Faturar pedido"}
+            </button>
+          </form>
+        )}
+      </div>
+
+      {/* Pedido importado */}
+      <div className={styles.card} style={pedidoLinx ? { display: "none" } : undefined}>
         <div className={styles.cardHead}>
           <h2 className={styles.cardTitle}>Pedido do Shopify</h2>
           {pedido && (
@@ -511,6 +644,8 @@ function NovaNota({
               className={`${styles.select} ${filial !== lookups.filialNotaPadrao ? styles.inputAlterado : ""}`}
               value={filial}
               onChange={(e) => setFilial(e.target.value)}
+              disabled={Boolean(pedidoLinx)}
+              title={pedidoLinx ? "A NF do pedido sai pela filial do pedido" : undefined}
             >
               {lookups.filiaisNota.map((f) => (
                 <option key={f.filial} value={f.filial}>
@@ -690,7 +825,15 @@ function NovaNota({
           {ehMaterial ? (
             <MateriaisCard empresa={empresa} itens={materiais} setItens={setMateriais} />
           ) : (
-            <ItensCard empresa={empresa} filial={filial} itens={itens} setItens={setItens} tabela={cliente?.codigoTabPreco || pd?.tabPreco || "01"} />
+            <ItensCard
+              empresa={empresa}
+              filial={filial}
+              itens={itens}
+              setItens={setItens}
+              tabela={pedidoLinx?.tabelaPreco || cliente?.codigoTabPreco || pd?.tabPreco || "01"}
+              travado={Boolean(pedidoLinx)}
+              titulo={pedidoLinx ? `Itens do pedido ${pedidoLinx.pedido}` : "Itens"}
+            />
           )}
         </>
       )}
@@ -829,18 +972,26 @@ function Num({ label, value, onChange }: { label: string; value: string; onChang
 
 // ── Itens ───────────────────────────────────────────────────────────────────
 
-function ItensCard({
+export function ItensCard({
   empresa,
   filial,
   itens,
   setItens,
   tabela,
+  travado = false,
+  semObs = false,
+  titulo = "Itens",
 }: {
   empresa: EmpresaFat;
   filial: string;
   itens: ItemTela[];
   setItens: (f: (prev: ItemTela[]) => ItemTela[]) => void;
   tabela: string;
+  /** NF de pedido de venda: linhas do pedido com preço dele e quantidade até o saldo; a busca inclui item fora do pedido. */
+  travado?: boolean;
+  /** Pedido de venda: não tem observação por item. */
+  semObs?: boolean;
+  titulo?: string;
 }) {
   const api = useFatApi(empresa);
   const [termo, setTermo] = useState("");
@@ -872,7 +1023,10 @@ function ItensCard({
 
   const incluir = (o: ProdutoFatOpcao) => {
     setItens((prev) => {
-      const ja = prev.find((i) => i.produto === o.produto && i.cor === o.cor && i.tamanho === o.tamanho);
+      // NF de pedido: o que entra pela busca é avulso — só soma em outra linha avulsa, nunca na do pedido.
+      const ja = prev.find(
+        (i) => i.produto === o.produto && i.cor === o.cor && i.tamanho === o.tamanho && (!travado || i.saldo === undefined)
+      );
       if (ja) return prev.map((i) => (i.chave === ja.chave ? { ...i, qtde: i.qtde + 1 } : i));
       return [
         ...prev,
@@ -893,17 +1047,45 @@ function ItensCard({
   };
 
   const alterar = (chave: string, campo: "qtde" | "preco", valor: string) =>
-    setItens((prev) => prev.map((i) => (i.chave === chave ? { ...i, [campo]: campo === "qtde" ? Math.max(0, Math.round(n(valor))) : n(valor) } : i)));
+    setItens((prev) =>
+      prev.map((i) => {
+        if (i.chave !== chave) return i;
+        if (campo === "preco") return { ...i, preco: n(valor) };
+        const q = Math.max(i.minimo ?? 0, Math.round(n(valor)));
+        return { ...i, qtde: i.saldo !== undefined ? Math.min(q, i.saldo) : q };
+      })
+    );
 
   const subtotal = itens.reduce((s, i) => s + i.qtde * i.preco, 0);
+  const comEntrega = itens.some((i) => rotuloEntrega(i.pedidoEntrega));
+  const comMinimo = itens.some((i) => (i.minimo ?? 0) > 0);
+  const antesQtde = 3 + (comEntrega ? 1 : 0) + (travado ? 1 : 0) + (comMinimo ? 1 : 0);
+  const colunas = antesQtde + 5 + (semObs ? 0 : 1);
+  const avulsos = travado ? itens.filter((i) => i.saldo === undefined).length : 0;
 
   return (
     <div className={styles.card}>
-      <h2 className={styles.cardTitle}>Itens</h2>
+      <h2 className={styles.cardTitle}>{titulo}</h2>
+      {travado && (
+        <p className={styles.muted}>
+          Itens do pedido com o saldo a faturar: diminua a quantidade ou remova a linha para faturar só uma parte — o resto
+          continua em aberto no pedido (preço é o do pedido). Produto buscado abaixo entra <strong>fora do pedido</strong>, na
+          mesma NF (o Linx grava esses como &quot;NF SEM PEDIDO&quot;).
+        </p>
+      )}
+      {comMinimo && (
+        <p className={styles.muted}>
+          Linhas com peça já faturada ou cancelada: a quantidade não desce abaixo disso e o preço fica o do pedido.
+        </p>
+      )}
       <form className={styles.linhaBusca} onSubmit={buscar}>
         <input
           className={styles.input}
-          placeholder="Código de barras / SKU do site, código do produto ou descrição"
+          placeholder={
+            travado
+              ? "Incluir item fora do pedido: código de barras, código do produto ou descrição"
+              : "Código de barras / SKU do site, código do produto ou descrição"
+          }
           value={termo}
           onChange={(e) => setTermo(e.target.value)}
         />
@@ -965,80 +1147,109 @@ function ItensCard({
               <th>Produto</th>
               <th>Cor</th>
               <th>Tam.</th>
+              {comEntrega && <th title="Linha do pedido (data de entrega)">Entrega</th>}
+              {travado && <th className={styles.num}>Saldo</th>}
+              {comMinimo && <th className={styles.num} title="Já faturado + cancelado neste tamanho">Fat./canc.</th>}
               <th className={styles.num}>Qtde</th>
               <th className={styles.num}>Preço unit.</th>
               <th className={styles.num}>Valor</th>
               <th className={styles.num}>Estoque</th>
-              <th title="Vai na NF como informação do produto (uma por produto × cor, até 80 caracteres)">Obs. do item</th>
+              {!semObs && <th title="Vai na NF como informação do produto (uma por produto × cor, até 80 caracteres)">Obs. do item</th>}
               <th />
             </tr>
           </thead>
           <tbody>
             {itens.length === 0 && (
               <tr>
-                <td colSpan={9} className={styles.vazio}>
-                  Nenhum item. Busque pelo SKU do pedido do site (é o código de barras no Linx).
+                <td colSpan={colunas} className={styles.vazio}>
+                  {travado
+                    ? "Nenhum item nesta NF."
+                    : semObs
+                      ? "Nenhum item. Busque pelo código de barras, código do produto ou descrição."
+                      : "Nenhum item. Busque pelo SKU do pedido do site (é o código de barras no Linx)."}
                 </td>
               </tr>
             )}
-            {itens.map((i) => (
-              <tr key={i.chave}>
-                <td>
-                  <span className={styles.mono}>{i.produto}</span> {i.descricao}
-                </td>
-                <td>
-                  {i.cor} {i.descCor}
-                </td>
-                <td>{i.tamanhoLabel}</td>
-                <td className={styles.num}>
-                  <input
-                    className={`${styles.input} ${styles.inputNum}`}
-                    style={{ width: 70 }}
-                    value={String(i.qtde)}
-                    onChange={(e) => alterar(i.chave, "qtde", e.target.value)}
-                  />
-                </td>
-                <td className={styles.num}>
-                  <input
-                    className={`${styles.input} ${styles.inputNum}`}
-                    style={{ width: 100 }}
-                    defaultValue={numTxt(i.preco)}
-                    onBlur={(e) => alterar(i.chave, "preco", e.target.value)}
-                  />
-                </td>
-                <td className={styles.num}>{fmtBRL(i.qtde * i.preco)}</td>
-                <td className={styles.num}>{i.estoque ?? "—"}</td>
-                <td>
-                  <input
-                    className={styles.input}
-                    style={{ width: 160 }}
-                    maxLength={80}
-                    value={i.obs ?? ""}
-                    onChange={(e) => setItens((prev) => prev.map((x) => (x.chave === i.chave ? { ...x, obs: e.target.value } : x)))}
-                  />
-                </td>
-                <td>
-                  <button
-                    type="button"
-                    className={`${styles.btnTexto} ${styles.btnMini}`}
-                    onClick={() => setItens((prev) => prev.filter((x) => x.chave !== i.chave))}
-                  >
-                    remover
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {itens.map((i) => {
+              const foraDoPedido = travado && i.saldo === undefined;
+              const precoFixo = (travado && i.saldo !== undefined) || (i.minimo ?? 0) > 0;
+              return (
+                <tr key={i.chave}>
+                  <td>
+                    <span className={styles.mono}>{i.produto}</span> {i.descricao}
+                    {foraDoPedido && (
+                      <>
+                        {" "}
+                        <span className={`${styles.badge} ${styles.badge_alerta}`}>fora do pedido</span>
+                      </>
+                    )}
+                  </td>
+                  <td>
+                    {i.cor} {i.descCor}
+                  </td>
+                  <td>{i.tamanhoLabel}</td>
+                  {comEntrega && <td>{rotuloEntrega(i.pedidoEntrega) || (i.pedidoEntrega ? "sem data" : "—")}</td>}
+                  {travado && <td className={styles.num}>{i.saldo ?? "—"}</td>}
+                  {comMinimo && <td className={styles.num}>{i.minimo ?? 0}</td>}
+                  <td className={styles.num}>
+                    <input
+                      className={`${styles.input} ${styles.inputNum}`}
+                      style={{ width: 70 }}
+                      value={String(i.qtde)}
+                      onChange={(e) => alterar(i.chave, "qtde", e.target.value)}
+                    />
+                  </td>
+                  <td className={styles.num}>
+                    {precoFixo ? (
+                      fmtBRL(i.preco)
+                    ) : (
+                      <input
+                        className={`${styles.input} ${styles.inputNum}`}
+                        style={{ width: 100 }}
+                        defaultValue={numTxt(i.preco)}
+                        onBlur={(e) => alterar(i.chave, "preco", e.target.value)}
+                      />
+                    )}
+                  </td>
+                  <td className={styles.num}>{fmtBRL(i.qtde * i.preco)}</td>
+                  <td className={styles.num}>{i.estoque ?? "—"}</td>
+                  {!semObs && (
+                    <td>
+                      <input
+                        className={styles.input}
+                        style={{ width: 160 }}
+                        maxLength={80}
+                        value={i.obs ?? ""}
+                        onChange={(e) => setItens((prev) => prev.map((x) => (x.chave === i.chave ? { ...x, obs: e.target.value } : x)))}
+                      />
+                    </td>
+                  )}
+                  <td>
+                    <button
+                      type="button"
+                      className={`${styles.btnTexto} ${styles.btnMini}`}
+                      disabled={(i.minimo ?? 0) > 0}
+                      title={(i.minimo ?? 0) > 0 ? "Tem peça faturada/cancelada — diminua até o mínimo ou cancele o saldo" : undefined}
+                      onClick={() => setItens((prev) => prev.filter((x) => x.chave !== i.chave))}
+                    >
+                      remover
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
           {itens.length > 0 && (
             <tfoot>
               <tr>
-                <td colSpan={5} className={styles.num}>
+                <td colSpan={antesQtde + 2} className={styles.num}>
                   <strong>Subtotal</strong>
+                  {avulsos > 0 && <span className={styles.muted}> ({avulsos} linha(s) fora do pedido)</span>}
                 </td>
                 <td className={styles.num}>
                   <strong>{fmtBRL(subtotal)}</strong>
                 </td>
-                <td colSpan={3} />
+                <td colSpan={semObs ? 2 : 3} />
               </tr>
             </tfoot>
           )}

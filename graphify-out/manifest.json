@@ -2445,8 +2445,8 @@
     "semantic_hash": ""
   },
   "lib/repositories/corporativoStore.ts": {
-    "mtime": 1783960083.9166687,
-    "ast_hash": "d494b39da9238f3c804753d696c21b4a",
+    "mtime": 1796829002.5733953,
+    "ast_hash": "88a25402432ec23746b3df22e19c8509",
     "semantic_hash": ""
   },
   "lib/repositories/ecommerce.ts": {
@@ -5625,13 +5625,13 @@
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/FaturamentoAba.tsx": {
-    "mtime": 1796134080.1982775,
-    "ast_hash": "d26ba3282495f18a51acca9dfcdb0c02",
+    "mtime": 1796829584.370186,
+    "ast_hash": "cbec71d9aca832585cdcd4ee662829e0",
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/FaturamentoEcommercePage.tsx": {
-    "mtime": 1795088758.4288745,
-    "ast_hash": "18bbb76eff4678083eb1544d6545f95e",
+    "mtime": 1796826815.079075,
+    "ast_hash": "6be4a9977415680a767edf0fd9e10de3",
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/MonitorAba.tsx": {
@@ -5645,8 +5645,8 @@
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/api.ts": {
-    "mtime": 1794918715.086229,
-    "ast_hash": "5274e7368dab7a1501bc19b8e262bfb8",
+    "mtime": 1796829219.3259616,
+    "ast_hash": "0826835a18e64ac914a28d87ed25b845",
     "semantic_hash": ""
   },
   "lib/auth/faturamento-ecommerce-guard.ts": {
@@ -5660,8 +5660,8 @@
     "semantic_hash": ""
   },
   "lib/faturamento-ecommerce/types.ts": {
-    "mtime": 1795449969.6264615,
-    "ast_hash": "772ea698cda7d99a5c3b43f658c29a2f",
+    "mtime": 1796829405.8283215,
+    "ast_hash": "f508d9cc9aa87e38481ffdf207da9663",
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/clientes.ts": {
@@ -5670,13 +5670,13 @@
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/notas.ts": {
-    "mtime": 1796218752.429298,
-    "ast_hash": "1752ae108074d870303845bf84e93c42",
+    "mtime": 1796828881.7439961,
+    "ast_hash": "6370cc290b6e30ed2ea718ba0a697580",
     "semantic_hash": ""
   },
   "docs/FATURAMENTO_SHOPIFY_LINX.md": {
-    "mtime": 1795522099.1780498,
-    "ast_hash": "3b4b61c5d353180cfdcb67229020fffc",
+    "mtime": 1796829840.1137285,
+    "ast_hash": "e7b275a3cdde2d645d3165494384aade",
     "semantic_hash": ""
   },
   "app/api/faturamento-ecommerce/shopify/pedido/route.ts": {
@@ -6076,6 +6076,31 @@
   "lib/server/cancelar-romaneio-saida.ts": {
     "mtime": 1796816971.9294033,
     "ast_hash": "c394a87ad88decc2bf38b142218da191",
+    "semantic_hash": ""
+  },
+  "app/api/faturamento-ecommerce/pedidos/[pedido]/route.ts": {
+    "mtime": 1796826264.3210754,
+    "ast_hash": "2576f05a395b877d60a48db395e441da",
+    "semantic_hash": ""
+  },
+  "app/api/faturamento-ecommerce/pedidos/route.ts": {
+    "mtime": 1796826392.9931974,
+    "ast_hash": "d80eb7d1ef0a36809db6d90202ac1a98",
+    "semantic_hash": ""
+  },
+  "components/faturamento-ecommerce/PedidosAba.tsx": {
+    "mtime": 1796829695.3173628,
+    "ast_hash": "cfe58ead485e3d16e8247c040b5eb19c",
+    "semantic_hash": ""
+  },
+  "lib/repositories/faturamentoEcommerce/pedidos.ts": {
+    "mtime": 1796829405.547908,
+    "ast_hash": "cb4523dd5afee36f0ab9aeeb1f367d44",
+    "semantic_hash": ""
+  },
+  "app/api/faturamento-ecommerce/pedidos/[pedido]/cancelamento/route.ts": {
+    "mtime": 1796829415.6899178,
+    "ast_hash": "380d6645c852b84fb1059e59cbc8dc24",
     "semantic_hash": ""
   }
 }

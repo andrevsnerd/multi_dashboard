@@ -564,6 +564,63 @@ export async function updatePedidoStatus(id: string, status: string): Promise<vo
 }
 
 /**
+ * Pedido de venda alterado no Linx pelo Faturamento (aba Pedidos): o espelho do Corporativo passa a
+ * ter os itens e o subtotal do Linx (total = subtotal + frete do pedido). Devolve quantos atualizou.
+ */
+export async function sincronizarItensPorPedidoLinx(
+  pedidoLinx: string,
+  input: { itens: PedidoItem[]; subtotal: number }
+): Promise<number> {
+  const numero = String(pedidoLinx ?? "").trim();
+  if (!numero) return 0;
+  const subtotal = Number(Number(input.subtotal ?? 0).toFixed(2));
+  if (hasPostgres()) {
+    await ensureTables();
+    const sql = getNeonSql();
+    const r = (await sql`
+      UPDATE corporativo_pedidos
+         SET itens = ${JSON.stringify(input.itens ?? [])}::jsonb, subtotal = ${subtotal}, total = ${subtotal} + frete
+       WHERE pedido_linx = ${numero}
+   RETURNING id`) as { id: string }[];
+    return r.length;
+  }
+  const all = await readFile<Pedido>(PEDIDOS_FILE);
+  let n = 0;
+  for (let i = 0; i < all.length; i++) {
+    if (all[i].pedidoLinx !== numero) continue;
+    all[i] = { ...all[i], itens: input.itens ?? [], subtotal, total: Number((subtotal + (all[i].frete ?? 0)).toFixed(2)) };
+    n++;
+  }
+  if (n) await writeFile(PEDIDOS_FILE, all);
+  return n;
+}
+
+/**
+ * Pedido de venda excluído no Linx pelo Faturamento: o pedido do Corporativo fica "cancelado"
+ * (o nº do Linx continua gravado como histórico). Devolve quantos atualizou.
+ */
+export async function cancelarPorPedidoLinx(pedidoLinx: string): Promise<number> {
+  const numero = String(pedidoLinx ?? "").trim();
+  if (!numero) return 0;
+  if (hasPostgres()) {
+    await ensureTables();
+    const sql = getNeonSql();
+    const r = (await sql`
+      UPDATE corporativo_pedidos SET status = 'cancelado' WHERE pedido_linx = ${numero} RETURNING id`) as { id: string }[];
+    return r.length;
+  }
+  const all = await readFile<Pedido>(PEDIDOS_FILE);
+  let n = 0;
+  for (let i = 0; i < all.length; i++) {
+    if (all[i].pedidoLinx !== numero) continue;
+    all[i] = { ...all[i], status: "cancelado" };
+    n++;
+  }
+  if (n) await writeFile(PEDIDOS_FILE, all);
+  return n;
+}
+
+/**
  * Marca um pedido como efetivado no Linx: grava o número gerado, quem efetivou e
  * quando, muda o status para 'efetivado', e persiste o snapshot final (itens/obs/
  * totais possivelmente editados pelo aprovador) para o Neon não divergir do Linx.

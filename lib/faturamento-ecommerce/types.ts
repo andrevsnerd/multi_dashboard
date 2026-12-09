@@ -228,6 +228,15 @@ export interface NotaItemInput {
   linha?: number;
   /** FATURAMENTO_ITEM.OBS_ITEM — observação do item (vai no XML como informação adicional do produto). */
   obs?: string;
+  /**
+   * NF de pedido de venda (`NotaInput.pedidoLinx`): a linha do pedido que este item fatura
+   * (VENDAS_PRODUTO.ENTREGA em ISO 8601 e ITEM_PEDIDO, como o detalhe do pedido devolve). Vazio com
+   * uma linha só do produto × cor no pedido = essa linha.
+   */
+  pedidoEntrega?: string;
+  pedidoItem?: string;
+  /** NF de pedido: item fora do pedido — sai na mesma NF como avulso ("NF SEM PEDIDO"). */
+  avulso?: boolean;
 }
 
 export interface NotaInput {
@@ -292,6 +301,114 @@ export interface NotaInput {
    * login (resolveResponsavelLinx) — o que vier da tela é ignorado.
    */
   responsavel?: string;
+  /**
+   * Faturar um pedido de venda que já existe no Linx (VENDAS): a NF aponta para ele em vez de
+   * criar o "NF SEM PEDIDO", e baixa o saldo dele (entregue/a entregar e a grade VE). Os itens têm
+   * de estar no pedido, com o preço dele e até o saldo de cada tamanho.
+   */
+  pedidoLinx?: string;
+}
+
+// ── Pedido de venda (VENDAS / VENDAS_PRODUTO, form 080201SPK do Linx) ──────
+
+export interface PedidoLinxItemInput {
+  produto: string;
+  cor: string;
+  /** Posição na grade (1..48). */
+  tamanho: number;
+  /** Quantidade do pedido neste tamanho (o total pedido, faturado e cancelado incluídos). */
+  qtde: number;
+  preco: number;
+  /** Linha que já existe no pedido (ENTREGA ISO 8601 + ITEM_PEDIDO). Vazio = linha nova. */
+  entrega?: string;
+  itemPedido?: string;
+}
+
+export interface PedidoLinxInput {
+  empresa: EmpresaFat;
+  /** Vazio = pedido novo; preenchido = editar (só enquanto nada foi faturado). */
+  pedido?: string;
+  filial: string;
+  clienteCodigo: string;
+  condicaoPgto: string;
+  tabelaPreco: string;
+  tipoFrete: string;
+  transportadora: string;
+  transpRedespacho: string;
+  obs: string;
+  itens: PedidoLinxItemInput[];
+  /** Preenchido SÓ pelo servidor (usuário do Linx do login) — vai em APROVADO_POR/CONFERIDO_POR. */
+  responsavel?: string;
+}
+
+export type PedidoLinxStatus = "aberto" | "parcial" | "faturado" | "cancelado";
+
+export interface PedidoLinxResumo {
+  pedido: string;
+  filial: string;
+  cliente: string;
+  clienteCodigo: string;
+  emissao: string | null;
+  criadoPor: string;
+  qtdeOriginal: number;
+  qtdeEntregue: number;
+  qtdeEntregar: number;
+  qtdeCancelada: number;
+  valorOriginal: number;
+  valorEntregar: number;
+  status: PedidoLinxStatus;
+  nfs: number;
+  obs: string;
+}
+
+export interface PedidoLinxItem {
+  produto: string;
+  descricao: string;
+  cor: string;
+  descCor: string;
+  tamanho: number;
+  tamanhoLabel: string;
+  /** Chave da linha do pedido: ENTREGA (ISO 8601; 1990-01-01 = sem data, o padrão do form) e ITEM_PEDIDO. */
+  entrega: string;
+  itemPedido: string;
+  preco: number;
+  qtdeOriginal: number;
+  qtdeEntregue: number;
+  qtdeCancelada: number;
+  /** A faturar (VENDAS_PRODUTO.VE do tamanho). */
+  saldo: number;
+  estoque: number | null;
+}
+
+export interface PedidoLinxDetalhe extends PedidoLinxResumo {
+  condicaoPgto: string;
+  tabelaPreco: string;
+  tipoFrete: string;
+  transportadora: string;
+  transpRedespacho: string;
+  itens: PedidoLinxItem[];
+  /** NFs que já faturaram o pedido. */
+  notas: { filial: string; nf: string; serie: string; emissao: string | null; qtde: number; cancelada: boolean }[];
+  /** Cancelamentos de saldo (VENDAS_CANC_PROD), o mais recente primeiro. */
+  cancelamentos: { numero: string; data: string | null; qtde: number; valor: number; tipo: string; obs: string }[];
+  /** Pode alterar itens e cabeçalho (o que já foi faturado/cancelado fica travado). */
+  editavel: boolean;
+  /** Cliente e filial só mudam sem NF e sem cancelamento. */
+  cabecalhoTravado: boolean;
+  /** Excluir: só sem NF. */
+  podeExcluir: boolean;
+  /** Pedido do e-commerce corporativo (CORP WEB): editar/excluir atualizam o espelho no Corporativo. */
+  corporativo: boolean;
+}
+
+/** Cancelamento de saldo: sem itens = todo o saldo do pedido. */
+export interface PedidoLinxCancelamentoInput {
+  empresa: EmpresaFat;
+  pedido: string;
+  itens?: { produto: string; cor: string; entrega: string; itemPedido: string; tamanho: number; qtde: number }[];
+  /** Motivo (VENDAS_TIPO_CANC): DESISTENCIA (padrão) ou DIVERGENCIA. */
+  tipo?: string;
+  obs?: string;
 }
 
 /** Material encontrado na busca (cadastro MATERIAIS). */
@@ -469,6 +586,8 @@ export interface NotaCriada {
   pedido: string;
   total: number;
   simulacao: boolean;
+  /** NF de pedido de venda: como o pedido ficou (ou ficaria, na simulação) depois da baixa. */
+  pedidoSaldo?: { qtdeEntregue: number; qtdeEntregar: number; valorEntregue: number; valorEntregar: number; veTotal: number };
 }
 
 export interface NotaListItem {

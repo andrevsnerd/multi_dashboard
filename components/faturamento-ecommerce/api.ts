@@ -49,7 +49,20 @@ export function useFatApi(empresa: EmpresaFat) {
     [empresa, username]
   );
 
-  return { get, send, username };
+  const del = useCallback(
+    async <T,>(path: string, params: Record<string, string> = {}): Promise<T> => {
+      const res = await fetch(`/api/faturamento-ecommerce${path}?${new URLSearchParams({ empresa, ...params })}`, {
+        method: "DELETE",
+        headers: { "x-auth-username": username },
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new ApiErro(json.error ?? `Erro ${res.status}`, res.status, json);
+      return json.data as T;
+    },
+    [empresa, username]
+  );
+
+  return { get, send, del, username };
 }
 
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
