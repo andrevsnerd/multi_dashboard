@@ -25,6 +25,7 @@ export const PAGE_PERMISSION_DEFINITIONS = [
   { key: "faturamento", label: "Faturamento / NFs", routeSegments: ["faturamento"] },
   { key: "faturamento-ecommerce", label: "Faturamento E-com / Matriz", routeSegments: ["faturamento-ecommerce"] },
   { key: "shopify", label: "Shopify (tempo real)", routeSegments: ["shopify"] },
+  { key: "mercado-livre", label: "Mercado Livre", routeSegments: ["mercado-livre"] },
   { key: "controle-estoque", label: "Controle de Estoque", routeSegments: ["controle-estoque"] },
   { key: "estoque-consulta", label: "Estoque Consulta", routeSegments: ["estoque-consulta"] },
   { key: "controle-giro", label: "Controle de Giro", routeSegments: ["controle-giro"] },

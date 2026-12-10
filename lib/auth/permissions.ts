@@ -379,6 +379,9 @@ export const ROLE_RESTRICTED_PERMISSIONS: Partial<Record<PermissionKey, RoleKey[
   // Faturamento E-commerce cadastra cliente e grava NF de saída no Linx (fiscal + baixa
   // de estoque). Quem fatura é a logística; diretor entra somente-leitura.
   "faturamento-ecommerce": ["admin", "diretor", "logistica"],
+  // Mercado Livre conecta a conta da Scarf Me (token com escrita em anúncios, preços,
+  // pedidos e NF do ML): mesmo conjunto restrito de preço/cadastro, diretor somente-leitura.
+  "mercado-livre": ["admin", "diretor", "logistica"],
 };
 
 /** True se a funcao do usuario pode, em tese, receber/usar essa permissao. */

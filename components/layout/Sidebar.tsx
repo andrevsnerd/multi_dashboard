@@ -103,6 +103,8 @@ export default function Sidebar({ companyName }: SidebarProps) {
   const faturamentoEcommerceHref =
     basePath && basePath !== "/" ? `${basePath}/faturamento-ecommerce` : "/faturamento-ecommerce";
   const shopifyHref = basePath && basePath !== "/" ? `${basePath}/shopify` : "/shopify";
+  const mercadoLivreHref =
+    basePath && basePath !== "/" ? `${basePath}/mercado-livre` : "/mercado-livre";
   const filialHref =
     basePath && basePath !== "/" ? `${basePath}/filial` : "/filial";
   const exportarRelatoriosHref =
@@ -323,6 +325,7 @@ export default function Sidebar({ companyName }: SidebarProps) {
     "/faturamento",
     "/faturamento-ecommerce",
     "/shopify",
+    "/mercado-livre",
     "/exportar-relatorios",
     "/gerador-relatorios",
     "/aumentos-descontos",
@@ -446,6 +449,14 @@ export default function Sidebar({ companyName }: SidebarProps) {
         },
         ...(isScarfme
           ? [
+              {
+                key: "mercado-livre",
+                label: "Mercado Livre",
+                href: mercadoLivreHref,
+                permission: "mercado-livre" as const,
+                isActive: (currentPathname: string | null) =>
+                  matchesSegment(currentPathname, "/mercado-livre", mercadoLivreHref),
+              },
               {
                 key: "painel-colecoes",
                 label: "Painel de Coleções",
