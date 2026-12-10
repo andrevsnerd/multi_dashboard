@@ -5620,8 +5620,8 @@
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/ClientesAba.tsx": {
-    "mtime": 1796919760.4352078,
-    "ast_hash": "7a5a593e8691d13ecbe1fdff20196716",
+    "mtime": 1796920330.6454973,
+    "ast_hash": "9db4f6dd9d545a39c2261ce86a4a8133",
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/FaturamentoAba.tsx": {
@@ -5660,13 +5660,13 @@
     "semantic_hash": ""
   },
   "lib/faturamento-ecommerce/types.ts": {
-    "mtime": 1796919697.0257204,
-    "ast_hash": "b7d2f357de71c221cebeafe84b24b874",
+    "mtime": 1796920330.4264143,
+    "ast_hash": "8b318acf1eadc78b4fded779c441b622",
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/clientes.ts": {
-    "mtime": 1796919736.8340008,
-    "ast_hash": "219778beb5b4c14f097bc514418d1c03",
+    "mtime": 1796920323.1271667,
+    "ast_hash": "4120b2b3988f480f5382dfa458d717af",
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/notas.ts": {

@@ -248,7 +248,9 @@ export async function buscarClientesFat(params: {
         req.input(`fn${i}`, sql.VarChar(25), f);
         return `@fn${i}`;
       });
-      escopo = `AND (ca.FILIAL = @filialCli OR EXISTS (SELECT 1 FROM FATURAMENTO fx WITH (NOLOCK)
+      // Fornecedor é do grupo todo (o cadastro de fornecedores do Linx não é por empresa).
+      escopo = `AND (ca.FILIAL = @filialCli OR fo.FORNECEDOR IS NOT NULL
+                  OR EXISTS (SELECT 1 FROM FATURAMENTO fx WITH (NOLOCK)
                        WHERE fx.NOME_CLIFOR = cf.NOME_CLIFOR AND fx.FILIAL IN (${fs.join(",")})))`;
     }
 
@@ -257,13 +259,16 @@ export async function buscarClientesFat(params: {
         LTRIM(RTRIM(cf.CLIFOR)) AS codigo, RTRIM(cf.NOME_CLIFOR) AS nome, LTRIM(RTRIM(cf.RAZAO_SOCIAL)) AS razao,
         LTRIM(RTRIM(cf.CGC_CPF)) AS cpf, LTRIM(RTRIM(ISNULL(cf.CIDADE,''))) AS cidade, LTRIM(RTRIM(ISNULL(cf.UF,''))) AS uf,
         LTRIM(RTRIM(ISNULL(ca.FILIAL,''))) AS filial, LTRIM(RTRIM(ISNULL(ca.TIPO,''))) AS tipo, cf.CADASTRAMENTO AS cadastramento,
-        LTRIM(RTRIM(nf.NF_SAIDA)) AS ultimaNf, LTRIM(RTRIM(nf.FILIAL)) AS ultimaNfFilial, nf.EMISSAO AS ultimaNfEmissao
+        LTRIM(RTRIM(nf.NF_SAIDA)) AS ultimaNf, LTRIM(RTRIM(nf.FILIAL)) AS ultimaNfFilial, nf.EMISSAO AS ultimaNfEmissao,
+        CASE WHEN fo.FORNECEDOR IS NULL THEN 0 ELSE 1 END AS ehFornecedor,
+        CASE WHEN ca.CLIENTE_ATACADO IS NULL THEN 0 ELSE 1 END AS ehCliente
       FROM CADASTRO_CLI_FOR cf WITH (NOLOCK)
-      JOIN CLIENTES_ATACADO ca WITH (NOLOCK) ON ca.CLIENTE_ATACADO = cf.NOME_CLIFOR
+      LEFT JOIN CLIENTES_ATACADO ca WITH (NOLOCK) ON ca.CLIENTE_ATACADO = cf.NOME_CLIFOR
+      LEFT JOIN FORNECEDORES fo WITH (NOLOCK) ON fo.FORNECEDOR = cf.NOME_CLIFOR
       OUTER APPLY (SELECT TOP 1 F.NF_SAIDA, F.FILIAL, F.EMISSAO FROM FATURAMENTO F WITH (NOLOCK)
                     WHERE F.NOME_CLIFOR = cf.NOME_CLIFOR AND F.NOTA_CANCELADA = 0
                     ORDER BY F.EMISSAO DESC, F.NF_SAIDA DESC) nf
-      WHERE ${where} ${escopo}
+      WHERE ${where} AND (ca.CLIENTE_ATACADO IS NOT NULL OR fo.FORNECEDOR IS NOT NULL) ${escopo}
       ORDER BY cf.CADASTRAMENTO DESC, cf.CLIFOR DESC`);
 
     return (r.recordset as Record<string, unknown>[]).map((x) => ({
@@ -279,6 +284,8 @@ export async function buscarClientesFat(params: {
       ultimaNf: (x.ultimaNf as string) || null,
       ultimaNfFilial: (x.ultimaNfFilial as string) || null,
       ultimaNfEmissao: iso(x.ultimaNfEmissao as Date | null),
+      ehFornecedor: Number(x.ehFornecedor) === 1,
+      ehCliente: Number(x.ehCliente) === 1,
     }));
   });
 }

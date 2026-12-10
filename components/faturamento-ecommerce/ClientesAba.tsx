@@ -197,7 +197,8 @@ export default function ClientesAba({
           </form>
           <p className={styles.muted}>
             Busque sempre pelo CPF primeiro: o Linx tem clientes cadastrados mais de uma vez. Por padrão aparecem os
-            clientes da {PADROES[empresa].nome} (cadastro na filial {PADROES[empresa].cliente.filial} ou com NF dela).
+            clientes da {PADROES[empresa].nome} (cadastro na filial {PADROES[empresa].cliente.filial} ou com NF dela) e
+            todos os fornecedores do Linx.
           </p>
           {erro && <div className={styles.erroBox}>{erro}</div>}
           {resultados && (
@@ -233,6 +234,14 @@ export default function ClientesAba({
                       <td className={styles.mono}>{c.codigo}</td>
                       <td>
                         {c.razaoSocial}
+                        {c.ehFornecedor && (
+                          <>
+                            {" "}
+                            <span className={`${styles.badge} ${styles.badge_neutro}`}>
+                              {c.ehCliente ? "Fornecedor" : "Só fornecedor"}
+                            </span>
+                          </>
+                        )}
                         {c.nomeClifor.trim() !== c.razaoSocial.slice(0, 25).trim() && (
                           <div className={styles.muted}>Linx: “{c.nomeClifor}”</div>
                         )}

@@ -5620,8 +5620,8 @@
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/ClientesAba.tsx": {
-    "mtime": 1795088737.2779777,
-    "ast_hash": "f1e925e7b20d7d267c3c4069412d023d",
+    "mtime": 1796919760.4352078,
+    "ast_hash": "7a5a593e8691d13ecbe1fdff20196716",
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/FaturamentoAba.tsx": {
@@ -5660,13 +5660,13 @@
     "semantic_hash": ""
   },
   "lib/faturamento-ecommerce/types.ts": {
-    "mtime": 1796829405.8283215,
-    "ast_hash": "f508d9cc9aa87e38481ffdf207da9663",
+    "mtime": 1796919697.0257204,
+    "ast_hash": "b7d2f357de71c221cebeafe84b24b874",
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/clientes.ts": {
-    "mtime": 1796218730.3175159,
-    "ast_hash": "fa480213fa2ef217a7505a79c1aadb2d",
+    "mtime": 1796919736.8340008,
+    "ast_hash": "219778beb5b4c14f097bc514418d1c03",
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/notas.ts": {
@@ -6171,6 +6171,11 @@
   "lib/mercadolivre/store.ts": {
     "mtime": 1796911595.1257386,
     "ast_hash": "1a30da2fd3a89a18a9ac520cb15b4660",
+    "semantic_hash": ""
+  },
+  "app/api/faturamento-ecommerce/clientes/[codigo]/fornecedor/route.ts": {
+    "mtime": 1796919743.7615347,
+    "ast_hash": "6b37109c83b318e5ff88cccb7bdbc4af",
     "semantic_hash": ""
   }
 }

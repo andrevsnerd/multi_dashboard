@@ -73,6 +73,10 @@ export interface ClienteFatListItem {
   ultimaNf: string | null;
   ultimaNfFilial: string | null;
   ultimaNfEmissao: string | null;
+  /** O cadastro está em FORNECEDORES. */
+  ehFornecedor?: boolean;
+  /** O cadastro está em CLIENTES_ATACADO (fornecedor puro não está). */
+  ehCliente?: boolean;
 }
 
 export interface ClienteFatDetalhe {
