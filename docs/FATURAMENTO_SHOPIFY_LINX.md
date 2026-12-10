@@ -222,6 +222,60 @@ Gerado **depois**, pela autorização (não inserir): `STATUS_NFE=5`, protocolo,
 - **cBenef** (Portaria SRE 70/2025, SP): vem da exceção (`CTB_EXCECAO_IMPOSTO_ITEM_AJUSTE.COD_BENEFICIO_FISCAL`),
   lido pela view do XML (`W_IMPRESSAO_NFE_ITENS`) pelo `ID_EXCECAO_IMPOSTO` do item — o gravador não
   precisa escrever nada. Tabela SP é por CST (regime normal); CSOSN do Simples não usa.
+- **CST de IPI/PIS/COFINS no XML** = `CTB_EXCECAO_IMPOSTO_ITEM.SITUACAO_TRIBUTARIA` da exceção do item
+  (`W_IMPRESSAO_NFE_ITENS`). Item sem exceção → PIS/COFINS saem **'01'** (tributado), IPI '50'.
+  A exceção do item também decide CFOP (`CFOP_OBRIGATORIO`) e o grupo IBS/CBS (`CST_IBS_CBS`/`CCLASSTRIB`).
+  Os valores vêm de `FATURAMENTO_IMPOSTO`; o "isento/outros" da exceção não muda o XML.
+
+### Devolução de compra de material — caso OCEÀ (10/12/2026)
+
+NF de entrada 004767 (300 garrafas, material `0002BGF`, uso e consumo, CFOP 1556) devolvida pela Matriz.
+O form do Linx gerou a **0043821** com quatro problemas; foi cancelada e refeita por SQL como **0043823**
+(autorizada, prot. 135265453785438).
+
+**Armadilhas do Linx nessa operação**
+- **Rejeição 1118** "Total de IBS e CBS informado indevidamente": o form grava linhas 92/93/95 zeradas em
+  `FATURAMENTO_IMPOSTO`, mas a exceção 771 não tem CST IBS/CBS → item sem grupo `IBSCBS` e total com
+  `IBSCBSTot`. Correção numa NF rejeitada (`STATUS_NFE = 4`): apagar só essas 3 linhas zeradas e reenviar.
+  NFs autorizadas com CST IBS/CBS nulo (100.08, 128.01, 137.01…) não têm essas linhas.
+- **150.01 → exceção 771**, que força **CFOP 5202** (revenda) e **PIS/COFINS CST 01** com 1,65/7,6 — errado
+  para material de uso e consumo (entrada 1556 → devolução **5556**, sem crédito → PIS/COFINS sem destaque).
+  150.02 cai na 364 (ICMS isento); 117.11 não tem exceção (5556, mas PIS/COFINS 01). A característica
+  tipo 150 × indicador CFOP 13 já dá 5556 — é a exceção que sobrescreve.
+  Para a 0043823 foi criada a **1297** (cópia **inativa** da 771: CFOP 5556, PIS/COFINS 49) e o item
+  aponta para ela; inativa → `FX_LOCALIZA_EXCECAO_IMPOSTO` nunca a escolhe sozinha.
+- **NCM do material** sai de `MATERIAIS.CLASSIF_FISCAL` (na NF) e de `MATERIAIS_CORES.CLASSIF_FISCAL` (na
+  entrada). O 0002BGF estava 22011000 (água) / `0000000000`; o NCM certo (22060090) nem existia em
+  `CLASSIF_FISCAL` — criado e gravado no material e na cor.
+- **Referência à NF original**: desde `PARAMETROS.DT_INI_DFE_REF_DEVOL` = 01/09/2026 o Linx põe a chave na
+  tag **`DFeReferenciado`** (dentro do `det`), **não** em `NFref`. Vem de `FATURAMENTO_ENTRADA_DEVOLUCAO` →
+  `ENTRADAS.CHAVE_NFE` (view `W_NOTAS_REFERENCIADAS`). Gravar também `FATURAMENTO_NF_AVULSA_REFERENCIADA`
+  **duplica** a `chaveAcesso` na tag.
+- **DANFE não mostra PIS/COFINS** (nem o do fornecedor). Conferir sempre o XML.
+
+**Como a NF de material se liga ao estoque**
+- A NF nasce de uma **requisição de material** (`ESTOQUE_SAI_MAT` + `ESTOQUE_SAI1_MAT`, `CM_OPERACAO` 013,
+  `TIPO_MOVIMENTACAO` 'E', `TABELA_FILHA` da NF = `ESTOQUE_SAI1_MAT`). É a requisição que baixa o estoque.
+- **Cancelar a NF no Monitor** apaga `FATURAMENTO_ITEM`/`_IMPOSTO`/`_ENTRADA_DEVOLUCAO`, zera o cabeçalho e
+  deixa a requisição com `NF_PENDENTE = 1` e o estoque **ainda baixado** — esperando outra NF.
+- Ligar a NF nova = `UPDATE` em `ESTOQUE_SAI_MAT` (`NF_SAIDA`, `SERIE_NF`, `FILIAL_FATURAMENTO`,
+  `NF_PENDENTE = 0`) e `ESTOQUE_SAI1_MAT` (mesmos + `PRECO`, `VALOR`, `CODIGO_FISCAL_OPERACAO`,
+  `ITEM_IMPRESSAO`, `UNIDADE_FATURAMENTO`, `FATOR_CONVERSAO_UNIDADE`). O trigger `LXU_ESTOQUE_SAI1_MAT` só
+  mexe em `ESTOQUE_MATERIAIS` se mudar `QTDE`/`QTDE_AUX`/material/cor/filial/`PERDA`. Modelo: NF 0040613.
+
+**Receita usada para montar a 0043823 (uma transação)**
+1. Número: `FATURAMENTO_SEQUENCIAIS` (+1, 7 dígitos na Matriz) e chave com DV módulo 11 — igual a
+   `montarBatch` em `lib/repositories/faturamentoEcommerce/notas.ts`. Conferir que o número não existe.
+2. Cabeçalho: `INSERT … SELECT` da NF modelo (a cancelada) sobrescrevendo número, chave, totais, status
+   (`STATUS_NFE 1`, `LOG 0`), campos de cancelamento/protocolo/CTB, datas e OBS.
+3. `FATURAMENTO_ITEM` (exceção, CFOP, NCM), `FATURAMENTO_IMPOSTO` (só 1/2/5/6), `FATURAMENTO_ENTRADA_DEVOLUCAO`
+   (trigger soma `ENTRADAS_ITEM.QTDE_DEVOLVIDA`), ligação da requisição, `LX_INFORMACAO_COMPLEMENTAR_NOTA_FISCAL`.
+4. **Ensaio**: mesmo batch terminando em `EXEC LX_GERA_NFE_SEFAZ_4_00 @nf, @serie, @filial; ROLLBACK;`
+   (não faz COMMIT; **nunca** `LX_EXECUTE_PROCESS` dentro de transação). Conferir o XML, depois gravar com COMMIT.
+5. Envio pelo Monitor NF-e do Linx (o operador confere e envia).
+
+**Pendente com o fiscal**: CST 49 × 08 no PIS/COFINS de devolução; IBS/CBS fora da devolução (o fornecedor
+destacou CBS 97,64 / IBS 10,85); e se a 771 deve deixar de valer para material de uso e consumo.
 
 ### Travas obrigatórias
 
@@ -389,6 +443,20 @@ O botão "Envia NFe para Sefaz" **não é um gatilho de banco**. O próprio Visu
 
 Os "jobs" no rodapé do monitor são registros de `LX_EXECUTE_PROCESS`
 (`PROCESSOS_SISTEMA_ATIVIDADES`), não SQL Agent. Não há fila no banco.
+
+### Diagnosticar uma rejeição / conferir o que foi enviado (10/12/2026)
+
+- **O XML enviado e o retorno ficam em `MIDE_NFE_LOG`** (por `CHAVE_NFE`): `CONTEUDO` começando com `<NFe`
+  = enviado; JSON com `cStat`/`xMotivo` = retorno; `<nfeProc` = autorizado (com `infProt`). É a fonte da
+  verdade — o DANFE omite PIS/COFINS e IBS/CBS por item.
+- A geradora é criptografada, mas `sys.sql_expression_dependencies` lista o que ela lê (views
+  `W_IMPRESSAO_NFE`, `W_IMPRESSAO_NFE_ITENS`, `W_NOTAS_REFERENCIADAS…` — legíveis) e `FX_PARAMETRO`
+  (ex.: `DT_INI_DFE_REF_DEVOL`). Ler as views responde "de onde sai tal tag".
+- Gerar o XML de uma NF não enviada sem transmitir: `BEGIN TRAN; EXEC LX_GERA_NFE_SEFAZ_4_00 nf, serie,
+  filial; ROLLBACK;` (coluna `XML_NFE`).
+- **Cancelamento só pelo Monitor do Linx** (o dashboard não cancela): ele manda o evento, desfaz vínculos e
+  grava `STATUS_NFE 49`, `PROTOCOLO_CANCELAMENTO_NFE`. NF rejeitada (4/99) não precisa cancelar — corrige e
+  reenvia com o mesmo número.
 
 ### STATUS_NFE
 

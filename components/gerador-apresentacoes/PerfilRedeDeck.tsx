@@ -13,6 +13,8 @@ import type {
   PerfilProdutoTop,
   PerfilRedePayload,
   PerfilStoreSection,
+  PerfilSubgrupoLinha,
+  PerfilSubgrupoMatriz,
   PerfilTecidoSemestre,
 } from "@/lib/repositories/perfilRedePresentation";
 
@@ -399,6 +401,74 @@ function HeatDetalhe({ d }: { d?: PerfilHeatDetalhe }) {
         </span>
       ) : null}
     </>
+  );
+}
+
+const DECISAO_META = {
+  REFORCAR: { label: "reforçar", bg: "#cdebd6", fg: "#0f5a2a" },
+  MANTER: { label: "manter", bg: "#f5f0ef", fg: "#5b4d4a" },
+  TIRAR: { label: "tirar", bg: "#f9cfd3", fg: "#8a1622" },
+} as const;
+
+/** Quantos meses o estoque dura: "3,8 meses", "1 mês", "2 anos+". */
+function fmtCob(c: number | null): string {
+  if (c === null) return "não vendeu";
+  if (c >= 24) return "2 anos+";
+  const v = c < 10 ? c.toFixed(1).replace(".", ",") : String(Math.round(c));
+  return `${v} ${v === "1,0" || v === "1" ? "mês" : "meses"}`;
+}
+
+/** Subgrupo × loja: decisão (reforçar/manter/tirar) com a cobertura de estoque em meses. */
+function SubDecisaoTable({
+  rows,
+  stores,
+  rowHeight,
+}: {
+  rows: PerfilSubgrupoLinha[];
+  stores: string[];
+  rowHeight: number;
+}) {
+  const cols = `150px 128px repeat(${stores.length}, 1fr)`;
+  return (
+    <div
+      className={styles.hm}
+      style={{ gridTemplateColumns: cols, gridTemplateRows: "30px", gridAutoRows: `${rowHeight}px` }}
+    >
+      <div className={`${styles.hmH} ${styles.left}`}>Subgrupo</div>
+      <div className={styles.hmH}>Rede · peças · dura</div>
+      {stores.map((st) => (
+        <div key={st} className={styles.hmH}>
+          {st}
+        </div>
+      ))}
+      {rows.map((r) => (
+        <Fragment key={r.key}>
+          <div className={styles.hmL}>{r.label}</div>
+          <div className={`${styles.hmC} ${styles.rede} ${styles.sdRede}`}>
+            {fmtInt(r.redeEstoque)} pç · {fmtCob(r.redeCobertura)}
+          </div>
+          {r.cells.map((c) => {
+            const meta = c.decisao ? DECISAO_META[c.decisao] : null;
+            return (
+              <div
+                key={c.store}
+                className={`${styles.hmC} ${styles.sdCell}`}
+                style={meta ? { background: meta.bg, color: meta.fg } : { background: "#fcfafa", color: "#c9bcb9" }}
+              >
+                {meta ? (
+                  <>
+                    <b>{meta.label}</b>
+                    <span>{c.estoque > 0 || c.vendaMes > 0 ? fmtCob(c.cobertura) : ""}</span>
+                  </>
+                ) : (
+                  "—"
+                )}
+              </div>
+            );
+          })}
+        </Fragment>
+      ))}
+    </div>
   );
 }
 
@@ -1306,6 +1376,125 @@ export default function PerfilRedeDeck({
       );
     },
   });
+
+  // ================= SUBGRUPOS (performance + manter/tirar) =================
+  {
+    const sg: PerfilSubgrupoMatriz = rede.subgrupos;
+    const paginar = (all: PerfilSubgrupoLinha[]) => {
+      const out: PerfilSubgrupoLinha[][] = [];
+      for (let i = 0; i < all.length; i += sg.porPagina) out.push(all.slice(i, i + sg.porPagina));
+      return out.length > 0 ? out : [[]];
+    };
+    const chunks = paginar(sg.rows);
+    const chunksDec = paginar(sg.rowsDecisao);
+    const pgOf = (len: number) => (i: number) => (len > 1 ? ` (${i + 1}/${len})` : "");
+    const pg = pgOf(chunks.length);
+    const pgDec = pgOf(chunksDec.length);
+    const rowH = (n: number) => Math.max(15, Math.min(26, Math.floor(510 / Math.max(1, n))));
+
+    chunks.forEach((rows, i) => {
+      pages.push({
+        key: `subgrupo-perf-${i}`,
+        titulo: `Subgrupos · performance${pg(i)}`,
+        section: "Subgrupos",
+        render: (n, total) => (
+          <>
+            {header(
+              "Subgrupos · como cada um performou",
+              `Peso de cada subgrupo na rede e em cada loja${pg(i)}`,
+              <>
+                Todos os subgrupos com venda no período, do maior para o menor na rede. Célula = % do faturamento da
+                loja. Coral = pesa mais na loja do que na rede; azul = pesa menos (sem cor abaixo de 0,1% da rede).
+              </>,
+              <>{chip("Subgrupos", fmtInt(sg.rows.length))}</>
+            )}
+            <div className={styles.body} style={{ paddingTop: 14 }}>
+              <Heatmap
+                title="Subgrupo × loja"
+                sub={`% do faturamento da loja · ${period.label}`}
+                rows={rows.map((r) => ({
+                  key: r.key,
+                  label: r.label,
+                  redeShare: r.redeShare,
+                  // Subgrupo com < 0,1% da rede: índice sobre quase nada vira ruído → cor neutra.
+                  cells: r.cells.map((c) => ({
+                    store: c.store,
+                    share: c.share,
+                    index: r.redeShare < 0.1 ? (c.share > 0 ? 1 : 0) : c.index,
+                  })),
+                }))}
+                stores={sg.stores}
+                rowHeight={rowH(rows.length)}
+                labelWidth={190}
+              />
+              <HeatLegend />
+            </div>
+            {footer(n, total, "Subgrupos")}
+          </>
+        ),
+      });
+    });
+
+    chunksDec.forEach((rows, i) => {
+      pages.push({
+        key: `subgrupo-decisao-${i}`,
+        titulo: `Subgrupos · manter ou tirar${pgDec(i)}`,
+        section: "Subgrupos",
+        render: (n, total) => (
+          <>
+            {header(
+              "Subgrupos · onde manter, onde tirar",
+              `O que vende e o que está parado em cada loja${pgDec(i)}`,
+              <>
+                Cada quadradinho diz o que fazer com o subgrupo naquela loja. O número é quantos meses o estoque da
+                loja dura, vendendo como vendeu de {sg.ritmoLabel}.
+              </>,
+              <>
+                {chip(
+                  "Tirar",
+                  fmtInt(sg.rowsDecisao.reduce((a, r) => a + r.cells.filter((c) => c.decisao === "TIRAR").length, 0))
+                )}
+                {chip(
+                  "Reforçar",
+                  fmtInt(sg.rowsDecisao.reduce((a, r) => a + r.cells.filter((c) => c.decisao === "REFORCAR").length, 0)),
+                  true
+                )}
+              </>
+            )}
+            <div className={styles.body} style={{ paddingTop: 12, gap: 10 }}>
+              <div className={styles.sdLegenda}>
+                <div style={{ background: DECISAO_META.REFORCAR.bg, color: DECISAO_META.REFORCAR.fg }}>
+                  <b>Reforçar = mandar mais</b>
+                  <span>
+                    A loja vende bem esse subgrupo, mais que as outras lojas. E o estoque acaba em até{" "}
+                    {sg.regra.reforcarCoberturaMax} meses.
+                  </span>
+                </div>
+                <div style={{ background: DECISAO_META.MANTER.bg, color: DECISAO_META.MANTER.fg }}>
+                  <b>Manter = deixar como está</b>
+                  <span>Venda e estoque estão equilibrados. Não precisa mexer.</span>
+                </div>
+                <div style={{ background: DECISAO_META.TIRAR.bg, color: DECISAO_META.TIRAR.fg }}>
+                  <b>Tirar = levar para outra loja</b>
+                  <span>
+                    A peça está parada. A loja vende bem menos que as outras e o estoque dura{" "}
+                    {sg.regra.tirarCoberturaMin} meses ou mais. Ou dura mais de 1 ano, o dobro das outras lojas. Ou não
+                    vendeu nada. Só conta com {sg.regra.tirarEstoqueMin} peças ou mais.
+                  </span>
+                </div>
+              </div>
+              <SubDecisaoTable rows={rows} stores={sg.stores} rowHeight={rowH(rows.length)} />
+              <div className={styles.note}>
+                “—” = a loja não vende e não tem estoque desse subgrupo. Estoque = o de hoje no Linx. A venda é a média do
+                ano, então produto de inverno não vira “tirar” só porque é verão.
+              </div>
+            </div>
+            {footer(n, total, "Subgrupos")}
+          </>
+        ),
+      });
+    });
+  }
 
   // ================= LOJAS =================
   for (const s of stores) {

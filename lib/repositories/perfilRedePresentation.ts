@@ -8,6 +8,7 @@ import { fetchFilialProdutoSales } from "@/lib/repositories/performance";
 import { normalizeRangeForQuery } from "@/lib/utils/date";
 import { carregarGrades } from "@/lib/server/grade-produto";
 import { EXPORT_MENSAL_COLECOES } from "@/lib/presentations/export-mensal-colecoes";
+import { filterStockCarryingFilials } from "@/lib/config/company";
 
 /**
  * Payload do deck "Perfil da Rede e das Lojas" do Gerador de Apresentações.
@@ -165,6 +166,58 @@ export interface PerfilHeatRow {
   cells: PerfilHeatCell[];
 }
 
+export type PerfilDecisao = "REFORCAR" | "MANTER" | "TIRAR";
+
+/** Subgrupo × loja: performance (% do faturamento) e decisão de sortimento (venda × estoque). */
+export interface PerfilSubgrupoCelula {
+  store: string;
+  /** % do faturamento da loja no período. */
+  share: number;
+  /** share da loja ÷ share da rede. */
+  index: number;
+  /** Peças vendidas por mês no ritmo recente (últimos ~90 dias do período). */
+  vendaMes: number;
+  /** Estoque atual (peças, só saldos positivos, só a perna ativa). */
+  estoque: number;
+  /** Meses de estoque no ritmo recente; null sem venda recente. */
+  cobertura: number | null;
+  decisao: PerfilDecisao | null;
+}
+
+export interface PerfilSubgrupoLinha {
+  key: string;
+  label: string;
+  redeShare: number;
+  redeFat: number;
+  redeVendaMes: number;
+  redeEstoque: number;
+  redeCobertura: number | null;
+  cells: PerfilSubgrupoCelula[];
+}
+
+export interface PerfilSubgrupoMatriz {
+  stores: string[];
+  /** Performance: todo subgrupo com venda no período. */
+  rows: PerfilSubgrupoLinha[];
+  /** Manter/tirar: subgrupos com peso ≥ decisaoMinShare% na rede ou estoque ≥ decisaoMinEstoque peças. */
+  rowsDecisao: PerfilSubgrupoLinha[];
+  /** Linhas por página (o deck pagina igual). */
+  porPagina: number;
+  decisaoMinShare: number;
+  decisaoMinEstoque: number;
+  /** "01/01/26–06/12/26": janela do ritmo de venda usado na cobertura. */
+  ritmoLabel: string;
+  regra: {
+    reforcarIndex: number;
+    reforcarCoberturaMax: number;
+    tirarIndex: number;
+    tirarCoberturaMin: number;
+    tirarEstoqueMin: number;
+    excessoCoberturaMin: number;
+    excessoVsRede: number;
+  };
+}
+
 export interface PerfilDestaque {
   dim: PerfilDimKey;
   item: string;
@@ -303,6 +356,7 @@ export interface PerfilRedePayload {
     /** Coleções de royalties analisadas (as do pacote mensal) com venda no período. */
     colecoesRoyalties: number;
     colecaoHeatmap: { rows: PerfilHeatRow[]; stores: string[] };
+    subgrupos: PerfilSubgrupoMatriz;
   };
   stores: PerfilStoreSection[];
   totalPages: number;
@@ -470,6 +524,63 @@ function monthSegments(start: string, end: string): MonthSeg[] {
     const segEnd = monthEnd < last ? monthEnd : last;
     out.push({ key: `${y}-${String(m + 1).padStart(2, "0")}`, start: iso(cur), end: iso(segEnd) });
     cur = new Date(Date.UTC(y, m + 1, 1));
+  }
+  return out;
+}
+
+/** Subgrupo × loja: linhas por página e régua do manter/tirar. */
+const SUB_POR_PAGINA = 34;
+/** Matriz manter/tirar: só subgrupo que pesa (≥ 0,1% da rede) ou tem estoque relevante. */
+const SUB_DECISAO_MIN_SHARE = 0.1;
+const SUB_DECISAO_MIN_ESTOQUE = 30;
+/** Fora da matriz manter/tirar (pedido do dono, 10/12/2026). Continuam na de performance. */
+const SUB_DECISAO_FORA = new Set(["SEM MAGSAFE", "SACOLA"]);
+const SUB_REGRA = {
+  /** Reforçar: vende ≥ 1,2× o peso da rede ali… */
+  reforcarIndex: 1.2,
+  /** …e o estoque cobre no máximo 2 meses do ritmo recente. */
+  reforcarCoberturaMax: 2,
+  /** Tirar: vende ≤ 0,6× o peso da rede ali… */
+  tirarIndex: 0.6,
+  /** …e tem estoque para 6+ meses (ou não vendeu nada no ritmo)… */
+  tirarCoberturaMin: 6,
+  /** …com pelo menos 10 peças paradas (menos que isso não vale a transferência). */
+  tirarEstoqueMin: 10,
+  /** Excesso relativo: estoque para 12+ meses E o dobro da cobertura da rede no subgrupo. */
+  excessoCoberturaMin: 12,
+  excessoVsRede: 2,
+};
+
+/**
+ * Estoque atual por subgrupo × loja: ESTOQUE_PRODUTOS.ESTOQUE (o número do Linx, só
+ * leitura), somando só saldos positivos, nas filiais que carregam estoque (perna ativa).
+ */
+async function fetchEstoqueSubgrupoLoja(
+  filiais: string[],
+  storeOf: (raw: string) => string,
+  lojas: Set<string>
+): Promise<Map<string, number>> {
+  const out = new Map<string, number>();
+  if (filiais.length === 0) return out;
+  const rows = await withRequest(async (request) => {
+    filiais.forEach((f, i) => request.input(`ef${i}`, sql.VarChar, f));
+    const r = await request.query<{ FILIAL: string; SUBGRUPO: string; ESTOQUE: number }>(`
+      SELECT e.FILIAL,
+        UPPER(LTRIM(RTRIM(ISNULL(p.SUBGRUPO_PRODUTO, '')))) AS SUBGRUPO,
+        SUM(CASE WHEN e.ESTOQUE > 0 THEN e.ESTOQUE ELSE 0 END) AS ESTOQUE
+      FROM ESTOQUE_PRODUTOS e WITH (NOLOCK)
+      JOIN PRODUTOS p WITH (NOLOCK) ON p.PRODUTO = e.PRODUTO
+      WHERE e.FILIAL IN (${filiais.map((_, i) => `@ef${i}`).join(", ")})
+        AND e.ESTOQUE > 0
+      GROUP BY e.FILIAL, UPPER(LTRIM(RTRIM(ISNULL(p.SUBGRUPO_PRODUTO, ''))))
+    `);
+    return r.recordset;
+  });
+  for (const r of rows) {
+    const store = storeOf(String(r.FILIAL ?? ""));
+    if (!lojas.has(store)) continue;
+    const k = `${titleCase(String(r.SUBGRUPO ?? "").trim() || "Sem subgrupo")}|${store}`;
+    out.set(k, (out.get(k) ?? 0) + Number(r.ESTOQUE ?? 0));
   }
   return out;
 }
@@ -1290,6 +1401,132 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
     }),
   };
 
+  // ── subgrupos: performance (% do faturamento) e manter/tirar (venda × estoque) ──
+  // Ritmo = média mensal dos últimos ≤12 meses do período: com 3 meses, item de inverno
+  // aparecia com estoque "para 28 meses" no verão e virava "tirar" só pela estação.
+  const ritmoSegs = recenteMonths;
+  const ritmoKeys = new Set(ritmoSegs.map((m) => m.key));
+  const diasDe = (segs: MonthSeg[]) =>
+    segs.reduce((a, m) => a + Math.round((parseIso(m.end).getTime() - parseIso(m.start).getTime()) / 86_400_000) + 1, 0);
+  const ritmoDias = diasDe(ritmoSegs);
+  /** Loja aberta no meio da janela: o ritmo conta só desde a abertura (Galeão, mai/26). */
+  const ritmoDiasLoja = (store: string) => {
+    const ab = aberturaOf(store);
+    return ab ? diasDe(ritmoSegs.filter((m) => m.key >= ab)) : ritmoDias;
+  };
+  const subFat = new Acc(); // "sub|loja" (faturamento do período)
+  const subRitmo = new Acc(); // "sub|loja" (peças no ritmo recente)
+  const subRede = new Acc(); // sub
+  const subRedeRitmo = new Acc();
+  for (const f of periodFacts) {
+    const sub = titleCase(prodInfo.get(f.produto)!.subgrupo) || "Sem subgrupo";
+    subFat.add(`${sub}|${f.store}`, f.vendas, f.qtde);
+    subRede.add(sub, f.vendas, f.qtde);
+    if (ritmoKeys.has(f.month)) {
+      subRitmo.add(`${sub}|${f.store}`, f.vendas, f.qtde);
+      subRedeRitmo.add(sub, f.vendas, f.qtde);
+    }
+  }
+  // Estoque usa o papel ATUAL da filial (a MSC já foi e-commerce, hoje é Higienópolis);
+  // o storeOf da venda manda o histórico dela para o e-commerce, o que aqui seria errado.
+  const lojaDoEstoque = (raw: string): string => {
+    const f = (raw ?? "").trim();
+    if (ecomSet.has(f)) return ECOMMERCE_LABEL;
+    return (displayNames[f] ?? f).trim() || f;
+  };
+  const estoqueSub = await fetchEstoqueSubgrupoLoja(
+    filterStockCarryingFilials(company, salesFiliais),
+    lojaDoEstoque,
+    new Set(stores.map((s) => s.key))
+  );
+  const porMesRitmo = (q: number, dias = ritmoDias) => (dias > 0 ? (Math.max(0, q) / dias) * 30 : 0);
+  const coberturaDe = (estoque: number, vendaMes: number) => (vendaMes > 0 ? estoque / vendaMes : null);
+  const decidir = (
+    share: number,
+    index: number,
+    vendaMes: number,
+    estoque: number,
+    coberturaRede: number | null
+  ): PerfilDecisao | null => {
+    const cob = coberturaDe(estoque, vendaMes);
+    if (share <= 0 && estoque <= 0) return null;
+    // Sem venda no ritmo e com pouco estoque: não há o que decidir.
+    if (vendaMes <= 0 && estoque < SUB_REGRA.tirarEstoqueMin) return null;
+    // Parado: sem venda recente com estoque relevante, ou vende pouco ali e tem estoque para muitos meses.
+    if ((vendaMes <= 0 && estoque >= SUB_REGRA.tirarEstoqueMin) ||
+        (index > 0 && index <= SUB_REGRA.tirarIndex && cob !== null && cob >= SUB_REGRA.tirarCoberturaMin && estoque >= SUB_REGRA.tirarEstoqueMin)) {
+      return "TIRAR";
+    }
+    // Excesso relativo: estoque para mais de um ano e o dobro do que a rede carrega no subgrupo.
+    if (cob !== null && cob >= SUB_REGRA.excessoCoberturaMin && estoque >= SUB_REGRA.tirarEstoqueMin &&
+        coberturaRede !== null && cob >= coberturaRede * SUB_REGRA.excessoVsRede) {
+      return "TIRAR";
+    }
+    // Vende mais que a rede ali e o estoque não segura: reforçar.
+    if (index >= SUB_REGRA.reforcarIndex && vendaMes > 0 && (cob ?? 0) <= SUB_REGRA.reforcarCoberturaMax) {
+      return "REFORCAR";
+    }
+    return "MANTER";
+  };
+  const subKeys = new Set<string>([...subRede.m.keys()].filter((k) => subRede.get(k).fat > 0));
+  for (const k of estoqueSub.keys()) {
+    const sub = k.split("|")[0]!;
+    if ((estoqueSub.get(k) ?? 0) > 0) subKeys.add(sub);
+  }
+  const subRows: PerfilSubgrupoLinha[] = [...subKeys]
+    .map((sub) => {
+      const redeFatSub = Math.max(0, subRede.get(sub).fat);
+      const redeShare = redeFat > 0 ? (redeFatSub / redeFat) * 100 : 0;
+      const redeVendaMes = porMesRitmo(subRedeRitmo.get(sub).qtde);
+      const redeEstoque = stores.reduce((a, st) => a + (estoqueSub.get(`${sub}|${st.key}`) ?? 0), 0);
+      const redeCobertura = coberturaDe(redeEstoque, redeVendaMes);
+      const cells = stores.map((st) => {
+        const fat = Math.max(0, subFat.get(`${sub}|${st.key}`).fat);
+        const share = st.faturamento > 0 ? (fat / st.faturamento) * 100 : 0;
+        const index = redeShare > 0 ? share / redeShare : 0;
+        const vendaMes = porMesRitmo(subRitmo.get(`${sub}|${st.key}`).qtde, ritmoDiasLoja(st.key));
+        const estoque = estoqueSub.get(`${sub}|${st.key}`) ?? 0;
+        return {
+          store: st.label,
+          share,
+          index,
+          vendaMes,
+          estoque,
+          cobertura: coberturaDe(estoque, vendaMes),
+          decisao: decidir(share, index, vendaMes, estoque, redeCobertura),
+        };
+      });
+      return {
+        key: sub,
+        label: sub,
+        redeShare,
+        redeFat: redeFatSub,
+        redeVendaMes,
+        redeEstoque,
+        redeCobertura,
+        cells,
+      };
+    })
+    .sort((a, b) => b.redeFat - a.redeFat || b.redeEstoque - a.redeEstoque);
+  const curtoData = (isoD: string) => `${isoD.slice(8)}/${isoD.slice(5, 7)}/${isoD.slice(2, 4)}`;
+  const subgrupos: PerfilSubgrupoMatriz = {
+    stores: stores.map((s) => s.label),
+    rows: subRows.filter((r) => r.redeFat > 0),
+    rowsDecisao: subRows.filter(
+      (r) =>
+        !SUB_DECISAO_FORA.has(r.key.toUpperCase()) &&
+        (r.redeShare >= SUB_DECISAO_MIN_SHARE || r.redeEstoque >= SUB_DECISAO_MIN_ESTOQUE)
+    ),
+    porPagina: SUB_POR_PAGINA,
+    decisaoMinShare: SUB_DECISAO_MIN_SHARE,
+    decisaoMinEstoque: SUB_DECISAO_MIN_ESTOQUE,
+    ritmoLabel: `${curtoData(ritmoSegs[0]!.start)}–${curtoData(ritmoSegs[ritmoSegs.length - 1]!.end)}`,
+    regra: SUB_REGRA,
+  };
+  const subPaginas =
+    Math.max(1, Math.ceil(subgrupos.rows.length / SUB_POR_PAGINA)) +
+    Math.max(1, Math.ceil(subgrupos.rowsDecisao.length / SUB_POR_PAGINA));
+
   // ── narrativa ──
   // Período em meses fechados → "DEZ/2024 – NOV/2026"; senão a data exata do fim
   // ("JAN/2025 – 06 DEZ/2026"), para ninguém ler um dezembro parcial como mês cheio.
@@ -1335,8 +1572,9 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
 
   // Páginas (tem que bater com PerfilRedeDeck): rede = capa, lojas, crescimento, top 10,
   // perfil, 4 de afinidade (tecido+tipo, estampa+paleta, tamanho, subgrupo), tecido por
-  // semestre, sobe/cai, coleções top, coleções bottom, coleção × loja (14) · por loja 4.
-  const totalPages = 14 + stores.length * 4;
+  // semestre, sobe/cai, coleções top, coleções bottom, coleção × loja (14) + subgrupos
+  // (performance e manter/tirar, N páginas cada) · por loja 4.
+  const totalPages = 14 + subPaginas + stores.length * 4;
 
   return {
     period: periodo,
@@ -1357,6 +1595,7 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
       colecoesTotal: colecoesAll.length,
       colecoesRoyalties: ROYALTY_CODES.size,
       colecaoHeatmap,
+      subgrupos,
     },
     stores,
     totalPages,
