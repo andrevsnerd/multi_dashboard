@@ -17,6 +17,7 @@ import type {
   ClienteFatListItem,
   EnderecoFat,
   FatLookups,
+  FornecedorFlags,
   PedidoShopifyImport,
 } from "@/lib/faturamento-ecommerce/types";
 
@@ -287,10 +288,12 @@ export default function ClientesAba({
 
       {modo === "busca" && selecionado && (
         <ClienteDetalheCard
+          empresa={empresa}
           cliente={selecionado}
           podeGravar={podeGravar}
           onUsar={() => onUsarCliente(selecionado)}
           onAtualizarEndereco={() => setModo("endereco")}
+          onAtualizado={setSelecionado}
         />
       )}
 
@@ -347,15 +350,19 @@ export default function ClientesAba({
 // ── Detalhe ─────────────────────────────────────────────────────────────────
 
 function ClienteDetalheCard({
+  empresa,
   cliente,
   podeGravar,
   onUsar,
   onAtualizarEndereco,
+  onAtualizado,
 }: {
+  empresa: EmpresaFat;
   cliente: ClienteFatDetalhe;
   podeGravar: boolean;
   onUsar: () => void;
   onAtualizarEndereco: () => void;
+  onAtualizado: (c: ClienteFatDetalhe) => void;
 }) {
   const e = cliente.endereco;
   return (
@@ -426,7 +433,91 @@ function ClienteDetalheCard({
           <dd>{fmtData(cliente.cadastramento)}</dd>
         </dl>
       </div>
+      {cliente.fornecedor && (
+        <FornecedorFlagsBloco
+          key={`${cliente.codigo}-${JSON.stringify(cliente.fornecedor)}`}
+          empresa={empresa}
+          codigo={cliente.codigo}
+          inicial={cliente.fornecedor}
+          podeGravar={podeGravar}
+          onSalvo={onAtualizado}
+        />
+      )}
     </div>
+  );
+}
+
+const FORNECEDOR_CAIXAS: { campo: keyof FornecedorFlags; label: string }[] = [
+  { campo: "materiais", label: "Fornece materiais" },
+  { campo: "materialConsumo", label: "Fornece material de consumo" },
+  { campo: "produtoAcabado", label: "Fornece produto acabado" },
+  { campo: "outros", label: "Fornece outros" },
+  { campo: "beneficiador", label: "Beneficiador" },
+];
+
+/** Caixas "Fornece …" do cadastro de fornecedor (aba Compl. 2 do Linx). */
+function FornecedorFlagsBloco({
+  empresa,
+  codigo,
+  inicial,
+  podeGravar,
+  onSalvo,
+}: {
+  empresa: EmpresaFat;
+  codigo: string;
+  inicial: FornecedorFlags;
+  podeGravar: boolean;
+  onSalvo: (c: ClienteFatDetalhe) => void;
+}) {
+  const api = useFatApi(empresa);
+  const [flags, setFlags] = useState<FornecedorFlags>(inicial);
+  const [salvando, setSalvando] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+  const mudou = FORNECEDOR_CAIXAS.some(({ campo }) => flags[campo] !== inicial[campo]);
+
+  const salvar = async () => {
+    setSalvando(true);
+    setErro(null);
+    try {
+      onSalvo(
+        await api.send<ClienteFatDetalhe>(`/clientes/${codigo}/fornecedor`, "PATCH", {
+          fornecedor: { ...flags },
+        })
+      );
+    } catch (err) {
+      setErro((err as Error).message);
+      setSalvando(false);
+    }
+  };
+
+  return (
+    <>
+      <h3 className={styles.cardTitle}>Fornecedor no Linx</h3>
+      <div className={styles.grid}>
+        {FORNECEDOR_CAIXAS.map(({ campo, label }) => (
+          <label key={campo} className={styles.check}>
+            <input
+              type="checkbox"
+              checked={flags[campo]}
+              disabled={!podeGravar || salvando}
+              onChange={(e) => setFlags((f) => ({ ...f, [campo]: e.target.checked }))}
+            />
+            {label}
+          </label>
+        ))}
+      </div>
+      {erro && <div className={styles.erroBox}>{erro}</div>}
+      {podeGravar && mudou && (
+        <div className={styles.acoes}>
+          <button type="button" className={styles.btnPrimario} onClick={salvar} disabled={salvando}>
+            {salvando ? "Gravando…" : "Salvar no Linx"}
+          </button>
+          <button type="button" className={styles.btnTexto} onClick={() => setFlags(inicial)} disabled={salvando}>
+            Desfazer
+          </button>
+        </div>
+      )}
+    </>
   );
 }
 

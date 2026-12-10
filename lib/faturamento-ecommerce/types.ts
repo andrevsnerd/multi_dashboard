@@ -102,6 +102,17 @@ export interface ClienteFatDetalhe {
   cadastramento: string | null;
   /** O cliente é uma filial/loja do grupo (NF de abastecimento: 100.08 da Matriz). */
   ehFilial?: boolean;
+  /** Marcações do cadastro em FORNECEDORES; null = o cadastro não é fornecedor no Linx. */
+  fornecedor?: FornecedorFlags | null;
+}
+
+/** Caixas "Fornece …" da aba Compl. 2 do cadastro de fornecedor do Linx (tabela FORNECEDORES). */
+export interface FornecedorFlags {
+  materiais: boolean;
+  materialConsumo: boolean;
+  produtoAcabado: boolean;
+  outros: boolean;
+  beneficiador: boolean;
 }
 
 export interface ClienteFatInput {

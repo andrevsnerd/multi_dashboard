@@ -1425,8 +1425,8 @@
     "semantic_hash": "7a672d31b6ac254cb25f6a420501049d"
   },
   "components/layout/Sidebar.tsx": {
-    "mtime": 1796745433.1525784,
-    "ast_hash": "c7a740abffee3e2add8615ac81d1d1cf",
+    "mtime": 1796911680.0191715,
+    "ast_hash": "3c2edf73c22d151928443468e3f76390",
     "semantic_hash": ""
   },
   "components/layout/SidebarContext.tsx": {
@@ -1880,9 +1880,9 @@
     "semantic_hash": "3f65265dec30dd0bb01fa19d46dcada0"
   },
   "eslint.config.mjs": {
-    "mtime": 1780073682.810701,
-    "ast_hash": "6c4307ffa009658f5c97f5629094c0c2",
-    "semantic_hash": "6c4307ffa009658f5c97f5629094c0c2"
+    "mtime": 1796911745.009271,
+    "ast_hash": "52b1b80e8098a1d12c23bcdb07f42646",
+    "semantic_hash": ""
   },
   "estoque_tecido_scarfme.py": {
     "mtime": 1770043925.1760185,
@@ -2065,8 +2065,8 @@
     "semantic_hash": ""
   },
   "lib/auth/permissions.ts": {
-    "mtime": 1796838318.7262714,
-    "ast_hash": "c052a9e991544e0e209a0587be0605fd",
+    "mtime": 1796911679.6864054,
+    "ast_hash": "3d3c533c03bc1b64ece9e73162cd0961",
     "semantic_hash": ""
   },
   "lib/auth/users-store-neon.ts": {
@@ -2145,8 +2145,8 @@
     "semantic_hash": "29590f1b0f773ebbcd60e9dc314eec58"
   },
   "lib/config/page-permissions.ts": {
-    "mtime": 1796745425.8301332,
-    "ast_hash": "44ad69c1af7eda8b5d24dae298cf87fa",
+    "mtime": 1796911679.5475612,
+    "ast_hash": "27a925e843a26e806ca41faa176e5c86",
     "semantic_hash": ""
   },
   "lib/constants/columns.ts": {
@@ -5620,8 +5620,8 @@
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/ClientesAba.tsx": {
-    "mtime": 1795088737.2779777,
-    "ast_hash": "f1e925e7b20d7d267c3c4069412d023d",
+    "mtime": 1796919760.4352078,
+    "ast_hash": "7a5a593e8691d13ecbe1fdff20196716",
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/FaturamentoAba.tsx": {
@@ -5660,13 +5660,13 @@
     "semantic_hash": ""
   },
   "lib/faturamento-ecommerce/types.ts": {
-    "mtime": 1796829405.8283215,
-    "ast_hash": "f508d9cc9aa87e38481ffdf207da9663",
+    "mtime": 1796919697.0257204,
+    "ast_hash": "b7d2f357de71c221cebeafe84b24b874",
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/clientes.ts": {
-    "mtime": 1796218730.3175159,
-    "ast_hash": "fa480213fa2ef217a7505a79c1aadb2d",
+    "mtime": 1796919736.8340008,
+    "ast_hash": "219778beb5b4c14f097bc514418d1c03",
     "semantic_hash": ""
   },
   "lib/repositories/faturamentoEcommerce/notas.ts": {
@@ -6114,13 +6114,68 @@
     "semantic_hash": ""
   },
   "lib/utils/transferencia-exclusao-store.ts": {
-    "mtime": 1796837498.215162,
-    "ast_hash": "5c1d2a31f5caf46249b0c15f9a2b3285",
+    "mtime": 1796840746.9386325,
+    "ast_hash": "e67f4fd47b268f8515f57e8af8a56273",
     "semantic_hash": ""
   },
   "lib/utils/transferencia-exclusoes.ts": {
     "mtime": 1796837350.8415658,
     "ast_hash": "5293edc2dce80dd08cdd7956e06404d7",
+    "semantic_hash": ""
+  },
+  "app/(companies)/[company]/mercado-livre/page.tsx": {
+    "mtime": 1796911737.6489165,
+    "ast_hash": "e5016c54dec07fe2f84fe8cffe6474eb",
+    "semantic_hash": ""
+  },
+  "app/api/mercadolivre/callback/route.ts": {
+    "mtime": 1796911654.6870258,
+    "ast_hash": "1017f70e841d3335fd7343c8a0dfd24b",
+    "semantic_hash": ""
+  },
+  "app/api/mercadolivre/conectar/route.ts": {
+    "mtime": 1796911654.520823,
+    "ast_hash": "01393926cf1b91c6a0b3e6e760573f69",
+    "semantic_hash": ""
+  },
+  "app/api/mercadolivre/status/route.ts": {
+    "mtime": 1796911654.798245,
+    "ast_hash": "2f6f2a2e0555a37857d306f0d172c2f8",
+    "semantic_hash": ""
+  },
+  "app/api/mercadolivre/webhook/route.ts": {
+    "mtime": 1796911654.403,
+    "ast_hash": "5bee391f6961c83a9c1806385ee36b75",
+    "semantic_hash": ""
+  },
+  "components/mercado-livre/MercadoLivrePage.tsx": {
+    "mtime": 1796911737.804348,
+    "ast_hash": "1c12f0f2cc61f14fdf302281ed8f7cf3",
+    "semantic_hash": ""
+  },
+  "lib/auth/mercado-livre-guard.ts": {
+    "mtime": 1796911654.2732673,
+    "ast_hash": "a84a0e9bf2e715c68cd11683ec3febfa",
+    "semantic_hash": ""
+  },
+  "lib/mercadolivre/auth.ts": {
+    "mtime": 1796911615.79927,
+    "ast_hash": "d3c4ae68d5420dbbbe6f2d259a3d5515",
+    "semantic_hash": ""
+  },
+  "lib/mercadolivre/config.ts": {
+    "mtime": 1796911594.969907,
+    "ast_hash": "2d48dfbe1f41847925da7cf49b9f158a",
+    "semantic_hash": ""
+  },
+  "lib/mercadolivre/store.ts": {
+    "mtime": 1796911595.1257386,
+    "ast_hash": "1a30da2fd3a89a18a9ac520cb15b4660",
+    "semantic_hash": ""
+  },
+  "app/api/faturamento-ecommerce/clientes/[codigo]/fornecedor/route.ts": {
+    "mtime": 1796919743.7615347,
+    "ast_hash": "6b37109c83b318e5ff88cccb7bdbc4af",
     "semantic_hash": ""
   }
 }

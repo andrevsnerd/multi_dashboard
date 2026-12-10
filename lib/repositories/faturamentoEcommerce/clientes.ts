@@ -24,6 +24,7 @@ import type {
   EnderecoFat,
   FatLookups,
   FilialNotaOpcao,
+  FornecedorFlags,
   Opcao,
 } from "@/lib/faturamento-ecommerce/types";
 
@@ -309,9 +310,13 @@ export async function fetchClienteFat(codigo: string): Promise<ClienteFatDetalhe
         (SELECT TOP 1 LTRIM(RTRIM(cr.REPRESENTANTE)) FROM CLIENTE_REPRE cr WITH (NOLOCK)
           WHERE cr.CLIENTE_ATACADO = ca.CLIENTE_ATACADO ORDER BY cr.REPRESENTANTE_PRINCIPAL DESC) AS representante,
         cf.CADASTRAMENTO AS cadastramento,
-        CASE WHEN EXISTS (SELECT 1 FROM FILIAIS fx WITH (NOLOCK) WHERE fx.FILIAL = cf.NOME_CLIFOR) THEN 1 ELSE 0 END AS ehFilial
+        CASE WHEN EXISTS (SELECT 1 FROM FILIAIS fx WITH (NOLOCK) WHERE fx.FILIAL = cf.NOME_CLIFOR) THEN 1 ELSE 0 END AS ehFilial,
+        CASE WHEN fo.FORNECEDOR IS NULL THEN 0 ELSE 1 END AS ehFornecedor,
+        fo.FORNECE_MATERIAIS AS foMateriais, fo.FORNECE_MAT_CONSUMO AS foConsumo,
+        fo.FORNECE_PROD_ACAB AS foProdAcab, fo.FORNECE_OUTROS AS foOutros, fo.BENEFICIADOR AS foBenef
       FROM CADASTRO_CLI_FOR cf WITH (NOLOCK)
       LEFT JOIN CLIENTES_ATACADO ca WITH (NOLOCK) ON ca.CLIENTE_ATACADO = cf.NOME_CLIFOR
+      LEFT JOIN FORNECEDORES fo WITH (NOLOCK) ON fo.FORNECEDOR = cf.NOME_CLIFOR
       WHERE cf.CLIFOR = @cod`);
     return r.recordset as Record<string, unknown>[];
   });
@@ -353,6 +358,16 @@ export async function fetchClienteFat(codigo: string): Promise<ClienteFatDetalhe
     representante: s("representante"),
     cadastramento: iso(x.cadastramento as Date | null),
     ehFilial: Number(x.ehFilial) === 1,
+    fornecedor:
+      Number(x.ehFornecedor) === 1
+        ? {
+            materiais: Boolean(x.foMateriais),
+            materialConsumo: Boolean(x.foConsumo),
+            produtoAcabado: Boolean(x.foProdAcab),
+            outros: Boolean(x.foOutros),
+            beneficiador: Boolean(x.foBenef),
+          }
+        : null,
   };
 }
 
@@ -668,6 +683,41 @@ END CATCH`;
       await req.query(batch);
     } catch (err) {
       throw new Error(`Falha ao atualizar o cliente no Linx: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  });
+}
+
+// ── Marcações de fornecedor (aba Compl. 2 do Linx) ───────────────────────────
+
+/**
+ * Grava as caixas "Fornece …" do cadastro em FORNECEDORES — o mesmo que a aba Compl. 2
+ * da tela de fornecedores do Linx. Só marca/desmarca: não cria fornecedor. Para esses
+ * campos o trigger LXU_FORNECEDORES só atualiza DATA_PARA_TRANSFERENCIA.
+ */
+export async function atualizarFornecedorFlagsFat(codigo: string, flags: FornecedorFlags): Promise<void> {
+  if (!onlyDigits(codigo)) throw new Error("Código inválido.");
+  const cod = onlyDigits(codigo).padStart(6, "0").slice(-6);
+  await withRequest(async (request: sql.Request | RequestLike) => {
+    const req = request as sql.Request;
+    req.input("cod", sql.VarChar(15), cod);
+    req.input("materiais", sql.Bit, Boolean(flags.materiais));
+    req.input("consumo", sql.Bit, Boolean(flags.materialConsumo));
+    req.input("prodAcab", sql.Bit, Boolean(flags.produtoAcabado));
+    req.input("outros", sql.Bit, Boolean(flags.outros));
+    req.input("benef", sql.Bit, Boolean(flags.beneficiador));
+    const batch = `
+SET NOCOUNT ON;
+DECLARE @nome VARCHAR(25) = (SELECT NOME_CLIFOR FROM CADASTRO_CLI_FOR WITH (NOLOCK) WHERE CLIFOR = @cod);
+IF @nome IS NULL OR NOT EXISTS (SELECT 1 FROM FORNECEDORES WITH (NOLOCK) WHERE FORNECEDOR = @nome)
+BEGIN ;THROW 51030, 'Este cadastro não é fornecedor no Linx.', 1; END
+UPDATE FORNECEDORES SET
+  FORNECE_MATERIAIS = @materiais, FORNECE_MAT_CONSUMO = @consumo, FORNECE_PROD_ACAB = @prodAcab,
+  FORNECE_OUTROS = @outros, BENEFICIADOR = @benef
+WHERE FORNECEDOR = @nome;`;
+    try {
+      await req.query(batch);
+    } catch (err) {
+      throw new Error(`Falha ao atualizar o fornecedor no Linx: ${err instanceof Error ? err.message : String(err)}`);
     }
   });
 }
