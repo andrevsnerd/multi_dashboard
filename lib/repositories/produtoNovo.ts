@@ -163,13 +163,27 @@ export interface ValorPadrao {
 export type PadraoCampos = Partial<Record<CampoPadrao, ValorPadrao>>;
 
 /**
+ * Produto novo SEMPRE nasce LIBERADO (01, TIPO_STATUS_PRODUTO = 3) — sem exceção.
+ *
+ * O Linx só põe na fila do PDV das lojas produto com TIPO_STATUS_PRODUTO = 3
+ * (gatilhos LXI/LXU_ETL_PRODUTOS). Produto que nasce "EM DESENVOLVIMENTO" (02)
+ * nunca chega ao caixa: a loja bipa e dá "produto não encontrado".
+ * Foi o que aconteceu em 30/10/2026: N4.7H.0132, N4.60.0065 e N4.7P.0106 herdaram
+ * o 02 do modelo N4.7P.0087 e ficaram 6 semanas sem vender na Center Norte.
+ *
+ * Por isso o status NÃO vem do modelo, NÃO vem do padrão do grupo e NÃO vem da
+ * tela: é sempre este, e o SQL de gravação recusa qualquer outro.
+ */
+export const STATUS_PRODUTO_NOVO = '01';
+
+/**
  * Último recurso, quando a empresa não cadastrou nada na janela: os valores do
  * produto novo do ERP (N4.8M.0018) que não dependem do que o produto é.
  */
 const PADRAO_FIXO: Partial<Record<CampoPadrao, string>> = {
   grade: 'UNICO',
   unidade: 'PC',
-  status: '01',
+  status: STATUS_PRODUTO_NOVO,
   tributOrigem: '0',
   tributIcms: '00',
   indicadorCfop: '11',
@@ -458,7 +472,7 @@ async function fetchPadroes(
           CAST(LTRIM(RTRIM(p.GRADE)) AS VARCHAR(60)) AS grade,
           CAST(LTRIM(RTRIM(p.UNIDADE)) AS VARCHAR(60)) AS unidade,
           CAST(ISNULL(LTRIM(RTRIM(p.COD_CATEGORIA)), '') + '|' + ISNULL(LTRIM(RTRIM(p.COD_SUBCATEGORIA)), '') AS VARCHAR(60)) AS categoriaPar,
-          CAST(ISNULL(LTRIM(RTRIM(p.STATUS_PRODUTO)), '') AS VARCHAR(60)) AS status,
+          -- STATUS fica de fora de propósito: produto novo nasce sempre STATUS_PRODUTO_NOVO.
           CAST(p.EMPRESA AS VARCHAR(60)) AS empresa,
           CAST(LTRIM(RTRIM(p.CLASSIF_FISCAL)) + '|' + ISNULL(CAST(p.ID_CEST_NCM AS VARCHAR(12)), '') AS VARCHAR(60)) AS fiscalPar,
           CAST(LTRIM(RTRIM(p.TRIBUT_ORIGEM)) AS VARCHAR(60)) AS tributOrigem,
@@ -476,7 +490,7 @@ async function fetchPadroes(
         FROM b CROSS APPLY (VALUES
           ('tipo', b.tipo), ('colecao', b.colecao), ('griffe', b.griffe), ('linha', b.linha),
           ('fabricante', b.fabricante), ('grade', b.grade), ('unidade', b.unidade),
-          ('categoriaPar', b.categoriaPar), ('status', b.status), ('empresa', b.empresa),
+          ('categoriaPar', b.categoriaPar), ('empresa', b.empresa),
           ('fiscalPar', b.fiscalPar), ('tributOrigem', b.tributOrigem), ('tributIcms', b.tributIcms),
           ('indicadorCfop', b.indicadorCfop), ('tipoItemSped', b.tipoItemSped),
           ('contaContabil', b.contaContabil), ('periodoPcp', b.periodoPcp),
@@ -816,7 +830,7 @@ export async function fetchModeloProduto(produtoBruto: string): Promise<ModeloPr
       DECLARE @tabCusto CHAR(2) = (SELECT LEFT(LTRIM(RTRIM(VALOR_ATUAL)), 2) FROM PARAMETROS WITH (NOLOCK) WHERE PARAMETRO = 'TABELA_PRECO_CUSTO');
       SELECT 'P' AS K, p.PRODUTO, p.DESC_PRODUTO, p.DESC_PROD_NF, p.GRUPO_PRODUTO, p.SUBGRUPO_PRODUTO,
              p.TIPO_PRODUTO, p.COLECAO, p.GRIFFE, p.LINHA, p.FABRICANTE, p.GRADE, p.UNIDADE,
-             p.COD_CATEGORIA, p.COD_SUBCATEGORIA, p.STATUS_PRODUTO, p.REFER_FABRICANTE, p.EMPRESA,
+             p.COD_CATEGORIA, p.COD_SUBCATEGORIA, p.REFER_FABRICANTE, p.EMPRESA,
              p.CLASSIF_FISCAL, p.ID_CEST_NCM, p.TRIBUT_ORIGEM, p.TRIBUT_ICMS, p.INDICADOR_CFOP,
              p.TIPO_ITEM_SPED, p.CONTA_CONTABIL, p.PERIODO_PCP,
              CAST(p.ENVIA_LOJA_VAREJO AS INT) AS ENVIA_LOJA_VAREJO,
@@ -860,7 +874,9 @@ export async function fetchModeloProduto(produtoBruto: string): Promise<ModeloPr
       unidade: txt('UNIDADE'),
       categoria: txt('COD_CATEGORIA'),
       subcategoria: txt('COD_SUBCATEGORIA'),
-      status: txt('STATUS_PRODUTO'),
+      // NUNCA o status do modelo: modelo "EM DESENVOLVIMENTO" gerava produto novo que
+      // não chega ao PDV. Produto novo nasce sempre LIBERADO.
+      status: STATUS_PRODUTO_NOVO,
       referFabricante: txt('REFER_FABRICANTE'),
       empresa: toNumber(dados.EMPRESA),
       classifFiscal: txt('CLASSIF_FISCAL'),
@@ -955,7 +971,8 @@ function validarEntrada(params: {
     unidade: limpar(c.unidade).toUpperCase(),
     categoria: limpar(c.categoria),
     subcategoria: limpar(c.subcategoria),
-    status: limpar(c.status),
+    // Ignora o que veio da tela: produto novo nasce sempre LIBERADO (ver STATUS_PRODUTO_NOVO).
+    status: STATUS_PRODUTO_NOVO,
     referFabricante: normalizarNome(c.referFabricante),
     empresa: toNumber(c.empresa),
     classifFiscal: limpar(c.classifFiscal).replace(/\./g, ''),
@@ -1125,6 +1142,9 @@ BEGIN TRY
      Custo e preço de reposição nascem zerados: quem preenche é o trigger de
      PRODUTOS_PRECOS, no passo 4, a partir das tabelas de custo e padrão. */
   DECLARE @tipoStatus INT = (SELECT TOP 1 TIPO_STATUS_PRODUTO FROM PRODUTOS_STATUS WHERE STATUS_PRODUTO = @status);
+  -- Última trava: produto que não nasce liberado (TIPO 3) nunca vai para o PDV das lojas.
+  IF ISNULL(@tipoStatus, 0) <> 3
+    BEGIN ;THROW 52031, 'Produto novo tem que nascer LIBERADO — com outro status ele não chega ao caixa das lojas.', 1; END
 
   INSERT INTO PRODUTOS (
     PRODUTO, CODIGO_PRECO, PERIODO_PCP, FATOR_OPERACOES, CLASSIF_FISCAL, TIPO_PRODUTO, DESC_PRODUTO,

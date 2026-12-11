@@ -123,6 +123,19 @@ Ao criar a página, no mesmo commit:
 Sub-rota de detalhe (`romaneios/[romaneio]`, `vendedores/detalhe`) herda a página-mãe; isso é
 permitido. Só pode compartilhar chave entre páginas irmãs se o dono pedir.
 
+## ⛔ REGRA OBRIGATÓRIA — PRODUTO NOVO NASCE SEMPRE LIBERADO
+
+Todo produto cadastrado pelo sistema nasce com `STATUS_PRODUTO = '01'` (LIBERADO,
+`TIPO_STATUS_PRODUTO = 3`). **Nunca** herda status do produto modelo, do padrão do grupo
+ou da tela. O Linx só envia ao PDV das lojas produto com `TIPO_STATUS_PRODUTO = 3`
+(gatilhos `LXI/LXU_ETL_PRODUTOS`); com "EM DESENVOLVIMENTO" (02) a loja bipa e dá
+"produto não encontrado". Foi o que aconteceu em 30/10/2026 (N4.7H.0132 e outros herdaram o 02
+do modelo N4.7P.0087 e ficaram 6 semanas fora do caixa da Center Norte).
+
+Implementado em [lib/repositories/produtoNovo.ts](lib/repositories/produtoNovo.ts)
+(`STATUS_PRODUTO_NOVO`, forçado em `validarEntrada` e no modelo, e o SQL recusa com o
+erro 52031). O campo Status na tela fica travado. Não afrouxe nenhuma dessas travas.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

@@ -1080,17 +1080,23 @@ export default function CadastrarProdutoPage({ companyKey }: Props) {
           {campo(
             "Status",
             "status",
-            <select
-              className={styles.select}
-              value={campos.status}
-              onChange={(e) => alterar("status", e.target.value)}
-            >
-              {opcoes.status.map((s) => (
-                <option key={s.codigo} value={s.codigo}>
-                  {s.nome}
-                </option>
-              ))}
-            </select>
+            <>
+              {/* Travado: produto novo nasce sempre LIBERADO — o servidor ignora qualquer
+                  outro valor. "Em desenvolvimento" não vai para o caixa das lojas. */}
+              <select
+                className={styles.select}
+                value={campos.status}
+                disabled
+                title="Produto novo nasce sempre LIBERADO — com outro status ele não chega ao caixa das lojas."
+              >
+                {opcoes.status.map((s) => (
+                  <option key={s.codigo} value={s.codigo}>
+                    {s.nome}
+                  </option>
+                ))}
+              </select>
+              <span className={styles.dica}>Sempre LIBERADO — também ao usar um produto como modelo.</span>
+            </>
           )}
           {campo(
             "Empresa",
