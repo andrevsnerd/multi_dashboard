@@ -19,6 +19,8 @@ export const RANKING_CANAL_FIELD = "__canal";
 /** Chaves de `ReportResult.sideTables` desta análise. */
 export const SIDE_PRODUTOS = "produtos";
 export const SIDE_VENDEDOR_PRODUTO = "vendedorProduto";
+/** Totais por loja (somados item a item: vendedor que vendeu em 2 lojas conta em cada uma). */
+export const SIDE_LOJAS = "lojas";
 
 /**
  * Catálogo da análise "Ranking de vendedores". O grão é o VENDEDOR: uma linha por vendedor
@@ -61,6 +63,25 @@ const RANKING_VENDEDORES_PRESETS: ReportPresetDef[] = [
       col("PARTICIPACAO"),
       col("FATURAMENTO"),
       col("TICKETS"),
+      col("PRECO_MEDIO"),
+    ],
+  },
+  {
+    // Mesma consulta e mesmos filtros; muda só o XLSX: Ranking (pódio + barra) · Por loja ·
+    // Por produto, sem as colunas por produto. Ver lib/utils/exportRankingSimplesXlsx.ts.
+    id: "builtin-ranking-vendedores-simples",
+    name: "Ranking simples (vendedor · loja · produto)",
+    builtin: true,
+    sortBy: "QTDE",
+    sortDir: "desc",
+    exportRankingSimples: true,
+    columns: [
+      col("POSICAO"),
+      col("VENDEDOR"),
+      col("FILIAL", "Loja"),
+      col("QTDE"),
+      col("PARTICIPACAO"),
+      col("FATURAMENTO"),
       col("PRECO_MEDIO"),
     ],
   },

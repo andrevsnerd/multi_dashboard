@@ -14,6 +14,7 @@ import { productMatchesFornecedor } from "@/lib/utils/fornecedor-matcher";
 import {
   MAX_COLUNAS_PRODUTO,
   RANKING_CANAL_FIELD,
+  SIDE_LOJAS,
   SIDE_PRODUTOS,
   SIDE_VENDEDOR_PRODUTO,
   VENDEDOR_OUTROS_COL,
@@ -268,6 +269,11 @@ export async function fetchRankingVendedores(filters: ReportFilters): Promise<Re
   const vendedores = new Map<string, VendedorAgg>();
   const produtos = new Map<string, ProdutoAgg>();
   const ticketsComVenda = new Set<string>();
+  // Totais por loja, item a item (o FILIAL da linha do vendedor é só a loja principal dele).
+  const lojas = new Map<
+    string,
+    { qtde: number; valor: number; tickets: Set<string>; vendedores: Map<string, number>; ecommerce: boolean }
+  >();
   let totalQtde = 0;
   let totalValor = 0;
 
@@ -301,6 +307,16 @@ export async function fetchRankingVendedores(filters: ReportFilters): Promise<Re
     }
     const fLabel = ecommerce ? "E-COMMERCE" : filialLabel(item.filial);
     v.filiais.set(fLabel, (v.filiais.get(fLabel) ?? 0) + item.qtde);
+
+    let lj = lojas.get(fLabel);
+    if (!lj) {
+      lj = { qtde: 0, valor: 0, tickets: new Set(), vendedores: new Map(), ecommerce };
+      lojas.set(fLabel, lj);
+    }
+    lj.qtde += item.qtde;
+    lj.valor += item.valor;
+    if (item.temVenda === 1) lj.tickets.add(ticketKey);
+    lj.vendedores.set(vKey, (lj.vendedores.get(vKey) ?? 0) + item.qtde);
 
     let vp = v.porProduto.get(item.produto);
     if (!vp) {
@@ -460,6 +476,26 @@ export async function fetchRankingVendedores(filters: ReportFilters): Promise<Re
     }
   }
 
+  // ── Tabela auxiliar 3: por loja (e-commerce no fim) ──
+  const lojasRows: ReportRow[] = Array.from(lojas.entries())
+    .sort(
+      (a, b) =>
+        Number(a[1].ecommerce) - Number(b[1].ecommerce) ||
+        b[1].qtde - a[1].qtde ||
+        b[1].valor - a[1].valor ||
+        a[0].localeCompare(b[0])
+    )
+    .map(([loja, x]) => ({
+      [RANKING_CANAL_FIELD]: x.ecommerce ? "ECOMMERCE" : "LOJA",
+      FILIAL: loja,
+      QTDE: Math.round(x.qtde),
+      FATURAMENTO: round4(x.valor),
+      TICKETS: x.tickets.size,
+      VENDEDORES: x.ecommerce
+        ? null
+        : Array.from(x.vendedores.values()).filter((q) => q > 0).length,
+    }));
+
   const summary: ReportSummaryMetric[] = [
     { label: "Vendedores", value: ranqueados.filter((v) => v.qtde > 0).length, format: "int" },
     { label: "Peças", value: Math.round(totalQtde), format: "int" },
@@ -480,6 +516,7 @@ export async function fetchRankingVendedores(filters: ReportFilters): Promise<Re
     sideTables: {
       [SIDE_PRODUTOS]: produtosRows,
       [SIDE_VENDEDOR_PRODUTO]: vendedorProdutoRows,
+      [SIDE_LOJAS]: lojasRows,
     },
   };
 }

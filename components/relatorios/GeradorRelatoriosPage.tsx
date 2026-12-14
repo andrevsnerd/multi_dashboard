@@ -48,12 +48,14 @@ import { exportVendasPorPrecoXlsx } from "@/lib/utils/exportVendasPorPrecoXlsx";
 import {
   RANKING_CANAL_FIELD,
   RANKING_VENDEDORES_ID,
+  SIDE_LOJAS,
   SIDE_PRODUTOS,
   SIDE_VENDEDOR_PRODUTO,
   VENDEDOR_OUTROS_COL,
   VENDEDOR_PRODUTO_COL_PREFIX,
 } from "@/lib/reports/ranking-vendedores";
 import { exportRankingVendedoresXlsx } from "@/lib/utils/exportRankingVendedoresXlsx";
+import { exportRankingSimplesXlsx } from "@/lib/utils/exportRankingSimplesXlsx";
 import { CMV_ID, CMV_SIDE_INFO, CMV_SIDE_ITENS } from "@/lib/reports/cmv";
 import { exportCmvXlsx } from "@/lib/utils/exportCmvXlsx";
 import {
@@ -376,6 +378,12 @@ export default function GeradorRelatoriosPage({
   // Preset ativo pede o XLSX quebrado em abas por filtro?
   const wantsAbasPorFiltro = useMemo(
     () => !!allPresets.builtin.find((p) => p.id === activePresetId)?.abasPorFiltro,
+    [allPresets, activePresetId]
+  );
+
+  // Preset ativo pede o XLSX "simples" do Ranking de vendedores (Ranking · Por loja · Por produto)?
+  const wantsRankingSimples = useMemo(
+    () => !!allPresets.builtin.find((p) => p.id === activePresetId)?.exportRankingSimples,
     [allPresets, activePresetId]
   );
 
@@ -1370,6 +1378,20 @@ export default function GeradorRelatoriosPage({
                   : linhas.length === 1
                     ? linhas[0]!
                     : null;
+      if (wantsRankingSimples) {
+        void exportRankingSimplesXlsx(sortedRows, {
+          companyKey,
+          companyName,
+          range: { startDate: range.startDate, endDate: range.endDate },
+          filialLabel,
+          summary,
+          produtos: sideTables[SIDE_PRODUTOS] ?? [],
+          lojas: sideTables[SIDE_LOJAS] ?? [],
+          filtros: filtrosDoResultado,
+          fileHint: hint,
+        });
+        return;
+      }
       void exportRankingVendedoresXlsx(
         sortedRows,
         enabledColumns.map((c) => ({ key: c.key, label: c.label })),

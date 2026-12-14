@@ -76,6 +76,12 @@ export interface ReportPresetDef {
    * a consulta e a tabela na tela continuam iguais. Ver lib/reports/abas.ts.
    */
   abasPorFiltro?: boolean;
+  /**
+   * Ranking de vendedores: quando true, o export XLSX sai no layout "simples" (abas
+   * Ranking, Por loja e Por produto, com pódio e barra), em vez do layout completo com
+   * colunas por produto. Só afeta o export. Ver lib/utils/exportRankingSimplesXlsx.ts.
+   */
+  exportRankingSimples?: boolean;
 }
 
 export type ReportFilterKey =
