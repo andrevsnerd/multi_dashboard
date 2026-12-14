@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import type { EmpresaFat } from "@/lib/faturamento-ecommerce/config";
+import { ENVIO_SEFAZ_HABILITADO, type EmpresaFat } from "@/lib/faturamento-ecommerce/config";
 import type { NotaDetalhe } from "@/lib/faturamento-ecommerce/types";
 
 import { useFatApi } from "./api";
@@ -117,7 +117,7 @@ export default function SefazPainel({
       <div className={styles.cardHead}>
         <h3 className={styles.cardTitle}>SEFAZ</h3>
         <div className={styles.acoes}>
-          {podeGravar && enviavel && (
+          {podeGravar && enviavel && ENVIO_SEFAZ_HABILITADO && (
             <button type="button" className={styles.btnPerigo} onClick={() => setConfirmando(true)} disabled={ocupado !== null}>
               {ocupado === "enviar" ? "Enviando… (até 1 min)" : "Enviar para SEFAZ"}
             </button>
@@ -226,8 +226,10 @@ export default function SefazPainel({
 
       {!resultado && !verificacao && (
         <p className={styles.muted}>
-          Depois de enviar, a conferência é automática: o dashboard relê o Linx e consulta a SEFAZ pela Fiscal Flow. Para
-          uma conferência independente, copie a chave e consulte no portal da NF-e.
+          {ENVIO_SEFAZ_HABILITADO
+            ? "Depois de enviar, a conferência é automática: o dashboard relê o Linx e consulta a SEFAZ pela Fiscal Flow."
+            : "O envio à SEFAZ é feito no Monitor de NF-e do Linx. Aqui dá para consultar a situação na SEFAZ e comparar com o Linx."}{" "}
+          Para uma conferência independente, copie a chave e consulte no portal da NF-e.
         </p>
       )}
     </div>

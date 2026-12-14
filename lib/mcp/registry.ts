@@ -19,6 +19,7 @@ import { registerProdutosParadosTools } from './tools/produtos-parados';
 import { registerFaturamentoTools } from './tools/faturamento';
 import { registerRelatoriosTools } from './tools/relatorios';
 import { registerShopifyTools } from './tools/shopify';
+import { registerCustosTools } from './tools/custos';
 
 /**
  * Registra todas as tools do servidor MCP do multi-dashboard.
@@ -34,6 +35,9 @@ import { registerShopifyTools } from './tools/shopify';
  *         análises do Gerador de Relatórios (mesmo runReport, todas as colunas).
  * Fase 6: Shopify Scarf Me / Shopify NERD (loja online em tempo real) — shopify_resumo,
  *         shopify_pedidos, shopify_pedido, shopify_clientes, shopify_produtos.
+ * Fase 7 (custos): custo_atual (fonte única de custo do cadastro, por produto × cor), shopify_custos
+ *         (custo do catálogo do site pelo vínculo com o Linx) e shopify_cmv (CMV/margem do site);
+ *         shopify_produtos/shopify_pedido trazem custo e margem; produtos_vendidos/produto usam o custo atual.
  */
 export function registerAllTools(server: McpServer) {
   registerDiscoveryTools(server);
@@ -53,4 +57,5 @@ export function registerAllTools(server: McpServer) {
   registerFaturamentoTools(server);
   registerRelatoriosTools(server);
   registerShopifyTools(server);
+  registerCustosTools(server);
 }

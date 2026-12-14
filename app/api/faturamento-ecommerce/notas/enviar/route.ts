@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { autorizarFaturamentoEcommerce, erroJson } from "@/lib/auth/faturamento-ecommerce-guard";
+import { ENVIO_SEFAZ_HABILITADO } from "@/lib/faturamento-ecommerce/config";
 import { enviarNotaSefaz } from "@/lib/repositories/faturamentoEcommerce/sefaz";
 import { resolveResponsavelLinx } from "@/lib/server/responsavel-linx";
 
@@ -16,6 +17,10 @@ export async function POST(request: Request) {
   }
   const a = await autorizarFaturamentoEcommerce(request, body.empresa, { escrita: true });
   if ("erro" in a) return a.erro;
+  // Desligado: o envio fica no Monitor de NF-e do Linx (ver ENVIO_SEFAZ_HABILITADO no config).
+  if (!ENVIO_SEFAZ_HABILITADO) {
+    return NextResponse.json({ error: "O envio à SEFAZ pelo dashboard está desligado. Envie pelo Monitor de NF-e do Linx." }, { status: 403 });
+  }
   try {
     const usuarioLinx = await resolveResponsavelLinx(a.auth.username);
     const data = await enviarNotaSefaz({

@@ -14,6 +14,7 @@ import {
 import { fetchProductEntries } from '@/lib/repositories/logEntradas';
 import { resolveCompanyDynamic } from '@/lib/config/company-server';
 import { empresaSchema, dataSchema, texto } from '@/lib/mcp/shared';
+import { custoDaCor, fetchCustosProdutos } from '@/lib/custos/custo-atual';
 
 /**
  * Resolve a cor pedida (código "06" OU descrição "PRETO") para o(s) código(s)
@@ -57,7 +58,7 @@ export function registerProdutoTools(server: McpServer) {
         'Ficha completa de UM produto (por código): descrição, estoque total e por filial (onde está, INCLUINDO a matriz/depósito), ' +
         'última venda (COM o vendedor responsável e o DESCONTO concedido), última entrada (quando/onde entrou, COM nº de romaneio, qtd recebida e custo) e as últimas entradas, ' +
         'receita/quantidade/DESCONTO total no período, vendas POR FILIAL (ONDE vendeu — quantidade e receita em cada filial no período), ' +
-        'top VENDEDORES (QUEM mais vendeu este produto — qtd/receita E desconto por vendedor), custo e preço médios. ' +
+        'top VENDEDORES (QUEM mais vendeu este produto — qtd/receita E desconto por vendedor), CUSTO ATUAL do cadastro (da cor e de cada cor), custo médio das vendas e preço médio. ' +
         'Responde "onde vendeu essas N unidades"/"onde vendeu nos últimos X meses" (vendas.porFilial), ' +
         '"qual vendedor fez a última venda" (vendas.ultimaVenda.vendedor), "quem mais vendeu este item" (vendas.topVendedores), ' +
         '"quanto de desconto este produto deu" (vendas.descontoPeriodo) e "quem deu mais desconto neste produto" (vendas.topVendedores[].desconto) — use inicio/fim para o range. ' +
@@ -163,12 +164,15 @@ export function registerProdutoTools(server: McpServer) {
       const company = await resolveCompanyDynamic(empresa);
       const escopoEntradas = company?.filialFilters.inventory ?? [];
 
-      const [detail, porFilial, historico, entradas] = await Promise.all([
+      const [detail, porFilial, historico, entradas, cadastroCusto] = await Promise.all([
         fetchProductDetail(params),
         fetchProductStockByFilial(params),
         fetchProductSaleHistory(params),
         fetchProductEntries(produtoId, 5, escopoEntradas),
+        fetchCustosProdutos([produtoId]).then((m) => m.get(produtoId.trim().toUpperCase()) ?? null),
       ]);
+      // Custo ATUAL do cadastro (cor, senão produto) — mesma regra de custo_atual.
+      const custoAtual = cadastroCusto ? custoDaCor(cadastroCusto, corResolvida?.codigo ?? null) : null;
 
       const ultimaVenda = historico.length > 0 ? historico[0] : null;
       const ultimaEntrada = entradas.length > 0 ? entradas[0] : null;
@@ -316,10 +320,22 @@ export function registerProdutoTools(server: McpServer) {
           })),
         },
         custos: {
+          // Custo de HOJE no cadastro do Linx (da cor pedida quando há `cor`; senão do produto).
+          custoAtual: custoAtual?.custo ?? null,
+          custoAtualDa: custoAtual?.origem ?? null,
+          custoPorCor: cadastroCusto?.cores.map((c) => {
+            const x = custoDaCor(cadastroCusto, c.cor);
+            return { cor: c.cor, descCor: c.descCor, custo: x.custo, custoDa: x.origem };
+          }) ?? [],
+          // Média do custo GRAVADO nas vendas do período (custo da época da venda).
           custoMedio: detail.averageCost,
           precoMedio: detail.averagePrice,
+          markupAtual:
+            custoAtual?.custo && detail.averagePrice ? Math.round((detail.averagePrice / custoAtual.custo) * 100) / 100 : null,
           custoCadastrado: detail.registeredCost,
           precoCadastrado: detail.registeredPrice,
+          observacao:
+            'Para custo/margem use custoAtual (o de hoje). custoMedio é o custo da época das vendas do período; custoCadastrado é o do produto sem olhar a cor.',
         },
       });
     }

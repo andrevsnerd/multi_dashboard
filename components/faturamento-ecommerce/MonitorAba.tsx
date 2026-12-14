@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { FILTROS_STATUS, PADROES, type EmpresaFat } from "@/lib/faturamento-ecommerce/config";
+import { ENVIO_SEFAZ_HABILITADO, FILTROS_STATUS, PADROES, type EmpresaFat } from "@/lib/faturamento-ecommerce/config";
 import type { FatLookups, NotaListItem } from "@/lib/faturamento-ecommerce/types";
 
 import { dataLocal, fmtBRL, useFatApi } from "./api";
@@ -73,8 +73,15 @@ export default function MonitorAba({ empresa, lookups, ativo }: { empresa: Empre
           </div>
         </div>
         <div className={styles.infoBox}>
-          Clique numa NF para <strong>enviar para a SEFAZ</strong>, consultar a situação ou baixar o XML. O envio é o mesmo do
-          Monitor de NF-e do Linx (que continua funcionando). A lista atualiza sozinha a cada minuto.
+          {ENVIO_SEFAZ_HABILITADO ? (
+            <>
+              Clique numa NF para <strong>enviar para a SEFAZ</strong>, consultar a situação ou baixar o XML. O envio é o mesmo do
+              Monitor de NF-e do Linx (que continua funcionando).
+            </>
+          ) : (
+            <>Clique numa NF para consultar a situação ou baixar o XML. O envio à SEFAZ é feito no Monitor de NF-e do Linx.</>
+          )}{" "}
+          A lista atualiza sozinha a cada minuto.
         </div>
         <div className={styles.grid}>
           <label className={styles.campo}>

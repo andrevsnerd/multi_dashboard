@@ -8,6 +8,7 @@ import { fetchProdutoCorDescricoes } from '@/lib/repositories/performance';
 import { fetchProdutosComDesconto, fetchDescontoTotal } from '@/lib/repositories/vendedores-v2';
 import { aggregateProductDetailsWithGroups } from '@/lib/utils/produto-agrupado-aggregation';
 import { listProdutoAgrupadoGroups } from '@/lib/utils/produto-agrupado-store';
+import { chaveCusto, fetchCustoAtual } from '@/lib/custos/custo-atual';
 import type { CompanyKey } from '@/lib/config/company';
 import { empresaSchema, dataSchema, listaOpcional, listaOuNull, texto } from '@/lib/mcp/shared';
 
@@ -42,7 +43,9 @@ export function registerProdutosVendidosTools(server: McpServer) {
     {
       description:
         'Ranking de produtos vendidos em um PERÍODO (datas exatas), por empresa — espelha a página /produtos do dashboard. ' +
-        'Traz FATURAMENTO, quantidade, preço médio, custo, markup e ESTOQUE de cada item, ordenado por faturamento (como na tela). ' +
+        'Traz FATURAMENTO, quantidade, preço médio, custo, markup, margem % e ESTOQUE de cada item, ordenado por faturamento (como na tela). ' +
+        '`custo` = custo ATUAL do cadastro do Linx (da cor, senão do produto — o mesmo de custo_atual); `custoHistorico` = média do ' +
+        'custo gravado nas vendas do período (custo da época). Markup e margem usam o custo atual. ' +
         'Use para "mais vendidos este mês/no mês passado", "o que vendeu ontem", "quanto a categoria X faturou entre datas". ' +
         'É O tool para "os N mais vendidos esse mês POR COR" (NERD e SCARF ME): já vem separado por produto×cor por padrão — só passe `limite`=N. ' +
         'Para ordenar por unidades em vez de faturamento, use ordenarPor="quantidade". ' +
@@ -104,10 +107,24 @@ export function registerProdutosVendidosTools(server: McpServer) {
           )
         : null;
 
-      const data: ProductDetail[] = aggregateProductDetailsWithGroups(rawData, gruposAgrupados, {
-        groupByColor,
-        corDescricoes,
+      // Custo ATUAL do cadastro (cor, senão produto) — o `cost` do repositório é a média do
+      // custo GRAVADO nas vendas (custo da época) e fica só como `custoHistorico`.
+      const corDe = (r: ProductDetail) => (groupByColor ? r.corProduto ?? null : null);
+      const custosAtuais = await fetchCustoAtual(rawData.map((r) => ({ produto: r.productId, cor: corDe(r) })));
+      const comCustoAtual = rawData.map((r) => {
+        const c = custosAtuais.get(chaveCusto(r.productId, corDe(r)))?.custo;
+        return c != null ? { ...r, cost: c, markup: c > 0 ? r.averagePrice / c : 0 } : r;
       });
+      const semCustoAtual = new Set(
+        rawData.filter((r) => custosAtuais.get(chaveCusto(r.productId, corDe(r)))?.custo == null).map((r) => r.productId)
+      );
+
+      const opcoes = { groupByColor, corDescricoes };
+      const data: ProductDetail[] = aggregateProductDetailsWithGroups(comCustoAtual, gruposAgrupados, opcoes);
+      const chaveLinha = (p: ProductDetail) => `${p.productId}|${p.corProduto ?? ''}`;
+      const custoHistorico = new Map(
+        aggregateProductDetailsWithGroups(rawData, gruposAgrupados, opcoes).map((p) => [chaveLinha(p), p.cost])
+      );
 
       const criterio = ordenarPor ?? 'faturamento';
       const sortKey = (p: ProductDetail) =>
@@ -132,7 +149,12 @@ export function registerProdutosVendidosTools(server: McpServer) {
         quantidade: p.totalQuantity,
         precoMedio: p.averagePrice,
         custo: p.cost,
+        // Custo da cor/produto no cadastro HOJE; `custoHistorico` = média do custo gravado nas vendas do período.
+        custoDa: p.isGroupedProduct ? 'atual' : semCustoAtual.has(p.productId) ? 'venda (sem custo no cadastro)' : 'atual',
+        custoHistorico: custoHistorico.get(chaveLinha(p)) ?? null,
         markup: p.markup,
+        margemPct:
+          p.cost > 0 && p.averagePrice > 0 ? Math.round(((p.averagePrice - p.cost) / p.averagePrice) * 1000) / 10 : null,
         estoque: p.stock,
         estoqueRede: p.estoqueRede ?? p.stock,
         participacaoPct:

@@ -12,6 +12,10 @@ import {
   rankingClientesShopify,
 } from '@/lib/shopify/consultas';
 import { fetchShopifyResumo, todayBrt } from '@/lib/shopify/dashboard';
+import { fetchShopifyCmv } from '@/lib/shopify/cmv';
+import { custoVariantesShopify, SITUACAO_CUSTO_LABEL, type CustoVariante } from '@/lib/shopify/custo-variantes';
+import { ensureCatalogTables } from '@/lib/shopify/catalog-store';
+import { getNeonSql } from '@/lib/db/neon';
 import { runShopifyIncrementalSync } from '@/lib/shopify/sync';
 
 /**
@@ -51,6 +55,32 @@ async function atualizar(company: ShopifyCompany) {
 
 function semShopify(company: ShopifyCompany) {
   return getShopifyCredentials(company) ? null : texto({ erro: `${NOME[company]} não está configurado.` });
+}
+
+const r2 = (v: number) => Math.round(v * 100) / 100;
+
+const AVISO_CUSTO =
+  'Custo = custo ATUAL do Linx (custo da cor; sem ele, o do produto) pelo vínculo variante Shopify → produto × cor ' +
+  '(kit = soma dos componentes; sem vínculo confirmado, pelo SKU/código de barras). É o mesmo custo do relatório de CMV. ' +
+  'Margem = venda (sem frete) − custo; só é calculada sobre as peças com custo conhecido.';
+
+/** Custo de um grupo de variantes vendidas: CMV das peças com custo + o que ficou de fora. */
+function custoDoGrupo(vars: Array<{ variantId: string; pecas: number }>, custos: Map<string, CustoVariante>) {
+  let cmv = 0;
+  let pecasComCusto = 0;
+  let pecasSemCusto = 0;
+  const situacoes = new Set<string>();
+  for (const v of vars) {
+    const c = custos.get(v.variantId);
+    situacoes.add(c?.situacao ?? 'sem_vinculo');
+    if (c?.custoUnit != null) {
+      cmv += c.custoUnit * v.pecas;
+      pecasComCusto += v.pecas;
+    } else {
+      pecasSemCusto += v.pecas;
+    }
+  }
+  return { cmv: r2(cmv), pecasComCusto, pecasSemCusto, situacoes: [...situacoes] };
 }
 
 export function registerShopifyTools(server: McpServer) {
@@ -158,7 +188,45 @@ export function registerShopifyTools(server: McpServer) {
       if (erro) return erro;
       await atualizar(empresa);
       const r = await buscarPedidoShopify(empresa, numero);
-      return texto(r ? { loja: NOME[empresa], ...r } : { erro: `Pedido ${numero} não encontrado em ${NOME[empresa]}.` });
+      if (!r) return texto({ erro: `Pedido ${numero} não encontrado em ${NOME[empresa]}.` });
+      const extras = new Map(
+        r.itens.filter((i) => i.variantId).map((i) => [i.variantId as string, { sku: (i.sku as string | null) ?? null, barcode: i.barcode }]),
+      );
+      const custos = await custoVariantesShopify(empresa, [...extras.keys()], extras);
+      let cmv = 0;
+      let vendaComCusto = 0;
+      let semCusto = 0;
+      const itens = r.itens.map(({ variantId, ...i }) => {
+        const c = variantId ? custos.get(variantId) : undefined;
+        const custoUnit = c?.custoUnit ?? null;
+        const qtde = i.qtdeAtual;
+        const cmvItem = custoUnit != null ? r2(custoUnit * qtde) : null;
+        if (cmvItem != null) {
+          cmv += cmvItem;
+          vendaComCusto += i.venda;
+        } else if (qtde > 0) semCusto += 1;
+        return {
+          ...i,
+          custoUnit,
+          cmv: cmvItem,
+          margem: cmvItem != null ? r2(i.venda - cmvItem) : null,
+          custoOrigem: SITUACAO_CUSTO_LABEL[c?.situacao ?? 'sem_vinculo'],
+          ...(c?.situacao === 'kit' ? { componentesKit: c.componentes } : {}),
+        };
+      });
+      return texto({
+        loja: NOME[empresa],
+        ...r,
+        itens,
+        custo: {
+          cmv: r2(cmv),
+          vendaComCusto: r2(vendaComCusto),
+          margem: r2(vendaComCusto - cmv),
+          margemPct: vendaComCusto > 0 ? r2(((vendaComCusto - cmv) / vendaComCusto) * 100) : null,
+          itensSemCusto: semCusto,
+          aviso: AVISO_CUSTO,
+        },
+      });
     },
   );
 
@@ -195,7 +263,8 @@ export function registerShopifyTools(server: McpServer) {
         'PRODUTOS vendidos na loja online (Shopify Scarf Me / Shopify NERD) num período, por valor. ' +
         'Item vinculado ao Linx sai na visão do Linx (código do produto, descrição, cor e código de barras, somando todos os anúncios ' +
         'do Shopify daquele item); sem vínculo, sai o nome do Shopify e os SKUs. Cada linha: peças, pedidos, venda e frete rateado ' +
-        'pelo valor do item. `busca` = trecho do nome, SKU, código do Linx ou código de barras; `limite` padrão 50 (máx. 1000). ' + AVISO,
+        'pelo valor do item, e o CUSTO atual do Linx pelo vínculo: custo unitário, CMV, margem (R$ e %) e markup, mais os totais do período. ' +
+        '`busca` = trecho do nome, SKU, código do Linx ou código de barras; `limite` padrão 50 (máx. 1000). ' + AVISO + ' ' + AVISO_CUSTO,
       inputSchema: {
         empresa: empresaShopify,
         inicio: inicioSchema,
@@ -209,8 +278,216 @@ export function registerShopifyTools(server: McpServer) {
       if (erro) return erro;
       await atualizar(empresa);
       const p = periodo(inicio, fim);
-      const itens = await produtosVendidosShopify(empresa, { ...p, busca, limite });
-      return texto({ loja: NOME[empresa], periodo: p, itens, aviso: AVISO });
+      const brutos = await produtosVendidosShopify(empresa, { ...p, busca, limite });
+      const extras = new Map<string, { sku: string | null; barcode: string | null }>();
+      for (const it of brutos) for (const v of it._variantes) extras.set(v.variantId, { sku: v.sku, barcode: v.barcode });
+      const custos = await custoVariantesShopify(empresa, [...extras.keys()], extras);
+
+      let venda = 0;
+      let vendaComCusto = 0;
+      let cmvTotal = 0;
+      let pecasSemCusto = 0;
+      const itens = brutos.map(({ _variantes, ...it }) => {
+        const g = custoDoGrupo(_variantes, custos);
+        const completo = g.pecasSemCusto === 0 && g.pecasComCusto > 0;
+        venda += it.venda;
+        pecasSemCusto += g.pecasSemCusto;
+        if (completo) {
+          vendaComCusto += it.venda;
+          cmvTotal += g.cmv;
+        }
+        return {
+          ...it,
+          custoUnit: g.pecasComCusto > 0 ? r2(g.cmv / g.pecasComCusto) : null,
+          cmv: completo ? g.cmv : null,
+          margem: completo ? r2(it.venda - g.cmv) : null,
+          margemPct: completo && it.venda > 0 ? r2(((it.venda - g.cmv) / it.venda) * 100) : null,
+          markup: completo && g.cmv > 0 ? r2(it.venda / g.cmv) : null,
+          custoOrigem: g.situacoes.map((s) => SITUACAO_CUSTO_LABEL[s as CustoVariante['situacao']] ?? s),
+          ...(g.pecasSemCusto > 0 ? { pecasSemCusto: g.pecasSemCusto } : {}),
+        };
+      });
+      return texto({
+        loja: NOME[empresa],
+        periodo: p,
+        totais: {
+          venda: r2(venda),
+          vendaComCusto: r2(vendaComCusto),
+          cmv: r2(cmvTotal),
+          margem: r2(vendaComCusto - cmvTotal),
+          margemPct: vendaComCusto > 0 ? r2(((vendaComCusto - cmvTotal) / vendaComCusto) * 100) : null,
+          coberturaCustoPct: venda > 0 ? r2((vendaComCusto / venda) * 100) : null,
+          pecasSemCusto,
+          observacao: 'Totais sobre os itens listados (respeita `limite`). Para o CMV do período inteiro, use shopify_cmv.',
+        },
+        itens,
+        aviso: AVISO,
+        avisoCusto: AVISO_CUSTO,
+      });
+    },
+  );
+  server.registerTool(
+    'shopify_custos',
+    {
+      description:
+        'CUSTO dos produtos do CATÁLOGO da loja online (Shopify Scarf Me / Shopify NERD), tenham vendido ou não: para cada variante do Shopify, ' +
+        'o produto × cor do Linx a que está vinculada e o custo ATUAL do Linx (kit = soma dos componentes). ' +
+        'Use para painéis de custo/margem do site, para conferir "quanto custa este anúncio" ou para achar variantes SEM custo ' +
+        '(`somenteSemCusto`: sem vínculo, "não é Linx" ou produto do Linx sem custo cadastrado). ' +
+        '`busca` = trecho do nome do anúncio, variante, SKU, código de barras ou código do produto no Linx; `limite` padrão 200 (máx. 2000). ' +
+        AVISO_CUSTO,
+      inputSchema: {
+        empresa: empresaShopify,
+        busca: z.string().optional().describe('Trecho do nome do anúncio/variante, SKU, código de barras ou código do Linx.'),
+        somenteSemCusto: z.boolean().optional().describe('true = só as variantes sem custo conhecido.'),
+        incluirArquivados: z.boolean().optional().describe('Inclui anúncios arquivados/rascunho (padrão: só ativos).'),
+        limite: z.number().int().optional().describe('Máximo de variantes (padrão 200, máx. 2000).'),
+      },
+    },
+    async ({ empresa, busca, somenteSemCusto, incluirArquivados, limite }) => {
+      await ensureCatalogTables();
+      const sql = getNeonSql();
+      const params: unknown[] = [empresa];
+      let filtro = incluirArquivados ? '' : ` AND COALESCE(UPPER(v.product_status), 'ACTIVE') = 'ACTIVE'`;
+      if (busca?.trim()) {
+        params.push(`%${busca.trim()}%`);
+        const b = `$${params.length}`;
+        filtro += ` AND (v.product_title ILIKE ${b} OR v.variant_title ILIKE ${b} OR v.sku ILIKE ${b} OR v.barcode ILIKE ${b}
+                        OR m.produto ILIKE ${b} OR m.desc_produto ILIKE ${b}
+                        OR EXISTS (SELECT 1 FROM jsonb_array_elements(COALESCE(m.componentes, '[]'::jsonb)) c WHERE c->>'produto' ILIKE ${b}))`;
+      }
+      const max = Math.min(2000, Math.max(1, limite ?? 200));
+      // Com somenteSemCusto o filtro só sai depois de resolver o custo: lê mais linhas.
+      const teto = somenteSemCusto ? 5000 : max;
+      const rows = (await sql.query(
+        `SELECT v.variant_id, v.product_title, v.variant_title, v.sku, v.barcode, v.product_status, v.inventory_qty,
+                m.status AS vinculo, COUNT(*) OVER () AS total
+           FROM shopify_variants v
+           LEFT JOIN shopify_variant_map m ON m.company = v.company AND m.variant_id = v.variant_id
+          WHERE v.company = $1 ${filtro}
+          ORDER BY v.product_title, v.variant_title
+          LIMIT ${teto}`,
+        params,
+      )) as Array<Record<string, unknown>>;
+      const total = Number(rows[0]?.total ?? 0);
+      const custos = await custoVariantesShopify(
+        empresa,
+        rows.map((r) => String(r.variant_id)),
+      );
+      const porSituacao: Record<string, number> = {};
+      let variantes = rows.map((r) => {
+        const c = custos.get(String(r.variant_id));
+        const situacao = c?.situacao ?? 'sem_vinculo';
+        porSituacao[situacao] = (porSituacao[situacao] ?? 0) + 1;
+        return {
+          variantId: String(r.variant_id),
+          anuncio: r.product_title,
+          variante: r.variant_title,
+          sku: r.sku ?? null,
+          status: r.product_status ?? null,
+          estoqueShopify: r.inventory_qty ?? null,
+          vinculo: r.vinculo ?? 'pendente',
+          custoUnit: c?.custoUnit ?? null,
+          custoOrigem: SITUACAO_CUSTO_LABEL[situacao],
+          linx: (c?.componentes ?? []).map((x) => ({
+            produto: x.produto,
+            cor: x.cor,
+            descricao: x.descProduto,
+            descCor: x.descCor,
+            custo: x.custo,
+            custoDa: x.origem,
+          })),
+        };
+      });
+      if (somenteSemCusto) variantes = variantes.filter((v) => v.custoUnit == null);
+      return texto({
+        loja: NOME[empresa],
+        totalNoFiltro: total,
+        resumoPorSituacao: Object.fromEntries(
+          Object.entries(porSituacao).map(([k, n]) => [SITUACAO_CUSTO_LABEL[k as CustoVariante['situacao']] ?? k, n]),
+        ),
+        truncado: somenteSemCusto ? total > teto || variantes.length > max : total > max,
+        variantes: variantes.slice(0, max),
+        avisoCusto: AVISO_CUSTO,
+      });
+    },
+  );
+
+  server.registerTool(
+    'shopify_cmv',
+    {
+      description:
+        'CMV e MARGEM da loja online (Shopify Scarf Me / Shopify NERD) num período — a MESMA conta do relatório de CMV do Gerador ' +
+        '(fonte "Shopify"): venda líquida por variante direto do relatório de vendas do Shopify (já líquida de devoluções, fecha ao ' +
+        'centavo com o painel do Shopify) × custo ATUAL do Linx pelo vínculo (kit = soma dos componentes; sem vínculo, pelo SKU). ' +
+        'Itens sem custo entram com CMV ESTIMADO pelo CMV % dos itens com custo (sinalizado). Frete fica fora do CMV. ' +
+        'Use para "margem do site no mês", "CMV do e-commerce", "quanto custou o que o site vendeu". ' +
+        '`itens` (padrão 50, máx. 2000) lista as variantes por venda. É aproximado por natureza (custo de hoje, venda do Shopify): ' +
+        'o CMV exato do que já faturou é o do Linx (relatório CMV do Gerador com fonte Linx).',
+      inputSchema: {
+        empresa: empresaShopify,
+        inicio: dataSchema.describe('Início (YYYY-MM-DD, fuso da loja).'),
+        fim: dataSchema.describe('Fim, inclusivo.'),
+        itens: z.number().int().optional().describe('Quantas variantes listar (padrão 50, máx. 2000; 0 = só totais).'),
+      },
+    },
+    async ({ empresa, inicio, fim, itens }) => {
+      const erro = semShopify(empresa);
+      if (erro) return erro;
+      let r: Awaited<ReturnType<typeof fetchShopifyCmv>>;
+      try {
+        r = await fetchShopifyCmv(empresa, inicio, fim);
+      } catch (e) {
+        return texto({ erro: `Não consegui ler o relatório de vendas do Shopify: ${e instanceof Error ? e.message : String(e)}` });
+      }
+      type Item = (typeof r.itens)[number];
+      const semCustoDeProposito = (i: Item) => i.situacao === 'ajuste' || i.situacao === 'nao_linx';
+      const comCusto = r.itens.filter((i) => i.cmv != null);
+      const semProduto = r.itens.filter(semCustoDeProposito);
+      const estimar = r.itens.filter((i) => i.cmv == null && !semCustoDeProposito(i));
+      const soma = (l: Item[], f: (i: Item) => number) => l.reduce((s, i) => s + f(i), 0);
+      const vendaComCusto = soma(comCusto, (i) => i.venda);
+      const cmvComCusto = soma(comCusto, (i) => i.cmv ?? 0);
+      const pct = vendaComCusto !== 0 ? cmvComCusto / vendaComCusto : 0;
+      const vendaEstimada = soma(estimar, (i) => i.venda);
+      const cmvEstimado = vendaEstimada * pct;
+      const cmvTotal = cmvComCusto + cmvEstimado;
+      const n = Math.min(2000, Math.max(0, itens ?? 50));
+      return texto({
+        loja: NOME[empresa],
+        periodo: { inicio, fim },
+        totais: {
+          vendaLiquida: r2(r.netSales),
+          frete: r2(r.frete),
+          vendasTotais: r2(r.totalSales),
+          cmv: r2(cmvTotal),
+          margemBruta: r2(r.netSales - cmvTotal),
+          margemBrutaPct: r.netSales !== 0 ? r2(((r.netSales - cmvTotal) / r.netSales) * 100) : null,
+          cmvSobreVendaPct: r.netSales !== 0 ? r2((cmvTotal / r.netSales) * 100) : null,
+        },
+        composicao: {
+          comCusto: { venda: r2(vendaComCusto), pecas: soma(comCusto, (i) => i.qtd), cmv: r2(cmvComCusto) },
+          estimado: { venda: r2(vendaEstimada), pecas: soma(estimar, (i) => i.qtd), cmv: r2(cmvEstimado), variantes: estimar.length },
+          semProduto: { venda: r2(soma(semProduto, (i) => i.venda)), observacao: 'ajustes/estornos sem item e "não é Linx": CMV 0' },
+          coberturaCustoPct: r.netSales !== 0 ? r2((vendaComCusto / r.netSales) * 100) : null,
+        },
+        itens: [...r.itens]
+          .sort((a, b) => b.venda - a.venda)
+          .slice(0, n)
+          .map((i) => ({
+            anuncio: i.titulo,
+            variante: i.variante,
+            linx: i.produtos.length ? { produtos: i.produtos, cores: i.cores, descricao: i.descLinx } : null,
+            pecas: i.qtd,
+            venda: r2(i.venda),
+            custoUnit: i.custoUnit,
+            cmv: i.cmv != null ? r2(i.cmv) : null,
+            cmvEstimado: i.cmv == null && !semCustoDeProposito(i) ? r2(i.venda * pct) : null,
+            margem: i.cmv != null ? r2(i.venda - i.cmv) : null,
+            situacao: i.situacao,
+          })),
+        aviso: AVISO_CUSTO,
+      });
     },
   );
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import type { EmpresaFat } from "@/lib/faturamento-ecommerce/config";
+import { ENVIO_SEFAZ_HABILITADO, type EmpresaFat } from "@/lib/faturamento-ecommerce/config";
 import type { NotaDetalhe, NotaListItem } from "@/lib/faturamento-ecommerce/types";
 
 import { fmtBRL, fmtData, fmtDataHora, fmtDoc, useFatApi } from "./api";
@@ -91,8 +91,9 @@ export default function NotaDetalheModal({
             )}
             {d.status === 1 && (
               <div className={styles.avisoBox}>
-                NF ainda não enviada. Envie pelo botão “Enviar para SEFAZ” abaixo (ou no Linx: Monitor de Controle da NF-e
-                → Envia NFe para Sefaz).
+                {ENVIO_SEFAZ_HABILITADO
+                  ? "NF ainda não enviada. Envie pelo botão “Enviar para SEFAZ” abaixo (ou no Linx: Monitor de Controle da NF-e → Envia NFe para Sefaz)."
+                  : "NF ainda não enviada. Envie pelo Linx: Monitor de Controle da NF-e → Envia NFe para Sefaz."}
               </div>
             )}
             <SefazPainel

@@ -19,6 +19,14 @@ export function isEmpresaFat(v: unknown): v is EmpresaFat {
   return v === "nerd" || v === "scarfme";
 }
 
+/**
+ * Envio da NF-e à SEFAZ pelo dashboard (Fiscal Flow) — DESLIGADO. Decisão do dono (18/11/2026,
+ * reafirmada em 14/12): o envio fica no Monitor de NF-e do Linx. O código (sefaz.ts, rota
+ * /notas/enviar, botões) continua aqui para quando houver mais informação do processo; com
+ * `false` os botões não aparecem e a rota recusa. Consultar na SEFAZ continua liberado.
+ */
+export const ENVIO_SEFAZ_HABILITADO = false;
+
 export interface PadraoCliente {
   /** CLIENTES_ATACADO.FILIAL */
   filial: string;

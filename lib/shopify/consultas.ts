@@ -114,7 +114,7 @@ export async function buscarPedidoShopify(company: ShopifyCompany, numero: strin
   )) as Array<Record<string, unknown>>;
   if (!o) return null;
   const itens = (await sql.query(
-    `SELECT l.title, l.variant_title, l.sku, l.barcode, l.quantity, l.current_quantity, l.unit_price, l.discount, l.net,
+    `SELECT l.variant_id, l.title, l.variant_title, l.sku, l.barcode, l.quantity, l.current_quantity, l.unit_price, l.discount, l.net,
             m.status AS vinculo, m.produto, m.cor_produto, m.desc_produto, m.desc_cor, m.codigo_barra
        FROM shopify_order_lines l
        LEFT JOIN shopify_variant_map m ON m.company = l.company AND m.variant_id = l.variant_id
@@ -144,6 +144,8 @@ export async function buscarPedidoShopify(company: ShopifyCompany, numero: strin
       total: num(o.total_price),
     },
     itens: itens.map((i) => ({
+      variantId: i.variant_id == null ? null : String(i.variant_id),
+      barcode: (i.barcode as string | null) ?? null,
       nomeShopify: i.title,
       variante: i.variant_title,
       sku: i.sku,
@@ -247,7 +249,7 @@ export async function produtosVendidosShopify(
   const limite = Math.min(1000, Math.max(1, f.limite ?? 50));
   const rows = (await sql.query(
     `WITH linhas AS (
-       SELECT l.product_id, l.title, l.sku, l.current_quantity, l.net, o.total_shipping,
+       SELECT l.product_id, l.variant_id, l.title, l.sku, l.barcode, l.current_quantity, l.net, o.total_shipping,
               SUM(l.net) OVER (PARTITION BY l.order_id) AS net_pedido, l.order_id,
               CASE WHEN m.status = 'vinculado' AND m.produto IS NOT NULL THEN m.produto END AS linx_produto,
               CASE WHEN m.status = 'vinculado' AND m.produto IS NOT NULL THEN m.cor_produto END AS linx_cor,
@@ -262,7 +264,9 @@ export async function produtosVendidosShopify(
             MIN(codigo_barra) AS codigo_barra, MIN(title) AS titulo,
             ARRAY_REMOVE(ARRAY_AGG(DISTINCT sku), NULL) AS skus,
             SUM(current_quantity)::int AS pecas, SUM(net) AS venda, COUNT(DISTINCT order_id)::int AS pedidos,
-            SUM(CASE WHEN net_pedido > 0 THEN total_shipping * net / net_pedido ELSE 0 END) AS frete
+            SUM(CASE WHEN net_pedido > 0 THEN total_shipping * net / net_pedido ELSE 0 END) AS frete,
+            JSON_AGG(json_build_object('v', variant_id, 'q', current_quantity, 's', sku, 'b', barcode))
+              FILTER (WHERE variant_id IS NOT NULL) AS vars
        FROM linhas
       GROUP BY linx_produto, linx_cor,
                CASE WHEN linx_produto IS NULL THEN product_id END,
@@ -270,6 +274,14 @@ export async function produtosVendidosShopify(
       ORDER BY venda DESC LIMIT ${limite}`,
     params,
   )) as Array<Record<string, unknown>>;
+  // `_variantes`: peças por variante do Shopify, para quem precisar do custo (MCP).
+  const variantes = (r: Record<string, unknown>) =>
+    ((r.vars as Array<{ v: string; q: number; s: string | null; b: string | null }> | null) ?? []).map((x) => ({
+      variantId: String(x.v),
+      pecas: num(x.q),
+      sku: x.s ?? null,
+      barcode: x.b ?? null,
+    }));
   return rows.map((r) =>
     r.linx_produto
       ? {
@@ -285,6 +297,7 @@ export async function produtosVendidosShopify(
           pedidos: num(r.pedidos),
           venda: num(r.venda),
           frete: num(r.frete),
+          _variantes: variantes(r),
         }
       : {
           linx: null,
@@ -294,6 +307,7 @@ export async function produtosVendidosShopify(
           pedidos: num(r.pedidos),
           venda: num(r.venda),
           frete: num(r.frete),
+          _variantes: variantes(r),
         },
   );
 }

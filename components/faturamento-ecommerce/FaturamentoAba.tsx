@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 
 import { consumidorFinalPadrao, naturezaPadrao, naturezasDoDestino } from "@/lib/faturamento-ecommerce/catalogo";
-import { PADROES, type EmpresaFat } from "@/lib/faturamento-ecommerce/config";
+import { ENVIO_SEFAZ_HABILITADO, PADROES, type EmpresaFat } from "@/lib/faturamento-ecommerce/config";
 import type {
   ClienteFatDetalhe,
   FatLookups,
@@ -410,10 +410,12 @@ function NovaNota({
             </div>
           )}
           <div>
-            Próximo passo: enviar para a SEFAZ (aqui, ou no Monitor de NF-e do Linx).
+            {ENVIO_SEFAZ_HABILITADO
+              ? "Próximo passo: enviar para a SEFAZ (aqui, ou no Monitor de NF-e do Linx)."
+              : "Próximo passo: enviar para a SEFAZ no Monitor de NF-e do Linx."}
           </div>
           <div className={styles.acoes}>
-            {podeGravar && (
+            {podeGravar && ENVIO_SEFAZ_HABILITADO && (
               <button type="button" className={`${styles.btnPerigo} ${styles.btnMini}`} onClick={() => setEnviarGravada(true)}>
                 Enviar para SEFAZ agora
               </button>

@@ -152,7 +152,17 @@ pedido vira nota no Linx depois — o número do pedido fica na OBS da nota).
 - "Últimos pedidos do site", "pedidos pendentes (Pix aguardando)", "pedidos cancelados de outubro" → `shopify_pedidos`
 - "Detalhe do pedido #65997" (itens, cliente, frete, reembolso, produto do Linx) → `shopify_pedido`
 - "Quem mais comprou no site em novembro? Quantos clientes novos?" → `shopify_clientes`
-- "Pashminas mais vendidas no site este mês" → `shopify_produtos` (item vinculado sai com o código e o código de barras do Linx)
+- "Pashminas mais vendidas no site este mês" → `shopify_produtos` (item vinculado sai com o código e o código de barras do Linx, e com custo, CMV e margem)
+- "Qual a margem do site em novembro? Quanto foi o CMV do e-commerce?" → `shopify_cmv` (mesma conta do relatório de CMV, fonte Shopify)
+- "Quanto custa cada anúncio do site?", "quais produtos do site estão sem custo?" → `shopify_custos`
+
+### 💰 Custos (o custo que vale hoje)
+O custo é sempre o **custo atual do cadastro do Linx**: o da **cor**, quando a cor tem custo próprio, senão o do produto.
+É o mesmo custo do relatório de CMV e do Gerador. Itens do Shopify recebem o custo pelo **vínculo** com o Linx
+(kit = soma dos componentes; sem vínculo, pelo SKU).
+- "Qual o custo atual destes códigos: 13.46.0313, 13.71.0520?" (aceita código de produto, código de barras ou SKU do site) → `custo_atual`
+- "Monte um painel de margem dos mais vendidos do mês" → `produtos_vendidos` (custo e markup já são os atuais; `custoHistorico` é o custo da época da venda)
+- Na ficha `produto`, use **custoAtual** (e **custoPorCor**). O `custoMedio` é o custo gravado nas vendas, que fica velho quando o custo muda.
 
 ### 🧭 Descoberta (quando não souber os nomes)
 - "Quais empresas e filiais existem?"
@@ -183,6 +193,8 @@ Você pode pedir coisas mais ricas e ele junta as ferramentas sozinho:
   dashboard (não os pedidos automáticos do ERP).
 - **Curva ABC completa** (tabela) hoje é da SCARF ME; a curva **de um produto** funciona
   nas duas empresas.
+- **Custo:** painéis devem ler o custo de `custo_atual` (ou dos campos `custo`/`custoAtual` das outras ferramentas), nunca
+  do custo gravado na venda: depois de uma alteração de custo no Linx, o da venda continua o antigo.
 - **Demora:** algumas consultas pesadas (curva, mais vendidos do ano) levam alguns
   segundos. É normal.
 
