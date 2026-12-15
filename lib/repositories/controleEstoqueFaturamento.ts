@@ -1,16 +1,13 @@
 /**
  * Controle de Estoque · aba "Visão Faturamento".
  *
- * Ponte do período para o financeiro, com números verdadeiros:
+ * Visão para o financeiro, com números verdadeiros:
  *   Estoque de abertura   = saldo no início do período, reconstruído pelas 8 fontes de
  *                           movimento a partir do estoque do Linx (fetchEstoqueReconstruido)
- *   Compras no período    = entradas na matriz (definição da tela), só se a matriz está no escopo
+ *   Estoque de fechamento = saldo no fim do período (= estoque atual quando o período vai até hoje)
+ *   Entradas no período   = entradas de mercadoria na matriz (definição da tela), só se a matriz está no escopo
  *   Vendas no período     = FATURAMENTO OFICIAL (fetchFilialProdutoSales, regra com trocas),
  *                           mesmo total do Gerador → Vendas / Faturamento; custo do cadastro mestre
- *   Outras movimentações  = tudo o mais que mexeu no estoque (ajustes, transferências de/para
- *                           fora do escopo, defeitos, NFs que não são venda…) — a diferença que
- *                           faz a conta fechar: abertura + compras − vendas + outras = fechamento
- *   Estoque de fechamento = saldo no fim do período (= estoque atual quando o período vai até hoje)
  *
  * Escopo de produto igual nos dois lados: as linhas da tela (sem Private Label etc.;
  * NERD = ELETRONICOS sem BAG/ASSISTENCIA). Valores: custo = CUSTO_REPOSICAO1,
@@ -42,34 +39,11 @@ export interface VisaoFaturamentoParams {
 
 export interface VisaoFaturamento {
   abertura: EstoquePonteLinha;
-  compras: EstoquePonteLinha;
+  fechamento: EstoquePonteLinha;
+  /** Entradas de mercadoria na matriz no período. */
+  entradas: EstoquePonteLinha;
   /** Faturamento oficial: peças, valor líquido e custo (peças × custo do cadastro). */
   vendas: { pecas: number; valorLiquido: number; custo: number };
-  /**
-   * Fechamento − abertura − compras + vendas. Valor de venda usa as vendas a preço de
-   * cadastro (PRECO_REPOSICAO_1) para ficar na mesma régua dos estoques.
-   */
-  outras: EstoquePonteLinha;
-  /** De onde vêm as peças de "outras" (somam exatamente outras.pecas). */
-  outrasDetalhe: {
-    /** Ajustes de inventário (contagens aplicadas). */
-    ajustes: number;
-    /**
-     * Transferências entre filiais, líquido: romaneios, entradas/saídas de loja e NFs para
-     * filiais do escopo (fora as compras). Perto de zero na rede; sobra = trânsito ou filial fora do escopo.
-     */
-    transferencias: number;
-    /** Saídas para fora que não são faturamento oficial: NF de atacado, doação, bonificação… */
-    saidasForaDoFaturamento: number;
-    /**
-     * Vendas oficiais lançadas numa filial cujo estoque não está na tela (loja vendendo no CNPJ
-     * antigo): saem no card de Vendas mas não baixaram este estoque, então voltam aqui.
-     */
-    vendaEmOutroCnpj: number;
-    /** Saldo negativo de SKU, que não conta no estoque (início ou fim). */
-    saldoNegativo: number;
-  };
-  fechamento: EstoquePonteLinha;
 }
 
 const lista = (v?: string[] | null) => {
@@ -165,16 +139,14 @@ async function fetchFaturamentoOficial(params: VisaoFaturamentoParams) {
   let pecas = 0;
   let valorLiquido = 0;
   let custo = 0;
-  let valorPrecoCadastro = 0;
   // Soma TODAS as linhas da função canônica — nunca filtrar negativas/zeradas.
   for (const r of rows) {
     const m = mestre.get(String(r.produto ?? '').trim());
     pecas += r.qtde;
     valorLiquido += r.vendas;
     custo += (m?.custo ?? 0) * r.qtde;
-    valorPrecoCadastro += (m?.precoSugerido ?? 0) * r.qtde;
   }
-  return { pecas, valorLiquido, custo, valorPrecoCadastro };
+  return { pecas, valorLiquido, custo };
 }
 
 export async function fetchVisaoFaturamento(params: VisaoFaturamentoParams): Promise<VisaoFaturamento> {
@@ -190,32 +162,10 @@ export async function fetchVisaoFaturamento(params: VisaoFaturamentoParams): Pro
 
   const tot = somarEstoqueReconstruido(rec);
   const linha = (x: EstoquePonteLinha): EstoquePonteLinha => ({ pecas: Math.round(x.pecas), custo: x.custo, valorVenda: x.valorVenda });
-  const abertura = linha(tot.ini);
-  const compras = linha(tot.compras);
-  const fechamento = linha(tot.fim);
-  const f = tot.fontes;
-  const outrasPecas = fechamento.pecas - abertura.pecas - compras.pecas + vendas.pecas;
-  const ajustes = Math.round(f.ctg);
-  const transferencias = Math.round(f.ent - compras.pecas + f.sai + f.le + f.ls + f.nft);
-  const saidasForaDoFaturamento = Math.round(f.ven + f.tro + f.venx + f.nf + vendas.pecas);
-  const vendaEmOutroCnpj = Math.round(-f.venx);
-
   return {
-    abertura,
-    compras,
+    abertura: linha(tot.ini),
+    fechamento: linha(tot.fim),
+    entradas: linha(tot.compras),
     vendas: { pecas: vendas.pecas, valorLiquido: vendas.valorLiquido, custo: vendas.custo },
-    outras: {
-      pecas: outrasPecas,
-      custo: fechamento.custo - abertura.custo - compras.custo + vendas.custo,
-      valorVenda: fechamento.valorVenda - abertura.valorVenda - compras.valorVenda + vendas.valorPrecoCadastro,
-    },
-    outrasDetalhe: {
-      ajustes,
-      transferencias,
-      saidasForaDoFaturamento,
-      vendaEmOutroCnpj,
-      saldoNegativo: Math.round(outrasPecas - ajustes - transferencias - saidasForaDoFaturamento - vendaEmOutroCnpj),
-    },
-    fechamento,
   };
 }

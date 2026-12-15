@@ -54,7 +54,7 @@ export async function GET(request: Request) {
         return NextResponse.json({ data: kpis });
       }
       case 'faturamento': {
-        // Aba "Visão Faturamento": abertura/compras/vendas/fechamento + faturamento oficial.
+        // Aba "Visão Faturamento": abertura/fechamento, entradas e vendas (faturamento oficial).
         const visao = await fetchVisaoFaturamento({ company, filial, range, ...filters });
         return NextResponse.json({ data: visao });
       }

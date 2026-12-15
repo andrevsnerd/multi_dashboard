@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { format } from "date-fns";
 
 import type { DateRangeValue } from "@/components/filters/DateRangeFilter";
@@ -10,13 +10,10 @@ import styles from "./VisaoFaturamentoPanel.module.css";
 /**
  * Controle de Estoque · aba "Visão Faturamento".
  *
- * Ponte do período com números verdadeiros:
- *   abertura + compras − vendas ± outras movimentações = fechamento
- *  - abertura/fechamento: saldo reconstruído pelas 8 fontes de movimento a partir do
- *    estoque do Linx (o mesmo "Início do período" da aba Estoque);
- *  - compras: entradas na matriz;
- *  - vendas: faturamento oficial (igual ao Gerador → Vendas / Faturamento);
- *  - outras: ajustes, transferências, NFs que não são venda… (detalhado no card).
+ *  - Estoque: abertura e fechamento do período, saldo real reconstruído pelas 8 fontes de
+ *    movimento a partir do estoque do Linx (abertura = "Início do período" da aba Estoque);
+ *  - Entradas: entradas de mercadoria na matriz no período;
+ *  - Vendas: faturamento oficial (igual ao Gerador → Vendas / Faturamento).
  * Valor custo = CUSTO_REPOSICAO1; valor venda do estoque = PRECO_REPOSICAO_1 (cadastro).
  */
 
@@ -28,17 +25,9 @@ interface Linha {
 
 interface VisaoFaturamentoData {
   abertura: Linha;
-  compras: Linha;
-  vendas: { pecas: number; valorLiquido: number; custo: number };
-  outras: Linha;
-  outrasDetalhe: {
-    ajustes: number;
-    transferencias: number;
-    saidasForaDoFaturamento: number;
-    vendaEmOutroCnpj: number;
-    saldoNegativo: number;
-  };
   fechamento: Linha;
+  entradas: Linha;
+  vendas: { pecas: number; valorLiquido: number; custo: number };
 }
 
 interface VisaoFaturamentoPanelProps {
@@ -62,126 +51,82 @@ function pecas(value: number): string {
   return Math.round(value || 0).toLocaleString("pt-BR");
 }
 
-/** Número com sinal explícito (+/−), para o card de outras movimentações. */
-function comSinal(texto: string, valor: number): string {
-  if (Math.round(valor) === 0) return texto;
-  return `${valor > 0 ? "+" : "−"}${texto.replace("-", "")}`;
-}
+const svg = {
+  width: 20,
+  height: 20,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+};
 
-type Tom = "abertura" | "compras" | "vendas" | "outras" | "fechamento";
-
-function Icone({ tom }: { tom: Tom }) {
-  const comum = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  switch (tom) {
-    case "abertura":
-      return (
-        <svg {...comum}>
-          <path d="M3 7l9-4 9 4-9 4-9-4z" />
-          <path d="M3 7v10l9 4 9-4V7" />
-          <path d="M12 11v10" />
-        </svg>
-      );
-    case "compras":
-      return (
-        <svg {...comum}>
-          <path d="M1 4h13v12H1z" />
-          <path d="M14 8h4l4 4v4h-8" />
-          <circle cx="5.5" cy="18.5" r="2" />
-          <circle cx="17.5" cy="18.5" r="2" />
-        </svg>
-      );
-    case "vendas":
-      return (
-        <svg {...comum}>
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-          <path d="M3 6h18" />
-          <path d="M16 10a4 4 0 0 1-8 0" />
-        </svg>
-      );
-    case "outras":
-      // setas indo e voltando
-      return (
-        <svg {...comum}>
-          <path d="M17 3l4 4-4 4" />
-          <path d="M3 7h18" />
-          <path d="M7 21l-4-4 4-4" />
-          <path d="M21 17H3" />
-        </svg>
-      );
-    case "fechamento":
-      return (
-        <svg {...comum}>
-          <path d="M21 8l-9-5-9 5v8l9 5 9-5z" />
-          <path d="M9 12l2 2 4-4" />
-        </svg>
-      );
-  }
-}
-
-interface CardProps {
-  tom: Tom;
-  titulo: string;
-  legenda: string;
-  pecasTexto: string;
-  custoTexto: string;
-  valorVendaTexto: string;
-  valorVendaRotulo: string;
-  podeVerCusto: boolean;
-  detalhe?: ReactNode;
-}
-
-function CardFaturamento({ tom, titulo, legenda, pecasTexto, custoTexto, valorVendaTexto, valorVendaRotulo, podeVerCusto, detalhe }: CardProps) {
+function IconeEstoque() {
   return (
-    <div className={`${styles.card} ${styles[tom]}`}>
-      <div className={styles.cardTopo}>
-        <div className={styles.cardIcone}>
-          <Icone tom={tom} />
-        </div>
-        <div>
-          <div className={styles.cardTitulo}>{titulo}</div>
-          <div className={styles.cardLegenda}>{legenda}</div>
-        </div>
-      </div>
+    <svg {...svg}>
+      <path d="M3 7l9-4 9 4-9 4-9-4z" />
+      <path d="M3 7v10l9 4 9-4V7" />
+      <path d="M12 11v10" />
+    </svg>
+  );
+}
 
-      <div className={styles.cardPecas}>
-        {pecasTexto}
-        <span className={styles.cardPecasUn}>peças</span>
-      </div>
+function IconeEntradas() {
+  return (
+    <svg {...svg}>
+      <path d="M12 3v12" />
+      <path d="M7 10l5 5 5-5" />
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+    </svg>
+  );
+}
 
-      <div className={styles.cardLinhas}>
-        {podeVerCusto && (
-          <div className={styles.cardLinha}>
-            <span className={styles.cardLinhaRotulo}>Valor custo</span>
-            <span className={styles.cardLinhaValor}>{custoTexto}</span>
-          </div>
-        )}
-        <div className={styles.cardLinha}>
-          <span className={styles.cardLinhaRotulo}>{valorVendaRotulo}</span>
-          <span className={`${styles.cardLinhaValor} ${styles.cardLinhaDestaque}`}>{valorVendaTexto}</span>
+function IconeVendas() {
+  return (
+    <svg {...svg}>
+      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </svg>
+  );
+}
+
+/** Linhas de valor (custo só para quem pode ver; valor venda sempre). */
+function Valores({ custo, valorVenda, rotuloVenda, podeVerCusto }: { custo: number; valorVenda: number; rotuloVenda: string; podeVerCusto: boolean }) {
+  return (
+    <div className={styles.valores}>
+      {podeVerCusto && (
+        <div className={styles.valor}>
+          <span className={styles.valorRotulo}>Valor custo</span>
+          <span className={styles.valorNumero}>{brl(custo)}</span>
         </div>
+      )}
+      <div className={styles.valor}>
+        <span className={styles.valorRotulo}>{rotuloVenda}</span>
+        <span className={`${styles.valorNumero} ${styles.valorDestaque}`}>{brl(valorVenda)}</span>
       </div>
-
-      {detalhe && <div className={styles.cardDetalhe}>{detalhe}</div>}
     </div>
   );
 }
 
-function Operador({ simbolo }: { simbolo: string }) {
+function Pecas({ valor }: { valor: number }) {
   return (
-    <div className={styles.operador} aria-hidden>
-      <span>{simbolo}</span>
+    <div className={styles.pecas}>
+      {pecas(valor)}
+      <span className={styles.pecasUn}>peças</span>
     </div>
   );
 }
 
 function Esqueleto() {
   return (
-    <div className={styles.gridEsqueleto}>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <div key={i} className={`${styles.card} ${styles.esqueleto}`}>
-          <div className={styles.esqLinha} style={{ width: "55%" }} />
-          <div className={styles.esqLinha} style={{ width: "40%", height: 34, marginTop: 18 }} />
-          <div className={styles.esqLinha} style={{ width: "85%", marginTop: 22 }} />
+    <div className={styles.grid}>
+      {[0, 1, 2].map((i) => (
+        <div key={i} className={`${styles.card} ${styles.esqueleto} ${i === 0 ? styles.cardEstoque : ""}`}>
+          <div className={styles.esqLinha} style={{ width: "35%" }} />
+          <div className={styles.esqLinha} style={{ width: "45%", height: 34, marginTop: 22 }} />
+          <div className={styles.esqLinha} style={{ width: "85%", marginTop: 24 }} />
           <div className={styles.esqLinha} style={{ width: "75%" }} />
         </div>
       ))}
@@ -263,28 +208,15 @@ export default function VisaoFaturamentoPanel({
   const fim = format(range.endDate, "dd/MM/yyyy");
   const hoje = new Date();
   const fimEhHoje = range.endDate.getTime() >= new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()).getTime();
-
   const d = data;
-  const det = d?.outrasDetalhe;
-  const linhasDetalhe: Array<[string, number]> = det
-    ? [
-        ["Ajustes de inventário", det.ajustes],
-        ["Transferências entre filiais (líquido)", det.transferencias],
-        ["NFs para fora (atacado, doação, bonificação…)", det.saidasForaDoFaturamento],
-        ["Vendas lançadas em CNPJ sem estoque na tela", det.vendaEmOutroCnpj],
-        ["Saldo negativo desconsiderado", det.saldoNegativo],
-      ]
-    : [];
 
   return (
     <section className={styles.painel}>
       <div className={styles.cabecalho}>
-        <div>
-          <h2 className={styles.titulo}>Visão Faturamento</h2>
-          <p className={styles.subtitulo}>
-            Período <strong>{inicio}</strong> a <strong>{fim}</strong> · {filialLabel}
-          </p>
-        </div>
+        <h2 className={styles.titulo}>Visão Faturamento</h2>
+        <p className={styles.subtitulo}>
+          Período <strong>{inicio}</strong> a <strong>{fim}</strong> · {filialLabel}
+        </p>
       </div>
 
       {loading && !d ? (
@@ -306,115 +238,85 @@ export default function VisaoFaturamentoPanel({
               </button>
             </div>
           )}
-          <div className={styles.grid}>
-            <CardFaturamento
-              tom="abertura"
-              titulo="Estoque de abertura"
-              legenda={`saldo em ${inicio}`}
-              pecasTexto={pecas(d.abertura.pecas)}
-              custoTexto={brl(d.abertura.custo)}
-              valorVendaTexto={brl(d.abertura.valorVenda)}
-              valorVendaRotulo="Valor venda"
-              podeVerCusto={podeVerCusto}
-            />
-            <Operador simbolo="+" />
-            <CardFaturamento
-              tom="compras"
-              titulo="Compras no período"
-              legenda="entradas de mercadoria na matriz"
-              pecasTexto={pecas(d.compras.pecas)}
-              custoTexto={brl(d.compras.custo)}
-              valorVendaTexto={brl(d.compras.valorVenda)}
-              valorVendaRotulo="Valor venda"
-              podeVerCusto={podeVerCusto}
-            />
-            <Operador simbolo="−" />
-            <CardFaturamento
-              tom="vendas"
-              titulo="Vendas no período"
-              legenda="faturamento oficial · lojas + e-commerce"
-              pecasTexto={pecas(d.vendas.pecas)}
-              custoTexto={brl(d.vendas.custo)}
-              valorVendaTexto={brl(d.vendas.valorLiquido)}
-              valorVendaRotulo="Valor venda (faturamento)"
-              podeVerCusto={podeVerCusto}
-            />
-            <Operador simbolo="±" />
-            <CardFaturamento
-              tom="outras"
-              titulo="Outras movimentações"
-              legenda="ajustes, transferências, NFs que não são venda"
-              pecasTexto={comSinal(pecas(d.outras.pecas), d.outras.pecas)}
-              custoTexto={comSinal(brl(d.outras.custo), d.outras.custo)}
-              valorVendaTexto={comSinal(brl(d.outras.valorVenda), d.outras.valorVenda)}
-              valorVendaRotulo="Valor venda"
-              podeVerCusto={podeVerCusto}
-              detalhe={
-                <ul className={styles.detalheLista}>
-                  {linhasDetalhe.map(([rotulo, valor]) => (
-                    <li key={rotulo}>
-                      <span>{rotulo}</span>
-                      <strong>{comSinal(pecas(valor), valor)}</strong>
-                    </li>
-                  ))}
-                </ul>
-              }
-            />
-            <Operador simbolo="=" />
-            <CardFaturamento
-              tom="fechamento"
-              titulo="Estoque de fechamento"
-              legenda={fimEhHoje ? "estoque atual" : `saldo em ${fim}`}
-              pecasTexto={pecas(d.fechamento.pecas)}
-              custoTexto={brl(d.fechamento.custo)}
-              valorVendaTexto={brl(d.fechamento.valorVenda)}
-              valorVendaRotulo="Valor venda"
-              podeVerCusto={podeVerCusto}
-            />
-          </div>
 
-          <div className={styles.ponte}>
-            <div className={styles.ponteTitulo}>Conferência</div>
-            <div className={styles.ponteConta}>
-              <span>{pecas(d.abertura.pecas)}</span>
-              <em>+</em>
-              <span>{pecas(d.compras.pecas)}</span>
-              <em>−</em>
-              <span>{pecas(d.vendas.pecas)}</span>
-              <em>{d.outras.pecas < 0 ? "−" : "+"}</em>
-              <span>{pecas(Math.abs(d.outras.pecas))}</span>
-              <em>=</em>
-              <strong>{pecas(d.fechamento.pecas)} peças</strong>
-            </div>
-            {podeVerCusto && (
-              <div className={styles.ponteConta}>
-                <span>{brl(d.abertura.custo)}</span>
-                <em>+</em>
-                <span>{brl(d.compras.custo)}</span>
-                <em>−</em>
-                <span>{brl(d.vendas.custo)}</span>
-                <em>{d.outras.custo < 0 ? "−" : "+"}</em>
-                <span>{brl(Math.abs(d.outras.custo))}</span>
-                <em>=</em>
-                <strong>{brl(d.fechamento.custo)} a custo</strong>
+          <div className={styles.grid}>
+            {/* ─── Estoque: abertura → fechamento ─── */}
+            <div className={`${styles.card} ${styles.cardEstoque} ${styles.tomEstoque}`}>
+              <div className={styles.cardTopo}>
+                <div className={styles.cardIcone}>
+                  <IconeEstoque />
+                </div>
+                <div className={styles.cardTitulo}>Estoque</div>
               </div>
-            )}
+
+              <div className={styles.estoqueColunas}>
+                <div className={`${styles.estoqueColuna} ${styles.colAbertura}`}>
+                  <div className={styles.momento}>
+                    <span className={styles.momentoNome}>Abertura</span>
+                    <span className={styles.momentoData}>{inicio}</span>
+                  </div>
+                  <Pecas valor={d.abertura.pecas} />
+                  <Valores custo={d.abertura.custo} valorVenda={d.abertura.valorVenda} rotuloVenda="Valor venda" podeVerCusto={podeVerCusto} />
+                </div>
+
+                <div className={styles.seta} aria-hidden>
+                  <svg {...svg} width={18} height={18}>
+                    <path d="M5 12h14" />
+                    <path d="M13 6l6 6-6 6" />
+                  </svg>
+                </div>
+
+                <div className={`${styles.estoqueColuna} ${styles.colFechamento}`}>
+                  <div className={styles.momento}>
+                    <span className={styles.momentoNome}>Fechamento</span>
+                    <span className={styles.momentoData}>{fimEhHoje ? "estoque atual" : fim}</span>
+                  </div>
+                  <Pecas valor={d.fechamento.pecas} />
+                  <Valores custo={d.fechamento.custo} valorVenda={d.fechamento.valorVenda} rotuloVenda="Valor venda" podeVerCusto={podeVerCusto} />
+                </div>
+              </div>
+            </div>
+
+            {/* ─── Entradas ─── */}
+            <div className={`${styles.card} ${styles.tomEntradas}`}>
+              <div className={styles.cardTopo}>
+                <div className={styles.cardIcone}>
+                  <IconeEntradas />
+                </div>
+                <div>
+                  <div className={styles.cardTitulo}>Entradas</div>
+                  <div className={styles.cardLegenda}>mercadoria recebida na matriz</div>
+                </div>
+              </div>
+              <Pecas valor={d.entradas.pecas} />
+              <Valores custo={d.entradas.custo} valorVenda={d.entradas.valorVenda} rotuloVenda="Valor venda" podeVerCusto={podeVerCusto} />
+            </div>
+
+            {/* ─── Vendas ─── */}
+            <div className={`${styles.card} ${styles.tomVendas}`}>
+              <div className={styles.cardTopo}>
+                <div className={styles.cardIcone}>
+                  <IconeVendas />
+                </div>
+                <div>
+                  <div className={styles.cardTitulo}>Vendas</div>
+                  <div className={styles.cardLegenda}>faturamento oficial · lojas + e-commerce</div>
+                </div>
+              </div>
+              <Pecas valor={d.vendas.pecas} />
+              <Valores custo={d.vendas.custo} valorVenda={d.vendas.valorLiquido} rotuloVenda="Faturamento" podeVerCusto={podeVerCusto} />
+            </div>
           </div>
 
           <ul className={styles.notas}>
             <li>
-              <strong>Abertura e fechamento</strong> são o saldo real em cada data: o estoque de hoje do Linx com todos os
-              movimentos desfeitos até ali (vendas, trocas, NFs, romaneios, ajustes). Abertura = &quot;Início do período&quot; da aba Estoque.
+              <strong>Abertura e fechamento</strong> são o saldo real em cada data (abertura = &quot;Início do período&quot; da aba Estoque).
             </li>
             <li>
-              <strong>Vendas</strong> = faturamento oficial (trocas abatidas), o mesmo número do Gerador de Relatórios → Vendas / Faturamento.
+              <strong>Vendas</strong> = faturamento oficial com trocas abatidas, o mesmo número do Gerador de Relatórios → Vendas / Faturamento.
             </li>
             <li>
-              <strong>Outras movimentações</strong> = tudo o mais que mexeu no estoque no período, para a conta fechar.
-              Só as linhas da tela entram (sem Private Label etc.).
-            </li>
-            <li>
-              <strong>Valor venda</strong> do estoque = peças × preço de venda do cadastro
+              <strong>Valor venda</strong> do estoque e das entradas = peças × preço de venda do cadastro
               {podeVerCusto && <>; <strong>valor custo</strong> = peças × custo de reposição do cadastro</>}.
             </li>
           </ul>
