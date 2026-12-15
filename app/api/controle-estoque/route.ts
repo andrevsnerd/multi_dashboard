@@ -13,8 +13,9 @@ import {
   fetchCategoriasComGiro,
   fetchProdutosParados,
 } from '@/lib/repositories/controleEstoque';
+import { fetchVisaoFaturamento } from '@/lib/repositories/controleEstoqueFaturamento';
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -48,8 +49,14 @@ export async function GET(request: Request) {
   try {
     switch (dataType) {
       case 'kpis': {
-        const kpis = await fetchEstoqueKPIs({ company, filial, range, ...filters });
+        // Início do período = saldo verdadeiro (8 fontes de movimento), não a conta aproximada.
+        const kpis = await fetchEstoqueKPIs({ company, filial, range, ...filters, aberturaPorMovimento: true });
         return NextResponse.json({ data: kpis });
+      }
+      case 'faturamento': {
+        // Aba "Visão Faturamento": abertura/compras/vendas/fechamento + faturamento oficial.
+        const visao = await fetchVisaoFaturamento({ company, filial, range, ...filters });
+        return NextResponse.json({ data: visao });
       }
       case 'categorias': {
         const filtrarEstoquePorGiro = searchParams.get('filtrarEstoquePorGiro') === '1' || searchParams.get('filtrarEstoquePorGiro') === 'true';
@@ -63,6 +70,7 @@ export async function GET(request: Request) {
           ...filters,
           filtrarEstoquePorGiro,
           giroDias: Number.isFinite(giroDias) ? giroDias : undefined,
+          aberturaPorMovimento: true,
         });
         return NextResponse.json({ data: categorias });
       }

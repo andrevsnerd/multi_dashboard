@@ -788,6 +788,19 @@ export interface ControleEstoqueParams {
    * Consumidores que não passam mantêm o comportamento atual (ELETRONICOS).
    */
   nerdLinha?: string | null;
+  /**
+   * (fetchEstoqueKPIs) Soma também peças × PRECO_REPOSICAO_1 e devolve `ponte`.
+   * Opcional e aditivo: sem ele as queries ficam idênticas às de antes.
+   */
+  incluirPrecoVenda?: boolean;
+  /**
+   * (fetchEstoqueKPIs / fetchEstoquePorCategoria) "Início do período" = saldo VERDADEIRO
+   * reconstruído pelas 8 fontes de movimento (fetchEstoqueReconstruido), em vez da conta
+   * antiga "atual − entradas + vendas" (que ignorava ajustes, transferências, trocas…).
+   * Com ele, fetchEstoqueKPIs devolve também `ponte` (abertura, compras e fechamento na
+   * data final do período). Usado pela tela Controle de Estoque.
+   */
+  aberturaPorMovimento?: boolean;
 }
 
 
@@ -1359,6 +1372,29 @@ export interface EstoqueKPI {
   estoqueTotalAnterior: number;
   valorEmEstoqueAnterior: number;
   vendasMesAnterior: number;
+  /**
+   * Abertura (= "Início do período"), compras e fechamento (= estoque atual) com custo e
+   * valor de venda. Só vem com `incluirPrecoVenda` (aba Visão Faturamento do Controle de
+   * Estoque); os demais consumidores não pagam o custo extra. VENDAS não saem daqui: na aba
+   * elas vêm do faturamento oficial.
+   */
+  ponte?: EstoquePontePeriodo;
+}
+
+export interface EstoquePonteLinha {
+  pecas: number;
+  /** Peças × CUSTO_REPOSICAO1 (mesma valorização do "Valor em estoque"). */
+  custo: number;
+  /** Peças × PRECO_REPOSICAO_1 (preço de venda da tabela mestre PRODUTOS). */
+  valorVenda: number;
+}
+
+export interface EstoquePontePeriodo {
+  abertura: EstoquePonteLinha;
+  compras: EstoquePonteLinha;
+  fechamento: EstoquePonteLinha;
+  /** Só com aberturaPorMovimento: peças movidas no período por fonte. */
+  fontes?: EstoqueFontesMovimento;
 }
 
 export interface CategoriaEstoque {
@@ -1463,8 +1499,26 @@ export async function fetchEstoqueKPIs({
   produtoId,
   produtoSearchTerm,
   filterByRegistrationDate = false,
+  incluirPrecoVenda = false,
+  aberturaPorMovimento = false,
 }: ControleEstoqueParams): Promise<EstoqueKPI> {
+  // Saldo verdadeiro no início/fim do período — roda em paralelo às queries abaixo.
+  const reconstrucaoPromise = aberturaPorMovimento
+    ? (() => {
+        const { start, end } = resolveRange(range);
+        return fetchEstoqueReconstruido({ company, filial, grupos, linhas, colecoes, subgrupos, grades, ini: start, fim: end });
+      })()
+    : null;
+  // Evita "unhandled rejection" se a query principal falhar antes do await.
+  reconstrucaoPromise?.catch(() => undefined);
   return withRequest(async (request) => {
+    // Valor de venda = PRECO_REPOSICAO_1 da tabela mestre PRODUTOS (mesmo par custo/preço do
+    // Gerador, ver fetchProdutosCustoPrecoMestre). Desligado, a coluna some: query idêntica.
+    const precoCol = (qtdeExpr: string, alias: string, produtoAlias = 'p') =>
+      incluirPrecoVenda
+        ? `, SUM((${qtdeExpr}) * ISNULL(${produtoAlias}.PRECO_REPOSICAO_1, 0)) AS ${alias}`
+        : '';
+
     // Usar o período selecionado pelo usuário (range) para calcular vendas
     const { start: periodoStartKPI, end: periodoEndKPI } = resolveRange(range);
     
@@ -1534,6 +1588,7 @@ export async function fetchEstoqueKPIs({
         SUM(CASE WHEN e.ESTOQUE > 0 THEN e.ESTOQUE ELSE 0 END) AS estoqueTotal,
         SUM(CASE WHEN e.ESTOQUE > 0 THEN e.ESTOQUE * ISNULL(p.CUSTO_REPOSICAO1, 0) ELSE 0 END) AS valorTotal,
         COUNT(DISTINCT CASE WHEN e.ESTOQUE > 0 THEN ${categoriaFieldKPI} END) AS categoriasAtivas
+        ${precoCol('CASE WHEN e.ESTOQUE > 0 THEN e.ESTOQUE ELSE 0 END', 'valorTabela')}
       FROM ESTOQUE_PRODUTOS e WITH (NOLOCK)
       LEFT JOIN PRODUTOS p WITH (NOLOCK) ON e.PRODUTO = p.PRODUTO
       WHERE 1=1
@@ -1558,6 +1613,7 @@ export async function fetchEstoqueKPIs({
       estoqueTotal: number | null;
       valorTotal: number | null;
       categoriasAtivas: number | null;
+      valorTabela?: number | null;
     }>(estoqueQuery);
 
     const estoqueRow = estoqueResult.recordset[0] ?? {
@@ -1761,6 +1817,7 @@ export async function fetchEstoqueKPIs({
       SELECT 
         SUM(CAST(P.QTDE AS FLOAT)) AS entradas,
         SUM(CAST(P.QTDE AS FLOAT) * ISNULL(pr.CUSTO_REPOSICAO1, 0)) AS valorEntradas
+        ${precoCol('CAST(P.QTDE AS FLOAT)', 'valorTabelaEntradas', 'pr')}
       FROM ESTOQUE_PROD_ENT AS E WITH (NOLOCK)
       LEFT JOIN ESTOQUE_PROD1_ENT AS P WITH (NOLOCK) ON E.ROMANEIO_PRODUTO = P.ROMANEIO_PRODUTO
       LEFT JOIN PRODUTOS pr WITH (NOLOCK) ON pr.PRODUTO = P.PRODUTO
@@ -1794,13 +1851,15 @@ export async function fetchEstoqueKPIs({
     const entradasPeriodoResult = await request.query<{
       entradas: number | null;
       valorEntradas: number | null;
+      valorTabelaEntradas?: number | null;
     }>(entradasPeriodoQuery);
 
     // Buscar vendas do período selecionado
     const vendasPeriodoQuery = `
-      SELECT 
+      SELECT
         SUM(vp.QTDE - ISNULL(vp.QTDE_CANCELADA, 0)) AS vendas,
         SUM((vp.QTDE - ISNULL(vp.QTDE_CANCELADA, 0)) * ISNULL(p.CUSTO_REPOSICAO1, 0)) AS valorVendas
+        ${precoCol('vp.QTDE - ISNULL(vp.QTDE_CANCELADA, 0)', 'valorTabelaVendas')}
       FROM W_CTB_LOJA_VENDA_PEDIDO_PRODUTO vp WITH (NOLOCK)
       LEFT JOIN PRODUTOS p WITH (NOLOCK) ON vp.PRODUTO = p.PRODUTO
       WHERE vp.DATA_VENDA >= @periodoStartKPI
@@ -1823,12 +1882,14 @@ export async function fetchEstoqueKPIs({
     const vendasPeriodoResult = await request.query<{
       vendas: number | null;
       valorVendas: number | null;
+      valorTabelaVendas?: number | null;
     }>(vendasPeriodoQuery);
 
     // Buscar e-commerce do período selecionado (apenas para ScarfMe)
     // Usar a mesma lógica das categorias individuais para garantir consistência
     let ecommercePeriodo = 0;
     let valorEcommercePeriodo = 0;
+    let valorTabelaEcommercePeriodo = 0;
     if (company === 'scarfme') {
       const companyConfig = await resolveCompanyLive(company);
       if (companyConfig) {
@@ -1861,8 +1922,9 @@ export async function fetchEstoqueKPIs({
             SELECT 
               SUM(CAST(fp.QTDE AS FLOAT)) AS ecommerce,
               SUM(CAST(fp.QTDE AS FLOAT) * ISNULL(p.CUSTO_REPOSICAO1, 0)) AS valorEcommerce
+              ${precoCol('CAST(fp.QTDE AS FLOAT)', 'valorTabelaEcommerce')}
             FROM FATURAMENTO f WITH (NOLOCK)
-            JOIN W_FATURAMENTO_PROD_02 fp WITH (NOLOCK) 
+            JOIN W_FATURAMENTO_PROD_02 fp WITH (NOLOCK)
               ON f.FILIAL = fp.FILIAL AND f.NF_SAIDA = fp.NF_SAIDA AND f.SERIE_NF = fp.SERIE_NF
             LEFT JOIN PRODUTOS p WITH (NOLOCK) ON p.PRODUTO = fp.PRODUTO
             WHERE f.EMISSAO >= @periodoStartKPIEcommerce
@@ -1886,10 +1948,12 @@ export async function fetchEstoqueKPIs({
           const ecommercePeriodoResult = await request.query<{
             ecommerce: number | null;
             valorEcommerce: number | null;
+            valorTabelaEcommerce?: number | null;
           }>(ecommercePeriodoQuery);
 
           ecommercePeriodo = Number(ecommercePeriodoResult.recordset[0]?.ecommerce ?? 0);
           valorEcommercePeriodo = Number(ecommercePeriodoResult.recordset[0]?.valorEcommerce ?? 0);
+          valorTabelaEcommercePeriodo = Number(ecommercePeriodoResult.recordset[0]?.valorTabelaEcommerce ?? 0);
         }
       }
     }
@@ -1922,6 +1986,53 @@ export async function fetchEstoqueKPIs({
     const vendasTotalMes = vendasVarejoMes + ecommerceVendasMes;
     const vendasTotalMesAnterior = vendasVarejoMesAnterior + ecommerceVendasMesAnterior;
 
+    // Abertura/compras/fechamento com valor de venda. A abertura em valor de venda usa
+    // exatamente a mesma fórmula de `valorEmEstoqueAnterior` acima, só trocando o custo
+    // pelo PRECO_REPOSICAO_1.
+    let ponte: EstoquePontePeriodo | undefined;
+    if (incluirPrecoVenda) {
+      const valorVendaAtual = Number(estoqueRow.valorTabela ?? 0);
+      const valorVendaEntradas = Number(entradasPeriodoResult.recordset[0]?.valorTabelaEntradas ?? 0);
+      const valorVendaVendas = Number(vendasPeriodoResult.recordset[0]?.valorTabelaVendas ?? 0);
+      ponte = {
+        abertura: {
+          pecas: estoqueAnterior,
+          custo: valorEmEstoqueAnterior,
+          valorVenda: Math.max(0, valorVendaAtual - valorVendaEntradas + valorVendaVendas + valorTabelaEcommercePeriodo),
+        },
+        compras: {
+          pecas: Math.round(entradasPeriodo),
+          custo: valorEntradasPeriodo,
+          valorVenda: valorVendaEntradas,
+        },
+        fechamento: {
+          pecas: Math.round(estoqueAtual),
+          custo: valorEmEstoqueAtual,
+          valorVenda: valorVendaAtual,
+        },
+      };
+    }
+
+    // Início do período VERDADEIRO (8 fontes de movimento) substitui a conta antiga.
+    if (reconstrucaoPromise) {
+      const tot = somarEstoqueReconstruido(await reconstrucaoPromise);
+      return {
+        estoqueTotal: Math.round(estoqueAtual),
+        valorEmEstoque: valorEmEstoqueAtual,
+        vendasEsteMes: vendasTotalMes,
+        categoriasAtivas: Number(estoqueRow.categoriasAtivas ?? 0),
+        estoqueTotalAnterior: Math.round(tot.ini.pecas),
+        valorEmEstoqueAnterior: tot.ini.custo,
+        vendasMesAnterior: vendasTotalMesAnterior,
+        ponte: {
+          abertura: { pecas: Math.round(tot.ini.pecas), custo: tot.ini.custo, valorVenda: tot.ini.valorVenda },
+          compras: { pecas: Math.round(tot.compras.pecas), custo: tot.compras.custo, valorVenda: tot.compras.valorVenda },
+          fechamento: { pecas: Math.round(tot.fim.pecas), custo: tot.fim.custo, valorVenda: tot.fim.valorVenda },
+          fontes: tot.fontes,
+        },
+      };
+    }
+
     return {
       estoqueTotal: Math.round(estoqueAtual),
       valorEmEstoque: valorEmEstoqueAtual,
@@ -1930,6 +2041,7 @@ export async function fetchEstoqueKPIs({
       estoqueTotalAnterior: estoqueAnterior,
       valorEmEstoqueAnterior: valorEmEstoqueAnterior,
       vendasMesAnterior: vendasTotalMesAnterior,
+      ...(ponte ? { ponte } : {}),
     };
   });
 }
@@ -1949,7 +2061,18 @@ export async function fetchEstoquePorCategoria({
   grades,
   filtrarEstoquePorGiro = false,
   giroDias,
+  aberturaPorMovimento = false,
 }: ControleEstoqueParams): Promise<CategoriaEstoque[]> {
+  // Início do período verdadeiro por categoria (8 fontes). Com giro ligado o estoque do
+  // card é outro recorte (só itens da faixa), então lá segue a conta antiga.
+  const usaReconstrucao = aberturaPorMovimento && !filtrarEstoquePorGiro;
+  const reconstrucaoPromise = usaReconstrucao
+    ? (() => {
+        const { start, end } = resolveRange(range);
+        return fetchEstoqueReconstruido({ company, filial, grupos, linhas, colecoes, subgrupos, grades, ini: start, fim: end });
+      })()
+    : null;
+  reconstrucaoPromise?.catch(() => undefined);
   return withRequest(async (request) => {
     const now = new Date();
     const currentYear = now.getFullYear();
@@ -2641,6 +2764,21 @@ export async function fetchEstoquePorCategoria({
       }
     });
     
+    // Início do período verdadeiro por chave; categorias que tinham estoque no início e
+    // zeraram (sem venda) também entram, senão a soma dos cards perde esse saldo.
+    const inicioPorChave = new Map<string, number>();
+    if (reconstrucaoPromise) {
+      for (const r of await reconstrucaoPromise) {
+        const chave = chaveCategoriaEstoque(r);
+        inicioPorChave.set(chave, (inicioPorChave.get(chave) ?? 0) + r.ini.pecas);
+        if (r.ini.pecas > 0 && !categoriasUnicasVendas.has(chave)) {
+          categoriasUnicasVendas.set(chave, {
+            categoria: r.categoria, linha: r.linha, subgrupo: r.subgrupo, grade: r.grade, colecao: r.colecao,
+          });
+        }
+      }
+    }
+
     // Criar um mapa de estoque por chave
     const estoquePorChave = new Map<string, { estoqueAtual: number; custoTotal: number }>();
     estoqueResult.recordset.forEach(row => {
@@ -2771,9 +2909,9 @@ export async function fetchEstoquePorCategoria({
       // Vendas e e-commerce realmente reduzem o estoque total
       // Entradas na matriz aumentam o estoque total (são compras reais)
       // Transferências não são consideradas aqui (já filtradas na query de entradas)
-      const estoquePeriodoAnterior = Math.max(0, Math.round(
-        estoqueAtual - entradasSemana + vendasSemana + ecommerceSemana
-      ));
+      const estoquePeriodoAnterior = reconstrucaoPromise
+        ? Math.round(inicioPorChave.get(chaveCategoria) ?? 0)
+        : Math.max(0, Math.round(estoqueAtual - entradasSemana + vendasSemana + ecommerceSemana));
 
       // Calcular diferença do período (quantidade real, não percentual)
       const diferencaPeriodo = Math.round(estoqueAtual - estoquePeriodoAnterior);
@@ -2799,8 +2937,8 @@ export async function fetchEstoquePorCategoria({
     });
     
     // Filtrar apenas categorias que têm estoque OU vendas (para não mostrar categorias vazias)
-    const categoriasFiltradas = categorias.filter(cat => 
-      cat.estoqueAtual > 0 || cat.vendasPeriodo > 0
+    const categoriasFiltradas = categorias.filter(cat =>
+      cat.estoqueAtual > 0 || cat.vendasPeriodo > 0 || cat.estoqueSemanaPassada > 0
     );
 
     return categoriasFiltradas.sort((a, b) => b.estoqueAtual - a.estoqueAtual);
@@ -9923,4 +10061,359 @@ export async function fetchEstoqueRedePorProduto({
       negativeStock: Number(r.negativeStock ?? 0),
     }));
   });
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ESTOQUE NUMA DATA PASSADA — reconstrução pelas 8 fontes de movimento
+// ════════════════════════════════════════════════════════════════════════════
+
+export interface EstoqueValorado {
+  pecas: number;
+  /** Peças × CUSTO_REPOSICAO1. */
+  custo: number;
+  /** Peças × PRECO_REPOSICAO_1. */
+  valorVenda: number;
+}
+
+export interface EstoqueReconstruidoLinha {
+  categoria: string;
+  linha: string;
+  subgrupo: string;
+  grade: string;
+  colecao: string;
+  /** Saldo no instante `ini` (início do período). */
+  ini: EstoqueValorado;
+  /** Saldo no instante `fim` (fim do período; = estoque atual quando fim ≥ hoje). */
+  fim: EstoqueValorado;
+  /** Compras no período (entradas na matriz, mesma definição da tela), só se a matriz está no escopo. */
+  compras: EstoqueValorado;
+  /** Peças movidas no período [ini, fim) por fonte, com o sinal de estoque (sem o corte de negativos). */
+  fontes: EstoqueFontesMovimento;
+}
+
+export interface EstoqueFontesMovimento {
+  /** + romaneio de entrada (ESTOQUE_PROD_ENT) */
+  ent: number;
+  /** − romaneio de saída (ESTOQUE_PROD_SAI) */
+  sai: number;
+  /** ± ajuste de contagem (CTG_AJUSTE) */
+  ctg: number;
+  /** + entrada de loja (LOJA_ENTRADAS) */
+  le: number;
+  /** − saída de loja (LOJA_SAIDAS) */
+  ls: number;
+  /** − venda de loja (LOJA_VENDA_PRODUTO.QTDE) */
+  ven: number;
+  /** + troca/devolução (LOJA_VENDA_TROCA) */
+  tro: number;
+  /** − NF de saída para fora do escopo, qualquer natureza (FATURAMENTO_PROD) */
+  nf: number;
+  /** − NF de saída para uma filial do escopo (transferência entre CNPJs) */
+  nft: number;
+  /**
+   * − venda (+ troca) lançada numa filial de venda do recorte cujo estoque NÃO está no escopo
+   * (ex.: loja vendendo no CNPJ antigo). Entra no faturamento oficial, mas não baixa este estoque.
+   */
+  venx: number;
+}
+
+/**
+ * Saldo de estoque em duas datas (início e fim do período), no MESMO escopo da tela
+ * (filial de estoque, filtros de produto, linhas excluídas, NERD = ELETRONICOS).
+ *
+ * Âncora = ESTOQUE_PRODUTOS.ESTOQUE de HOJE (o número do Linx, nunca calculado). Daí se
+ * DESFAZ cada movimento ocorrido a partir da data: saldo(d) = ESTOQUE − Σ movimentos ≥ d.
+ * As fontes e os sinais são os 8 do CLAUDE.md, copiados de app/api/extrato-produto/route.ts:
+ *   + ESTOQUE_PROD_ENT/PROD1_ENT   − ESTOQUE_PROD_SAI/PROD1_SAI   + CTG_AJUSTE (ajustado)
+ *   + LOJA_ENTRADAS                − LOJA_SAIDAS                  − LOJA_VENDA_PRODUTO (QTDE)
+ *   + LOJA_VENDA_TROCA             − FATURAMENTO/FATURAMENTO_PROD (não cancelada, qualquer natureza)
+ * Nunca subtrai QTDE_CANCELADA, nunca soma ENTRADAS (NF de compra). Por SKU (filial ×
+ * produto × cor); saldo negativo não conta (mesma régua do "Estoque total").
+ */
+export async function fetchEstoqueReconstruido({
+  company,
+  filial,
+  grupos,
+  linhas,
+  colecoes,
+  subgrupos,
+  grades,
+  ini,
+  fim,
+}: ControleEstoqueParams & { ini: Date; fim: Date }): Promise<EstoqueReconstruidoLinha[]> {
+  return withRequest(async (request) => {
+    const companyConfig = await resolveCompanyLive(company);
+    const estoqueFilialFilter = await buildFilialFilter(request, company, filial, 'e');
+    const grupoFilter = buildGrupoFilter(request, company, grupos, 'p');
+    const linhaFilter = buildLinhaFilter(request, company, linhas, 'p');
+    const colecaoFilter = buildColecaoFilter(request, company, colecoes, 'p');
+    const subgrupoFilter = buildSubgrupoFilter(request, company, subgrupos, 'p');
+    const gradeFilter = buildGradeFilter(request, company, grades, 'p');
+    const exclusionFilter = buildExclusionFilter(request, company, 'p', 'excludedLineRecon');
+    const nerdOnlyEletronicosFilter = buildNerdOnlyLinhaEletronicosFilter(company, 'p');
+    // Mesmos campos/chave de categoria de fetchEstoquePorCategoria.
+    const categoriaField = company === 'nerd'
+      ? `ISNULL(p.GRUPO_PRODUTO, 'SEM GRUPO')`
+      : `ISNULL(p.LINHA, 'SEM LINHA')`;
+
+    request.input('rcIni', sql.DateTime, ini);
+    request.input('rcFim', sql.DateTime, fim);
+
+    // Compras = definição da tela (entradas na matriz, sem as devoluções das lojas no mesmo dia).
+    const matrizFiliais = company === 'scarfme' ? ['SCARF ME - MATRIZ'] : company === 'nerd' ? ['NERD'] : [];
+    matrizFiliais.forEach((f, i) => request.input(`rcMatriz${i}`, sql.VarChar, f));
+    const matrizIn = matrizFiliais.length > 0
+      ? `AND RTRIM(LTRIM(E.FILIAL)) IN (${matrizFiliais.map((_, i) => `@rcMatriz${i}`).join(', ')})`
+      : 'AND 1=0';
+    const ecommerceFilials = companyConfig?.ecommerceFilials ?? [];
+    const lojasNormais = (companyConfig?.filialFilters['inventory'] ?? []).filter(
+      (f) => !matrizFiliais.includes(f) && !ecommerceFilials.includes(f)
+    );
+    lojasNormais.forEach((f, i) => request.input(`rcLoja${i}`, sql.VarChar, f));
+    const lojasIn = lojasNormais.length > 0
+      ? `AND S.FILIAL IN (${lojasNormais.map((_, i) => `@rcLoja${i}`).join(', ')})`
+      : 'AND 1=0';
+
+    // Filiais onde a VENDA do recorte é lançada. Venda lançada numa filial cujo estoque não está
+    // no escopo (ex.: loja que vende no CNPJ antigo e guarda estoque na perna nova) não baixa o
+    // estoque da tela — vira a fonte VENX, para a aba Faturamento mostrar isso à parte.
+    const vendasTodas = companyConfig?.filialFilters['sales'] ?? [];
+    let filiaisVenda: string[];
+    if (!filial) filiaisVenda = [...vendasTodas, ...ecommerceFilials];
+    else if (filial === VAREJO_VALUE) filiaisVenda = vendasTodas.filter((f) => !ecommerceFilials.includes(f));
+    else {
+      const viva = (await liveNameForIncoming(filial)) ?? filial;
+      filiaisVenda = companyConfig ? getFilialGroupMembers(companyConfig, viva) : [viva];
+    }
+    filiaisVenda = [...new Set(filiaisVenda.map((f) => f.trim()).filter(Boolean))];
+    filiaisVenda.forEach((f, i) => request.input(`rcVenda${i}`, sql.VarChar, f));
+    const filiaisVendaIn = filiaisVenda.length > 0 ? filiaisVenda.map((_, i) => `@rcVenda${i}`).join(', ') : "''";
+
+    const query = `
+      WITH base AS (
+        SELECT RTRIM(LTRIM(e.FILIAL)) AS FILIAL, e.PRODUTO, RTRIM(ISNULL(e.COR_PRODUTO, '')) AS COR,
+               ISNULL(e.ESTOQUE, 0) AS ESTOQUE
+        FROM ESTOQUE_PRODUTOS e WITH (NOLOCK)
+        LEFT JOIN PRODUTOS p WITH (NOLOCK) ON e.PRODUTO = p.PRODUTO
+        WHERE 1=1
+          ${estoqueFilialFilter}
+          ${grupoFilter}
+          ${linhaFilter}
+          ${colecaoFilter}
+          ${subgrupoFilter}
+          ${gradeFilter}
+          ${exclusionFilter}
+          ${nerdOnlyEletronicosFilter}
+          AND ${categoriaField} <> ''
+          AND ${categoriaField} <> 'SEM GRUPO'
+          AND ${categoriaField} <> 'SEM LINHA'
+          ${buildCategoriaExcludeNerd(company, categoriaField)}
+      ),
+      filiaisEscopo AS (SELECT DISTINCT FILIAL FROM base),
+      -- Movimentos desde @rcIni, com sinal de estoque. DT decide se cai também depois de @rcFim.
+      mv AS (
+        SELECT RTRIM(LTRIM(e.FILIAL)) AS FILIAL, i.PRODUTO, RTRIM(ISNULL(i.COR_PRODUTO, '')) AS COR, i.QTDE AS Q, e.EMISSAO AS DT, 'ENT' AS SRC
+        FROM ESTOQUE_PROD_ENT e WITH (NOLOCK)
+        JOIN ESTOQUE_PROD1_ENT i WITH (NOLOCK) ON e.ROMANEIO_PRODUTO = i.ROMANEIO_PRODUTO
+          AND (i.FILIAL IS NULL OR LTRIM(RTRIM(i.FILIAL)) = '' OR i.FILIAL = e.FILIAL)
+        WHERE e.EMISSAO >= @rcIni
+        UNION ALL
+        SELECT RTRIM(LTRIM(s.FILIAL)), i.PRODUTO, RTRIM(ISNULL(i.COR_PRODUTO, '')), -i.QTDE, s.EMISSAO, 'SAI'
+        FROM ESTOQUE_PROD_SAI s WITH (NOLOCK)
+        JOIN ESTOQUE_PROD1_SAI i WITH (NOLOCK) ON s.ROMANEIO_PRODUTO = i.ROMANEIO_PRODUTO
+          AND (i.FILIAL IS NULL OR LTRIM(RTRIM(i.FILIAL)) = '' OR i.FILIAL = s.FILIAL)
+        WHERE s.EMISSAO >= @rcIni
+        UNION ALL
+        SELECT RTRIM(LTRIM(c.FILIAL)), a.PRODUTO, RTRIM(ISNULL(a.COR_PRODUTO, '')), a.QTDE_AJUSTE, c.EMISSAO, 'CTG'
+        FROM ESTOQUE_PROD_CONTAGEM c WITH (NOLOCK)
+        JOIN ESTOQUE_PROD_CTG_AJUSTE a WITH (NOLOCK) ON c.NOME_CONTAGEM = a.NOME_CONTAGEM
+        WHERE c.ESTOQUE_AJUSTADO = 1 AND c.EMISSAO >= @rcIni
+        UNION ALL
+        SELECT RTRIM(LTRIM(l.FILIAL)), lp.PRODUTO, RTRIM(ISNULL(lp.COR_PRODUTO, '')), lp.QTDE_ENTRADA, l.EMISSAO, 'LE'
+        FROM LOJA_ENTRADAS l WITH (NOLOCK)
+        JOIN LOJA_ENTRADAS_PRODUTO lp WITH (NOLOCK) ON l.FILIAL = lp.FILIAL AND l.ROMANEIO_PRODUTO = lp.ROMANEIO_PRODUTO
+        WHERE l.EMISSAO >= @rcIni
+        UNION ALL
+        SELECT RTRIM(LTRIM(l.FILIAL)), lp.PRODUTO, RTRIM(ISNULL(lp.COR_PRODUTO, '')), -lp.QTDE_SAIDA, l.EMISSAO, 'LS'
+        FROM LOJA_SAIDAS l WITH (NOLOCK)
+        JOIN LOJA_SAIDAS_PRODUTO lp WITH (NOLOCK) ON l.FILIAL = lp.FILIAL AND l.ROMANEIO_PRODUTO = lp.ROMANEIO_PRODUTO
+        WHERE l.EMISSAO >= @rcIni
+        UNION ALL
+        -- Venda: o movimento é QTDE, e só (nunca subtrair QTDE_CANCELADA).
+        SELECT RTRIM(LTRIM(f.FILIAL)), vp.PRODUTO, RTRIM(ISNULL(vp.COR_PRODUTO, '')), -vp.QTDE, vp.DATA_VENDA, 'VEN'
+        FROM LOJA_VENDA_PRODUTO vp WITH (NOLOCK)
+        JOIN FILIAIS f WITH (NOLOCK) ON f.COD_FILIAL = vp.CODIGO_FILIAL
+        WHERE vp.DATA_VENDA >= @rcIni AND vp.QTDE > 0 AND ISNULL(vp.NAO_MOVIMENTA_ESTOQUE, 0) = 0
+        UNION ALL
+        -- Troca/devolução: a peça volta ao estoque.
+        SELECT RTRIM(LTRIM(f.FILIAL)), t.PRODUTO, RTRIM(ISNULL(t.COR_PRODUTO, '')), t.QTDE, t.DATA_VENDA, 'TRO'
+        FROM LOJA_VENDA_TROCA t WITH (NOLOCK)
+        JOIN FILIAIS f WITH (NOLOCK) ON f.COD_FILIAL = t.CODIGO_FILIAL
+        WHERE t.DATA_VENDA >= @rcIni AND t.QTDE > 0 AND ISNULL(t.NAO_MOVIMENTA_ESTOQUE, 0) = 0
+        UNION ALL
+        -- NF de saída: qualquer natureza baixa estoque. NFT = NF cujo destinatário é uma filial
+        -- do escopo (transferência entre CNPJs, que volta como entrada na loja); NF = saiu para fora.
+        SELECT RTRIM(LTRIM(fa.FILIAL)), fp.PRODUTO, RTRIM(ISNULL(fp.COR_PRODUTO, '')), -fp.QTDE, fa.EMISSAO,
+               CASE WHEN RTRIM(LTRIM(fa.NOME_CLIFOR)) IN (SELECT FILIAL FROM filiaisEscopo) THEN 'NFT' ELSE 'NF' END
+        FROM FATURAMENTO fa WITH (NOLOCK)
+        JOIN FATURAMENTO_PROD fp WITH (NOLOCK) ON fa.FILIAL = fp.FILIAL AND fa.NF_SAIDA = fp.NF_SAIDA AND fa.SERIE_NF = fp.SERIE_NF
+        WHERE fa.EMISSAO >= @rcIni AND ISNULL(fa.NOTA_CANCELADA, 0) = 0 AND fp.QTDE > 0
+      ),
+      mov AS (
+        SELECT FILIAL, PRODUTO, COR,
+               SUM(Q) AS QI,
+               SUM(CASE WHEN DT >= @rcFim THEN Q ELSE 0 END) AS QF,
+               SUM(CASE WHEN SRC = 'ENT' AND DT < @rcFim THEN Q ELSE 0 END) AS F_ENT,
+               SUM(CASE WHEN SRC = 'SAI' AND DT < @rcFim THEN Q ELSE 0 END) AS F_SAI,
+               SUM(CASE WHEN SRC = 'CTG' AND DT < @rcFim THEN Q ELSE 0 END) AS F_CTG,
+               SUM(CASE WHEN SRC = 'LE' AND DT < @rcFim THEN Q ELSE 0 END) AS F_LE,
+               SUM(CASE WHEN SRC = 'LS' AND DT < @rcFim THEN Q ELSE 0 END) AS F_LS,
+               SUM(CASE WHEN SRC = 'VEN' AND DT < @rcFim THEN Q ELSE 0 END) AS F_VEN,
+               SUM(CASE WHEN SRC = 'TRO' AND DT < @rcFim THEN Q ELSE 0 END) AS F_TRO,
+               SUM(CASE WHEN SRC = 'NF' AND DT < @rcFim THEN Q ELSE 0 END) AS F_NF,
+               SUM(CASE WHEN SRC = 'NFT' AND DT < @rcFim THEN Q ELSE 0 END) AS F_NFT
+        FROM mv
+        GROUP BY FILIAL, PRODUTO, COR
+      ),
+      -- Venda/troca lançada em filial de venda do recorte cujo estoque NÃO está no escopo.
+      -- (Lê só venda/troca direto, para não reprocessar a CTE mv inteira uma segunda vez.)
+      vendaForaEscopo AS (
+        SELECT x.PRODUTO, SUM(x.Q) AS Q
+        FROM (
+          SELECT vp.PRODUTO, -vp.QTDE AS Q, RTRIM(LTRIM(f.FILIAL)) AS FILIAL
+          FROM LOJA_VENDA_PRODUTO vp WITH (NOLOCK)
+          JOIN FILIAIS f WITH (NOLOCK) ON f.COD_FILIAL = vp.CODIGO_FILIAL
+          WHERE vp.DATA_VENDA >= @rcIni AND vp.DATA_VENDA < @rcFim AND vp.QTDE > 0
+            AND ISNULL(vp.NAO_MOVIMENTA_ESTOQUE, 0) = 0
+          UNION ALL
+          SELECT t.PRODUTO, t.QTDE, RTRIM(LTRIM(f.FILIAL))
+          FROM LOJA_VENDA_TROCA t WITH (NOLOCK)
+          JOIN FILIAIS f WITH (NOLOCK) ON f.COD_FILIAL = t.CODIGO_FILIAL
+          WHERE t.DATA_VENDA >= @rcIni AND t.DATA_VENDA < @rcFim AND t.QTDE > 0
+            AND ISNULL(t.NAO_MOVIMENTA_ESTOQUE, 0) = 0
+        ) x
+        WHERE x.FILIAL IN (${filiaisVendaIn})
+          AND x.FILIAL NOT IN (SELECT FILIAL FROM filiaisEscopo)
+          AND x.PRODUTO IN (SELECT PRODUTO FROM base)
+        GROUP BY x.PRODUTO
+      ),
+      sku AS (
+        SELECT b.PRODUTO,
+               b.ESTOQUE - ISNULL(m.QI, 0) AS SI,
+               b.ESTOQUE - ISNULL(m.QF, 0) AS SF,
+               CAST(0 AS FLOAT) AS SC,
+               ISNULL(m.F_ENT, 0) AS F_ENT,
+               ISNULL(m.F_SAI, 0) AS F_SAI,
+               ISNULL(m.F_CTG, 0) AS F_CTG,
+               ISNULL(m.F_LE, 0) AS F_LE,
+               ISNULL(m.F_LS, 0) AS F_LS,
+               ISNULL(m.F_VEN, 0) AS F_VEN,
+               ISNULL(m.F_TRO, 0) AS F_TRO,
+               ISNULL(m.F_NF, 0) AS F_NF,
+               ISNULL(m.F_NFT, 0) AS F_NFT,
+               CAST(0 AS FLOAT) AS F_VENX
+        FROM base b
+        LEFT JOIN mov m ON m.FILIAL = b.FILIAL AND m.PRODUTO = b.PRODUTO AND m.COR = b.COR
+        UNION ALL
+        SELECT P.PRODUTO, 0, 0, CAST(P.QTDE AS FLOAT), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        FROM ESTOQUE_PROD_ENT AS E WITH (NOLOCK)
+        JOIN ESTOQUE_PROD1_ENT AS P WITH (NOLOCK) ON E.ROMANEIO_PRODUTO = P.ROMANEIO_PRODUTO
+          AND (P.FILIAL IS NULL OR LTRIM(RTRIM(P.FILIAL)) = '' OR P.FILIAL = E.FILIAL)
+        WHERE E.EMISSAO >= @rcIni AND E.EMISSAO < @rcFim
+          ${matrizIn}
+          AND EXISTS (
+            SELECT 1 FROM base b
+            WHERE b.FILIAL = RTRIM(LTRIM(E.FILIAL)) AND b.PRODUTO = P.PRODUTO AND b.COR = RTRIM(ISNULL(P.COR_PRODUTO, ''))
+          )
+          AND NOT EXISTS (
+            SELECT 1
+            FROM ESTOQUE_PROD_SAI AS S WITH (NOLOCK)
+            LEFT JOIN ESTOQUE_PROD1_SAI AS PS WITH (NOLOCK) ON S.ROMANEIO_PRODUTO = PS.ROMANEIO_PRODUTO
+            WHERE PS.PRODUTO = P.PRODUTO
+              AND ISNULL(PS.COR_PRODUTO, '') = ISNULL(P.COR_PRODUTO, '')
+              AND CAST(S.EMISSAO AS DATE) = CAST(E.EMISSAO AS DATE)
+              ${lojasIn}
+          )
+        UNION ALL
+        SELECT vx.PRODUTO, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, vx.Q
+        FROM vendaForaEscopo vx
+      )
+      SELECT
+        ${categoriaField} AS categoria,
+        ISNULL(p.LINHA, '') AS linha,
+        ISNULL(p.SUBGRUPO_PRODUTO, '') AS subgrupo,
+        ISNULL(CONVERT(VARCHAR, p.GRADE), '') AS grade,
+        ISNULL(p.COLECAO, '') AS colecao,
+        SUM(CASE WHEN sku.SI > 0 THEN sku.SI ELSE 0 END) AS pecasIni,
+        SUM(CASE WHEN sku.SI > 0 THEN sku.SI * ISNULL(p.CUSTO_REPOSICAO1, 0) ELSE 0 END) AS custoIni,
+        SUM(CASE WHEN sku.SI > 0 THEN sku.SI * ISNULL(p.PRECO_REPOSICAO_1, 0) ELSE 0 END) AS vendaIni,
+        SUM(CASE WHEN sku.SF > 0 THEN sku.SF ELSE 0 END) AS pecasFim,
+        SUM(CASE WHEN sku.SF > 0 THEN sku.SF * ISNULL(p.CUSTO_REPOSICAO1, 0) ELSE 0 END) AS custoFim,
+        SUM(CASE WHEN sku.SF > 0 THEN sku.SF * ISNULL(p.PRECO_REPOSICAO_1, 0) ELSE 0 END) AS vendaFim,
+        SUM(sku.SC) AS pecasCompras,
+        SUM(sku.SC * ISNULL(p.CUSTO_REPOSICAO1, 0)) AS custoCompras,
+        SUM(sku.SC * ISNULL(p.PRECO_REPOSICAO_1, 0)) AS vendaCompras,
+        SUM(sku.F_ENT) AS F_ENT,
+        SUM(sku.F_SAI) AS F_SAI,
+        SUM(sku.F_CTG) AS F_CTG,
+        SUM(sku.F_LE) AS F_LE,
+        SUM(sku.F_LS) AS F_LS,
+        SUM(sku.F_VEN) AS F_VEN,
+        SUM(sku.F_TRO) AS F_TRO,
+        SUM(sku.F_NF) AS F_NF,
+        SUM(sku.F_NFT) AS F_NFT,
+        SUM(sku.F_VENX) AS F_VENX
+      FROM sku
+      LEFT JOIN PRODUTOS p WITH (NOLOCK) ON p.PRODUTO = sku.PRODUTO
+      GROUP BY ${categoriaField}, ISNULL(p.LINHA, ''), ISNULL(p.SUBGRUPO_PRODUTO, ''),
+               ISNULL(CONVERT(VARCHAR, p.GRADE), ''), ISNULL(p.COLECAO, '')
+    `;
+
+    const result = await request.query<Record<string, unknown>>(query);
+    const n = (v: unknown) => Number(v ?? 0) || 0;
+    const t = (v: unknown) => String(v ?? '').trim();
+    return result.recordset.map((r) => ({
+      categoria: t(r.categoria),
+      linha: t(r.linha),
+      subgrupo: t(r.subgrupo),
+      grade: t(r.grade),
+      colecao: t(r.colecao),
+      ini: { pecas: n(r.pecasIni), custo: n(r.custoIni), valorVenda: n(r.vendaIni) },
+      fim: { pecas: n(r.pecasFim), custo: n(r.custoFim), valorVenda: n(r.vendaFim) },
+      compras: { pecas: n(r.pecasCompras), custo: n(r.custoCompras), valorVenda: n(r.vendaCompras) },
+      fontes: {
+        ent: n(r.F_ENT),
+        sai: n(r.F_SAI),
+        ctg: n(r.F_CTG),
+        le: n(r.F_LE),
+        ls: n(r.F_LS),
+        ven: n(r.F_VEN),
+        tro: n(r.F_TRO),
+        nf: n(r.F_NF),
+        nft: n(r.F_NFT),
+        venx: n(r.F_VENX),
+      },
+    }));
+  });
+}
+
+/** Chave de categoria idêntica à de fetchEstoquePorCategoria. */
+export function chaveCategoriaEstoque(r: { categoria: string; linha?: string; subgrupo?: string; grade?: string; colecao?: string }): string {
+  return `${r.categoria?.trim() || ''}|${r.linha?.trim() || ''}|${r.subgrupo?.trim() || ''}|${r.grade?.trim() || ''}|${r.colecao?.trim() || ''}`;
+}
+
+/** Soma as linhas da reconstrução (total da tela). */
+export function somarEstoqueReconstruido(linhas: EstoqueReconstruidoLinha[]) {
+  const z = (): EstoqueValorado => ({ pecas: 0, custo: 0, valorVenda: 0 });
+  const fontes: EstoqueFontesMovimento = { ent: 0, sai: 0, ctg: 0, le: 0, ls: 0, ven: 0, tro: 0, nf: 0, nft: 0, venx: 0 };
+  const tot = { ini: z(), fim: z(), compras: z(), fontes };
+  for (const l of linhas) {
+    for (const k of ['ini', 'fim', 'compras'] as const) {
+      tot[k].pecas += l[k].pecas;
+      tot[k].custo += l[k].custo;
+      tot[k].valorVenda += l[k].valorVenda;
+    }
+    for (const f of Object.keys(fontes) as (keyof EstoqueFontesMovimento)[]) fontes[f] += l.fontes[f];
+  }
+  return tot;
 }

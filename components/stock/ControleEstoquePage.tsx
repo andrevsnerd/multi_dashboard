@@ -24,12 +24,14 @@ import DateRangeFilter, {
 import FilialFilter from "@/components/filters/FilialFilter";
 import MultiSelectFilter, { type MultiSelectOption } from "@/components/filters/MultiSelectFilter";
 import type { CompanyKey } from "@/lib/config/company";
-import { resolveCompany } from "@/lib/config/company";
+import { resolveCompany, VAREJO_VALUE } from "@/lib/config/company";
 import { getCurrentMonthRange } from "@/lib/utils/date";
 import { exportEstoqueConsultaXlsx } from "@/lib/utils/exportEstoqueConsultaXlsx";
 import { setGiroSessionCache } from "@/lib/utils/giro-session-cache";
 import { useAuth } from "@/components/auth/AuthContext";
 import { canSeeCusto } from "@/lib/auth/permissions";
+
+import VisaoFaturamentoPanel from "./VisaoFaturamentoPanel";
 
 import styles from "./ControleEstoquePage.module.css";
 
@@ -383,6 +385,23 @@ export default function ControleEstoquePage({
   const [giroProdutosPorChave, setGiroProdutosPorChave] = useState<Record<string, string[]> | null>(null);
   const [loadingGiro, setLoadingGiro] = useState(false);
   const [exportando, setExportando] = useState(false);
+  // Aba ativa: "estoque" (visão original) ou "faturamento" (visão paralela p/ o financeiro).
+  // Fica na URL (?aba=faturamento) para o financeiro poder salvar o link direto.
+  const [aba, setAba] = useState<"estoque" | "faturamento">("estoque");
+  useEffect(() => {
+    const inicial = new URLSearchParams(window.location.search).get("aba");
+    if (inicial === "faturamento") setAba("faturamento");
+  }, []);
+  const trocarAba = (nova: "estoque" | "faturamento") => {
+    setAba(nova);
+    const url = new URL(window.location.href);
+    if (nova === "faturamento") url.searchParams.set("aba", "faturamento");
+    else url.searchParams.delete("aba");
+    window.history.replaceState(window.history.state, "", url.toString());
+  };
+  // Filtros da última carga completa da aba Estoque: voltar da aba Faturamento sem mexer
+  // em filtro não refaz as 5 consultas.
+  const estoqueCarregadoRef = useRef<string | null>(null);
 
   // Quando o giro é ativado: período do dashboard = últimos X dias (limiar do filtro)
   useEffect(() => {
@@ -1143,6 +1162,13 @@ export default function ControleEstoquePage({
 
   // Carregar dados
   useEffect(() => {
+    // Na aba Visão Faturamento as consultas desta aba não rodam (ela tem a sua própria).
+    // Ao voltar, só recarrega se algum filtro mudou desde a última carga completa.
+    const chaveCarga = JSON.stringify([companyKey, selectedFilial, range.startDate.toISOString(), range.endDate.toISOString(), periodType, selectedGrupos, selectedLinhas, selectedColecoes, selectedSubgrupos, selectedGrades, selectedGiro, retryCount]);
+    if (aba !== "estoque" || estoqueCarregadoRef.current === chaveCarga) {
+      return;
+    }
+
     let active = true;
     const controller = new AbortController();
     // Timeout de 60s: se qualquer fetch travar, aborta e exibe erro em vez de ficar preso em loading
@@ -1168,6 +1194,7 @@ export default function ControleEstoquePage({
           setEvolucao(evolucaoData);
           setVendas(vendasData);
           setPrevisoes(previsoesData);
+          estoqueCarregadoRef.current = chaveCarga;
         }
       } catch (err) {
         if (active) {
@@ -1189,7 +1216,7 @@ export default function ControleEstoquePage({
       controller.abort();
       clearTimeout(timeoutId);
     };
-  }, [companyKey, selectedFilial, range, periodType, selectedGrupos, selectedLinhas, selectedColecoes, selectedSubgrupos, selectedGrades, selectedGiro, retryCount]);
+  }, [aba, companyKey, selectedFilial, range, periodType, selectedGrupos, selectedLinhas, selectedColecoes, selectedSubgrupos, selectedGrades, selectedGiro, retryCount]);
 
   // Buscar categorias com giro quando filtro de giro é selecionado
   useEffect(() => {
@@ -1312,17 +1339,43 @@ export default function ControleEstoquePage({
 
   const currentDate = format(new Date(), "EEEE, d 'De' MMMM 'De' yyyy", { locale: ptBR });
 
-  if (loading) {
+  const abasJsx = (
+    <div className={styles.abas} role="tablist">
+      <button
+        type="button"
+        role="tab"
+        aria-selected={aba === "estoque"}
+        className={`${styles.aba} ${aba === "estoque" ? styles.abaAtiva : ""}`}
+        onClick={() => trocarAba("estoque")}
+      >
+        Visão Estoque
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={aba === "faturamento"}
+        className={`${styles.aba} ${aba === "faturamento" ? styles.abaAtiva : ""}`}
+        onClick={() => trocarAba("faturamento")}
+      >
+        Visão Faturamento
+      </button>
+    </div>
+  );
+
+  // Tela cheia de carregando/erro só vale para a aba Estoque: a Visão Faturamento tem os seus.
+  if (aba === "estoque" && loading) {
     return (
       <div className={styles.wrapper}>
+        {abasJsx}
         <div className={styles.loading}>Carregando dados...</div>
       </div>
     );
   }
 
-  if (error) {
+  if (aba === "estoque" && error) {
     return (
       <div className={styles.wrapper}>
+        {abasJsx}
         <div className={styles.error}>
           {error}
           <button
@@ -1356,6 +1409,169 @@ export default function ControleEstoquePage({
     }
   }
 
+  // Filtros compartilhados pelas duas abas (Estoque e Visão Faturamento).
+  const filtrosJsx = (
+    <div className={styles.filtersRow}>
+      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <DateRangeFilter
+          value={range}
+          onChange={setRange}
+          disabled={!!selectedGiro}
+        />
+        {selectedGiro && (
+          <span style={{ fontSize: "0.75rem", color: "var(--text-secondary, #888)" }} title="Período fixado pela faixa de giro selecionada">
+            (período = faixa do giro)
+          </span>
+        )}
+      </div>
+      <FilialFilter
+        companyKey={companyKey}
+        value={selectedFilial}
+        onChange={setSelectedFilial}
+      />
+      {companyKey === "nerd" && (
+        <MultiSelectFilter
+          label="Grupo"
+          value={selectedGrupos}
+          options={availableGrupos}
+          onChange={setSelectedGrupos}
+        />
+      )}
+      {companyKey === "scarfme" && (
+        <>
+          <MultiSelectFilter
+            label="Linha"
+            value={selectedLinhas}
+            options={linhasDisponiveis}
+            onChange={(linhas) => {
+              setSelectedLinhas(linhas);
+              // Quando selecionar uma linha, selecionar a categoria correspondente e expandir para nível 1
+              if (linhas.length > 0) {
+                linhas.forEach(linha => {
+                  // Selecionar a categoria correspondente
+                  setSelectedCategorias(prev => {
+                    const novo = new Set(prev);
+                    novo.add(linha);
+                    return novo;
+                  });
+                  // Expandir para nível 1
+                  setCategoriaExpansao(prev => {
+                    const novo = new Map(prev);
+                    novo.set(linha, { nivel: 1 });
+                    return novo;
+                  });
+                });
+              } else {
+                // Se remover todas as linhas, desmarcar categorias e colapsar
+                selectedLinhas.forEach(linha => {
+                  setSelectedCategorias(prev => {
+                    const novo = new Set(prev);
+                    novo.delete(linha);
+                    return novo;
+                  });
+                  setCategoriaExpansao(prev => {
+                    const novo = new Map(prev);
+                    novo.delete(linha);
+                    return novo;
+                  });
+                });
+              }
+            }}
+          />
+          <MultiSelectFilter
+            label="Coleção"
+            value={selectedColecoes}
+            options={availableColecoes}
+            onChange={(colecoes) => {
+              setSelectedColecoes(colecoes);
+              // Quando selecionar coleção, expandir para nível 2 se já estiver no nível 1
+              if (colecoes.length > 0 && selectedLinhas.length > 0) {
+                selectedLinhas.forEach(linha => {
+                  setCategoriaExpansao(prev => {
+                    const novo = new Map(prev);
+                    const expansao = novo.get(linha);
+                    if (expansao && expansao.nivel === 1) {
+                      // Se já está no nível 1, expandir para nível 2
+                      // Mas precisamos do subgrupo e grade selecionados
+                      // Por enquanto, vamos apenas manter no nível 1 se não tiver subgrupo/grade
+                    }
+                    return novo;
+                  });
+                });
+              }
+            }}
+          />
+          <MultiSelectFilter
+            label="Subgrupo"
+            value={selectedSubgrupos}
+            options={availableSubgrupos}
+            onChange={(subgrupos) => {
+              setSelectedSubgrupos(subgrupos);
+              // Quando selecionar subgrupo, expandir para nível 2 se tiver grade também
+              if (subgrupos.length > 0 && selectedGrades.length > 0 && selectedLinhas.length > 0) {
+                selectedLinhas.forEach(linha => {
+                  setCategoriaExpansao(prev => {
+                    const novo = new Map(prev);
+                    novo.set(linha, {
+                      nivel: 2,
+                      subgrupoSelecionado: subgrupos[0], // Usar o primeiro selecionado
+                      gradeSelecionado: selectedGrades[0], // Usar o primeiro selecionado
+                    });
+                    return novo;
+                  });
+                });
+              } else if (subgrupos.length > 0 && selectedLinhas.length > 0) {
+                // Se só tem subgrupo, manter no nível 1
+                selectedLinhas.forEach(linha => {
+                  setCategoriaExpansao(prev => {
+                    const novo = new Map(prev);
+                    if (!novo.has(linha)) {
+                      novo.set(linha, { nivel: 1 });
+                    }
+                    return novo;
+                  });
+                });
+              }
+            }}
+          />
+          <MultiSelectFilter
+            label="Grade"
+            value={selectedGrades}
+            options={availableGrades}
+            onChange={(grades) => {
+              setSelectedGrades(grades);
+              // Quando selecionar grade, expandir para nível 2 se tiver subgrupo também
+              if (grades.length > 0 && selectedSubgrupos.length > 0 && selectedLinhas.length > 0) {
+                selectedLinhas.forEach(linha => {
+                  setCategoriaExpansao(prev => {
+                    const novo = new Map(prev);
+                    novo.set(linha, {
+                      nivel: 2,
+                      subgrupoSelecionado: selectedSubgrupos[0], // Usar o primeiro selecionado
+                      gradeSelecionado: grades[0], // Usar o primeiro selecionado
+                    });
+                    return novo;
+                  });
+                });
+              } else if (grades.length > 0 && selectedLinhas.length > 0) {
+                // Se só tem grade, manter no nível 1
+                selectedLinhas.forEach(linha => {
+                  setCategoriaExpansao(prev => {
+                    const novo = new Map(prev);
+                    if (!novo.has(linha)) {
+                      novo.set(linha, { nivel: 1 });
+                    }
+                    return novo;
+                  });
+                });
+              }
+            }}
+          />
+        </>
+      )}
+    </div>
+  );
+
   return (
     <div className={styles.wrapper}>
       <div className={styles.header}>
@@ -1373,7 +1589,11 @@ export default function ControleEstoquePage({
           </div>
           <div>
             <h1 className={styles.title}>Controle de Estoque</h1>
-            <p className={styles.subtitle}>Análise {periodType === "semanal" ? "semanal" : "mensal"} de inventário</p>
+            <p className={styles.subtitle}>
+              {aba === "faturamento"
+                ? "Visão simplificada para o financeiro"
+                : <>Análise {periodType === "semanal" ? "semanal" : "mensal"} de inventário</>}
+            </p>
           </div>
         </div>
         <div className={styles.headerRight}>
@@ -1395,6 +1615,32 @@ export default function ControleEstoquePage({
         </div>
       </div>
 
+      {abasJsx}
+
+      {aba === "faturamento" ? (
+        <>
+          {filtrosJsx}
+          <VisaoFaturamentoPanel
+            companyKey={companyKey}
+            filial={selectedFilial}
+            filialLabel={
+              selectedFilial === null
+                ? "Todas as filiais"
+                : selectedFilial === VAREJO_VALUE
+                  ? "Somente lojas"
+                  : selectedFilial
+            }
+            range={range}
+            grupos={selectedGrupos}
+            linhas={selectedLinhas}
+            colecoes={selectedColecoes}
+            subgrupos={selectedSubgrupos}
+            grades={selectedGrades}
+            podeVerCusto={podeVerCusto}
+          />
+        </>
+      ) : (
+      <>
       {/* KPIs */}
       <div className={styles.kpisGrid}>
         <div className={styles.kpiCard}>
@@ -1474,166 +1720,7 @@ export default function ControleEstoquePage({
         </div>
       </div>
 
-      {/* Filtros */}
-      <div className={styles.filtersRow}>
-        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <DateRangeFilter
-            value={range}
-            onChange={setRange}
-            disabled={!!selectedGiro}
-          />
-          {selectedGiro && (
-            <span style={{ fontSize: "0.75rem", color: "var(--text-secondary, #888)" }} title="Período fixado pela faixa de giro selecionada">
-              (período = faixa do giro)
-            </span>
-          )}
-        </div>
-        <FilialFilter
-          companyKey={companyKey}
-          value={selectedFilial}
-          onChange={setSelectedFilial}
-        />
-        {companyKey === "nerd" && (
-          <MultiSelectFilter
-            label="Grupo"
-            value={selectedGrupos}
-            options={availableGrupos}
-            onChange={setSelectedGrupos}
-          />
-        )}
-        {companyKey === "scarfme" && (
-          <>
-            <MultiSelectFilter
-              label="Linha"
-              value={selectedLinhas}
-              options={linhasDisponiveis}
-              onChange={(linhas) => {
-                setSelectedLinhas(linhas);
-                // Quando selecionar uma linha, selecionar a categoria correspondente e expandir para nível 1
-                if (linhas.length > 0) {
-                  linhas.forEach(linha => {
-                    // Selecionar a categoria correspondente
-                    setSelectedCategorias(prev => {
-                      const novo = new Set(prev);
-                      novo.add(linha);
-                      return novo;
-                    });
-                    // Expandir para nível 1
-                    setCategoriaExpansao(prev => {
-                      const novo = new Map(prev);
-                      novo.set(linha, { nivel: 1 });
-                      return novo;
-                    });
-                  });
-                } else {
-                  // Se remover todas as linhas, desmarcar categorias e colapsar
-                  selectedLinhas.forEach(linha => {
-                    setSelectedCategorias(prev => {
-                      const novo = new Set(prev);
-                      novo.delete(linha);
-                      return novo;
-                    });
-                    setCategoriaExpansao(prev => {
-                      const novo = new Map(prev);
-                      novo.delete(linha);
-                      return novo;
-                    });
-                  });
-                }
-              }}
-            />
-            <MultiSelectFilter
-              label="Coleção"
-              value={selectedColecoes}
-              options={availableColecoes}
-              onChange={(colecoes) => {
-                setSelectedColecoes(colecoes);
-                // Quando selecionar coleção, expandir para nível 2 se já estiver no nível 1
-                if (colecoes.length > 0 && selectedLinhas.length > 0) {
-                  selectedLinhas.forEach(linha => {
-                    setCategoriaExpansao(prev => {
-                      const novo = new Map(prev);
-                      const expansao = novo.get(linha);
-                      if (expansao && expansao.nivel === 1) {
-                        // Se já está no nível 1, expandir para nível 2
-                        // Mas precisamos do subgrupo e grade selecionados
-                        // Por enquanto, vamos apenas manter no nível 1 se não tiver subgrupo/grade
-                      }
-                      return novo;
-                    });
-                  });
-                }
-              }}
-            />
-            <MultiSelectFilter
-              label="Subgrupo"
-              value={selectedSubgrupos}
-              options={availableSubgrupos}
-              onChange={(subgrupos) => {
-                setSelectedSubgrupos(subgrupos);
-                // Quando selecionar subgrupo, expandir para nível 2 se tiver grade também
-                if (subgrupos.length > 0 && selectedGrades.length > 0 && selectedLinhas.length > 0) {
-                  selectedLinhas.forEach(linha => {
-                    setCategoriaExpansao(prev => {
-                      const novo = new Map(prev);
-                      novo.set(linha, {
-                        nivel: 2,
-                        subgrupoSelecionado: subgrupos[0], // Usar o primeiro selecionado
-                        gradeSelecionado: selectedGrades[0], // Usar o primeiro selecionado
-                      });
-                      return novo;
-                    });
-                  });
-                } else if (subgrupos.length > 0 && selectedLinhas.length > 0) {
-                  // Se só tem subgrupo, manter no nível 1
-                  selectedLinhas.forEach(linha => {
-                    setCategoriaExpansao(prev => {
-                      const novo = new Map(prev);
-                      if (!novo.has(linha)) {
-                        novo.set(linha, { nivel: 1 });
-                      }
-                      return novo;
-                    });
-                  });
-                }
-              }}
-            />
-            <MultiSelectFilter
-              label="Grade"
-              value={selectedGrades}
-              options={availableGrades}
-              onChange={(grades) => {
-                setSelectedGrades(grades);
-                // Quando selecionar grade, expandir para nível 2 se tiver subgrupo também
-                if (grades.length > 0 && selectedSubgrupos.length > 0 && selectedLinhas.length > 0) {
-                  selectedLinhas.forEach(linha => {
-                    setCategoriaExpansao(prev => {
-                      const novo = new Map(prev);
-                      novo.set(linha, {
-                        nivel: 2,
-                        subgrupoSelecionado: selectedSubgrupos[0], // Usar o primeiro selecionado
-                        gradeSelecionado: grades[0], // Usar o primeiro selecionado
-                      });
-                      return novo;
-                    });
-                  });
-                } else if (grades.length > 0 && selectedLinhas.length > 0) {
-                  // Se só tem grade, manter no nível 1
-                  selectedLinhas.forEach(linha => {
-                    setCategoriaExpansao(prev => {
-                      const novo = new Map(prev);
-                      if (!novo.has(linha)) {
-                        novo.set(linha, { nivel: 1 });
-                      }
-                      return novo;
-                    });
-                  });
-                }
-              }}
-            />
-          </>
-        )}
-      </div>
+      {filtrosJsx}
 
       {/* Botão PROJEÇÃO */}
       <div className={styles.filterRow}>
@@ -2379,6 +2466,8 @@ export default function ControleEstoquePage({
             </div>
           </div>
         </div>
+      )}
+      </>
       )}
     </div>
   );

@@ -1,0 +1,427 @@
+.painel {
+  margin-top: 8px;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--t-900);
+}
+
+.subtitulo {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--t-500);
+}
+
+.subtitulo strong {
+  color: var(--t-700);
+  font-weight: 600;
+}
+
+.aviso {
+  font-size: 12px;
+  font-weight: 500;
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+/* ───────────── grade dos 4 cards com operadores + − = ───────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 8px;
+}
+
+.gridEsqueleto {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.operador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.operador span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--t-500);
+  background: var(--s-white);
+  border: 1px solid var(--b-200);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+/* ───────────── card ───────────── */
+
+.card {
+  --tom: #475569;
+  --tom-suave: rgba(71, 85, 105, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--s-white);
+  border: 1px solid var(--b-200);
+  border-radius: 16px;
+  padding: 20px 20px 18px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--tom);
+}
+
+.abertura {
+  --tom: #64748b;
+  --tom-suave: rgba(100, 116, 139, 0.12);
+}
+
+.compras {
+  --tom: #059669;
+  --tom-suave: rgba(5, 150, 105, 0.1);
+}
+
+.vendas {
+  --tom: #ea580c;
+  --tom-suave: rgba(234, 88, 12, 0.1);
+}
+
+.outras {
+  --tom: #b45309;
+  --tom-suave: rgba(180, 83, 9, 0.1);
+}
+
+.fechamento {
+  --tom: #4f46e5;
+  --tom-suave: rgba(79, 70, 229, 0.1);
+}
+
+.cardTopo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardIcone {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tom);
+  background: var(--tom-suave);
+}
+
+.cardTitulo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--t-900);
+}
+
+.cardLegenda {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--t-500);
+}
+
+.cardPecas {
+  margin: 18px 0 16px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--tom);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardPecasUn {
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--t-500);
+}
+
+.cardLinhas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--b-300);
+}
+
+.cardLinha {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cardLinhaRotulo {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--t-500);
+}
+
+.cardLinhaValor {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--t-700);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cardLinhaDestaque {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--t-900);
+}
+
+.cardDetalhe {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--b-300);
+}
+
+.detalheLista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detalheLista li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--t-500);
+}
+
+.detalheLista strong {
+  font-weight: 600;
+  color: var(--t-700);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ponte {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  background: var(--s-white);
+  border: 1px solid var(--b-200);
+  border-radius: 12px;
+  padding: 12px 18px;
+}
+
+.ponteTitulo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t-400);
+}
+
+.ponteConta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--t-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.ponteConta em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--t-400);
+}
+
+.ponteConta strong {
+  color: var(--t-900);
+}
+
+.notas {
+  margin: 16px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--t-500);
+}
+
+.notas strong {
+  color: var(--t-700);
+  font-weight: 600;
+}
+
+/* ───────────── estados ───────────── */
+
+.atualizando {
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.erro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.botaoTentar {
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.esqueleto {
+  min-height: 210px;
+}
+
+.esqLinha {
+  height: 12px;
+  margin-top: 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--b-200) 0%, var(--s-50) 50%, var(--b-200) 100%);
+  background-size: 200% 100%;
+  animation: brilho 1.4s ease-in-out infinite;
+}
+
+@keyframes brilho {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ───────────── responsivo ───────────── */
+
+@media (max-width: 1500px) {
+  .grid,
+  .gridEsqueleto {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .operador {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .grid,
+  .gridEsqueleto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid,
+  .gridEsqueleto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ───────────── tema escuro (mesma paleta de tintas do resto do app) ───────────── */
+
+:global(:root[data-theme="dark"]) .card {
+  background-image: var(--card-sheen);
+  border-color: var(--b-subtle);
+  box-shadow: var(--card-highlight), var(--elev-card);
+}
+
+:global(:root[data-theme="dark"]) .abertura {
+  --tom: #94a3b8;
+  --tom-suave: rgba(148, 163, 184, 0.14);
+}
+
+:global(:root[data-theme="dark"]) .compras {
+  --tom: #4ade80;
+  --tom-suave: rgba(34, 197, 94, 0.14);
+}
+
+:global(:root[data-theme="dark"]) .vendas {
+  --tom: #fb923c;
+  --tom-suave: rgba(249, 115, 22, 0.16);
+}
+
+:global(:root[data-theme="dark"]) .outras {
+  --tom: #fbbf24;
+  --tom-suave: rgba(234, 179, 8, 0.14);
+}
+
+:global(:root[data-theme="dark"]) .fechamento {
+  --tom: #a5b4fc;
+  --tom-suave: rgba(139, 92, 246, 0.16);
+}
+
+:global(:root[data-theme="dark"]) .operador span,
+:global(:root[data-theme="dark"]) .ponte {
+  border-color: var(--b-subtle);
+}
+
+:global(:root[data-theme="dark"]) .aviso {
+  color: #fbbf24;
+  background: rgba(234, 179, 8, 0.12);
+  border-color: rgba(234, 179, 8, 0.25);
+}
+
+:global(:root[data-theme="dark"]) .erro {
+  color: #fb7185;
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(244, 63, 94, 0.25);
+}
