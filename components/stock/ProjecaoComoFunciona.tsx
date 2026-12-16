@@ -118,6 +118,12 @@ const REGUAS: Array<{
     mostra: "Repete o comportamento do ano passado, corrigido pelo crescimento deste ano",
   },
   {
+    chaves: ["repetirAno"],
+    nome: "Repetir o ano anterior",
+    uso: "régua oficial das embalagens",
+    mostra: "Cada mês gasta o mesmo que o mesmo mês do ano anterior, sem índice",
+  },
+  {
     chaves: ["compraIdeal"],
     nome: "Ritmo Compra Ideal",
     uso: "reposição item a item",
@@ -159,7 +165,8 @@ export default function ProjecaoComoFunciona({
   const ehSazonal = regraAtual === "sazonalCategoria";
   const ehRealista = regraAtual === "realista" || regraAtual === "mais10";
   const ehIdeal = regraAtual === "compraIdeal";
-  const ehJanela = !ehSazonal && !ehRealista && !ehIdeal;
+  const ehRepetir = regraAtual === "repetirAno";
+  const ehJanela = !ehSazonal && !ehRealista && !ehIdeal && !ehRepetir;
   /** Nas réguas de janela, qual delas está escolhida (30, 60, …). */
   const janelaEscolhida = ehJanela ? Number(regraAtual) : 0;
 
@@ -515,6 +522,36 @@ export default function ProjecaoComoFunciona({
                 {anoBase - 1}. Se aquele dezembro foi fraco por acaso, a projeção herda o mês fraco
                 e manda comprar de menos bem na virada. “Realista” aqui quer dizer{" "}
                 <strong>cenário baseado no desenho do ano passado</strong>, não “mais certa”.
+              </p>
+            </div>
+          )}
+
+          {/* ── Repetir o ano anterior (aba Embalagens) ────────────────────── */}
+          {ehRepetir && (
+            <div className={`${styles.comoRegra} ${styles.comoRegraAtiva}`}>
+              <div className={styles.comoRegraTitulo}>
+                Repetir o ano anterior
+                <span className={styles.comoSelo}>régua oficial das embalagens</span>
+              </div>
+              <p className={styles.comoPergunta}>
+                “Se o ano que vem gastar exatamente o que este ano gastou, mês a mês, quanto vamos
+                precisar?”
+              </p>
+              <p className={styles.comoFormula}>
+                consumo do mês = <strong>o mesmo mês do ano anterior</strong> (sem índice)
+              </p>
+              <p>
+                Não há correção pela variação entre os anos: se {anoBase} gastou 20% menos que{" "}
+                {anoBase - 1}, a projeção <strong>não</strong> desconta mais 20% do ano seguinte.
+                Mês já fechado vale o realizado; o mês em curso vale o maior entre o já gasto e o
+                mesmo mês do ano anterior; os meses de {anoBase + 1} repetem os de {anoBase}. Mês
+                sem base no ano anterior usa a média dos últimos {MESES_JANELA_ATIVIDADE} meses
+                fechados.
+              </p>
+              <p>
+                O consumo vai da data base até “Vender até”, e o mês da data base entra só pelos
+                dias que faltam dele. <strong>Estoque na data</strong> = estoque informado hoje −
+                esse consumo; <strong>Comprar</strong> = o que faltar.
               </p>
             </div>
           )}

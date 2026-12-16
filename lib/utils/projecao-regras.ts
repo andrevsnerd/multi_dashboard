@@ -15,6 +15,7 @@ import type { CriterioMes, ModoProjecao } from "@/lib/utils/projecao-realista";
  */
 export type RegraProjecao =
   | "realista"
+  | "repetirAno"
   | "sazonalCategoria"
   | "mais10"
   | "compraIdeal"
@@ -27,6 +28,7 @@ export type RegraProjecao =
 /** As regras que usam o motor de curva + índice (as outras são ritmo de janela). */
 export const REGRAS_CURVA: Record<string, ModoProjecao> = {
   realista: "realista",
+  repetirAno: "repetir",
   mais10: "mais10",
 };
 
@@ -84,8 +86,9 @@ export function ehRegraCompraIdeal(regra: RegraProjecao): boolean {
  * ponto de corte: `regrasDisponiveis` na tela, o quadro do "Como esta projeção é calculada"
  * e a tabela "Outras réguas" leem daqui, então descomentar devolve tudo de uma vez.
  *
- * `realista` continua sendo a régua das abas Tickets e Embalagens (ver `REGRAS_OUTRAS_ABAS`):
- * a Sazonal precisa da curva da categoria, que não existe para ticket nem para embalagem.
+ * `realista` continua sendo a régua da aba Tickets (ver `REGRAS_OUTRAS_ABAS`) e Embalagens
+ * usa `REGRAS_EMBALAGENS`: a Sazonal precisa da curva da categoria, que não existe para
+ * ticket nem para embalagem.
  */
 export const REGRAS: RegraProjecao[] = [
   "sazonalCategoria",
@@ -106,9 +109,19 @@ export const REGRAS: RegraProjecao[] = [
  */
 export const REGRAS_OUTRAS_ABAS: RegraProjecao[] = ["realista"];
 
+/**
+ * A régua OFICIAL da aba Embalagens: repetir o ano anterior, mês a mês, sem índice.
+ *
+ * Decisão do dono (16/12/2026): a "realista" descontava a variação entre anos (uma queda de
+ * 19% em 2026 virava mais 19% de queda em 2027), e para embalagem a pergunta é mais simples —
+ * "o ano que vem gasta o que este ano gastou". A Tickets segue com `REGRAS_OUTRAS_ABAS`.
+ */
+export const REGRAS_EMBALAGENS: RegraProjecao[] = ["repetirAno"];
+
 export const REGRA_LABEL: Record<RegraProjecao, string> = {
   sazonalCategoria: "Projeção Realista Sazonal",
   realista: "Projeção realista (índice YoY)",
+  repetirAno: "Repetir o ano anterior",
   mais10: "Projeção conservadora (+10%)",
   compraIdeal: "Ritmo Compra Ideal (igual à Curva ABC)",
   "60": "Ritmo 60 dias",
@@ -124,6 +137,7 @@ export const CRITERIO_TEXTO: Record<CriterioMes, string> = {
   parado: "Escopo sem venda nos últimos meses fechados: projeta 0",
   yoy: "Mesmo mês do ano anterior × índice YoY do escopo",
   ano_passado: "Mesmo mês do ano anterior + 10%",
+  repetir_ano: "Mesmo mês do ano anterior, sem índice",
   sem_base: "Sem base no ano anterior naquele mês: média dos últimos meses fechados",
   sazonal: "Patamar do escopo neste ano × fator sazonal da categoria naquele mês",
 };

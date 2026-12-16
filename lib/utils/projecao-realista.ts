@@ -37,8 +37,14 @@ export const INDICE_MIN = 0.3;
 export const INDICE_MAX = 2.0;
 /** Modo conservador: mesmo mês do ano passado + 10%. */
 export const FATOR_MAIS10 = 1.1;
+/**
+ * Modo "repetir o ano": mesmo mês do ano anterior, SEM índice nenhum. É a régua oficial da
+ * aba Embalagens (decisão do dono, 16/12/2026): a conta de embalagem é "o ano que vem gasta
+ * o que este ano gastou", e não "este ano corrigido pela variação entre anos".
+ */
+export const FATOR_REPETIR = 1;
 
-export type ModoProjecao = "realista" | "mais10";
+export type ModoProjecao = "realista" | "mais10" | "repetir";
 
 /** Critério que produziu o valor do mês — o que a tela mostra no tooltip. */
 export type CriterioMes =
@@ -46,6 +52,8 @@ export type CriterioMes =
   | "parado"
   | "yoy"
   | "ano_passado"
+  /** Modo "repetir": o mesmo mês do ano anterior, sem índice. */
+  | "repetir_ano"
   | "sem_base"
   /** Regra "Sazonal da categoria": patamar do escopo × fator do mês. Outro motor — ver
    *  [projecao-sazonal.ts](@/lib/utils/projecao-sazonal). */
@@ -148,7 +156,8 @@ export function montarPerfil(serie: MesSerie[]): PerfilProjecao {
 
 /** Índice que o modo aplica sobre a curva do ano anterior. */
 export function indiceDoModo(perfil: PerfilProjecao, modo: ModoProjecao): number | null {
-  return modo === "realista" ? perfil.indice : FATOR_MAIS10;
+  if (modo === "realista") return perfil.indice;
+  return modo === "repetir" ? FATOR_REPETIR : FATOR_MAIS10;
 }
 
 /**
@@ -170,7 +179,7 @@ export function projetarMesCheio(
   if (base > 0 && indice != null) {
     return {
       valor: base * indice,
-      criterio: modo === "realista" ? "yoy" : "ano_passado",
+      criterio: modo === "realista" ? "yoy" : modo === "repetir" ? "repetir_ano" : "ano_passado",
     };
   }
   // Sem base no ano anterior naquele mês: patamar dos últimos meses fechados.

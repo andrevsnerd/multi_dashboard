@@ -8,6 +8,7 @@ import {
   EMBALAGENS,
   EMBALAGENS_VISIVEIS,
   contagemVazia,
+  grupoDaEmbalagem,
   type CategoriaEmbalagem,
   type ContextoTicket,
   type EmbalagemCanal,
@@ -62,6 +63,8 @@ export interface EmbalagemSerie {
   id: string;
   nome: string;
   nota?: string;
+  /** Grupo da tela ("Caixas de lenço", "Sacolas"…) — a aba separa as linhas por ele. */
+  grupo: string;
   /** false = embalagem ainda sem regra; a tela mostra "sem regra" em vez de zero. */
   temRegra: boolean;
   /** Consumo nas janelas de N dias anteriores à data base. */
@@ -497,7 +500,12 @@ export async function fetchProjecaoEmbalagens(
   // ── Monta a série de cada embalagem VISÍVEL ──
   //    As ocultas seguem sendo calculadas acima (custa nada, o laço é por assinatura)
   //    mas não entram na resposta: a tela não tem o que fazer com elas ainda.
-  return EMBALAGENS_VISIVEIS.map((emb) => {
+  //    Saem já na ordem dos grupos da tela (`GRUPOS_EMBALAGEM`); dentro do grupo, a ordem
+  //    da lista de embalagens. O sort é estável.
+  const visiveis = [...EMBALAGENS_VISIVEIS].sort(
+    (a, b) => grupoDaEmbalagem(a.id).ordem - grupoDaEmbalagem(b.id).ordem
+  );
+  return visiveis.map((emb) => {
     const mapaMes = porMes.get(emb.id) ?? new Map<string, number>();
     const mapaFaixa = porFaixa.get(emb.id) ?? new Map<number, number>();
 
@@ -526,6 +534,7 @@ export async function fetchProjecaoEmbalagens(
       id: emb.id,
       nome: emb.nome,
       nota: emb.nota,
+      grupo: grupoDaEmbalagem(emb.id).nome,
       temRegra: Boolean(emb.regra),
       janelas,
       mensal,

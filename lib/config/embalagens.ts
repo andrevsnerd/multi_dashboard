@@ -452,6 +452,71 @@ export const EMBALAGEM_IDS = EMBALAGENS.map((e) => e.id);
 /** As que a tela mostra. O estoque das ocultas continua guardado, só não aparece. */
 export const EMBALAGENS_VISIVEIS = EMBALAGENS.filter((e) => !e.oculta);
 
+/**
+ * Grupos em que a aba Embalagens da Projeção Compra separa as linhas, cada um com o seu
+ * subtotal. Definidos pelo dono em 16/12/2026 ("caixas de lenço, sacolas…" — ver as
+ * categorias da planilha de estoque × projeção 2027). A ORDEM daqui é a ordem da tela.
+ * Embalagem nova que não estiver em nenhum grupo cai em "Outras".
+ */
+export const GRUPOS_EMBALAGEM: Array<{ nome: string; ids: string[] }> = [
+  {
+    nome: "Caixas de lenço",
+    ids: [
+      "caixa-lenco-scarfme",
+      "caixa-lenco-gru",
+      "caixa-lenco-tarsila",
+      "caixa-lenco-portinari",
+      "caixa-lenco-pantanal",
+      "caixa-lenco-essencial",
+      "caixa-lenco-essencia-brasileira",
+    ],
+  },
+  {
+    nome: "Caixas de Twilly",
+    ids: ["caixa-twilly", "caixa-twilly-tarsila", "caixa-twilly-jardim-surreal"],
+  },
+  {
+    nome: "Outras caixas",
+    ids: [
+      "caixa-pashmina-scarfme",
+      "caixa-pashmina-tarsila",
+      "caixa-cashmere",
+      "fundo-caixa-acrilico",
+      "tampa-caixa-acrilico",
+      "fundo-caixa-presente-scarfme",
+      "tampa-caixa-presente-scarfme",
+      "fundo-caixa-presente-tarsila",
+      "tampa-caixa-presente-tarsila",
+      "caixa-gaveta-cg08",
+      "caixa-gaveta-cg32",
+      "caixa-gaveta-tarsila",
+    ],
+  },
+  {
+    nome: "Sacolas",
+    ids: [
+      "sacola-scarfme-p",
+      "sacola-scarfme-m",
+      "sacola-scarfme-g",
+      "sacola-tarsila-m",
+      "sacola-tarsila-g",
+      "sacola-portinari-m",
+      "sacola-pantanal-m",
+    ],
+  },
+  { nome: "Caixa e-commerce", ids: ["caixa-ecommerce-correios"] },
+];
+
+export const GRUPO_EMBALAGEM_OUTRAS = "Outras";
+
+/** Grupo da embalagem e a posição dele na tela (o que não tem grupo vai para o fim). */
+export function grupoDaEmbalagem(id: string): { nome: string; ordem: number } {
+  const ordem = GRUPOS_EMBALAGEM.findIndex((g) => g.ids.includes(id));
+  return ordem >= 0
+    ? { nome: GRUPOS_EMBALAGEM[ordem].nome, ordem }
+    : { nome: GRUPO_EMBALAGEM_OUTRAS, ordem: GRUPOS_EMBALAGEM.length };
+}
+
 /** Estoque de fábrica (a contagem da planilha), usado enquanto ninguém salvou o seu. */
 export function estoqueInicialMap(): Record<string, number> {
   return Object.fromEntries(EMBALAGENS.map((e) => [e.id, e.estoqueInicial]));

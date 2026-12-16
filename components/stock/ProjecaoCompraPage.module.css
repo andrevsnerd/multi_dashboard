@@ -1064,6 +1064,54 @@
   background: var(--s-50);
 }
 
+/* Grupos da aba Embalagens (caixas de lenço, sacolas…): um respiro entre eles, o nome do
+   grupo em cima e o subtotal embaixo. Nenhuma dessas linhas é clicável. */
+.embTable tbody tr.embGrupoGap,
+.embTable tbody tr.embGrupoHead,
+.embTable tbody tr.embSubtotal {
+  cursor: default;
+}
+.embTable tbody tr.embGrupoGap td {
+  height: 14px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.embTable tbody tr.embGrupoGap:hover td {
+  background: transparent;
+}
+.embTable tbody tr.embGrupoHead td {
+  padding-top: 8px;
+  padding-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--t-500);
+  background: var(--s-50);
+  border-bottom: 1px solid var(--b-200);
+}
+.embTable tbody tr.embGrupoHead:hover td {
+  background: var(--s-50);
+}
+.embTable tbody tr.embSubtotal td {
+  font-weight: 700;
+  background: var(--s-50);
+  border-top: 1px solid var(--b-200);
+}
+.embTable tbody tr.embSubtotal:hover td {
+  background: var(--s-50);
+}
+
+/* "16 d" embaixo do mês da data base: só os dias que faltam dele entram na conta. */
+.embThDias {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--t-500);
+  text-transform: none;
+}
+
 
 /* ── Tabela item a item (produto × cor por mês) ─────────────────────────── */
 

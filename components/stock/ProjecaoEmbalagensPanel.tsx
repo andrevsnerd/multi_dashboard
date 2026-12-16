@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 
 import {
+  detalharHorizonte,
   indiceDoModo,
   montarPerfil,
   projetarHorizonte,
@@ -13,7 +14,6 @@ import {
   type ModoProjecao,
 } from "@/lib/utils/projecao-realista";
 import {
-  CRITERIO_TEXTO,
   REGRAS_CURVA,
   REGRA_LABEL,
   type RegraProjecao,
@@ -29,13 +29,16 @@ import styles from "./ProjecaoCompraPage.module.css";
  * FIXA (as embalagens da ScarfMe) e cada linha tem a sua própria série, porque cada uma vem
  * de um filtro de ticket diferente — ver [embalagens.ts](@/lib/config/embalagens).
  *
- * O desenho é o mesmo das outras telas: MESES EM COLUNAS. A diferença é que ali a tabela
- * mensal tem uma série só (o escopo) e aqui tem uma por embalagem — cada linha é uma série
- * completa, com mês fechado mostrando o realizado e mês futuro mostrando a projeção.
+ * A régua oficial é "Repetir o ano anterior" (decisão do dono, 16/12/2026): cada mês gasta o
+ * mesmo que o mesmo mês do ano anterior, sem índice de variação entre anos.
  *
- * A projeção de cada linha usa exatamente o mesmo motor das outras abas (curva do ano
- * anterior × índice YoY, ou ritmo de janela), só que aplicado à série de consumo daquela
- * embalagem em vez da série de venda de um produto.
+ * A tabela mostra os MESES DO HORIZONTE (da data base até "Vender até"), não os do ano da
+ * data base: a pergunta da tela é "quanto vou gastar até aquela data e com quanto estoque
+ * chego lá". Cada linha diz o estoque de hoje, o consumo mês a mês, o total, o estoque que
+ * sobra na data escolhida e o que comprar. As linhas vêm separadas pelos grupos de
+ * `GRUPOS_EMBALAGEM` (caixas de lenço, sacolas…), cada um com o seu subtotal.
+ *
+ * Clicar numa linha abre o ano da data base contra o anterior, mês a mês.
  *
  * O estoque é digitado (embalagem não é produto do Linx, não tem saldo para consultar), mas
  * NÃO aqui: quem altera é a tela "Embalagens e Aviamentos" (Rede ScarfMe). Esta aba só lê o
@@ -46,6 +49,7 @@ interface EmbalagemSerie {
   id: string;
   nome: string;
   nota?: string;
+  grupo?: string;
   temRegra: boolean;
   janelas: Record<string, number>;
   mensal: MesSerie[];
@@ -71,6 +75,18 @@ function fmtPct(v: number | null, dec = 1): string {
 function diasNoMes(ano: number, mes: number): number {
   return new Date(Date.UTC(ano, mes, 0)).getUTCDate();
 }
+/** 'yyyy-MM-dd' + n dias, em UTC puro (sem fuso: é só aritmética de calendário). */
+function somarDias(ymd: string, dias: number): string {
+  const d = new Date(Date.UTC(Number(ymd.slice(0, 4)), Number(ymd.slice(5, 7)) - 1, Number(ymd.slice(8, 10))));
+  d.setUTCDate(d.getUTCDate() + dias);
+  return d.toISOString().slice(0, 10);
+}
+function ymdBr(ymd: string): string {
+  return `${ymd.slice(8, 10)}/${ymd.slice(5, 7)}/${ymd.slice(0, 4)}`;
+}
+function chaveMes(ano: number, mes: number): string {
+  return `${ano}-${String(mes).padStart(2, "0")}`;
+}
 
 /** O que dispara a consulta: a tela só busca quando o usuário manda gerar. */
 export interface PedidoEmbalagens {
@@ -89,7 +105,7 @@ interface Props {
   onLoadingChange?: (carregando: boolean) => void;
 }
 
-/** Uma célula de mês da linha. */
+/** Uma célula de mês do ANO DA DATA BASE (usada no comparativo da linha clicada). */
 interface MesCelula {
   /** 'yyyy-MM' */
   mes: string;
@@ -103,21 +119,70 @@ interface MesCelula {
   criterio: CriterioMes | null;
 }
 
+/** Um mês do horizonte (data base → "Vender até"), igual para todas as linhas. */
+interface MesHorizonte {
+  ano: number;
+  mes: number;
+  /** 'yyyy-MM' */
+  chave: string;
+  diasUsados: number;
+  diasDoMes: number;
+}
+
+/** O consumo de uma linha num mês do horizonte. */
+interface ParteLinha {
+  /** Consumo do mês CHEIO, pela régua. */
+  mesCheio: number;
+  /** O que entra no horizonte (mês cheio × dias usados ÷ dias do mês). */
+  parcela: number;
+}
+
 /** Uma linha da tabela, com a série do ano e a projeção já resolvidas. */
 interface LinhaEmbalagem {
   item: EmbalagemSerie;
+  grupo: string;
   /** false = embalagem sem regra: a linha existe mas não projeta. */
   temRegra: boolean;
   /** Nada fechou no ano ainda (data base em janeiro): a curva não tem de onde sair. */
   disponivel: boolean;
   estoque: number;
+  /** Ano da data base — só o comparativo da linha clicada usa. */
   meses: MesCelula[];
   totalAno: number;
   totalAnoAnterior: number;
+  /** Consumo de cada mês do horizonte, por chave 'yyyy-MM'. */
+  partes: Map<string, ParteLinha>;
   /** Consumo projetado entre a data base e "Vender até". */
   necessidade: number;
-  ritmoDia: number;
+  /** Estoque de hoje − consumo do horizonte. Negativo = vai faltar. */
+  estoqueNaData: number;
+  /** Dia em que o estoque de hoje acaba, se acabar dentro do horizonte ('yyyy-MM-dd'). */
+  acabaEm: string | null;
   sugestao: number;
+}
+
+/** Soma de um grupo de linhas (subtotal do grupo e total geral). */
+interface Soma {
+  estoque: number;
+  porMes: Map<string, number>;
+  necessidade: number;
+  estoqueNaData: number;
+  sugestao: number;
+}
+
+function somar(linhas: LinhaEmbalagem[]): Soma {
+  const porMes = new Map<string, number>();
+  let estoque = 0;
+  let necessidade = 0;
+  let sugestao = 0;
+  linhas.forEach((l) => {
+    if (!l.temRegra) return;
+    estoque += l.estoque;
+    necessidade += l.necessidade;
+    sugestao += l.sugestao;
+    l.partes.forEach((p, chave) => porMes.set(chave, (porMes.get(chave) ?? 0) + p.parcela));
+  });
+  return { estoque, porMes, necessidade, estoqueNaData: estoque - necessidade, sugestao };
 }
 
 export default function ProjecaoEmbalagensPanel({
@@ -175,6 +240,32 @@ export default function ProjecaoEmbalagensPanel({
 
   const modoCurva: ModoProjecao | null = REGRAS_CURVA[regra] ?? null;
   const anoBase = Number(dataBase.slice(0, 4));
+  /** Último dia do horizonte = a data "Vender até" da tela. */
+  const venderAte = diasHorizonte > 0 ? somarDias(dataBase, diasHorizonte - 1) : dataBase;
+
+  /** Os meses que o horizonte atravessa — as colunas da tabela. */
+  const mesesHorizonte: MesHorizonte[] = useMemo(() => {
+    const out: MesHorizonte[] = [];
+    let ano = Number(dataBase.slice(0, 4));
+    let mes = Number(dataBase.slice(5, 7));
+    let dia = Number(dataBase.slice(8, 10));
+    let restantes = diasHorizonte;
+    // Mesmo teto do motor: um erro de digitação na data não vira laço infinito.
+    for (let guard = 0; restantes > 0 && guard < 48; guard += 1) {
+      const dm = diasNoMes(ano, mes);
+      const usados = Math.min(restantes, dm - dia + 1);
+      out.push({ ano, mes, chave: chaveMes(ano, mes), diasUsados: usados, diasDoMes: dm });
+      restantes -= usados;
+      dia = 1;
+      if (mes === 12) {
+        ano += 1;
+        mes = 1;
+      } else {
+        mes += 1;
+      }
+    }
+    return out;
+  }, [dataBase, diasHorizonte]);
 
   // ── Projeção linha a linha ──
   const linhas: LinhaEmbalagem[] = useMemo(() => {
@@ -189,24 +280,55 @@ export default function ProjecaoEmbalagensPanel({
       const consumoJanela = Number(item.janelas?.[String(diasRegra)] ?? 0) || 0;
       const disponivel =
         item.temRegra && (curva ? perfil.ultimoMesReal >= 1 && diasHorizonte > 0 : true);
+      const ritmoJanela = !curva && diasRegra > 0 ? consumoJanela / diasRegra : 0;
 
+      // Consumo de cada mês do horizonte — a soma deles É a necessidade.
+      const partes = new Map<string, ParteLinha>();
+      if (disponivel && curva) {
+        detalharHorizonte(item.mensal, perfil, modoCurva, indice, dataBase, diasHorizonte).forEach(
+          (p) => partes.set(chaveMes(p.ano, p.mes), { mesCheio: p.mesCheio, parcela: p.parcela })
+        );
+      } else if (disponivel) {
+        mesesHorizonte.forEach((m) =>
+          partes.set(m.chave, {
+            mesCheio: ritmoJanela * m.diasDoMes,
+            parcela: ritmoJanela * m.diasUsados,
+          })
+        );
+      }
       const necessidade = !disponivel
         ? 0
         : curva
         ? projetarHorizonte(item.mensal, perfil, modoCurva, indice, dataBase, diasHorizonte)
-        : diasRegra > 0
-        ? (consumoJanela / diasRegra) * diasHorizonte
-        : 0;
+        : ritmoJanela * diasHorizonte;
+
+      // Em que dia o estoque de hoje acaba: percorre o horizonte acumulando o consumo e,
+      // no mês em que ele passa do estoque, acha o dia pela média diária daquele mês.
+      let acabaEm: string | null = null;
+      if (disponivel && necessidade > estoque) {
+        let acumulado = 0;
+        let inicioMes = dataBase;
+        for (const m of mesesHorizonte) {
+          const parcela = partes.get(m.chave)?.parcela ?? 0;
+          if (parcela > 0 && acumulado + parcela >= estoque) {
+            const porDia = parcela / m.diasUsados;
+            const dias = Math.min(m.diasUsados - 1, Math.floor((estoque - acumulado) / porDia));
+            acabaEm = somarDias(inicioMes, Math.max(0, dias));
+            break;
+          }
+          acumulado += parcela;
+          inicioMes = chaveMes(m.mes === 12 ? m.ano + 1 : m.ano, m.mes === 12 ? 1 : m.mes + 1) + "-01";
+        }
+      }
+
       const ritmoDia = curva
         ? diasHorizonte > 0
           ? necessidade / diasHorizonte
           : 0
-        : diasRegra > 0
-        ? consumoJanela / diasRegra
-        : 0;
+        : ritmoJanela;
 
-      // Série do ano: mês fechado é o realizado, mês futuro é a projeção, mês em curso
-      // mostra o mês CHEIO projetado (comparar meio mês com um mês inteiro não diz nada).
+      // Série do ANO DA DATA BASE (o comparativo da linha clicada): mês fechado é o
+      // realizado, mês futuro é a projeção, mês em curso mostra o mês CHEIO projetado.
       const meses: MesCelula[] = item.mensal.map((m) => {
         const mesNum = Number(m.mes.slice(5, 7));
         let projetado: number | null = null;
@@ -238,49 +360,104 @@ export default function ProjecaoEmbalagensPanel({
 
       return {
         item,
+        grupo: item.grupo || "Outras",
         temRegra: item.temRegra,
         disponivel,
         estoque,
         meses,
         totalAno: meses.reduce((s, m) => s + m.valorAno, 0),
         totalAnoAnterior: meses.reduce((s, m) => s + m.qtdeAnoAnterior, 0),
+        partes,
         necessidade,
-        ritmoDia,
+        estoqueNaData: estoque - necessidade,
+        acabaEm,
         sugestao: disponivel ? Math.max(0, Math.ceil(necessidade - estoque)) : 0,
       };
     });
-  }, [itens, modoCurva, regra, dataBase, diasHorizonte, estoqueAtual, anoBase]);
+  }, [itens, modoCurva, regra, dataBase, diasHorizonte, estoqueAtual, anoBase, mesesHorizonte]);
+
+  /** As linhas separadas por grupo, na ordem em que a API manda (a de `GRUPOS_EMBALAGEM`). */
+  const grupos = useMemo(() => {
+    const mapa = new Map<string, LinhaEmbalagem[]>();
+    linhas.forEach((l) => {
+      if (!mapa.has(l.grupo)) mapa.set(l.grupo, []);
+      mapa.get(l.grupo)!.push(l);
+    });
+    return Array.from(mapa, ([nome, doGrupo]) => ({ nome, linhas: doGrupo, soma: somar(doGrupo) }));
+  }, [linhas]);
 
   const totais = useMemo(() => {
     const comRegra = linhas.filter((l) => l.temRegra);
     return {
+      ...somar(linhas),
       linhas: comRegra.length,
       semRegra: linhas.length - comRegra.length,
-      aComprar: comRegra.reduce((s, l) => s + l.sugestao, 0),
       itensAComprar: comRegra.filter((l) => l.sugestao > 0).length,
-      consumo: comRegra.reduce((s, l) => s + l.necessidade, 0),
-      estoque: comRegra.reduce((s, l) => s + l.estoque, 0),
-      /** Total do ano somando todas as embalagens, por mês (o rodapé da tabela). */
-      porMes: Array.from({ length: 12 }, (_, i) =>
-        comRegra.reduce((s, l) => s + (l.meses[i]?.valorAno ?? 0), 0)
-      ),
-      totalAno: comRegra.reduce((s, l) => s + l.totalAno, 0),
+      itensQueAcabam: comRegra.filter((l) => l.disponivel && l.estoqueNaData < 0).length,
     };
   }, [linhas]);
 
   const linhaExpandida = linhas.find((l) => l.item.id === expandida) ?? null;
+  /** Colunas: nome + estoque + meses + total + estoque na data + comprar. */
+  const totalColunas = 2 + mesesHorizonte.length + 3;
 
   if (!pedido) {
     return (
       <div className={styles.emptyPanel}>
         <div className={styles.emptyTitle}>Gere a projeção</div>
         <div className={styles.emptyText}>
-          Escolha a data base e o horizonte e clique em <strong>Gerar projeção</strong>. A lista de
-          embalagens é fixa — cada linha vem do seu próprio filtro de ticket.
+          Escolha a data base e o “Vender até” e clique em <strong>Gerar projeção</strong>. A lista
+          de embalagens é fixa — cada linha vem do seu próprio filtro de ticket.
         </div>
       </div>
     );
   }
+
+  /** Tooltip do estoque na data: a frase que responde "com quanto eu chego lá". */
+  const textoEstoqueNaData = (estoque: number, consumo: number, acabaEm: string | null) => {
+    const sobra = estoque - consumo;
+    const conta = `hoje ${fmt(estoque)} − consumo ${fmt(Math.round(consumo))} até ${ymdBr(venderAte)}`;
+    if (sobra >= 0) {
+      return `Em ${ymdBr(venderAte)} você terá ${fmt(Math.round(sobra))} de estoque (${conta}).`;
+    }
+    return (
+      `Em ${ymdBr(venderAte)} faltarão ${fmt(Math.round(-sobra))} (${conta}).` +
+      (acabaEm ? ` O estoque de hoje acaba por volta de ${ymdBr(acabaEm)}.` : "")
+    );
+  };
+
+  /** Célula do estoque na data: positivo é o que sobra, negativo é o que vai faltar. */
+  const celulaEstoqueNaData = (valor: number, titulo: string, negrito = false) => (
+    <td
+      className={`${styles.num} ${valor < 0 ? styles.varDown : ""}`}
+      style={negrito ? { fontWeight: 700 } : undefined}
+      title={titulo}
+    >
+      {fmt(Math.round(valor))}
+    </td>
+  );
+
+  /** Linha de subtotal (de um grupo) ou de total geral — as mesmas colunas da tabela. */
+  const linhaSoma = (rotulo: string, soma: Soma, classe: string) => (
+    <tr className={classe}>
+      <td className={`${styles.tdLeft} ${styles.stickyCol}`}>{rotulo}</td>
+      <td className={styles.num}>{fmt(soma.estoque)}</td>
+      {mesesHorizonte.map((m) => (
+        <td key={m.chave} className={`${styles.num} ${styles.cellMes}`}>
+          <span className={styles.cellQtd}>{fmt(Math.round(soma.porMes.get(m.chave) ?? 0))}</span>
+        </td>
+      ))}
+      <td className={`${styles.num} ${styles.colTotal}`}>
+        <span className={styles.cellQtd}>{fmt(Math.round(soma.necessidade))}</span>
+      </td>
+      {celulaEstoqueNaData(
+        soma.estoqueNaData,
+        `${rotulo}: ${textoEstoqueNaData(soma.estoque, soma.necessidade, null)}`,
+        true
+      )}
+      <td className={styles.num}>{fmt(soma.sugestao)}</td>
+    </tr>
+  );
 
   return (
     <>
@@ -290,25 +467,29 @@ export default function ProjecaoEmbalagensPanel({
       <div className={styles.kpiStrip}>
         <div className={styles.kpi}>
           <span className={styles.kpiLabel}>Unidades a comprar</span>
-          <span className={styles.kpiValue}>{fmt(totais.aComprar)}</span>
+          <span className={styles.kpiValue}>{fmt(totais.sugestao)}</span>
           <span className={styles.kpiHint}>
             {fmt(totais.itensAComprar)} de {fmt(totais.linhas)} embalagens
           </span>
         </div>
         <div className={styles.kpi}>
-          <span className={styles.kpiLabel}>Consumo projetado</span>
-          <span className={styles.kpiValue}>{fmt(Math.round(totais.consumo))}</span>
-          <span className={styles.kpiHint}>no horizonte de {fmt(diasHorizonte)} dias</span>
+          <span className={styles.kpiLabel}>Consumo até {ymdBr(venderAte)}</span>
+          <span className={styles.kpiValue}>{fmt(Math.round(totais.necessidade))}</span>
+          <span className={styles.kpiHint}>
+            de {ymdBr(dataBase)} a {ymdBr(venderAte)} · {fmt(diasHorizonte)} dias
+          </span>
         </div>
         <div className={styles.kpi}>
-          <span className={styles.kpiLabel}>Estoque informado</span>
+          <span className={styles.kpiLabel}>Estoque hoje</span>
           <span className={styles.kpiValue}>{fmt(totais.estoque)}</span>
           <span className={styles.kpiHint}>contagem digitada, não o Linx</span>
         </div>
         <div className={styles.kpi}>
-          <span className={styles.kpiLabel}>Consumo {anoBase}</span>
-          <span className={styles.kpiValue}>{fmt(Math.round(totais.totalAno))}</span>
-          <span className={styles.kpiHint}>ano fechado: realizado + projetado</span>
+          <span className={styles.kpiLabel}>Acabam antes de {ymdBr(venderAte)}</span>
+          <span className={styles.kpiValue}>{fmt(totais.itensQueAcabam)}</span>
+          <span className={styles.kpiHint}>
+            de {fmt(totais.linhas)} embalagens — estoque de hoje não chega até a data
+          </span>
         </div>
         {/* Só aparece se alguma embalagem visível estiver sem regra — hoje as pendentes
             estão ocultas (`oculta` em embalagens.ts), então o KPI não polui a faixa. */}
@@ -321,20 +502,16 @@ export default function ProjecaoEmbalagensPanel({
         )}
       </div>
 
-      {/* ── Embalagem × mês ──────────────────────────────────────────────── */}
+      {/* ── Embalagem × mês do horizonte ─────────────────────────────────── */}
       <div className={styles.card}>
         <div className={styles.cardHead}>
           <span className={styles.cardTitle}>
-            Embalagens por mês · {anoBase} · {REGRA_LABEL[regra]}
+            Embalagens de {ymdBr(dataBase)} até {ymdBr(venderAte)} · {REGRA_LABEL[regra]}
           </span>
           <div className={styles.legend}>
             <span className={styles.legendItem}>
-              <span className={`${styles.dot} ${styles.dotReal}`} />
-              realizado
-            </span>
-            <span className={styles.legendItem}>
               <span className={`${styles.dot} ${styles.dotParcial}`} />
-              mês em curso
+              mês da data base (só os dias que faltam)
             </span>
             <span className={styles.legendItem}>
               <span className={`${styles.dot} ${styles.dotProj}`} />
@@ -355,96 +532,123 @@ export default function ProjecaoEmbalagensPanel({
             <thead>
               <tr>
                 <th className={`${styles.thLeft} ${styles.stickyCol}`}>Embalagem</th>
-                <th>Estoque</th>
-                {MES_NOME.map((nome) => (
-                  <th key={nome}>{nome}</th>
+                <th title="Contagem digitada em Embalagens e Aviamentos">Estoque hoje</th>
+                {mesesHorizonte.map((m) => (
+                  <th
+                    key={m.chave}
+                    title={
+                      m.diasUsados < m.diasDoMes
+                        ? `${MES_NOME[m.mes - 1]}/${m.ano}: entram ${m.diasUsados} de ${m.diasDoMes} dias`
+                        : `${MES_NOME[m.mes - 1]}/${m.ano}: mês inteiro`
+                    }
+                  >
+                    {MES_NOME[m.mes - 1]}/{String(m.ano).slice(2)}
+                    {m.diasUsados < m.diasDoMes && (
+                      <span className={styles.embThDias}>{m.diasUsados} d</span>
+                    )}
+                  </th>
                 ))}
-                <th className={styles.colTotal}>Total {anoBase}</th>
+                <th className={styles.colTotal} title={`Consumo de ${ymdBr(dataBase)} até ${ymdBr(venderAte)}`}>
+                  Total até {ymdBr(venderAte).slice(0, 5)}
+                </th>
+                <th title="Estoque de hoje − consumo até a data. Negativo = vai faltar.">
+                  Estoque em {ymdBr(venderAte).slice(0, 5)}
+                </th>
                 <th>Comprar</th>
               </tr>
             </thead>
             <tbody>
               {linhas.length === 0 ? (
                 <tr>
-                  <td className={`${styles.tdLeft} ${styles.stickyCol}`} colSpan={16}>
+                  <td className={`${styles.tdLeft} ${styles.stickyCol}`} colSpan={totalColunas}>
                     <span className={styles.muted}>
                       {carregando ? "Carregando…" : "Sem dados para o escopo."}
                     </span>
                   </td>
                 </tr>
               ) : (
-                linhas.map((l) => {
-                  const ativa = expandida === l.item.id;
-                  return (
-                    <tr
-                      key={l.item.id}
-                      className={ativa ? styles.embRowAtiva : undefined}
-                      onClick={() => setExpandida(ativa ? null : l.item.id)}
-                      title={l.item.nota ?? ""}
-                    >
-                      <td className={`${styles.tdLeft} ${styles.stickyCol}`}>
-                        {l.item.nome}
-                        {!l.temRegra && <span className={styles.embSemRegra}>sem regra</span>}
-                      </td>
-                      <td className={styles.num}>{fmt(l.estoque)}</td>
-                      {l.meses.map((m) => (
-                        <td
-                          key={m.mes}
-                          className={`${styles.num} ${styles.cellMes} ${
-                            m.futuro ? styles.cellProj : m.parcial ? styles.cellParcial : ""
-                          }`}
-                          title={
-                            m.futuro || m.parcial
-                              ? `${REGRA_LABEL[regra]}${
-                                  m.criterio ? ` · ${CRITERIO_TEXTO[m.criterio]}` : ""
-                                }${
-                                  m.parcial
-                                    ? ` · já consumiu ${fmt(
-                                        l.item.mensal.find((s) => s.mes === m.mes)?.qtde ?? 0
-                                      )} até a data base`
-                                    : ""
-                                }`
-                              : `Realizado · ${anoBase - 1}: ${fmt(m.qtdeAnoAnterior)}`
-                          }
-                        >
-                          <span className={styles.cellQtd}>
-                            {m.valor == null ? "—" : fmt(Math.round(m.valor))}
-                          </span>
-                          {(m.parcial || m.futuro) && l.temRegra && (
-                            <span className={styles.cellFlag}>proj.</span>
-                          )}
-                        </td>
-                      ))}
-                      <td className={`${styles.num} ${styles.colTotal}`}>
-                        <span className={styles.cellQtd}>
-                          {l.temRegra ? fmt(Math.round(l.totalAno)) : "—"}
-                        </span>
-                      </td>
-                      <td className={`${styles.num} ${l.sugestao > 0 ? styles.embComprar : ""}`}>
-                        {l.disponivel ? fmt(l.sugestao) : "—"}
-                      </td>
+                grupos.map((g, gi) => (
+                  <Fragment key={g.nome}>
+                    {/* Respiro entre um grupo e outro — é o que faz os grupos se lerem
+                        separados sem virar uma tabela por grupo. */}
+                    {gi > 0 && (
+                      <tr className={styles.embGrupoGap} aria-hidden="true">
+                        <td colSpan={totalColunas} />
+                      </tr>
+                    )}
+                    <tr className={styles.embGrupoHead}>
+                      <td className={`${styles.tdLeft} ${styles.stickyCol}`}>{g.nome}</td>
+                      <td colSpan={totalColunas - 1} />
                     </tr>
-                  );
-                })
+                    {g.linhas.map((l) => {
+                      const ativa = expandida === l.item.id;
+                      return (
+                        <tr
+                          key={l.item.id}
+                          className={ativa ? styles.embRowAtiva : undefined}
+                          onClick={() => setExpandida(ativa ? null : l.item.id)}
+                          title={l.item.nota ?? ""}
+                        >
+                          <td className={`${styles.tdLeft} ${styles.stickyCol}`}>
+                            {l.item.nome}
+                            {!l.temRegra && <span className={styles.embSemRegra}>sem regra</span>}
+                          </td>
+                          <td className={styles.num}>{fmt(l.estoque)}</td>
+                          {mesesHorizonte.map((m, mi) => {
+                            const parte = l.partes.get(m.chave);
+                            const parcial = m.diasUsados < m.diasDoMes;
+                            return (
+                              <td
+                                key={m.chave}
+                                className={`${styles.num} ${styles.cellMes} ${
+                                  mi === 0 && parcial ? styles.cellParcial : styles.cellProj
+                                }`}
+                                title={
+                                  parte
+                                    ? `${MES_NOME[m.mes - 1]}/${m.ano} · ${REGRA_LABEL[regra]}: ${fmt(
+                                        Math.round(parte.mesCheio)
+                                      )} no mês cheio${
+                                        parcial
+                                          ? ` · entram ${m.diasUsados} de ${m.diasDoMes} dias = ${fmt(
+                                              Math.round(parte.parcela)
+                                            )}`
+                                          : ""
+                                      }`
+                                    : ""
+                                }
+                              >
+                                <span className={styles.cellQtd}>
+                                  {parte ? fmt(Math.round(parte.parcela)) : "—"}
+                                </span>
+                              </td>
+                            );
+                          })}
+                          <td className={`${styles.num} ${styles.colTotal}`}>
+                            <span className={styles.cellQtd}>
+                              {l.disponivel ? fmt(Math.round(l.necessidade)) : "—"}
+                            </span>
+                          </td>
+                          {l.disponivel ? (
+                            celulaEstoqueNaData(
+                              l.estoqueNaData,
+                              textoEstoqueNaData(l.estoque, l.necessidade, l.acabaEm)
+                            )
+                          ) : (
+                            <td className={styles.num}>—</td>
+                          )}
+                          <td className={`${styles.num} ${l.sugestao > 0 ? styles.embComprar : ""}`}>
+                            {l.disponivel ? fmt(l.sugestao) : "—"}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                    {/* Subtotal só faz sentido com mais de uma linha no grupo. */}
+                    {g.linhas.length > 1 && linhaSoma(`Total ${g.nome.toLowerCase()}`, g.soma, styles.embSubtotal)}
+                  </Fragment>
+                ))
               )}
             </tbody>
-            {linhas.length > 0 && (
-              <tfoot>
-                <tr>
-                  <td className={`${styles.tdLeft} ${styles.stickyCol}`}>Total</td>
-                  <td className={styles.num}>{fmt(totais.estoque)}</td>
-                  {totais.porMes.map((valor, i) => (
-                    <td key={MES_NOME[i]} className={`${styles.num} ${styles.cellMes}`}>
-                      <span className={styles.cellQtd}>{fmt(Math.round(valor))}</span>
-                    </td>
-                  ))}
-                  <td className={`${styles.num} ${styles.colTotal}`}>
-                    <span className={styles.cellQtd}>{fmt(Math.round(totais.totalAno))}</span>
-                  </td>
-                  <td className={styles.num}>{fmt(totais.aComprar)}</td>
-                </tr>
-              </tfoot>
-            )}
+            {linhas.length > 0 && <tfoot>{linhaSoma("Total geral", totais, "")}</tfoot>}
           </table>
         </div>
       </div>

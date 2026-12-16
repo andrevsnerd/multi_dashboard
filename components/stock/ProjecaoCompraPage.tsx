@@ -42,6 +42,7 @@ import {
   CRITERIO_TEXTO,
   REGRAS,
   REGRAS_CURVA,
+  REGRAS_EMBALAGENS,
   REGRAS_OUTRAS_ABAS,
   REGRA_LABEL,
   ehRegraCompraIdeal,
@@ -1187,6 +1188,9 @@ export default function ProjecaoCompraPage({ companyKey }: Props) {
     () =>
       metrica === "produtos"
         ? REGRAS
+        : metrica === "embalagens"
+        ? // Embalagem: repetir o ano anterior, sem índice (decisão do dono, 16/12/2026).
+          REGRAS_EMBALAGENS
         : // Ticket e embalagem não têm curva de categoria nem trecho com estoque, então a
           // Sazonal e a Compra Ideal não se aplicam. `REGRAS_OUTRAS_ABAS` existe porque o
           // select de Produtos foi reduzido a uma régua só — filtrar `REGRAS` deixaria
