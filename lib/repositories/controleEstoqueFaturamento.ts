@@ -87,8 +87,11 @@ async function escopoCadastro(company: string): Promise<string[]> {
  * Conferido: total igual ao Gerador → Vendas / Faturamento com as mesmas linhas.
  * Filiais resolvidas como em reportCmv.ts: rede = lojas + e-commerce; Varejo = só lojas;
  * loja = o grupo inteiro dela; filial de e-commerce = só e-commerce.
+ * Também alimenta o card "Vendas totais" da aba Estoque (rota /api/controle-estoque), para as
+ * duas abas mostrarem a mesma venda. `periodo` = intervalo já normalizado (fim exclusivo);
+ * sem ele, usa `range`.
  */
-async function fetchFaturamentoOficial(params: VisaoFaturamentoParams) {
+export async function fetchFaturamentoOficial(params: VisaoFaturamentoParams, periodo?: { start: Date; end: Date }) {
   const { company, filial, range, grupos, linhas, colecoes, subgrupos, grades } = params;
   const cfg = await resolveCompanyLive(company);
   if (!company || !cfg) throw new Error('Empresa inválida');
@@ -116,7 +119,7 @@ async function fetchFaturamentoOficial(params: VisaoFaturamentoParams) {
     company as CompanyKey,
     pos,
     ecom,
-    normalizeRangeForQuery({ start: range?.start, end: range?.end }),
+    periodo ?? normalizeRangeForQuery({ start: range?.start, end: range?.end }),
     'month',
     {
       includePrevious: false,

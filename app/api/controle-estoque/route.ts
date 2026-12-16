@@ -12,8 +12,10 @@ import {
   fetchProjecaoMensal,
   fetchCategoriasComGiro,
   fetchProdutosParados,
+  periodoAnteriorKPI,
 } from '@/lib/repositories/controleEstoque';
-import { fetchVisaoFaturamento } from '@/lib/repositories/controleEstoqueFaturamento';
+import { fetchFaturamentoOficial, fetchVisaoFaturamento } from '@/lib/repositories/controleEstoqueFaturamento';
+import { normalizeRangeForQuery } from '@/lib/utils/date';
 
 export const maxDuration = 120;
 
@@ -50,8 +52,21 @@ export async function GET(request: Request) {
     switch (dataType) {
       case 'kpis': {
         // Início do período = saldo verdadeiro (8 fontes de movimento), não a conta aproximada.
-        const kpis = await fetchEstoqueKPIs({ company, filial, range, ...filters, aberturaPorMovimento: true });
-        return NextResponse.json({ data: kpis });
+        // "Vendas totais" (período e anterior) = faturamento oficial, a mesma venda do card
+        // Vendas da Visão Faturamento (regra com trocas), não a soma de W_CTB do KPI.
+        const periodo = normalizeRangeForQuery({ start: range?.start, end: range?.end });
+        const [kpis, vendasPeriodo, vendasAnterior] = await Promise.all([
+          fetchEstoqueKPIs({ company, filial, range, ...filters, aberturaPorMovimento: true }),
+          fetchFaturamentoOficial({ company, filial, range, ...filters }, periodo),
+          fetchFaturamentoOficial({ company, filial, range, ...filters }, periodoAnteriorKPI(periodo.start, periodo.end)),
+        ]);
+        return NextResponse.json({
+          data: {
+            ...kpis,
+            vendasEsteMes: Math.round(vendasPeriodo.pecas),
+            vendasMesAnterior: Math.round(vendasAnterior.pecas),
+          },
+        });
       }
       case 'faturamento': {
         // Aba "Visão Faturamento": abertura/fechamento, entradas e vendas (faturamento oficial).

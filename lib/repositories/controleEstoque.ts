@@ -1464,6 +1464,23 @@ export interface PrevisaoEstoque {
 }
 
 /**
+ * Período de comparação do card "Vendas totais": mesmos dias do mês anterior, mesma duração.
+ * Recebe e devolve o intervalo já normalizado (fim exclusivo). Ex.: 01–20/01 → 01–20/12.
+ */
+export function periodoAnteriorKPI(inicio: Date, fim: Date): { start: Date; end: Date } {
+  const duracao = fim.getTime() - inicio.getTime();
+  const start = new Date(inicio);
+  const mes = inicio.getUTCMonth();
+  if (mes === 0) {
+    start.setUTCFullYear(inicio.getUTCFullYear() - 1);
+    start.setUTCMonth(11);
+  } else {
+    start.setUTCMonth(mes - 1);
+  }
+  return { start, end: new Date(start.getTime() + duracao) };
+}
+
+/**
  * Busca os KPIs principais de controle de estoque
  */
 export async function fetchEstoqueKPIs({
@@ -1493,25 +1510,7 @@ export async function fetchEstoqueKPIs({
     // Usar o período selecionado pelo usuário (range) para calcular vendas
     const { start: periodoStartKPI, end: periodoEndKPI } = resolveRange(range);
     
-    // Calcular período anterior: mesmos dias do mês anterior
-    // Se período atual é 01/01 a 20/01 (inclusivo), período anterior é 01/12 a 20/12 (inclusivo)
-    // O periodoEndKPI é exclusivo (21/01), então precisamos calcular corretamente
-    // Calcular a duração do período atual em milissegundos
-    const duracaoPeriodo = periodoEndKPI.getTime() - periodoStartKPI.getTime();
-    
-    // Calcular data de início do período anterior (mesmo dia do mês anterior)
-    const periodoAnteriorStart = new Date(periodoStartKPI);
-    const mesAtual = periodoStartKPI.getUTCMonth();
-    if (mesAtual === 0) {
-      // Se estamos em janeiro, voltar para dezembro do ano anterior
-      periodoAnteriorStart.setUTCFullYear(periodoStartKPI.getUTCFullYear() - 1);
-      periodoAnteriorStart.setUTCMonth(11);
-    } else {
-      periodoAnteriorStart.setUTCMonth(mesAtual - 1);
-    }
-    
-    // Calcular data de fim do período anterior mantendo a mesma duração
-    const periodoAnteriorEnd = new Date(periodoAnteriorStart.getTime() + duracaoPeriodo);
+    const { start: periodoAnteriorStart, end: periodoAnteriorEnd } = periodoAnteriorKPI(periodoStartKPI, periodoEndKPI);
     
     // Manter currentMonth apenas para comparação com mês anterior (vendasMesAnterior)
     const now = new Date();
