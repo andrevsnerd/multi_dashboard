@@ -363,6 +363,10 @@ export const ROLE_RESTRICTED_PERMISSIONS: Partial<Record<PermissionKey, RoleKey[
   // veem custo). Restringir a admin+diretor tornava a permissao inutil: as duas
   // ja tem acesso total, e o checkbox sumia para a unica funcao que precisa dele.
   "gastos-compra": ["admin", "diretor", "logistica", "financeiro"],
+  // Projeção Financeira: custo de compra projetado, parcelas e caixa — mesma régua de
+  // CUSTO_VISIBLE_ROLES (gerente e supervisor nunca veem custo). Diretor lê; editar premissa e
+  // enviar a planilha de fornecedores fica com admin/logística/financeiro (guarda da API).
+  "projecao-financeira": ["admin", "diretor", "logistica", "financeiro"],
   // Controle Financeiro: folha, fornecedores, impostos e resultado da empresa inteira.
   // Admin, diretor, a funcao financeiro e a logistica (com a pagina marcada — liberado para a
   // bruna em 17/12/2026, pedido do dono); importar a planilha e so do admin/financeiro.

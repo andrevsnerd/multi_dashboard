@@ -198,6 +198,8 @@ export default function Sidebar({ companyName }: SidebarProps) {
     basePath && basePath !== "/" ? `${basePath}/planejamento-receita` : "/planejamento-receita";
   const controleFinanceiroHref =
     basePath && basePath !== "/" ? `${basePath}/controle-financeiro` : "/controle-financeiro";
+  const projecaoFinanceiraHref =
+    basePath && basePath !== "/" ? `${basePath}/projecao-financeira` : "/projecao-financeira";
   const sincronizacaoHref =
     basePath && basePath !== "/" ? `${basePath}/sincronizacao` : "/sincronizacao";
 
@@ -281,6 +283,7 @@ export default function Sidebar({ companyName }: SidebarProps) {
   const dashboardBlockedSegments = [
     "/planejamento-receita",
     "/controle-financeiro",
+    "/projecao-financeira",
     "/estoque-por-filial",
     "/controle-estoque",
     "/estoque-consulta",
@@ -389,6 +392,15 @@ export default function Sidebar({ companyName }: SidebarProps) {
                 permission: "controle-financeiro" as const,
                 isActive: (currentPathname: string | null) =>
                   matchesSegment(currentPathname, "/controle-financeiro", controleFinanceiroHref),
+              },
+              // Compras projetadas × verba do budget × planilha de fornecedores.
+              {
+                key: "projecao-financeira",
+                label: "Projeção Financeira",
+                href: projecaoFinanceiraHref,
+                permission: "projecao-financeira" as const,
+                isActive: (currentPathname: string | null) =>
+                  matchesSegment(currentPathname, "/projecao-financeira", projecaoFinanceiraHref),
               },
             ]
           : []),
