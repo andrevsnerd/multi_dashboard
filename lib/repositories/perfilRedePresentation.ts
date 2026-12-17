@@ -7,7 +7,7 @@ import { getColecaoDescMap } from "@/lib/repositories/colecao";
 import { fetchFilialProdutoSales } from "@/lib/repositories/performance";
 import { normalizeRangeForQuery } from "@/lib/utils/date";
 import { carregarGrades } from "@/lib/server/grade-produto";
-import { EXPORT_MENSAL_COLECOES } from "@/lib/presentations/export-mensal-colecoes";
+import { COLECOES_ROYALTY } from "@/lib/presentations/export-mensal-colecoes";
 import { filterStockCarryingFilials } from "@/lib/config/company";
 
 /**
@@ -585,8 +585,8 @@ async function fetchEstoqueSubgrupoLoja(
   return out;
 }
 
-/** Coleções de royalties: as do pacote mensal de coleções (fonte única: a config do export). */
-const ROYALTY_CODES = new Set(EXPORT_MENSAL_COLECOES.map((c) => c.code.trim().toUpperCase()));
+/** Coleções de royalties: lista completa da config (inclui as que não saem no pacote mensal). */
+const ROYALTY_CODES = new Set(COLECOES_ROYALTY.map((c) => c.code.trim().toUpperCase()));
 
 function lastDay(isoDate: string): number {
   const [y, m] = isoDate.split("-").map(Number);
@@ -1142,7 +1142,7 @@ export async function fetchPerfilRedePresentation(params: PerfilParams): Promise
         }
       }
     }
-    // Só as coleções de royalties do pacote mensal (EXPORT_MENSAL_COLECOES) — decisão do dono.
+    // Só as coleções de royalties (COLECOES_ROYALTY) — decisão do dono.
     const colecoes = colAcc
       .sorted()
       .filter(([code, v]) => v.fat > 0 && ROYALTY_CODES.has(code))
