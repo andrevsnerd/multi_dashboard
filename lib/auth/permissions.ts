@@ -36,7 +36,7 @@ export const READ_ONLY_ROLES: RoleKey[] = ["diretor", "supervisor", "financeiro"
  * faturamento, vendas). Somente-leitura (READ_ONLY_ROLES) e ve custo
  * (CUSTO_VISIBLE_ROLES). Nao e acesso total: cada pagina continua dependendo da
  * lista de permissoes do usuario — o admin parte de FINANCEIRO_PERMISSOES_PADRAO.
- * E a unica funcao, alem de admin e diretor, que passa pela trava do Controle Financeiro.
+ * Passa pela trava do Controle Financeiro (junto com admin, diretor e logistica).
  */
 export const FINANCEIRO_PERMISSOES_PADRAO: PermissionKey[] = [
   "controle-financeiro",
@@ -364,8 +364,9 @@ export const ROLE_RESTRICTED_PERMISSIONS: Partial<Record<PermissionKey, RoleKey[
   // ja tem acesso total, e o checkbox sumia para a unica funcao que precisa dele.
   "gastos-compra": ["admin", "diretor", "logistica", "financeiro"],
   // Controle Financeiro: folha, fornecedores, impostos e resultado da empresa inteira.
-  // Admin, diretor e a funcao financeiro (com a pagina marcada); importar a planilha e so do admin.
-  "controle-financeiro": ["admin", "diretor", "financeiro"],
+  // Admin, diretor, a funcao financeiro e a logistica (com a pagina marcada — liberado para a
+  // bruna em 17/12/2026, pedido do dono); importar a planilha e so do admin/financeiro.
+  "controle-financeiro": ["admin", "diretor", "financeiro", "logistica"],
   // Ciclo de Compra define cobertura e lead time da rede: mexer ali muda a quantidade
   // sugerida e a data de compra de TODA loja. Politica de reposicao, nao operacao de loja —
   // mesmo conjunto restrito, com diretor entrando somente-leitura.
