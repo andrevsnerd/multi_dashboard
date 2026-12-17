@@ -246,6 +246,10 @@ export interface MesProjecaoLinha {
   /** Venda realizada (só em mês do ano analisado que já começou). */
   realizado: number | null;
   estoqueFim: number;
+  /** Para explicar o estoque do fim do mês: início + chegou − vendido = fim. */
+  estoqueInicio: number;
+  chegou: number;
+  vendido: number;
   diasRuptura: number;
   compraQtd: number;
   compraValor: number;
@@ -344,12 +348,15 @@ export function projetarLinha(
   const pipe = Float64Array.from(chegadas);
   const compras: CompraProjetada[] = [];
   const estoqueFimDia = new Float64Array(n);
+  const chegouDia = new Float64Array(n);
+  const vendidoDia = new Float64Array(n);
   const ruptura = new Uint8Array(n);
   let estoque = Math.max(0, linha.estoque.considerado);
   const ultimoDiaDeCompra = fimAno - inicio;
 
   for (let t = 0; t < n; t += 1) {
     estoque += pipe[t];
+    chegouDia[t] += pipe[t];
 
     if (linha.ativa && t <= ultimoDiaDeCompra) {
       const chegada = t + P;
@@ -371,7 +378,10 @@ export function projetarLinha(
           const qtd = Math.ceil(Math.max(0, necessidade - s - vindo) - EPS);
           if (qtd > 0) {
             pipe[chegada] += qtd;
-            if (P === 0) estoque += qtd;
+            if (P === 0) {
+              estoque += qtd;
+              chegouDia[t] += qtd;
+            }
             const data = isoDoIndex(inicio + t);
             const valor = qtd * linha.custo;
             const parcelas = valor > 0 ? gerarParcelasModelo(valor, data, linha.fornecedor) : [];
@@ -391,6 +401,7 @@ export function projetarLinha(
     }
 
     if (demDia[t] > EPS && estoque + EPS < demDia[t]) ruptura[t] = 1;
+    vendidoDia[t] = Math.min(estoque, demDia[t]);
     estoque = Math.max(0, estoque - demDia[t]);
     estoqueFimDia[t] = estoque;
   }
@@ -417,6 +428,14 @@ export function projetarLinha(
     for (let k = Math.max(0, iniMes); k <= Math.min(n - 1, fimMes); k += 1) diasRuptura += ruptura[k];
     const idxFim = Math.min(n - 1, fimMes);
     const estoqueFim = idxFim >= 0 ? estoqueFimDia[idxFim] : Math.max(0, linha.estoque.considerado);
+    // Mês que começa antes de hoje (o em curso) parte do estoque de hoje.
+    const estoqueInicio = iniMes > 0 ? estoqueFimDia[Math.min(n - 1, iniMes - 1)] : Math.max(0, linha.estoque.considerado);
+    let chegou = 0;
+    let vendido = 0;
+    for (let k = Math.max(0, iniMes); k <= Math.min(n - 1, fimMes); k += 1) {
+      chegou += chegouDia[k];
+      vendido += vendidoDia[k];
+    }
     const realizado = ym < dados.mesParcial ? dem.venda(ym, "lojas") + dem.venda(ym, "web") : ym === dados.mesParcial ? dem.venda(ym, "lojas") + dem.venda(ym, "web") : null;
 
     let compraQtd = 0;
@@ -443,6 +462,9 @@ export function projetarLinha(
       base,
       realizado,
       estoqueFim,
+      estoqueInicio,
+      chegou,
+      vendido,
       diasRuptura,
       compraQtd,
       compraValor,

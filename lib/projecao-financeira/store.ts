@@ -13,12 +13,14 @@
  * Neon quando há DATABASE_URL; senão JSON em data/ (o cache de vendas só existe no Neon).
  */
 
+import { createHash } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 
 import { getNeonSql, hasPostgres } from "@/lib/db/neon";
 
 import type {
+  CanalLancamento,
   FornecedorMes,
   ImportacaoFornecedor,
   LancamentoFornecedor,
@@ -30,14 +32,15 @@ const FILE_PATH = path.join(process.cwd(), "data", "projecao-financeira.json");
 interface FileShape {
   premissas: { companyKey: string; ano: number; dados: PremissasProjecao; updatedBy: string | null; updatedAt: string }[];
   fornecedor: { companyKey: string; importacao: ImportacaoFornecedor; lancamentos: LancamentoFornecedor[] }[];
+  canais?: { companyKey: string; chave: string; canal: CanalLancamento; updatedBy: string | null; updatedAt: string }[];
 }
 
 async function readFile(): Promise<FileShape> {
   try {
     const parsed = JSON.parse(await fs.readFile(FILE_PATH, "utf-8")) as Partial<FileShape>;
-    return { premissas: parsed.premissas ?? [], fornecedor: parsed.fornecedor ?? [] };
+    return { premissas: parsed.premissas ?? [], fornecedor: parsed.fornecedor ?? [], canais: parsed.canais ?? [] };
   } catch {
-    return { premissas: [], fornecedor: [] };
+    return { premissas: [], fornecedor: [], canais: [] };
   }
 }
 
@@ -132,6 +135,18 @@ async function migrar() {
       linhas_ignoradas INTEGER NOT NULL DEFAULT 0,
       enviado_por TEXT,
       enviado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+  // Marcação corporativo/varejo feita na tela. Fica FORA de projecao_fin_fornecedor porque
+  // aquela tabela é apagada e regravada a cada envio da planilha.
+  await ddl(() => sql`
+    CREATE TABLE IF NOT EXISTS projecao_fin_fornecedor_canal (
+      company_key TEXT NOT NULL,
+      chave TEXT NOT NULL,
+      canal TEXT NOT NULL,
+      updated_by TEXT,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (company_key, chave)
     )
   `);
   await ddl(() => sql`
@@ -295,61 +310,108 @@ export function rotuloClassificacao(v: string): string {
   return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
 }
 
-/** Soma por mês de caixa, entre `de` e `ate` (YYYY-MM, inclusive). */
+/** Soma por mês de caixa, entre `de` e `ate` (YYYY-MM, inclusive), já separada pela marcação. */
 export async function fornecedorPorMes(companyKey: string, de: string, ate: string): Promise<FornecedorMes[]> {
-  type Linha = { ym: string; status: string; classificacao: string; colecao: string; valor: number };
-  let linhas: Linha[];
-  if (hasPostgres()) {
-    await ensureTables();
-    const sql = getNeonSql();
-    linhas = ((await sql`
-      SELECT to_char(data_caixa, 'YYYY-MM') AS ym, status,
-             COALESCE(classificacao, '') AS classificacao, COALESCE(colecao, '') AS colecao,
-             SUM(valor)::float AS valor
-      FROM projecao_fin_fornecedor
-      WHERE company_key = ${companyKey}
-        AND data_caixa >= ${`${de}-01`}::date
-        AND data_caixa < (${`${ate}-01`}::date + INTERVAL '1 month')
-      GROUP BY 1, 2, 3, 4
-    `) as Record<string, unknown>[]).map((r) => ({
-      ym: String(r.ym),
-      status: String(r.status),
-      classificacao: String(r.classificacao),
-      colecao: String(r.colecao),
-      valor: Number(r.valor) || 0,
-    }));
-  } else {
-    const all = await readFile();
-    const lanc = all.fornecedor.find((f) => f.companyKey === companyKey)?.lancamentos ?? [];
-    linhas = lanc
-      .map((l) => ({ ym: l.dataCaixa.slice(0, 7), status: l.status, classificacao: l.classificacao, colecao: l.colecao, valor: l.valor }))
-      .filter((l) => l.ym >= de && l.ym <= ate);
-  }
-
+  // Linha a linha (e não GROUP BY no banco) porque a marcação corporativo/varejo casa pela
+  // chave do lançamento, calculada aqui. Um ano tem poucas centenas de linhas.
+  const linhas = await lancamentosDoPeriodo(companyKey, de, ate);
+  const vazio = () => ({ pago: 0, pendente: 0 });
   const porMes = new Map<string, FornecedorMes>();
   for (const l of linhas) {
-    let m = porMes.get(l.ym);
+    const ym = l.dataCaixa.slice(0, 7);
+    let m = porMes.get(ym);
     if (!m) {
-      m = { ym: l.ym, pago: 0, pendente: 0, divida: 0, porClassificacao: {} };
-      porMes.set(l.ym, m);
+      m = {
+        ym,
+        pago: 0,
+        pendente: 0,
+        divida: 0,
+        porClassificacao: {},
+        porCanal: { corporativo: vazio(), varejo: vazio(), semMarcacao: vazio() },
+      };
+      porMes.set(ym, m);
     }
     if (ehDivida(l.colecao)) {
       m.divida += l.valor;
       continue;
     }
-    const pago = l.status === "PAGO";
-    if (pago) m.pago += l.valor;
-    else m.pendente += l.valor;
-    const c = rotuloClassificacao(l.classificacao);
-    const pc = (m.porClassificacao[c] ??= { pago: 0, pendente: 0 });
-    if (pago) pc.pago += l.valor;
-    else pc.pendente += l.valor;
+    const campo = l.status === "PAGO" ? "pago" : "pendente";
+    m[campo] += l.valor;
+    const pc = (m.porClassificacao[rotuloClassificacao(l.classificacao)] ??= vazio());
+    pc[campo] += l.valor;
+    m.porCanal[l.canal ?? "semMarcacao"][campo] += l.valor;
   }
   return Array.from(porMes.values()).sort((a, b) => a.ym.localeCompare(b.ym));
 }
 
-/** Lançamentos de um mês de caixa (detalhe ao clicar na célula do fluxo). */
-export async function lancamentosDoMes(companyKey: string, ym: string): Promise<LancamentoFornecedor[]> {
+/**
+ * Identidade do lançamento entre envios: a planilha não tem id, e cada envio regrava tudo.
+ * Usa o que descreve a compra e NÃO muda quando ela é paga — o STATUS fica de fora, senão a
+ * marcação sumiria no dia em que o "a pagar" vira "pago". Duas linhas idênticas em tudo
+ * dividem a mesma marcação (são indistinguíveis também para quem lê a planilha).
+ */
+export function chaveLancamento(l: LancamentoFornecedor): string {
+  const partes = [
+    l.dataCaixa,
+    l.dataCompetencia ?? "",
+    Math.round(l.valor * 100),
+    l.descricao.trim().toUpperCase(),
+    l.classificacao.trim().toUpperCase(),
+    l.colecao.trim().toUpperCase(),
+    l.matriz.trim().toUpperCase(),
+    l.loja.trim().toUpperCase(),
+  ];
+  return createHash("sha1").update(JSON.stringify(partes)).digest("hex").slice(0, 24);
+}
+
+async function anexarCanais(companyKey: string, lancs: LancamentoFornecedor[]): Promise<LancamentoFornecedor[]> {
+  const comChave = lancs.map((l) => ({ ...l, chave: chaveLancamento(l), canal: null as CanalLancamento | null }));
+  if (comChave.length === 0) return comChave;
+  const mapa = new Map<string, CanalLancamento>();
+  if (hasPostgres()) {
+    const sql = getNeonSql();
+    const rows = (await sql.query(
+      `SELECT chave, canal FROM projecao_fin_fornecedor_canal WHERE company_key = $1 AND chave = ANY($2::text[])`,
+      [companyKey, Array.from(new Set(comChave.map((l) => l.chave)))]
+    )) as { chave: string; canal: string }[];
+    for (const r of rows) if (r.canal === "corporativo" || r.canal === "varejo") mapa.set(r.chave, r.canal);
+  } else {
+    const all = await readFile();
+    for (const c of all.canais ?? []) if (c.companyKey === companyKey) mapa.set(c.chave, c.canal);
+  }
+  return comChave.map((l) => ({ ...l, canal: mapa.get(l.chave) ?? null }));
+}
+
+/** Marca (ou desmarca, com null) o canal de um lançamento. */
+export async function gravarCanalLancamento(
+  companyKey: string,
+  chave: string,
+  canal: CanalLancamento | null,
+  usuario: string
+): Promise<void> {
+  if (hasPostgres()) {
+    await ensureTables();
+    const sql = getNeonSql();
+    if (canal === null) {
+      await sql`DELETE FROM projecao_fin_fornecedor_canal WHERE company_key = ${companyKey} AND chave = ${chave}`;
+    } else {
+      await sql`
+        INSERT INTO projecao_fin_fornecedor_canal (company_key, chave, canal, updated_by, updated_at)
+        VALUES (${companyKey}, ${chave}, ${canal}, ${usuario}, NOW())
+        ON CONFLICT (company_key, chave) DO UPDATE SET canal = EXCLUDED.canal,
+          updated_by = EXCLUDED.updated_by, updated_at = NOW()
+      `;
+    }
+    return;
+  }
+  const all = await readFile();
+  const canais = (all.canais ?? []).filter((c) => !(c.companyKey === companyKey && c.chave === chave));
+  if (canal) canais.push({ companyKey, chave, canal, updatedBy: usuario, updatedAt: new Date().toISOString() });
+  await writeFile({ ...all, canais });
+}
+
+/** Lançamentos com caixa entre `de` e `ate` (YYYY-MM, inclusive), cada um com chave e marcação. */
+async function lancamentosDoPeriodo(companyKey: string, de: string, ate: string): Promise<LancamentoFornecedor[]> {
   if (hasPostgres()) {
     await ensureTables();
     const sql = getNeonSql();
@@ -358,26 +420,36 @@ export async function lancamentosDoMes(companyKey: string, ym: string): Promise<
              valor::float AS valor, status, classificacao, colecao, descricao, matriz, loja, forma_pgto
       FROM projecao_fin_fornecedor
       WHERE company_key = ${companyKey}
-        AND data_caixa >= ${`${ym}-01`}::date AND data_caixa < (${`${ym}-01`}::date + INTERVAL '1 month')
-      ORDER BY valor DESC
-      LIMIT 2000
+        AND data_caixa >= ${`${de}-01`}::date
+        AND data_caixa < (${`${ate}-01`}::date + INTERVAL '1 month')
     `) as Record<string, unknown>[];
-    return rows.map((r) => ({
-      dataCaixa: String(r.data_caixa),
-      dataCompetencia: (r.data_competencia as string) ?? null,
-      valor: Number(r.valor) || 0,
-      status: r.status === "PAGO" ? "PAGO" : "PENDENTE",
-      classificacao: String(r.classificacao ?? ""),
-      colecao: String(r.colecao ?? ""),
-      descricao: String(r.descricao ?? ""),
-      matriz: String(r.matriz ?? ""),
-      loja: String(r.loja ?? ""),
-      formaPgto: String(r.forma_pgto ?? ""),
-    }));
+    return anexarCanais(
+      companyKey,
+      rows.map((r) => ({
+        dataCaixa: String(r.data_caixa),
+        dataCompetencia: (r.data_competencia as string) ?? null,
+        valor: Number(r.valor) || 0,
+        status: r.status === "PAGO" ? ("PAGO" as const) : ("PENDENTE" as const),
+        classificacao: String(r.classificacao ?? ""),
+        colecao: String(r.colecao ?? ""),
+        descricao: String(r.descricao ?? ""),
+        matriz: String(r.matriz ?? ""),
+        loja: String(r.loja ?? ""),
+        formaPgto: String(r.forma_pgto ?? ""),
+      }))
+    );
   }
   const all = await readFile();
   const lanc = all.fornecedor.find((f) => f.companyKey === companyKey)?.lancamentos ?? [];
-  return lanc.filter((l) => l.dataCaixa.startsWith(ym)).sort((a, b) => b.valor - a.valor);
+  return anexarCanais(
+    companyKey,
+    lanc.filter((l) => l.dataCaixa.slice(0, 7) >= de && l.dataCaixa.slice(0, 7) <= ate)
+  );
+}
+
+/** Lançamentos de um mês de caixa (detalhe ao clicar na célula do fluxo), do maior para o menor. */
+export async function lancamentosDoMes(companyKey: string, ym: string): Promise<LancamentoFornecedor[]> {
+  return (await lancamentosDoPeriodo(companyKey, ym, ym)).sort((x, y) => y.valor - x.valor);
 }
 
 // ───────────────────────── cache de venda mensal ─────────────────────────

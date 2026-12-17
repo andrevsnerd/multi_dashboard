@@ -4,7 +4,7 @@ import { Fragment, useState } from "react";
 
 import type { OrcamentoAnoFinanceiro } from "@/lib/config/projecao-financeira";
 import { MESES_ROTULO, ymDe, type PremissasResolvidas, type TotaisAba } from "@/lib/projecao-financeira/motor";
-import type { FornecedorResposta, LinhaManualFluxo } from "@/lib/projecao-financeira/tipos";
+import type { FornecedorMes, FornecedorResposta, LinhaManualFluxo } from "@/lib/projecao-financeira/tipos";
 
 import { brl, brlCurto, mesAno, n0, pct } from "./format";
 import styles from "./ProjecaoFinanceira.module.css";
@@ -40,6 +40,7 @@ export interface MesFluxo {
   saldo: number;
   acumulado: number;
   porClassificacao: Record<string, { pago: number; pendente: number }>;
+  porCanal: FornecedorMes["porCanal"];
 }
 
 export function montarFluxo(args: {
@@ -92,6 +93,11 @@ export function montarFluxo(args: {
       saldo,
       acumulado,
       porClassificacao: f?.porClassificacao ?? {},
+      porCanal: f?.porCanal ?? {
+        corporativo: { pago: 0, pendente: 0 },
+        varejo: { pago: 0, pendente: 0 },
+        semMarcacao: { pago: 0, pendente: 0 },
+      },
     };
   });
 }
@@ -161,6 +167,19 @@ export default function FluxoCaixa({ meses, manuais, temPlanilha, onAbrirMes }: 
       </tr>
     );
   };
+
+  /** Pago ou a pagar separado pela marcação feita no detalhe do mês (clique no valor). */
+  const canalLinhas = (campo: "pago" | "pendente") => (
+    <>
+      {linha("corporativo", (m) => m.porCanal.corporativo[campo], { className: styles.sub })}
+      {linha("varejo", (m) => m.porCanal.varejo[campo], { className: styles.sub })}
+      {linha(
+        <span className={styles.mut}>sem marcação</span>,
+        (m) => m.porCanal.semMarcacao[campo],
+        { className: `${styles.sub} ${styles.mut}` }
+      )}
+    </>
+  );
 
   const corSaldo = (v: number) => (v < -0.5 ? styles.neg : v > 0.5 ? styles.pos : "");
   const h = hover !== null ? meses[hover] : null;
@@ -280,6 +299,7 @@ export default function FluxoCaixa({ meses, manuais, temPlanilha, onAbrirMes }: 
               (m) => m.pago,
               { clicavel: true }
             )}
+            {meses.some((m) => m.pago > 0.5) && canalLinhas("pago")}
             {linha(
               <span className={styles.rotulo}>
                 <span className={styles.dot} style={{ background: "var(--serie-contratado)" }} /> A pagar já contratado
@@ -287,6 +307,7 @@ export default function FluxoCaixa({ meses, manuais, temPlanilha, onAbrirMes }: 
               (m) => m.contratado,
               { clicavel: true }
             )}
+            {canalLinhas("pendente")}
             {classificacoes.length > 0 &&
               linha(
                 <button type="button" className={styles.btnLink} onClick={() => setAbrirClassif((v) => !v)}>

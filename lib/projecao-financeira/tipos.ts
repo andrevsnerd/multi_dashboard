@@ -104,6 +104,9 @@ export interface PremissasResposta {
 
 export type StatusPagamento = "PAGO" | "PENDENTE";
 
+/** Marcação manual do lançamento na tela (a planilha não diz de qual canal é a compra). */
+export type CanalLancamento = "corporativo" | "varejo";
+
 /** Uma linha da planilha "fornecedor-geral" (Salete + Outros Fornecedores). */
 export interface LancamentoFornecedor {
   dataCaixa: string; // YYYY-MM-DD
@@ -117,6 +120,10 @@ export interface LancamentoFornecedor {
   matriz: string;
   loja: string;
   formaPgto: string;
+  /** Identidade estável do lançamento entre envios da planilha (só no detalhe do mês). */
+  chave?: string;
+  /** Marcação manual corporativo/varejo (só no detalhe do mês). */
+  canal?: CanalLancamento | null;
 }
 
 export interface ImportacaoFornecedor {
@@ -137,6 +144,8 @@ export interface FornecedorMes {
   divida: number;
   /** classificação → { pago, pendente } */
   porClassificacao: Record<string, { pago: number; pendente: number }>;
+  /** Pela marcação manual feita no detalhe do mês. */
+  porCanal: Record<CanalLancamento | "semMarcacao", { pago: number; pendente: number }>;
 }
 
 export interface FornecedorResposta {

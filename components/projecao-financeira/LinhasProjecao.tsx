@@ -452,7 +452,6 @@ function DetalheLinha({
             </tr>
           </thead>
           <tbody>
-            {linhaMeses(`Venda ${ano - 1} (base)`, "", (m) => <span className={styles.mut}>{n0(m.base)}</span>, n0(p.totais.vendaAnoAnterior))}
             {linhaMeses("Lojas", "", (m) => <span className={styles.celProj}>{n0(m.lojas)}</span>, n0(p.totais.demandaLojas))}
             {linhaMeses("Web", "", (m) => <span className={styles.celProj}>{n0(m.web)}</span>, n0(p.totais.demandaWeb))}
             {linhaMeses(
@@ -466,15 +465,21 @@ function DetalheLinha({
               "Estoque no fim do mês",
               n0(l.estoque.considerado, "0"),
               (m) => (
-                <span className={m.estoqueFim < 0.5 ? styles.neg : ""}>{n0(m.estoqueFim, "0")}</span>
+                <span
+                  className={m.estoqueFim < 0.5 ? styles.neg : ""}
+                  style={{ cursor: "help" }}
+                  title={
+                    `Começou o mês com ${n0(m.estoqueInicio, "0")}\n` +
+                    `+ chegou ${n0(m.chegou, "0")} (compras e trânsito)\n` +
+                    `− vendeu ${n0(m.vendido, "0")}\n` +
+                    `= ${n0(m.estoqueFim, "0")} no fim do mês` +
+                    (m.vendido + 0.5 < m.total ? `\n\nFaltou estoque para ${n0(m.total - m.vendido)} das ${n0(m.total)} peças projetadas.` : "")
+                  }
+                >
+                  {n0(m.estoqueFim, "0")}
+                </span>
               ),
               ""
-            )}
-            {linhaMeses(
-              "Dias de ruptura",
-              "",
-              (m) => (m.diasRuptura > 0 ? <span className={styles.neg}>{m.diasRuptura}</span> : <span className={styles.mut}>—</span>),
-              p.totais.diasRuptura > 0 ? p.totais.diasRuptura : "—"
             )}
             {linhaMeses(
               "Compra (peças)",

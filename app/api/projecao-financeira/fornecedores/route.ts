@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { autorizarProjecaoFinanceira } from "@/lib/auth/projecao-financeira-guard";
 import {
   fornecedorPorMes,
+  gravarCanalLancamento,
   lancamentosDoMes,
   substituirLancamentosFornecedor,
   ultimaImportacaoFornecedor,
@@ -14,6 +15,7 @@ import type { FornecedorResposta, LancamentoFornecedor } from "@/lib/projecao-fi
  *  GET  ?company&de=YYYY-MM&ate=YYYY-MM   → soma por mês de caixa (pago × a pagar × dívida)
  *  GET  ?company&mes=YYYY-MM               → lançamentos do mês (detalhe)
  *  POST { company, arquivo, dataReferencia, lancamentos, linhasIgnoradas } → substitui tudo
+ *  PATCH { company, chave, canal: "corporativo" | "varejo" | null } → marca o lançamento
  */
 export async function GET(request: Request) {
   const autorizado = await autorizarProjecaoFinanceira(request);
@@ -25,7 +27,10 @@ export async function GET(request: Request) {
   try {
     const mes = searchParams.get("mes");
     if (ymOk(mes)) {
-      return NextResponse.json({ lancamentos: await lancamentosDoMes(company, mes!) });
+      return NextResponse.json({
+        lancamentos: await lancamentosDoMes(company, mes!),
+        podeEditar: autorizado.auth.podeEditar,
+      });
     }
     const de = searchParams.get("de");
     const ate = searchParams.get("ate");
@@ -108,4 +113,27 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Erro ao gravar a planilha. Nada foi alterado." }, { status: 500 });
   }
   return NextResponse.json({ ok: true, linhas: lancamentos.length, invalidas });
+}
+
+export async function PATCH(request: Request) {
+  const autorizado = await autorizarProjecaoFinanceira(request, { exigirEdicao: true });
+  if ("erro" in autorizado) return autorizado.erro;
+  const body = (await request.json().catch(() => null)) as {
+    company?: string;
+    chave?: string;
+    canal?: string | null;
+  } | null;
+  const company = body?.company ?? "";
+  const chave = String(body?.chave ?? "");
+  const canal = body?.canal === "corporativo" || body?.canal === "varejo" ? body.canal : null;
+  if (!company || !/^[0-9a-f]{24}$/.test(chave) || (body?.canal != null && canal === null)) {
+    return NextResponse.json({ error: "Marcação inválida." }, { status: 400 });
+  }
+  try {
+    await gravarCanalLancamento(company, chave, canal, autorizado.auth.username);
+    return NextResponse.json({ ok: true, chave, canal });
+  } catch (error) {
+    console.error("Erro ao marcar lançamento", error);
+    return NextResponse.json({ error: "Não gravou a marcação." }, { status: 500 });
+  }
 }

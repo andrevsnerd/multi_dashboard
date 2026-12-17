@@ -13,6 +13,7 @@ import {
 import { lerPlanilhaFornecedor } from "@/lib/projecao-financeira/fornecedor-planilha";
 import type {
   AjusteLinha,
+  CanalLancamento,
   FornecedorResposta,
   LancamentoFornecedor,
   PremissasProjecao,
@@ -63,6 +64,7 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
   const [enviando, setEnviando] = useState(false);
   const [modalMes, setModalMes] = useState<string | null>(null);
   const [lancamentos, setLancamentos] = useState<LancamentoFornecedor[] | null>(null);
+  const [podeMarcar, setPodeMarcar] = useState(false);
 
   const orcamento = getOrcamentoFinanceiro(companyKey, ano);
   const headers = useMemo(() => ({ "x-auth-username": username }), [username]);
@@ -156,12 +158,17 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
     let cancelado = false;
     setLancamentos(null);
     fetch(`/api/projecao-financeira/fornecedores?company=${companyKey}&mes=${modalMes}`, { headers, cache: "no-store" })
-      .then((r) => lerJson<{ lancamentos: LancamentoFornecedor[] }>(r))
+      .then((r) => lerJson<{ lancamentos: LancamentoFornecedor[]; podeEditar?: boolean }>(r))
       .then((x) => {
-        if (!cancelado) setLancamentos(x.lancamentos);
+        if (cancelado) return;
+        setLancamentos(x.lancamentos);
+        setPodeMarcar(!!x.podeEditar);
       })
-      .catch(() => {
-        if (!cancelado) setLancamentos([]);
+      .catch((e: Error) => {
+        // Falha nunca vira "0 lançamentos": fecha o detalhe e diz o que houve.
+        if (cancelado) return;
+        setModalMes(null);
+        setMensagem({ tipo: "erro", texto: `Lançamentos do mês não carregaram: ${e.message}` });
       });
     return () => {
       cancelado = true;
@@ -243,6 +250,26 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
       setMensagem({ tipo: "erro", texto: `Não salvou: ${(e as Error).message}` });
     } finally {
       setSalvando(false);
+    }
+  };
+
+  /** Corporativo/varejo do lançamento. Clicar na marcação atual desmarca. */
+  const marcarCanal = async (l: LancamentoFornecedor, canal: CanalLancamento) => {
+    if (!l.chave) return;
+    const novo = l.canal === canal ? null : canal;
+    const anterior = lancamentos;
+    setLancamentos((ls) => (ls ?? []).map((x) => (x.chave === l.chave ? { ...x, canal: novo } : x)));
+    try {
+      const r = await fetch("/api/projecao-financeira/fornecedores", {
+        method: "PATCH",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({ company: companyKey, chave: l.chave, canal: novo }),
+      });
+      await lerJson(r);
+      setFornecedor(await carregarFornecedor());
+    } catch (e) {
+      setLancamentos(anterior);
+      setMensagem({ tipo: "erro", texto: `Marcação não gravada: ${(e as Error).message}` });
     }
   };
 
@@ -545,6 +572,25 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
                     ? `${lancamentos.length} lançamentos · pago ${brl(lancamentos.filter((l) => l.status === "PAGO").reduce((a, l) => a + l.valor, 0))} · a pagar ${brl(lancamentos.filter((l) => l.status !== "PAGO").reduce((a, l) => a + l.valor, 0))}`
                     : "Carregando…"}
                 </p>
+                {lancamentos && lancamentos.length > 0 && (
+                  <div className={styles.acoes} style={{ marginTop: 6 }}>
+                    {(
+                      [
+                        ["corporativo", "Corporativo"],
+                        ["varejo", "Varejo"],
+                        [null, "Sem marcação"],
+                      ] as [CanalLancamento | null, string][]
+                    ).map(([canal, rot]) => {
+                      const doCanal = lancamentos.filter((l) => (l.canal ?? null) === canal);
+                      const total = doCanal.reduce((a, l) => a + l.valor, 0);
+                      return (
+                        <span key={rot} className={`${styles.chip} ${canal ? "" : styles.mut}`}>
+                          <b>{rot}</b> {brl(total)} · {doCanal.length}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
               <button type="button" className={styles.btn} onClick={() => setModalMes(null)}>
                 Fechar
@@ -562,6 +608,7 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
                       <th>Coleção</th>
                       <th>Status</th>
                       <th>Valor</th>
+                      <th>Canal</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -581,6 +628,32 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
                           </span>
                         </td>
                         <td>{brl(l.valor)}</td>
+                        <td>
+                          <span className={styles.acoes} style={{ gap: 4, flexWrap: "nowrap" }}>
+                            {(
+                              [
+                                ["corporativo", "Corp."],
+                                ["varejo", "Varejo"],
+                              ] as [CanalLancamento, string][]
+                            ).map(([canal, rot]) => (
+                              <button
+                                key={canal}
+                                type="button"
+                                disabled={!podeMarcar}
+                                onClick={() => marcarCanal(l, canal)}
+                                className={`${styles.tag} ${l.canal === canal ? (canal === "corporativo" ? styles.tagEdit : styles.tagCompra) : ""}`}
+                                style={{
+                                  border: l.canal === canal ? "1px solid currentColor" : "1px solid var(--b-200)",
+                                  cursor: podeMarcar ? "pointer" : "default",
+                                  opacity: l.canal && l.canal !== canal ? 0.45 : 1,
+                                }}
+                                title={l.canal === canal ? "Clique para desmarcar" : `Marcar como ${canal}`}
+                              >
+                                {rot}
+                              </button>
+                            ))}
+                          </span>
+                        </td>
                       </tr>
                     ))}
                   </tbody>
