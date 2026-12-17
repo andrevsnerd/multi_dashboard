@@ -33,7 +33,8 @@ export default async function ProjecaoFinanceiraRoute({ params }: Props) {
   return (
     <PageLayout companyName={company.name}>
       <div className={styles.page}>
-        <div className={styles.content}>
+        {/* minWidth 0: sem isso as tabelas largas esticam a coluna e a página inteira rola de lado. */}
+        <div className={styles.content} style={{ minWidth: 0 }}>
           <ProjecaoFinanceiraPage companyKey={company.key} anos={anos} />
         </div>
       </div>
