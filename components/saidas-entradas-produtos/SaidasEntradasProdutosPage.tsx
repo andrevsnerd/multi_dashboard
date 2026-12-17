@@ -65,6 +65,11 @@ interface ProdutoSelecionado {
   tamanhoLabel?: string | null;
 }
 
+const BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+function formatarBRL(v: number): string {
+  return BRL.format(Number.isFinite(v) ? v : 0);
+}
+
 /** Linha = produto × cor × tamanho: o mesmo item em P e em M são duas linhas. */
 function chaveLinha(p: { produto: string; corProduto: string | null; tamanho?: number | null }): string {
   return `${p.produto}|${p.corProduto ?? ""}|${p.tamanho ?? ""}`;
@@ -1571,6 +1576,79 @@ export default function SaidasEntradasProdutosPage({
    * quem barra de verdade são as rotas /entrada-editar e /saida-editar.
    */
   const podeEditarRomaneio = isAdmin || user?.role === "logistica";
+
+  /**
+   * CUSTO da bipagem — só logística e admin (a rota /custos confere de novo no
+   * servidor). Fica num mapa à parte, chaveado por produto|cor: a lista (que É o
+   * rascunho) não ganha campo nenhum, então autosave/retomar/registrar seguem
+   * intocados. Toda vez que a lista muda, busca o custo só do que ainda falta.
+   * Custo = o mesmo que o romaneio grava em CUSTO1 (cor, fallback produto).
+   */
+  const podeVerCusto = isAdmin || user?.role === "logistica";
+  const [custosItens, setCustosItens] = useState<Record<string, number>>({});
+  const [custoFalhou, setCustoFalhou] = useState(false);
+  const custosEmVooRef = useRef<Set<string>>(new Set());
+  const chaveCustoItem = useCallback(
+    (p: { produto: string; corProduto: string | null }) => `${p.produto.trim()}|${(p.corProduto ?? "").trim()}`,
+    []
+  );
+
+  useEffect(() => {
+    if (!podeVerCusto || !user?.username) return;
+    const faltando = new Map<string, { produto: string; cor: string }>();
+    for (const p of produtosSelecionados) {
+      const chave = chaveCustoItem(p);
+      if (chave in custosItens || custosEmVooRef.current.has(chave)) continue;
+      faltando.set(chave, { produto: p.produto.trim(), cor: (p.corProduto ?? "").trim() });
+    }
+    if (faltando.size === 0) return;
+    // Bipagem em rajada: junta as peças de ~250ms numa consulta só.
+    const timer = window.setTimeout(() => {
+      const chaves = [...faltando.keys()].filter((k) => !custosEmVooRef.current.has(k));
+      if (chaves.length === 0) return;
+      chaves.forEach((k) => custosEmVooRef.current.add(k));
+      void (async () => {
+        try {
+          const res = await fetch("/api/transferencia-produtos/custos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-auth-username": user.username },
+            body: JSON.stringify({ itens: chaves.map((k) => faltando.get(k)) }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = (await res.json()) as { custos?: Record<string, number> };
+          const recebidos = data.custos ?? {};
+          setCustosItens((prev) => {
+            const next = { ...prev };
+            // Chave que o servidor não devolveu = sem cadastro: custo 0 (não fica pedindo de novo).
+            for (const k of chaves) next[k] = Number(recebidos[k]) || 0;
+            return next;
+          });
+          setCustoFalhou(false);
+        } catch (err) {
+          console.warn("[custos bipagem] falha ao buscar custo", err);
+          setCustoFalhou(true);
+        } finally {
+          chaves.forEach((k) => custosEmVooRef.current.delete(k));
+        }
+      })();
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [podeVerCusto, user?.username, produtosSelecionados, custosItens, chaveCustoItem]);
+
+  const resumoCusto = useMemo(() => {
+    if (!podeVerCusto) return null;
+    let total = 0;
+    let pendentes = 0;
+    for (const p of produtosSelecionados) {
+      const custo = custosItens[chaveCustoItem(p)];
+      if (custo === undefined) {
+        pendentes += 1;
+        continue;
+      }
+      total += custo * p.quantidade;
+    }
+    return { total, pendentes };
+  }, [podeVerCusto, produtosSelecionados, custosItens, chaveCustoItem]);
 
   const companyConfig = useMemo(() => resolveCompany(companyKey), [companyKey]);
   const filialLabel = useCallback(
@@ -5267,6 +5345,27 @@ Continuar mesmo assim?`
                             })}
                           </div>
                         )}
+                        {podeVerCusto && (() => {
+                          const custo = custosItens[chaveCustoItem(produto)];
+                          return (
+                            <div className={styles.custoLinha}>
+                              {custo === undefined ? (
+                                <span className={styles.custoPendente}>custo…</span>
+                              ) : (
+                                <>
+                                  Custo {formatarBRL(custo)}
+                                  {produto.quantidade > 1 && (
+                                    <>
+                                      {" "}× {produto.quantidade} ={" "}
+                                      <strong>{formatarBRL(custo * produto.quantidade)}</strong>
+                                    </>
+                                  )}
+                                  {custo === 0 && <span className={styles.custoPendente}> (sem custo no cadastro)</span>}
+                                </>
+                              )}
+                            </div>
+                          );
+                        })()}
                       </div>
                       <div className={styles.produtoControls}>
                         <div className={styles.qtyControl}>
@@ -5313,6 +5412,22 @@ Continuar mesmo assim?`
                     </div>
                   );
                   })}
+                </div>
+              )}
+
+              {resumoCusto && produtosSelecionados.length > 0 && (
+                <div className={styles.custoTotalRow} aria-live="polite">
+                  <span className={styles.custoTotalLabel}>
+                    Custo total · {totalItens} {totalItens === 1 ? "peça" : "peças"}
+                  </span>
+                  <span className={styles.custoTotalValor}>{formatarBRL(resumoCusto.total)}</span>
+                  {resumoCusto.pendentes > 0 && (
+                    <span className={styles.custoPendente}>
+                      {custoFalhou
+                        ? `falha ao buscar o custo de ${resumoCusto.pendentes} item(ns) — tenta de novo no próximo bipe`
+                        : `buscando custo de ${resumoCusto.pendentes} item(ns)…`}
+                    </span>
+                  )}
                 </div>
               )}
 
