@@ -1596,7 +1596,10 @@ export default function SaidasEntradasProdutosPage({
   useEffect(() => {
     if (!podeVerCusto || !user?.username) return;
     const faltando = new Map<string, { produto: string; cor: string }>();
-    for (const p of produtosSelecionados) {
+    // Lista da tela + itens das listas salvas (aba Rascunhos), que mostram o custo total delas.
+    const todos = [...produtosSelecionados, ...rascunhos.flatMap((r) => r.itens)];
+    for (const p of todos) {
+      if (!p.produto?.trim()) continue;
       const chave = chaveCustoItem(p);
       if (chave in custosItens || custosEmVooRef.current.has(chave)) continue;
       faltando.set(chave, { produto: p.produto.trim(), cor: (p.corProduto ?? "").trim() });
@@ -1604,7 +1607,8 @@ export default function SaidasEntradasProdutosPage({
     if (faltando.size === 0) return;
     // Bipagem em rajada: junta as peças de ~250ms numa consulta só.
     const timer = window.setTimeout(() => {
-      const chaves = [...faltando.keys()].filter((k) => !custosEmVooRef.current.has(k));
+      // Teto da rota é 2000 por consulta; o resto vai na rodada seguinte (o mapa muda e o efeito roda de novo).
+      const chaves = [...faltando.keys()].filter((k) => !custosEmVooRef.current.has(k)).slice(0, 1500);
       if (chaves.length === 0) return;
       chaves.forEach((k) => custosEmVooRef.current.add(k));
       void (async () => {
@@ -1633,7 +1637,21 @@ export default function SaidasEntradasProdutosPage({
       })();
     }, 250);
     return () => window.clearTimeout(timer);
-  }, [podeVerCusto, user?.username, produtosSelecionados, custosItens, chaveCustoItem]);
+  }, [podeVerCusto, user?.username, produtosSelecionados, rascunhos, custosItens, chaveCustoItem]);
+
+  /** Custo total de uma lista salva (aba Rascunhos); null = ainda buscando algum item. */
+  const custoDaLista = useCallback(
+    (itens: Array<{ produto: string; corProduto: string | null; quantidade: number }>): number | null => {
+      let total = 0;
+      for (const i of itens) {
+        const custo = custosItens[chaveCustoItem(i)];
+        if (custo === undefined) return null;
+        total += custo * i.quantidade;
+      }
+      return total;
+    },
+    [custosItens, chaveCustoItem]
+  );
 
   const resumoCusto = useMemo(() => {
     if (!podeVerCusto) return null;
@@ -4803,6 +4821,21 @@ Continuar mesmo assim?`
                                 ? ` · → ${filialLabel(rascunho.filialDestinoLabel)}`
                                 : ""}
                             </div>
+                            {podeVerCusto && (() => {
+                              const custo = custoDaLista(rascunho.itens);
+                              return (
+                                <div className={styles.rascunhoMeta}>
+                                  Custo total{" "}
+                                  {custo === null ? (
+                                    <span className={styles.custoPendente}>
+                                      {custoFalhou ? "indisponível" : "…"}
+                                    </span>
+                                  ) : (
+                                    <strong className={styles.rascunhoCusto}>{formatarBRL(custo)}</strong>
+                                  )}
+                                </div>
+                              );
+                            })()}
                             <div className={styles.rascunhoMeta}>
                               {rascunho.username} · {formatLogDateTime(rascunho.updatedAt)}
                             </div>

@@ -742,6 +742,11 @@
   font-style: italic;
 }
 
+.rascunhoCusto {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
 .custoTotalRow {
   display: flex;
   align-items: baseline;
