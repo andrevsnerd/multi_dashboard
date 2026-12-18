@@ -7434,9 +7434,9 @@
     "semantic_hash": ""
   },
   "components/projecao-financeira/FluxoCaixa.tsx": {
-    "mtime": 1797605136.4575539,
-    "seen": 1797605344.5296273,
-    "ast_hash": "8c3f0fdfda32b88c8e4f1a5dbb9eceb4",
+    "mtime": 1797605978.0447648,
+    "seen": 1797606203.4456296,
+    "ast_hash": "beae2236260a975fc75bbc187e083fb5",
     "semantic_hash": ""
   },
   "components/projecao-financeira/LinhasProjecao.tsx": {

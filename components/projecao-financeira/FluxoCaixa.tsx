@@ -123,6 +123,12 @@ const SERIES = [
   { key: "manual", label: "Lançamentos manuais", cor: "var(--serie-manual)" },
 ] as const;
 
+/** Classificações da planilha de fornecedores abertas embaixo do "A pagar já contratado". */
+const CLASSIFICACOES_A_PAGAR = [
+  ["Salete", "salete"],
+  ["Embalagens", "embalage"],
+] as const;
+
 function valorSerie(m: MesFluxo, key: (typeof SERIES)[number]["key"]): number {
   if (key === "pago") return m.pago;
   if (key === "contratado") return m.contratado;
@@ -316,6 +322,20 @@ export default function FluxoCaixa({ meses, perfil, manuais, temPlanilha, onAbri
               { clicavel: true }
             )}
             {canalLinhas("pendente")}
+            {perfil.usaPlanilhaFornecedor &&
+              CLASSIFICACOES_A_PAGAR.map(([rotulo, chave]) => (
+                <Fragment key={chave}>
+                  {linha(
+                    `${rotulo} (coluna Classificação)`,
+                    (m) =>
+                      Object.entries(m.porClassificacao).reduce(
+                        (a, [c, v]) => a + (c.toLowerCase().includes(chave) ? v.pendente : 0),
+                        0
+                      ),
+                    { className: styles.sub }
+                  )}
+                </Fragment>
+              ))}
             {classificacoes.length > 0 &&
               linha(
                 <button type="button" className={styles.btnLink} onClick={() => setAbrirClassif((v) => !v)}>
