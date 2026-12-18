@@ -416,12 +416,6 @@ export default function Sidebar({ companyName }: SidebarProps) {
       label: "Comercial",
       items: [
         {
-          key: "produtos",
-          label: "Produtos",
-          permission: "produtos",
-          subItems: produtosSubItems,
-        },
-        {
           key: "vendedores",
           label: "Vendedores",
           href: vendedoresHref,
@@ -501,6 +495,18 @@ export default function Sidebar({ companyName }: SidebarProps) {
             ]
           : []),
       ],
+    },
+    // Produtos: seção própria (antes era submenu dentro de Comercial — difícil de achar).
+    {
+      key: "produtos",
+      label: "Produtos",
+      items: produtosSubItems.map((subItem) => ({
+        key: subItem.key,
+        label: subItem.label,
+        href: subItem.href,
+        permission: subItem.permission,
+        isActive: subItem.isActive,
+      })),
     },
     {
       key: "estoque-performance",
@@ -932,6 +938,23 @@ export default function Sidebar({ companyName }: SidebarProps) {
     }))
     .filter((section) => section.items.length > 0);
 
+  // Menu curto (usuário com poucas páginas): todas as seções já vêm abertas.
+  const MENU_CURTO_MAX_LINKS = 10;
+  const totalLinksVisiveis = visibleSections.reduce(
+    (total, section) =>
+      total +
+      section.items.reduce(
+        (soma, item) =>
+          soma +
+          (item.subItems?.length
+            ? item.subItems.filter((subItem) => canSeePermission(subItem.permission)).length
+            : 1),
+        0
+      ),
+    0
+  );
+  const menuCurto = totalLinksVisiveis <= MENU_CURTO_MAX_LINKS;
+
   const normalizedSearch = searchTerm.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const isSearching = normalizedSearch.length > 0;
   const normalizeForSearch = (value: string) =>
@@ -994,8 +1017,11 @@ export default function Sidebar({ companyName }: SidebarProps) {
       return sectionOverrides[section.key];
     }
 
-    return filteredSections[0]?.key === section.key || sectionHasActiveItem(section);
+    return menuCurto || filteredSections[0]?.key === section.key || sectionHasActiveItem(section);
   };
+
+  // Gerente de loja tem poucas páginas: menu sem seções (lista única).
+  const semSecoes = user?.role === "gerente";
 
   const handleLinkClick = () => {
     if (isMobile) {
@@ -1005,6 +1031,98 @@ export default function Sidebar({ companyName }: SidebarProps) {
 
   const produtosExpandedEffective =
     isSearching || produtosExpanded || produtosSubItems.some((subItem) => subItem.isActive(pathname));
+
+  // Um item do menu (link ou grupo com submenu) — mesmo desenho com ou sem seções.
+  const renderNavItem = (item: NavItemBase) => {
+    const visibleSubItems =
+      item.subItems?.filter((subItem) => canSeePermission(subItem.permission)) ?? [];
+    const hasActiveSubItem = visibleSubItems.some((subItem) =>
+      subItem.isActive(pathname)
+    );
+    const isExpanded = item.key === "produtos" && produtosExpandedEffective;
+    const isActive = item.subItems?.length
+      ? hasActiveSubItem
+      : item.isActive?.(pathname) ?? false;
+
+    if (item.subItems?.length) {
+      return (
+        <div key={item.key} className={styles.navGroup}>
+          <div
+            className={`${styles.navItem} ${styles.navItemWithSubmenu} ${isActive ? styles.navItemActive : ""}`}
+          >
+            <button
+              type="button"
+              className={styles.navLabel}
+              onClick={() => setProdutosExpanded((currentValue) => !currentValue)}
+            >
+              {item.label}
+            </button>
+
+            <button
+              type="button"
+              className={styles.submenuToggle}
+              onClick={(event) => {
+                event.preventDefault();
+                setProdutosExpanded((currentValue) => !currentValue);
+              }}
+              aria-label={isExpanded ? "Recolher submenu" : "Expandir submenu"}
+            >
+              <svg
+                className={`${styles.submenuIcon} ${isExpanded ? styles.submenuIconExpanded : ""}`}
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M6 12L10 8L6 4"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          {isExpanded && (
+            <div className={styles.submenu}>
+              {visibleSubItems.map((subItem) => {
+                const isSubItemActive = subItem.isActive(pathname);
+
+                return (
+                  <Link
+                    key={subItem.key}
+                    href={subItem.href}
+                    className={`${styles.submenuItem} ${isSubItemActive ? styles.submenuItemActive : ""}`}
+                    onClick={handleLinkClick}
+                  >
+                    <span className={styles.submenuLabel}>{subItem.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    return (
+      <Link
+        key={item.key}
+        href={item.href!}
+        className={`${styles.navItem} ${isActive ? styles.navItemActive : ""}`}
+        onClick={handleLinkClick}
+        replace={
+          item.key === "controle-estoque" &&
+          pathname?.includes("/controle-estoque")
+        }
+      >
+        <span className={styles.navLabel}>{item.label}</span>
+      </Link>
+    );
+  };
 
   return (
     <>
@@ -1070,7 +1188,18 @@ export default function Sidebar({ companyName }: SidebarProps) {
             <div className={styles.emptyState}>Nenhum menu encontrado.</div>
           )}
 
-          {filteredSections.map((section) => {
+          {/* Gerente: poucas páginas — lista única, sem seções para abrir. */}
+          {semSecoes && filteredSections.length > 0 && (
+            <section className={styles.section}>
+              <div className={styles.sectionContentFlat}>
+                <div className={styles.nav}>
+                  {filteredSections.flatMap((section) => section.items).map(renderNavItem)}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {!semSecoes && filteredSections.map((section) => {
             const sectionExpanded = isSectionExpanded(section);
 
             return (
@@ -1117,96 +1246,7 @@ export default function Sidebar({ companyName }: SidebarProps) {
                 {sectionExpanded && (
                   <div className={styles.sectionContent}>
                     <div className={styles.nav}>
-                      {section.items.map((item) => {
-                        const visibleSubItems =
-                          item.subItems?.filter((subItem) => canSeePermission(subItem.permission)) ?? [];
-                        const hasActiveSubItem = visibleSubItems.some((subItem) =>
-                          subItem.isActive(pathname)
-                        );
-                        const isExpanded = item.key === "produtos" && produtosExpandedEffective;
-                        const isActive = item.subItems?.length
-                          ? hasActiveSubItem
-                          : item.isActive?.(pathname) ?? false;
-
-                        if (item.subItems?.length) {
-                          return (
-                            <div key={item.key} className={styles.navGroup}>
-                              <div
-                                className={`${styles.navItem} ${styles.navItemWithSubmenu} ${isActive ? styles.navItemActive : ""}`}
-                              >
-                                <button
-                                  type="button"
-                                  className={styles.navLabel}
-                                  onClick={() => setProdutosExpanded((currentValue) => !currentValue)}
-                                >
-                                  {item.label}
-                                </button>
-
-                                <button
-                                  type="button"
-                                  className={styles.submenuToggle}
-                                  onClick={(event) => {
-                                    event.preventDefault();
-                                    setProdutosExpanded((currentValue) => !currentValue);
-                                  }}
-                                  aria-label={isExpanded ? "Recolher submenu" : "Expandir submenu"}
-                                >
-                                  <svg
-                                    className={`${styles.submenuIcon} ${isExpanded ? styles.submenuIconExpanded : ""}`}
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 16 16"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M6 12L10 8L6 4"
-                                      stroke="currentColor"
-                                      strokeWidth="1.5"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                    />
-                                  </svg>
-                                </button>
-                              </div>
-
-                              {isExpanded && (
-                                <div className={styles.submenu}>
-                                  {visibleSubItems.map((subItem) => {
-                                    const isSubItemActive = subItem.isActive(pathname);
-
-                                    return (
-                                      <Link
-                                        key={subItem.key}
-                                        href={subItem.href}
-                                        className={`${styles.submenuItem} ${isSubItemActive ? styles.submenuItemActive : ""}`}
-                                        onClick={handleLinkClick}
-                                      >
-                                        <span className={styles.submenuLabel}>{subItem.label}</span>
-                                      </Link>
-                                    );
-                                  })}
-                                </div>
-                              )}
-                            </div>
-                          );
-                        }
-
-                        return (
-                          <Link
-                            key={item.key}
-                            href={item.href!}
-                            className={`${styles.navItem} ${isActive ? styles.navItemActive : ""}`}
-                            onClick={handleLinkClick}
-                            replace={
-                              item.key === "controle-estoque" &&
-                              pathname?.includes("/controle-estoque")
-                            }
-                          >
-                            <span className={styles.navLabel}>{item.label}</span>
-                          </Link>
-                        );
-                      })}
+                      {section.items.map(renderNavItem)}
                     </div>
                   </div>
                 )}

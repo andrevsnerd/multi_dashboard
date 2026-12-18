@@ -314,6 +314,10 @@
   border-top: 1px solid rgba(148, 163, 184, 0.12);
 }
 
+.sectionContentFlat {
+  padding: 0 10px 10px;
+}
+
 .navItem {
   display: flex;
   align-items: center;
