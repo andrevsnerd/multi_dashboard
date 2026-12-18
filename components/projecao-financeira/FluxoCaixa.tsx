@@ -3,7 +3,7 @@
 import { Fragment, useState } from "react";
 
 import type { OrcamentoAnoFinanceiro, PerfilProjecao } from "@/lib/config/projecao-financeira";
-import { MESES_ROTULO, ymDe, type PremissasResolvidas, type TotaisAba } from "@/lib/projecao-financeira/motor";
+import { MESES_ROTULO, ymDe, type DesembolsoMeses, type PremissasResolvidas } from "@/lib/projecao-financeira/motor";
 import type { FornecedorMes, FornecedorResposta, LinhaManualFluxo } from "@/lib/projecao-financeira/tipos";
 
 import { brl, brlCurto, mesAno, n0 } from "./format";
@@ -53,10 +53,10 @@ export function montarFluxo(args: {
   manuais: LinhaManualFluxo[];
   fornecedor: FornecedorResposta | null;
   receita: ReceitaRealizadaMes[] | null;
-  outros: TotaisAba | null;
-  seda: TotaisAba | null;
-  india: TotaisAba | null;
-  chinaLa: TotaisAba | null;
+  outros: DesembolsoMeses | null;
+  seda: DesembolsoMeses | null;
+  india: DesembolsoMeses | null;
+  chinaLa: DesembolsoMeses | null;
 }): MesFluxo[] {
   const { ano, orcamento, premissas, manuais, fornecedor, receita, outros, seda, india, chinaLa } = args;
   return Array.from({ length: 12 }, (_, i) => {

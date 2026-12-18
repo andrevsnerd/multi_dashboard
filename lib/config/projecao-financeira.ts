@@ -281,17 +281,23 @@ export function fornecedorPadrao(linha: string, subgrupo: string, company = "sca
 /**
  * Onde a novas compras de uma linha (da aba Outros) aparece no Fluxo de caixa:
  *   - Índia: linhas pagas no calendário da Índia (Kunal) — o padrão da LINHA INDIA.
- *   - China lã: lenço de lã (SUBGRUPO "LÃ"), que vem da China.
+ *   - lã: lenço de lã (SUBGRUPO "LÃ"). Dentro dela, só os SKUs com o "C" na descrição são
+ *     "China lã" (ver `skuChinaLa`); o resto da linha fica em Outros produtos.
  *   - resto: Outros produtos.
  * Seda é a aba Seda e não passa por aqui.
  */
-export type GrupoNovasCompras = "outros" | "india" | "china_la";
+export type GrupoNovasCompras = "outros" | "india" | "la";
 
 export function grupoNovasCompras(linha: { fornecedor: CompraGastoFornecedor; subgrupo: string }): GrupoNovasCompras {
   if (linha.fornecedor === "india_kunal") return "india";
   const s = normalizarTexto(linha.subgrupo);
-  if (s === "LÃ" || s === "LA") return "china_la";
+  if (s === "LÃ" || s === "LA") return "la";
   return "outros";
+}
+
+/** Lã China = item com o "C" como palavra solta na descrição (LENÇO LÃ C …). */
+export function skuChinaLa(sku: { descricao: string }): boolean {
+  return normalizarTexto(sku.descricao).split(/[^A-Z0-9]+/).includes("C");
 }
 
 /** "70 X 200" e "70X200" convivem no cadastro — para a linha de compra são o mesmo tamanho. */

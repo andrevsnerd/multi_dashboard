@@ -7,9 +7,10 @@ import {
   getOrcamentoFinanceiro,
   grupoNovasCompras,
   perfilProjecao,
-  type GrupoNovasCompras,
+  skuChinaLa,
 } from "@/lib/config/projecao-financeira";
 import {
+  desembolsoDasLinhas,
   projetarLinha,
   resolverLinha,
   resolverPremissas,
@@ -204,7 +205,12 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
 
   const projecoes = useMemo(() => {
     if (!dados || !resolvidas) return null;
-    return dados.linhas.map((l) => projetarLinha(resolverLinha(l, premissas), dados, resolvidas));
+    return dados.linhas.map((l) => {
+      const r = resolverLinha(l, premissas);
+      // Lã: separa no desembolso só os SKUs com "C" (China lã) — ver grupoNovasCompras.
+      const la = r.aba === "outros" && grupoNovasCompras(r) === "la";
+      return projetarLinha(r, dados, resolvidas, la ? skuChinaLa : undefined);
+    });
   }, [dados, resolvidas, premissas]);
 
   const porAba = useMemo(() => {
@@ -212,16 +218,23 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
     const outros = projecoes.filter((p) => p.linha.aba === "outros");
     const seda = projecoes.filter((p) => p.linha.aba === "seda");
     const ativasOutros = outros.filter((p) => p.linha.ativa);
-    const doGrupo = (g: GrupoNovasCompras) =>
-      totaisDasLinhas(ativasOutros.filter((p) => grupoNovasCompras(p.linha) === g));
+    const doGrupo = (g: ReturnType<typeof grupoNovasCompras>) =>
+      ativasOutros.filter((p) => grupoNovasCompras(p.linha) === g);
+    const la = doGrupo("la");
+    const outrosFluxo = desembolsoDasLinhas(doGrupo("outros"));
+    const laResto = desembolsoDasLinhas(la, "resto");
+    outrosFluxo.meses.forEach((m, i) => {
+      m.desembolsoNovo += laResto.meses[i].desembolsoNovo;
+      m.desembolsoAnterior += laResto.meses[i].desembolsoAnterior;
+    });
     return {
       outros,
       seda,
       totOutros: totaisDasLinhas(ativasOutros),
       totSeda: totaisDasLinhas(seda.filter((p) => p.linha.ativa)),
-      fluxoOutros: doGrupo("outros"),
-      fluxoIndia: doGrupo("india"),
-      fluxoChinaLa: doGrupo("china_la"),
+      fluxoOutros: outrosFluxo,
+      fluxoIndia: desembolsoDasLinhas(doGrupo("india")),
+      fluxoChinaLa: desembolsoDasLinhas(la, "separado"),
     };
   }, [projecoes]);
 

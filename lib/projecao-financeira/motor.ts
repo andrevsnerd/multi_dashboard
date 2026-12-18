@@ -242,6 +242,8 @@ export interface CompraProjetada {
   /** true = data antes do 1º dia do ano analisado (sinal de "comprar agora"). */
   antesDoAno: boolean;
   parcelas: ParcelaProjetada[];
+  /** Parte do valor que vem dos SKUs separados (ver `separar` em projetarLinha). */
+  valorSeparado: number;
 }
 
 export interface MesProjecaoLinha {
@@ -265,6 +267,9 @@ export interface MesProjecaoLinha {
   desembolsoNovo: number;
   /** Parcelas que vencem no mês, de compra feita ANTES. */
   desembolsoAnterior: number;
+  /** Do desembolso acima, a parte dos SKUs separados (0 sem `separar`). */
+  desembolsoNovoSeparado: number;
+  desembolsoAnteriorSeparado: number;
 }
 
 /** Resultado de um SKU (só na conta por SKU). */
@@ -397,7 +402,13 @@ function simularEstoque(
 export function projetarLinha(
   linha: LinhaResolvida,
   dados: Pick<ProjecaoFinanceiraDados, "ano" | "hoje" | "mesParcial" | "diasFechadosMesParcial">,
-  premissas: PremissasResolvidas
+  premissas: PremissasResolvidas,
+  /**
+   * SKUs cujo valor de compra vai à parte no desembolso (ex.: lã China dentro da linha de lã).
+   * O pedido continua um só; só a fatia do valor é marcada. Na conta pela linha, a fatia é a
+   * parte desses SKUs na venda recente da linha.
+   */
+  separar?: (sku: SkuDados) => boolean
 ): ProjecaoLinha {
   const { ano } = dados;
   const dem = criarDemandaLinha(linha, {
@@ -457,10 +468,11 @@ export function projetarLinha(
   /** Peças × valor compradas por dia (somadas entre SKUs). */
   const compraQtdDia = new Float64Array(n);
   const compraValorDia = new Float64Array(n);
+  const compraValorSepDia = new Float64Array(n);
   const skusOut: ProjecaoSku[] = [];
   let estoqueInicial = 0;
 
-  const somar = (res: ResultadoSimulacao, custo: number) => {
+  const somar = (res: ResultadoSimulacao, custo: number, separado = false) => {
     for (let k = 0; k < n; k += 1) {
       estoqueFimDia[k] += res.estoqueFim[k];
       chegouDia[k] += res.chegou[k];
@@ -471,6 +483,7 @@ export function projetarLinha(
     for (const c of res.compras) {
       compraQtdDia[c.t] += c.qtd;
       compraValorDia[c.t] += c.qtd * custo;
+      if (separado) compraValorSepDia[c.t] += c.qtd * custo;
     }
   };
 
@@ -481,6 +494,12 @@ export function projetarLinha(
     for (const t of linha.transito) chegadas[idxChegada(t.data)] += Math.max(0, t.qtd);
     estoqueInicial = Math.max(0, linha.estoque.considerado);
     somar(simularEstoque(demDia, chegadas, estoqueInicial, P, C, comprar, ultimoDiaDeCompra), linha.custo);
+    if (separar && linha.skus.length > 0) {
+      const venda = linha.skus.reduce((a, sk) => a + sk.vendaMes, 0);
+      const parte = linha.skus.reduce((a, sk) => a + (separar(sk) ? sk.vendaMes : 0), 0);
+      const f = venda > 0 ? parte / venda : 0;
+      for (let k = 0; k < n; k += 1) compraValorSepDia[k] = compraValorDia[k] * f;
+    }
   } else {
     // Trânsito por SKU: casa pela cor; sem cor, reparte entre as cores do produto pelo mix;
     // produto que ainda não vendeu (lançamento), reparte pela linha toda.
@@ -516,7 +535,7 @@ export function projetarLinha(
       estoqueInicial += est;
       const custo = sk.custo > 0 ? sk.custo : linha.custo;
       const res = simularEstoque(demSku, chegadasSku[i], est, P, C, comprar, ultimoDiaDeCompra);
-      somar(res, custo);
+      somar(res, custo, !!separar?.(sk));
 
       let demandaAno = 0;
       let faltaAno = 0;
@@ -568,7 +587,7 @@ export function projetarLinha(
   // pedido por dia.
   const compras: CompraProjetada[] = [];
   {
-    let atual: { t: number; qtd: number; valor: number } | null = null;
+    let atual: { t: number; qtd: number; valor: number; valorSep: number } | null = null;
     const fechar = () => {
       if (!atual || atual.qtd <= 0) return;
       const data = isoDoIndex(inicio + atual.t);
@@ -580,6 +599,7 @@ export function projetarLinha(
         qtd: atual.qtd,
         valor,
         antesDoAno: inicio + atual.t < inicioAno,
+        valorSeparado: atual.valorSep,
         parcelas: (parcelas.length > 0 ? parcelas : valor > 0 ? [{ vencimento: data, valor }] : []).map((p) => ({
           vencimento: p.vencimento,
           valor: p.valor,
@@ -592,9 +612,10 @@ export function projetarLinha(
       if (atual && semana(atual.t) === semana(t)) {
         atual.qtd += compraQtdDia[t];
         atual.valor += compraValorDia[t];
+        atual.valorSep += compraValorSepDia[t];
       } else {
         fechar();
-        atual = { t, qtd: compraQtdDia[t], valor: compraValorDia[t] };
+        atual = { t, qtd: compraQtdDia[t], valor: compraValorDia[t], valorSep: compraValorSepDia[t] };
       }
     }
     fechar();
@@ -636,15 +657,23 @@ export function projetarLinha(
     let compraValor = 0;
     let desembolsoNovo = 0;
     let desembolsoAnterior = 0;
+    let desembolsoNovoSeparado = 0;
+    let desembolsoAnteriorSeparado = 0;
     for (const c of compras) {
       if (c.data.slice(0, 7) === ym) {
         compraQtd += c.qtd;
         compraValor += c.valor;
       }
+      const fSep = c.valor > 0 ? c.valorSeparado / c.valor : 0;
       for (const p of c.parcelas) {
         if (p.vencimento.slice(0, 7) !== ym) continue;
-        if (c.data.slice(0, 7) === ym) desembolsoNovo += p.valor;
-        else desembolsoAnterior += p.valor;
+        if (c.data.slice(0, 7) === ym) {
+          desembolsoNovo += p.valor;
+          desembolsoNovoSeparado += p.valor * fSep;
+        } else {
+          desembolsoAnterior += p.valor;
+          desembolsoAnteriorSeparado += p.valor * fSep;
+        }
       }
     }
     const base = dem.mesCheio(ymDe(ano - 1, m), "lojas") + dem.mesCheio(ymDe(ano - 1, m), "web");
@@ -664,6 +693,8 @@ export function projetarLinha(
       compraValor,
       desembolsoNovo,
       desembolsoAnterior,
+      desembolsoNovoSeparado,
+      desembolsoAnteriorSeparado,
     });
     totais.demanda += lojas + web;
     totais.demandaLojas += lojas;
@@ -692,6 +723,33 @@ export function projetarLinha(
 }
 
 // ───────────────────────── totais por aba ─────────────────────────
+
+/** Só o desembolso mês a mês, de tudo, só da parte separada ou do resto (o Fluxo de caixa usa). */
+export interface DesembolsoMeses {
+  meses: { desembolsoNovo: number; desembolsoAnterior: number }[];
+}
+
+export function desembolsoDasLinhas(
+  projecoes: ProjecaoLinha[],
+  parte: "tudo" | "separado" | "resto" = "tudo"
+): DesembolsoMeses {
+  const meses = Array.from({ length: 12 }, () => ({ desembolsoNovo: 0, desembolsoAnterior: 0 }));
+  for (const p of projecoes) {
+    p.meses.forEach((m, i) => {
+      const novo =
+        parte === "tudo" ? m.desembolsoNovo : parte === "separado" ? m.desembolsoNovoSeparado : m.desembolsoNovo - m.desembolsoNovoSeparado;
+      const ant =
+        parte === "tudo"
+          ? m.desembolsoAnterior
+          : parte === "separado"
+            ? m.desembolsoAnteriorSeparado
+            : m.desembolsoAnterior - m.desembolsoAnteriorSeparado;
+      meses[i].desembolsoNovo += novo;
+      meses[i].desembolsoAnterior += ant;
+    });
+  }
+  return { meses };
+}
 
 export interface TotaisMes {
   compraValor: number;
