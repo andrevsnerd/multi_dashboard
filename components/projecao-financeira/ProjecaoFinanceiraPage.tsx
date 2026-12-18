@@ -3,7 +3,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useAuth } from "@/components/auth/AuthContext";
-import { getOrcamentoFinanceiro, perfilProjecao } from "@/lib/config/projecao-financeira";
+import {
+  getOrcamentoFinanceiro,
+  grupoNovasCompras,
+  perfilProjecao,
+  type GrupoNovasCompras,
+} from "@/lib/config/projecao-financeira";
 import {
   projetarLinha,
   resolverLinha,
@@ -206,11 +211,17 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
     if (!projecoes) return null;
     const outros = projecoes.filter((p) => p.linha.aba === "outros");
     const seda = projecoes.filter((p) => p.linha.aba === "seda");
+    const ativasOutros = outros.filter((p) => p.linha.ativa);
+    const doGrupo = (g: GrupoNovasCompras) =>
+      totaisDasLinhas(ativasOutros.filter((p) => grupoNovasCompras(p.linha) === g));
     return {
       outros,
       seda,
-      totOutros: totaisDasLinhas(outros.filter((p) => p.linha.ativa)),
+      totOutros: totaisDasLinhas(ativasOutros),
       totSeda: totaisDasLinhas(seda.filter((p) => p.linha.ativa)),
+      fluxoOutros: doGrupo("outros"),
+      fluxoIndia: doGrupo("india"),
+      fluxoChinaLa: doGrupo("china_la"),
     };
   }, [projecoes]);
 
@@ -223,8 +234,10 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
       manuais: premissas.manuais ?? [],
       fornecedor,
       receita,
-      outros: porAba?.totOutros ?? null,
+      outros: porAba?.fluxoOutros ?? null,
       seda: porAba?.totSeda ?? null,
+      india: porAba?.fluxoIndia ?? null,
+      chinaLa: porAba?.fluxoChinaLa ?? null,
     });
   }, [ano, orcamento, resolvidas, premissas.manuais, fornecedor, receita, porAba]);
 
@@ -334,12 +347,11 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
   const soma = (f: (m: NonNullable<typeof fluxo>[number]) => number) => (fluxo ?? []).reduce((a, m) => a + f(m), 0);
   const verba = soma((m) => m.verba);
   const comprometido = soma((m) => m.pago + m.contratado);
-  const projetado = soma((m) => m.projOutros + m.projSeda);
+  const projetado = soma((m) => m.projTotal);
   const manual = soma((m) => m.manualTotal);
   const saldoAno = verba - comprometido - projetado - manual;
   const receitaOrc = soma((m) => m.receitaOrcada);
   const piorMes = fluxo && fluxo.length > 0 ? fluxo.reduce((pior, m) => (m.saldo < pior.saldo ? m : pior)) : null;
-  const primeiroNegativo = (fluxo ?? []).find((m) => m.acumulado < -0.5);
   const imp = fornecedor?.importacao ?? null;
   const antesDoAno = (porAba?.totOutros.antes.compraValor ?? 0) + (porAba?.totSeda.antes.compraValor ?? 0);
 
@@ -551,11 +563,7 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
           <div className={styles.kpiLabel}>Saldo da verba no ano</div>
           <div className={`${styles.kpiValor} ${saldoAno < 0 ? styles.neg : styles.pos}`}>{brlCurto(saldoAno)}</div>
           <div className={styles.kpiNota}>
-            {primeiroNegativo
-              ? `acumulado fica negativo em ${mesAno(primeiroNegativo.ym)}`
-              : piorMes
-                ? `mês mais apertado: ${mesAno(piorMes.ym)} (${brlCurto(piorMes.saldo)})`
-                : ""}
+            {piorMes ? `mês mais apertado: ${mesAno(piorMes.ym)} (${brlCurto(piorMes.saldo)})` : ""}
           </div>
         </div>
         <div className={styles.kpi}>

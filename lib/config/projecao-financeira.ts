@@ -278,6 +278,22 @@ export function fornecedorPadrao(linha: string, subgrupo: string, company = "sca
   return "salete";
 }
 
+/**
+ * Onde a novas compras de uma linha (da aba Outros) aparece no Fluxo de caixa:
+ *   - Índia: linhas pagas no calendário da Índia (Kunal) — o padrão da LINHA INDIA.
+ *   - China lã: lenço de lã (SUBGRUPO "LÃ"), que vem da China.
+ *   - resto: Outros produtos.
+ * Seda é a aba Seda e não passa por aqui.
+ */
+export type GrupoNovasCompras = "outros" | "india" | "china_la";
+
+export function grupoNovasCompras(linha: { fornecedor: CompraGastoFornecedor; subgrupo: string }): GrupoNovasCompras {
+  if (linha.fornecedor === "india_kunal") return "india";
+  const s = normalizarTexto(linha.subgrupo);
+  if (s === "LÃ" || s === "LA") return "china_la";
+  return "outros";
+}
+
 /** "70 X 200" e "70X200" convivem no cadastro — para a linha de compra são o mesmo tamanho. */
 export function normalizarGrade(grade: string): string {
   return grade.toUpperCase().replace(/\s*X\s*/g, "X").replace(/\s+/g, " ").trim();

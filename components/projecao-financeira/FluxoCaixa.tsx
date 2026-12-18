@@ -6,7 +6,7 @@ import type { OrcamentoAnoFinanceiro, PerfilProjecao } from "@/lib/config/projec
 import { MESES_ROTULO, ymDe, type PremissasResolvidas, type TotaisAba } from "@/lib/projecao-financeira/motor";
 import type { FornecedorMes, FornecedorResposta, LinhaManualFluxo } from "@/lib/projecao-financeira/tipos";
 
-import { brl, brlCurto, mesAno, n0, pct } from "./format";
+import { brl, brlCurto, mesAno, n0 } from "./format";
 import styles from "./ProjecaoFinanceira.module.css";
 
 export interface ReceitaRealizadaMes {
@@ -30,6 +30,10 @@ export interface MesFluxo {
   divida: number;
   projOutros: number;
   projSeda: number;
+  projIndia: number;
+  projChinaLa: number;
+  /** Todas as novas compras projetadas do mês. */
+  projTotal: number;
   /** Do projetado: parcela de compra feita no próprio mês. */
   projNovo: number;
   /** Do projetado: resto de parcelas de compra anterior. */
@@ -38,7 +42,6 @@ export interface MesFluxo {
   manualTotal: number;
   saidas: number;
   saldo: number;
-  acumulado: number;
   porClassificacao: Record<string, { pago: number; pendente: number }>;
   porCanal: FornecedorMes["porCanal"];
 }
@@ -52,25 +55,26 @@ export function montarFluxo(args: {
   receita: ReceitaRealizadaMes[] | null;
   outros: TotaisAba | null;
   seda: TotaisAba | null;
+  india: TotaisAba | null;
+  chinaLa: TotaisAba | null;
 }): MesFluxo[] {
-  const { ano, orcamento, premissas, manuais, fornecedor, receita, outros, seda } = args;
-  let acumulado = 0;
+  const { ano, orcamento, premissas, manuais, fornecedor, receita, outros, seda, india, chinaLa } = args;
   return Array.from({ length: 12 }, (_, i) => {
     const ym = ymDe(ano, i + 1);
     const f = fornecedor?.meses.find((m) => m.ym === ym);
     const r = receita?.find((x) => x.mes === i + 1);
-    const o = outros?.meses[i];
-    const s = seda?.meses[i];
-    const projOutros = o ? o.desembolsoNovo + o.desembolsoAnterior : 0;
-    const projSeda = s ? s.desembolsoNovo + s.desembolsoAnterior : 0;
+    const grupos = [outros, seda, india, chinaLa].map((t) => t?.meses[i]);
+    const [projOutros, projSeda, projIndia, projChinaLa] = grupos.map((g) =>
+      g ? g.desembolsoNovo + g.desembolsoAnterior : 0
+    );
+    const projTotal = projOutros + projSeda + projIndia + projChinaLa;
     const vals = manuais.map((m) => Number(m.valores[i]) || 0);
     const manualTotal = vals.reduce((a, b) => a + b, 0);
     const pago = f?.pago ?? 0;
     const contratado = f?.pendente ?? 0;
-    const saidas = pago + contratado + projOutros + projSeda + manualTotal;
+    const saidas = pago + contratado + projTotal + manualTotal;
     const verba = premissas.orcadoCompras[i] ?? 0;
     const saldo = verba - saidas;
-    acumulado += saldo;
     return {
       ym,
       receitaLojas: orcamento.receita.lojas[i],
@@ -85,13 +89,15 @@ export function montarFluxo(args: {
       divida: f?.divida ?? 0,
       projOutros,
       projSeda,
-      projNovo: (o?.desembolsoNovo ?? 0) + (s?.desembolsoNovo ?? 0),
-      projAnterior: (o?.desembolsoAnterior ?? 0) + (s?.desembolsoAnterior ?? 0),
+      projIndia,
+      projChinaLa,
+      projTotal,
+      projNovo: grupos.reduce((a, g) => a + (g?.desembolsoNovo ?? 0), 0),
+      projAnterior: grupos.reduce((a, g) => a + (g?.desembolsoAnterior ?? 0), 0),
       manuais: vals,
       manualTotal,
       saidas,
       saldo,
-      acumulado,
       porClassificacao: f?.porClassificacao ?? {},
       porCanal: f?.porCanal ?? {
         corporativo: { pago: 0, pendente: 0 },
@@ -120,7 +126,7 @@ const SERIES = [
 function valorSerie(m: MesFluxo, key: (typeof SERIES)[number]["key"]): number {
   if (key === "pago") return m.pago;
   if (key === "contratado") return m.contratado;
-  if (key === "projetado") return m.projOutros + m.projSeda;
+  if (key === "projetado") return m.projTotal;
   return Math.max(0, m.manualTotal);
 }
 
@@ -334,14 +340,25 @@ export default function FluxoCaixa({ meses, perfil, manuais, temPlanilha, onAbri
               (m) => m.projOutros
             )}
             {perfil.temSeda &&
-              linha(
-              <span className={styles.rotulo}>
-                <span className={styles.dot} style={{ background: "var(--serie-projetado)" }} /> Novas compras · Seda
-              </span>,
-              (m) => m.projSeda
-            )}
-            {linha("dessas, parcela de compra do próprio mês", (m) => m.projNovo, { className: styles.sub })}
-            {linha("dessas, resto de compra anterior", (m) => m.projAnterior, { className: styles.sub })}
+              (
+                [
+                  ["Seda", (m: MesFluxo) => m.projSeda],
+                  ["Índia", (m: MesFluxo) => m.projIndia],
+                  ["China lã", (m: MesFluxo) => m.projChinaLa],
+                ] as const
+              ).map(([rotulo, valor]) => (
+                <Fragment key={rotulo}>
+                  {linha(
+                    <span className={styles.rotulo}>
+                      <span className={styles.dot} style={{ background: "var(--serie-projetado)" }} /> Novas compras ·{" "}
+                      {rotulo}
+                    </span>,
+                    valor
+                  )}
+                </Fragment>
+              ))}
+            {linha("Parcela de compra do próprio mês", (m) => m.projNovo, { className: styles.sub })}
+            {linha("Resto de compra anterior", (m) => m.projAnterior, { className: styles.sub })}
             {manuais.map((mm, idx) => (
               <Fragment key={mm.id}>
                 {linha(
@@ -355,20 +372,6 @@ export default function FluxoCaixa({ meses, perfil, manuais, temPlanilha, onAbri
             ))}
             {linha("Total de saídas de compra", (m) => m.saidas, { className: styles.linhaForte })}
             {linha("Saldo do mês (verba − saídas)", (m) => m.saldo, { className: styles.linhaSaldo, corValor: corSaldo })}
-            {linha("Saldo acumulado", (m) => m.acumulado, { className: styles.linhaSaldo, corValor: corSaldo, total: false })}
-            <tr className={styles.sub}>
-              <td>Saídas de compra ÷ receita orçada</td>
-              {meses.map((m) => (
-                <td key={m.ym} className={styles.mut}>
-                  {m.receitaOrcada > 0 ? pct(m.saidas / m.receitaOrcada, 0).replace("+", "") : "—"}
-                </td>
-              ))}
-              <td className={`${styles.colTotal} ${styles.mut}`}>
-                {soma((m) => m.receitaOrcada) > 0
-                  ? pct(soma((m) => m.saidas) / soma((m) => m.receitaOrcada), 0).replace("+", "")
-                  : ""}
-              </td>
-            </tr>
             {temDivida && (
               <>
                 <tr className={styles.grupo}>
