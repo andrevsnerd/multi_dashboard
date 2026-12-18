@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { autorizarProjecaoFinanceira } from "@/lib/auth/projecao-financeira-guard";
+import { autorizarProjecaoFinanceira, empresaNegada } from "@/lib/auth/projecao-financeira-guard";
 import type { CompanyKey } from "@/lib/config/company";
 import { getOrcamentoFinanceiro } from "@/lib/config/projecao-financeira";
 import { fetchProjecaoFinanceiraDados } from "@/lib/repositories/projecaoFinanceira";
@@ -18,6 +18,8 @@ export async function GET(request: Request) {
 
   const { searchParams } = new URL(request.url);
   const company = (searchParams.get("company") ?? "") as CompanyKey;
+  const negada = empresaNegada(autorizado.auth, company);
+  if (negada) return negada;
   const ano = Number(searchParams.get("ano"));
   if (!getOrcamentoFinanceiro(company, ano)) {
     return NextResponse.json({ error: `Sem orçamento cadastrado para ${company} ${ano}.` }, { status: 404 });

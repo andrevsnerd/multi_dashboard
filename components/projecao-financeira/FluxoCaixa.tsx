@@ -2,7 +2,7 @@
 
 import { Fragment, useState } from "react";
 
-import type { OrcamentoAnoFinanceiro } from "@/lib/config/projecao-financeira";
+import type { OrcamentoAnoFinanceiro, PerfilProjecao } from "@/lib/config/projecao-financeira";
 import { MESES_ROTULO, ymDe, type PremissasResolvidas, type TotaisAba } from "@/lib/projecao-financeira/motor";
 import type { FornecedorMes, FornecedorResposta, LinhaManualFluxo } from "@/lib/projecao-financeira/tipos";
 
@@ -104,6 +104,7 @@ export function montarFluxo(args: {
 
 interface Props {
   meses: MesFluxo[];
+  perfil: PerfilProjecao;
   manuais: LinhaManualFluxo[];
   temPlanilha: boolean;
   onAbrirMes: (ym: string) => void;
@@ -123,7 +124,7 @@ function valorSerie(m: MesFluxo, key: (typeof SERIES)[number]["key"]): number {
   return Math.max(0, m.manualTotal);
 }
 
-export default function FluxoCaixa({ meses, manuais, temPlanilha, onAbrirMes }: Props) {
+export default function FluxoCaixa({ meses, perfil, manuais, temPlanilha, onAbrirMes }: Props) {
   const [hover, setHover] = useState<number | null>(null);
   const [abrirReceita, setAbrirReceita] = useState(false);
   const [abrirClassif, setAbrirClassif] = useState(false);
@@ -169,7 +170,8 @@ export default function FluxoCaixa({ meses, manuais, temPlanilha, onAbrirMes }: 
   };
 
   /** Pago ou a pagar separado pela marcação feita no detalhe do mês (clique no valor). */
-  const canalLinhas = (campo: "pago" | "pendente") => (
+  const canalLinhas = (campo: "pago" | "pendente") =>
+    !perfil.temCorporativo ? null : (
     <>
       {linha("corporativo", (m) => m.porCanal.corporativo[campo], { className: styles.sub })}
       {linha("varejo", (m) => m.porCanal.varejo[campo], { className: styles.sub })}
@@ -275,7 +277,7 @@ export default function FluxoCaixa({ meses, manuais, temPlanilha, onAbrirMes }: 
               <>
                 {linha("Lojas", (m) => m.receitaLojas, { className: styles.sub })}
                 {linha("Web", (m) => m.receitaWeb, { className: styles.sub })}
-                {linha("Corporativo", (m) => m.receitaCorp, { className: styles.sub })}
+                {perfil.temCorporativo && linha("Corporativo", (m) => m.receitaCorp, { className: styles.sub })}
               </>
             )}
             {linha("Receita realizada (lojas + web)", (m) => m.receitaRealizada)}
@@ -326,12 +328,13 @@ export default function FluxoCaixa({ meses, manuais, temPlanilha, onAbrirMes }: 
               ))}
             {linha(
               <span className={styles.rotulo}>
-                <span className={styles.dot} style={{ background: "var(--serie-projetado)" }} /> Novas compras · Outros
-                produtos
+                <span className={styles.dot} style={{ background: "var(--serie-projetado)" }} /> Novas compras
+                {perfil.temSeda ? " · Outros produtos" : ""}
               </span>,
               (m) => m.projOutros
             )}
-            {linha(
+            {perfil.temSeda &&
+              linha(
               <span className={styles.rotulo}>
                 <span className={styles.dot} style={{ background: "var(--serie-projetado)" }} /> Novas compras · Seda
               </span>,

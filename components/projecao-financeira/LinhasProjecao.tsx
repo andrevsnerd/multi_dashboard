@@ -3,6 +3,7 @@
 import { Fragment, useMemo, useState } from "react";
 
 import { COMPRA_GASTO_FORNECEDORES, rotuloFornecedor } from "@/lib/utils/compra-gastos-agregacao";
+import type { PerfilProjecao } from "@/lib/config/projecao-financeira";
 import type { ProjecaoLinha, TotaisAba } from "@/lib/projecao-financeira/motor";
 import type { AbaProjecao, AjusteLinha } from "@/lib/projecao-financeira/tipos";
 import type { CompraGastoFornecedor } from "@/lib/types/compra-gasto";
@@ -15,6 +16,7 @@ interface Props {
   projecoes: ProjecaoLinha[];
   totais: TotaisAba;
   ano: number;
+  perfil: PerfilProjecao;
   hoje: string;
   mesesCoresAtivas: number;
   podeEditar: boolean;
@@ -60,7 +62,7 @@ function situacao(p: ProjecaoLinha, hoje: string) {
   return <span className={`${styles.tag} ${styles.tagOk}`}>ok</span>;
 }
 
-export default function LinhasProjecao({ aba, projecoes, totais, ano, hoje, mesesCoresAtivas, podeEditar, onAjuste }: Props) {
+export default function LinhasProjecao({ aba, projecoes, totais, ano, perfil, hoje, mesesCoresAtivas, podeEditar, onAjuste }: Props) {
   const [busca, setBusca] = useState("");
   const [ordem, setOrdem] = useState<Ordem>("desembolso");
   const [mostrarInativas, setMostrarInativas] = useState(false);
@@ -126,7 +128,7 @@ export default function LinhasProjecao({ aba, projecoes, totais, ano, hoje, mese
         <table className={styles.tabela}>
           <thead>
             <tr>
-              <th>Total {aba === "seda" ? "seda" : "outros produtos"}</th>
+              <th>Total {aba === "seda" ? "seda" : perfil.temSeda ? "outros produtos" : "produtos"}</th>
               <th className={styles.colAgora} title={`Pedidos de hoje até 31/12/${anoAnt}`}>
                 Até dez/{String(anoAnt).slice(2)}
               </th>
@@ -179,7 +181,7 @@ export default function LinhasProjecao({ aba, projecoes, totais, ano, hoje, mese
         <input
           className={styles.input}
           style={{ width: 240 }}
-          placeholder="Buscar linha (ex.: 90X90, CETIM)"
+          placeholder={perfil.temSeda ? "Buscar linha (ex.: 90X90, CETIM)" : "Buscar grupo (ex.: CAPAS, AUDIO)"}
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
         />
@@ -288,7 +290,7 @@ export default function LinhasProjecao({ aba, projecoes, totais, ano, hoje, mese
                   {isOpen && (
                     <tr className={styles.detalhe}>
                       <td colSpan={10}>
-                        <DetalheLinha p={p} ano={ano} podeEditar={podeEditar} onAjuste={onAjuste} />
+                        <DetalheLinha p={p} ano={ano} temSeda={perfil.temSeda} podeEditar={podeEditar} onAjuste={onAjuste} />
                       </td>
                     </tr>
                   )}
@@ -312,16 +314,19 @@ export default function LinhasProjecao({ aba, projecoes, totais, ano, hoje, mese
 function DetalheLinha({
   p,
   ano,
+  temSeda,
   podeEditar,
   onAjuste,
 }: {
   p: ProjecaoLinha;
   ano: number;
+  temSeda: boolean;
   podeEditar: boolean;
   onAjuste: (key: string, patch: AjusteLinha | null) => void;
 }) {
   const l = p.linha;
   const anoAnt = String(ano - 1).slice(2);
+  const [verPedidos, setVerPedidos] = useState(false);
   const algumEditado = Object.values(l.editado).some(Boolean);
 
   const numInput = (valor: number, editado: boolean, onChange: (v: number | null) => void, step = "1", width = 80) => (
@@ -392,6 +397,7 @@ function DetalheLinha({
           <span className={styles.campoLabel}>Produção (dias)</span>
           {numInput(l.producao, l.editado.ciclo, (v) => onAjuste(l.key, { producaoDias: igualPadrao(v, l.producaoDias) }))}
         </label>
+        {temSeda && (
         <label className={styles.campo}>
           <span className={styles.campoLabel}>Aba</span>
           <select
@@ -404,6 +410,7 @@ function DetalheLinha({
             <option value="seda">Seda</option>
           </select>
         </label>
+        )}
         <label className={styles.chip} style={{ cursor: podeEditar ? "pointer" : "default" }}>
           <input
             type="checkbox"
@@ -504,10 +511,15 @@ function DetalheLinha({
         </table>
       </div>
 
+      <TabelaSkus p={p} ano={ano} />
+
       {p.compras.length > 0 && (
         <div className={styles.resumoLinha} style={{ marginTop: 10, marginBottom: 0, flexDirection: "column", gap: 4 }}>
-          <b>Pedidos projetados ({rotuloFornecedor(l.fornecedor)})</b>
-          {p.compras.map((c) => (
+          <b>
+            Pedidos projetados ({rotuloFornecedor(l.fornecedor)})
+            {p.nivel === "sku" && <span className={styles.mut}> — os SKUs que pedem na mesma semana viram um pedido</span>}
+          </b>
+          {(verPedidos ? p.compras : p.compras.slice(0, PEDIDOS_VISIVEIS)).map((c) => (
             <span key={c.data}>
               {dataBr(c.data)} → chega {dataBr(c.chegada)}: <b>{n0(c.qtd)} pç</b> · {brl(c.valor)}
               {c.parcelas.length > 0 && (
@@ -518,7 +530,121 @@ function DetalheLinha({
               )}
             </span>
           ))}
+          {p.compras.length > PEDIDOS_VISIVEIS && (
+            <button type="button" className={styles.btnLink} style={{ alignSelf: "flex-start" }} onClick={() => setVerPedidos((v) => !v)}>
+              {verPedidos ? "mostrar só os primeiros" : `mostrar os ${p.compras.length} pedidos`}
+            </button>
+          )}
         </div>
+      )}
+    </div>
+  );
+}
+
+const SKUS_VISIVEIS = 25;
+const PEDIDOS_VISIVEIS = 8;
+
+/**
+ * Produto × cor da linha. Na conta por SKU mostra o que cada um compra e o que sobra; na conta
+ * pela linha mostra só estoque × venda (é aí que se vê a sobra que a soma da linha esconde).
+ */
+function TabelaSkus({ p, ano }: { p: ProjecaoLinha; ano: number }) {
+  const [todos, setTodos] = useState(false);
+  const porSku = p.nivel === "sku";
+  const skus = p.linha.skus;
+  if (skus.length === 0) return null;
+
+  const linhasSku = porSku
+    ? p.skus
+    : skus.map((sku) => ({ sku, custo: sku.custo, demandaAno: 0, duraAte: null, compraQtd: 0, compraValor: 0, sobraFimAno: 0, faltaAno: 0 }));
+  const visiveis = todos ? linhasSku : linhasSku.slice(0, SKUS_VISIVEIS);
+  const cobertura = (est: number, vm: number) => (vm > 0 ? est / vm : est > 0 ? Infinity : 0);
+  const sobraTotal = porSku ? p.skus.reduce((a, x) => a + x.sobraFimAno, 0) : 0;
+  const sobraValor = porSku ? p.skus.reduce((a, x) => a + x.sobraFimAno * x.custo, 0) : 0;
+  const comCompra = porSku ? p.skus.filter((x) => x.compraQtd > 0).length : 0;
+  const parados = skus.filter((x) => cobertura(x.estoque, x.vendaMes) >= 6).length;
+
+  return (
+    <div style={{ marginTop: 12 }}>
+      <div className={styles.resumoLinha} style={{ marginBottom: 6 }}>
+        <b>Por SKU (produto × cor)</b>
+        <span>{n0(skus.length, "0")} ativos</span>
+        {porSku ? (
+          <>
+            <span>
+              {n0(comCompra, "0")} compram em {ano}
+            </span>
+            <span title="Estoque que continua parado em 31/12 mesmo vendendo o projetado — sobra de um SKU não abate a compra de outro">
+              sobra em 31/12: <b>{n0(sobraTotal, "0")} pç</b> ({brlCurto(sobraValor)} a custo)
+            </span>
+          </>
+        ) : (
+          <span className={styles.mut}>
+            visão geral: o estoque de um SKU cobre a venda de outro — para ver por SKU, use o &ldquo;Ver por&rdquo; no topo
+          </span>
+        )}
+        <span>{n0(parados, "0")} com 6+ meses de estoque</span>
+      </div>
+      <div className={styles.tabelaWrap}>
+        <table className={`${styles.tabela} ${styles.tabelaInterna}`}>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Cor</th>
+              <th title="Estoque positivo da rede">Estoque</th>
+              <th title="Venda média mensal recente (6 meses, os 3 últimos com peso dobrado)">Venda/mês</th>
+              <th title="Estoque ÷ venda/mês">Cobertura</th>
+              <th title="Fatia do SKU na venda recente da linha">Mix</th>
+              {porSku && (
+                <>
+                  <th title="Último dia com estoque sem comprar nada">Dura até</th>
+                  <th>Venda {ano}</th>
+                  <th>Compra {ano}</th>
+                  <th>Compra (R$)</th>
+                  <th title="Estoque que sobra em 31/12">Sobra 31/12</th>
+                </>
+              )}
+            </tr>
+          </thead>
+          <tbody>
+            {visiveis.map((x) => {
+              const cob = cobertura(x.sku.estoque, x.sku.vendaMes);
+              return (
+                <tr key={x.sku.key}>
+                  <td>
+                    {x.sku.descricao || x.sku.produto}
+                    <span className={styles.metaLinha}>{x.sku.produto}</span>
+                  </td>
+                  <td>{x.sku.corDescricao || x.sku.cor || "—"}</td>
+                  <td>{n0(x.sku.estoque, "0")}</td>
+                  <td>{x.sku.vendaMes >= 0.95 ? n0(x.sku.vendaMes) : x.sku.vendaMes.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</td>
+                  <td className={cob >= 6 ? styles.neg : cob < 1 ? styles.mut : ""}>
+                    {cob === Infinity ? "∞" : cob === 0 ? "0" : `${cob.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} m`}
+                  </td>
+                  <td className={styles.mut}>
+                    {((x.sku.mixLojas + x.sku.mixWeb) * 50).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%
+                  </td>
+                  {porSku && (
+                    <>
+                      <td>{x.duraAte ? dataBr(x.duraAte) : `passa de ${ano}`}</td>
+                      <td>{n0(x.demandaAno)}</td>
+                      <td>
+                        {x.compraQtd > 0 ? <span className={`${styles.tag} ${styles.tagCompra}`}>{n0(x.compraQtd)}</span> : "—"}
+                      </td>
+                      <td>{n0(x.compraValor)}</td>
+                      <td className={x.sobraFimAno >= 1 && x.compraQtd === 0 ? styles.neg : ""}>{n0(x.sobraFimAno)}</td>
+                    </>
+                  )}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {linhasSku.length > SKUS_VISIVEIS && (
+        <button type="button" className={styles.btnLink} onClick={() => setTodos((v) => !v)}>
+          {todos ? "mostrar só os primeiros" : `mostrar todos os ${n0(linhasSku.length)} SKUs`}
+        </button>
       )}
     </div>
   );

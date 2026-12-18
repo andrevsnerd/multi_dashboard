@@ -480,6 +480,119 @@
 }
 
 /* ── abas ── */
+/* ── botão e painel de premissas (topo) ── */
+.btnPremissas {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-color: var(--pf-edit);
+  color: var(--pf-edit);
+  font-weight: 700;
+}
+.btnPremissas:hover,
+.btnPremissasAberto {
+  background: var(--pf-edit-bg);
+}
+.premissasConta {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--pf-edit-bg);
+  font-size: 11px;
+  font-weight: 650;
+}
+.premissasSujo {
+  background: var(--pf-warn-bg);
+  color: var(--pf-warn);
+}
+.opcoesNivel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+  max-width: 900px;
+}
+.opcaoNivel {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--b-200);
+  border-radius: var(--pf-raio-sm);
+  background: var(--s-white);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.opcaoNivel input {
+  margin-top: 3px;
+}
+.opcaoNivelAtiva {
+  border-color: var(--pf-proj);
+  background: var(--pf-proj-bg);
+}
+.cardPremissas {
+  border-color: var(--pf-edit);
+}
+
+/* ── "Ver por" SKU × linha/grupo ── */
+.segmentado {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--b-200);
+  border-radius: var(--pf-raio-sm);
+  background: var(--s-100);
+}
+.segRotulo {
+  padding: 0 6px 0 4px;
+  font-size: 12px;
+  color: var(--t-500);
+}
+.segBtn {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--t-500);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.segAtivo {
+  background: var(--s-white);
+  color: var(--t-900);
+  box-shadow: var(--elev-1);
+}
+
+/* ── abas de empresa (topo) ── */
+.empresas {
+  display: inline-flex;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 4px;
+  border: 1px solid var(--b-200);
+  border-radius: 10px;
+  background: var(--s-100);
+}
+.empresa {
+  padding: 7px 18px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--t-500);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.empresa:hover {
+  color: var(--t-900);
+}
+.empresaAtiva {
+  background: var(--s-white);
+  color: var(--t-900);
+  box-shadow: var(--elev-1);
+}
+
 .abas {
   display: flex;
   gap: 4px;

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useAuth } from "@/components/auth/AuthContext";
-import { getOrcamentoFinanceiro } from "@/lib/config/projecao-financeira";
+import { getOrcamentoFinanceiro, perfilProjecao } from "@/lib/config/projecao-financeira";
 import {
   projetarLinha,
   resolverLinha,
@@ -16,6 +16,7 @@ import type {
   CanalLancamento,
   FornecedorResposta,
   LancamentoFornecedor,
+  NivelConta,
   PremissasProjecao,
   PremissasResposta,
   ProjecaoFinanceiraDados,
@@ -32,7 +33,7 @@ interface Props {
   anos: number[];
 }
 
-type Aba = "outros" | "seda" | "premissas";
+type Aba = "outros" | "seda";
 
 async function lerJson<T>(res: Response): Promise<T> {
   const body = await res.json().catch(() => ({}));
@@ -60,6 +61,8 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
   const [fornecedor, setFornecedor] = useState<FornecedorResposta | null>(null);
   const [receita, setReceita] = useState<ReceitaRealizadaMes[] | null>(null);
   const [aba, setAba] = useState<Aba>("outros");
+  /** Painel de premissas aberto no topo (fica entre o cabeçalho e os números, que mudam ao vivo). */
+  const [abrirPremissas, setAbrirPremissas] = useState(false);
   const [mensagem, setMensagem] = useState<{ tipo: "ok" | "erro"; texto: string } | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [modalMes, setModalMes] = useState<string | null>(null);
@@ -67,6 +70,7 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
   const [podeMarcar, setPodeMarcar] = useState(false);
 
   const orcamento = getOrcamentoFinanceiro(companyKey, ano);
+  const perfil = perfilProjecao(companyKey);
   const headers = useMemo(() => ({ "x-auth-username": username }), [username]);
 
   // ── cargas (dependem só do que identifica o dado; ver efeito-fetch-strictmode-guard) ──
@@ -176,9 +180,21 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
   }, [modalMes, username, companyKey, headers]);
 
   // ── conta (tudo no cliente) ──
+  /**
+   * "Ver por" do topo: troca SKU × linha/grupo só na tela de quem está olhando (não suja as
+   * premissas nem exige permissão de edição). null = o nível das premissas.
+   */
+  const [nivelVisao, setNivelVisao] = useState<NivelConta | null>(null);
+  /** Premissas como estão gravadas/editadas (é o que o painel mostra). */
+  const resolvidasPremissas = useMemo(
+    () => (orcamento ? resolverPremissas(orcamento, premissas, perfil.nivelPadrao) : null),
+    [orcamento, premissas, perfil.nivelPadrao]
+  );
+  /** O que a conta usa: as premissas com o "Ver por" de quem está olhando. */
   const resolvidas = useMemo(
-    () => (orcamento ? resolverPremissas(orcamento, premissas) : null),
-    [orcamento, premissas]
+    () =>
+      resolvidasPremissas && nivelVisao ? { ...resolvidasPremissas, nivel: nivelVisao } : resolvidasPremissas,
+    [resolvidasPremissas, nivelVisao]
   );
 
   const projecoes = useMemo(() => {
@@ -213,6 +229,12 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
   }, [ano, orcamento, resolvidas, premissas.manuais, fornecedor, receita, porAba]);
 
   const sujo = JSON.stringify(premissas) !== salvas;
+  const nEditadas =
+    (premissas.nivel ? 1 : 0) +
+    (premissas.crescimento ? Object.values(premissas.crescimento).flat().filter((v) => typeof v === "number").length : 0) +
+    (premissas.orcadoCompras ?? []).filter((v) => typeof v === "number").length +
+    Object.keys(premissas.linhas ?? {}).length +
+    (premissas.manuais ?? []).length;
   const podeEditar = !!meta?.podeEditar;
 
   const onAjuste = useCallback((key: string, patch: AjusteLinha | null) => {
@@ -326,13 +348,27 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
       <div className={styles.card}>
         <div className={styles.topBar}>
           <div>
-            <h1 className={styles.titulo}>Projeção Financeira {ano}</h1>
+            <h1 className={styles.titulo}>
+              Projeção Financeira {ano} · {perfil.nome}
+            </h1>
             <p className={styles.subtitulo}>
               Quanto vamos gastar em compras e quanto ainda cabe na verba — venda projetada por linha, estoque das cores
               que vendem, ciclo de compra e parcelamento de cada fornecedor.
             </p>
           </div>
           <div className={styles.acoes}>
+            <button
+              type="button"
+              className={`${styles.btn} ${styles.btnPremissas} ${abrirPremissas ? styles.btnPremissasAberto : ""}`}
+              aria-expanded={abrirPremissas}
+              onClick={() => setAbrirPremissas((v) => !v)}
+              title="Crescimento, verba de compras, nível da conta, lançamentos manuais e planilha de fornecedores"
+            >
+              ⚙ Premissas
+              {nEditadas > 0 && <span className={styles.premissasConta}>{nEditadas} editadas</span>}
+              {sujo && <span className={`${styles.premissasConta} ${styles.premissasSujo}`}>não salvo</span>}
+              <span aria-hidden>{abrirPremissas ? "▴" : "▾"}</span>
+            </button>
             {anos.length > 1 && (
               <select className={styles.select} value={ano} onChange={(e) => setAno(Number(e.target.value))}>
                 {anos.map((a) => (
@@ -348,10 +384,14 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
               </span>
             )}
             <span
-              className={`${styles.chip} ${imp ? "" : styles.chipAlerta}`}
+              className={`${styles.chip} ${imp || !perfil.usaPlanilhaFornecedor ? "" : styles.chipAlerta}`}
               title={imp ? `Enviada por ${imp.enviadoPor ?? "—"} em ${new Date(imp.enviadoEm).toLocaleString("pt-BR")}` : undefined}
             >
-              {imp ? `Fornecedores: posição ${dataBr(imp.dataReferencia)}` : "Planilha de fornecedores não enviada"}
+              {imp
+                ? `Fornecedores: posição ${dataBr(imp.dataReferencia)}`
+                : perfil.usaPlanilhaFornecedor
+                  ? "Planilha de fornecedores não enviada"
+                  : "Sem planilha de fornecedores"}
             </span>
             {fornecedor?.podeEnviar && (
               <label className={styles.btn} style={{ display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
@@ -369,6 +409,30 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
                 />
               </label>
             )}
+            <span className={styles.segmentado} role="group" aria-label="Nível da conta">
+              <span className={styles.segRotulo}>Ver por</span>
+              {(
+                [
+                  ["sku", "SKU", "Cada produto × cor com o próprio estoque: sobra de um não cobre a venda de outro"],
+                  [
+                    "linha",
+                    `${perfil.rotuloLinha[0].toUpperCase()}${perfil.rotuloLinha.slice(1)} (geral)`,
+                    `Estoque somado no ${perfil.rotuloLinha === "grupo" ? "grupo" : "na linha"}: o que sobra numa cor cobre a venda de outra`,
+                  ],
+                ] as [NivelConta, string, string][]
+              ).map(([nv, rot, dica]) => (
+                <button
+                  key={nv}
+                  type="button"
+                  title={dica}
+                  aria-pressed={resolvidas.nivel === nv}
+                  className={`${styles.segBtn} ${resolvidas.nivel === nv ? styles.segAtivo : ""}`}
+                  onClick={() => setNivelVisao(nv === resolvidasPremissas?.nivel ? null : nv)}
+                >
+                  {rot}
+                </button>
+              ))}
+            </span>
             <button
               type="button"
               className={styles.btn}
@@ -385,6 +449,62 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
         </div>
       </div>
 
+      {abrirPremissas && (
+        <div className={`${styles.card} ${styles.cardPremissas}`}>
+          <div className={styles.cardHead}>
+            <div>
+              <h2 className={styles.cardTitle}>Premissas {ano} · {perfil.nome}</h2>
+              <p className={styles.cardSub}>
+                Os números abaixo já mudam enquanto você edita; só ficam gravados para todos ao salvar.
+                {meta?.updatedBy && (
+                  <>
+                    {" "}
+                    Última gravação: {meta.updatedBy}
+                    {meta.updatedAt ? ` em ${new Date(meta.updatedAt).toLocaleString("pt-BR")}` : ""}.
+                  </>
+                )}
+                {!podeEditar && " Sua função só consulta."}
+              </p>
+            </div>
+            <span className={styles.acoes}>
+              {sujo && podeEditar && (
+                <>
+                  <button type="button" className={styles.btn} onClick={() => setPremissas(JSON.parse(salvas))} disabled={salvando}>
+                    Descartar
+                  </button>
+                  <button type="button" className={`${styles.btn} ${styles.btnPrim}`} onClick={salvar} disabled={salvando}>
+                    {salvando ? "Salvando…" : "Salvar premissas"}
+                  </button>
+                </>
+              )}
+              <button type="button" className={styles.btn} onClick={() => setAbrirPremissas(false)}>
+                Fechar
+              </button>
+            </span>
+          </div>
+          <div className={styles.cardBody}>
+            <PremissasPainel
+              ano={ano}
+              perfil={perfil}
+              orcamento={orcamento}
+              premissas={premissas}
+              resolvidas={resolvidasPremissas!}
+              podeEditar={podeEditar}
+              onChange={(p) => {
+                // Mudou o nível gravado: o "Ver por" volta a seguir as premissas.
+                if ((p.nivel ?? null) !== (premissas.nivel ?? null)) setNivelVisao(null);
+                setPremissas(p);
+              }}
+              importacao={imp}
+              podeEnviar={!!fornecedor?.podeEnviar}
+              enviando={enviando}
+              onEnviarPlanilha={enviarPlanilha}
+              mesesCoresAtivas={dados?.mesesCoresAtivas ?? 6}
+            />
+          </div>
+        </div>
+      )}
+
       {mensagem && (
         <div className={mensagem.tipo === "erro" ? styles.erro : styles.aviso} onClick={() => setMensagem(null)}>
           {mensagem.texto}
@@ -395,18 +515,29 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
         <div className={styles.kpi}>
           <div className={styles.kpiLabel}>Verba para compras {ano}</div>
           <div className={styles.kpiValor}>{brlCurto(verba)}</div>
-          <div className={styles.kpiNota}>CMV caixa do budget{resolvidas.orcadoComprasEditado.some(Boolean) ? " (editado)" : ""}</div>
+          <div className={styles.kpiNota}>
+            {perfil.temCorporativo ? "CMV caixa do budget" : "CMV do budget"}
+            {resolvidas.orcadoComprasEditado.some(Boolean) ? " (editado)" : ""}
+          </div>
         </div>
         <div className={styles.kpi}>
           <div className={styles.kpiLabel}>Já comprometido</div>
           <div className={styles.kpiValor}>{brlCurto(comprometido)}</div>
-          <div className={styles.kpiNota}>{imp ? `pago + a pagar da planilha (posição ${dataBr(imp.dataReferencia)})` : "envie a planilha de fornecedores"}</div>
+          <div className={styles.kpiNota}>
+            {imp
+              ? `pago + a pagar da planilha (posição ${dataBr(imp.dataReferencia)})`
+              : perfil.usaPlanilhaFornecedor
+                ? "envie a planilha de fornecedores"
+                : "sem planilha de fornecedores desta empresa"}
+          </div>
         </div>
         <div className={styles.kpi}>
           <div className={styles.kpiLabel}>Novas compras (desembolso)</div>
           <div className={styles.kpiValor}>{projecoes ? brlCurto(projetado) : "…"}</div>
           <div className={styles.kpiNota}>
-            outros {brlCurto(porAba?.totOutros.ano.desembolso ?? 0)} · seda {brlCurto(porAba?.totSeda.ano.desembolso ?? 0)}
+            {perfil.temSeda
+              ? `outros ${brlCurto(porAba?.totOutros.ano.desembolso ?? 0)} · seda ${brlCurto(porAba?.totSeda.ano.desembolso ?? 0)}`
+              : `${porAba?.outros.filter((p) => p.linha.ativa).length ?? "…"} grupos com compra planejada`}
           </div>
         </div>
         {manual !== 0 && (
@@ -458,6 +589,7 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
           {fluxo && (
             <FluxoCaixa
               meses={fluxo}
+              perfil={perfil}
               manuais={premissas.manuais ?? []}
               temPlanilha={!!imp}
               onAbrirMes={(ym) => setModalMes(ym)}
@@ -475,11 +607,12 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
         <div className={styles.abas} role="tablist">
           {(
             [
-              ["outros", "Outros produtos", porAba?.outros.filter((p) => p.linha.ativa).length],
+              ["outros", perfil.temSeda ? "Outros produtos" : "Produtos", porAba?.outros.filter((p) => p.linha.ativa).length],
               ["seda", "Seda", porAba?.seda.filter((p) => p.linha.ativa).length],
-              ["premissas", "Premissas", null],
             ] as [Aba, string, number | null | undefined][]
-          ).map(([k, rot, conta]) => (
+          )
+            .filter(([k]) => k !== "seda" || perfil.temSeda)
+            .map(([k, rot, conta]) => (
             <button
               key={k}
               type="button"
@@ -490,13 +623,11 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
             >
               {rot}
               {typeof conta === "number" && <span className={styles.abaConta}>{conta}</span>}
-              {k === "premissas" && sujo && <span className={`${styles.abaConta} ${styles.tagEdit}`}>não salvo</span>}
             </button>
           ))}
         </div>
         <div className={styles.cardBody}>
-          {aba !== "premissas" && (
-            <>
+          <>
               {erroDados && <div className={styles.erro}>{erroDados}</div>}
               {carregando && !dados && (
                 <div className={styles.carregando}>
@@ -512,29 +643,15 @@ export default function ProjecaoFinanceiraPage({ companyKey, anos }: Props) {
                   projecoes={aba === "seda" ? porAba.seda : porAba.outros}
                   totais={aba === "seda" ? porAba.totSeda : porAba.totOutros}
                   ano={ano}
+                  perfil={perfil}
                   hoje={dados.hoje}
                   mesesCoresAtivas={dados.mesesCoresAtivas}
                   podeEditar={podeEditar}
                   onAjuste={onAjuste}
                 />
               )}
-            </>
-          )}
-          {aba === "premissas" && (
-            <PremissasPainel
-              ano={ano}
-              orcamento={orcamento}
-              premissas={premissas}
-              resolvidas={resolvidas}
-              podeEditar={podeEditar}
-              onChange={setPremissas}
-              importacao={imp}
-              podeEnviar={!!fornecedor?.podeEnviar}
-              enviando={enviando}
-              onEnviarPlanilha={enviarPlanilha}
-              mesesCoresAtivas={dados?.mesesCoresAtivas ?? 6}
-            />
-          )}
+          </>
+
         </div>
       </div>
 

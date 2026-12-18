@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { autorizarProjecaoFinanceira } from "@/lib/auth/projecao-financeira-guard";
+import { autorizarProjecaoFinanceira, empresaNegada } from "@/lib/auth/projecao-financeira-guard";
 import { getOrcamentoFinanceiro } from "@/lib/config/projecao-financeira";
 import { fetchReceitaRealizadaMensal, hojeBrasil } from "@/lib/repositories/planejamentoReceita";
 
@@ -16,6 +16,8 @@ export async function GET(request: Request) {
   if ("erro" in autorizado) return autorizado.erro;
   const { searchParams } = new URL(request.url);
   const company = searchParams.get("company") ?? "";
+  const negada = empresaNegada(autorizado.auth, company);
+  if (negada) return negada;
   const ano = Number(searchParams.get("ano"));
   if (!getOrcamentoFinanceiro(company, ano)) {
     return NextResponse.json({ error: "Sem orçamento para esse ano." }, { status: 404 });

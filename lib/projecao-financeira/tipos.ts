@@ -20,6 +20,37 @@ export interface TransitoLinha {
   titulo: string;
 }
 
+/** Item em trânsito com o produto (e o SKU, quando a compra diz a cor) — é o que a conta por SKU usa. */
+export interface TransitoItem {
+  data: string;
+  qtd: number;
+  produto: string;
+  /** Chave produto||cor do SKU ativo que recebe a peça; null = só o produto (ou produto novo). */
+  sku: string | null;
+}
+
+/**
+ * Um produto × cor ATIVO da linha (vendeu na janela do mix). É a unidade da conta por SKU:
+ * estoque de um SKU não segura a venda de outro.
+ */
+export interface SkuDados {
+  /** produto||cor (cor sem zero à esquerda). */
+  key: string;
+  produto: string;
+  cor: string;
+  descricao: string;
+  corDescricao: string;
+  /** Estoque positivo da rede inteira. */
+  estoque: number;
+  /** Fatia do SKU na venda recente da linha, por canal (somam 1 na linha). */
+  mixLojas: number;
+  mixWeb: number;
+  /** Venda média mensal recente (peças, ponderada como o mix). */
+  vendaMes: number;
+  /** Custo de reposição do SKU (0 = usa o da linha). */
+  custo: number;
+}
+
 /** Uma linha de compra (SUBGRUPO + GRADE, ou a LINHA para acessórios) como o servidor mede. */
 export interface LinhaProjecaoDados {
   key: string;
@@ -45,6 +76,9 @@ export interface LinhaProjecaoDados {
     skusComEstoque: number;
   };
   transito: TransitoLinha[];
+  transitoItens: TransitoItem[];
+  /** SKUs ativos da linha, do que mais vende para o que menos. */
+  skus: SkuDados[];
   /** 'YYYY-MM' → venda do mês. Meses sem venda podem faltar (= 0). */
   vendas: Record<string, VendaMesCanal>;
 }
@@ -83,8 +117,19 @@ export interface LinhaManualFluxo {
   observacao?: string | null;
 }
 
+/**
+ * Nível da conta de estoque × compra:
+ *  - "sku": cada produto × cor com o próprio estoque e a própria fatia da venda — sobra de um
+ *    não abate a compra de outro (NERD: capa de um modelo não substitui a de outro);
+ *  - "linha": estoque somado na linha de compra — o que sobra numa cor cobre a venda de outra.
+ *    Fica como comparação; as duas empresas usam "sku" por padrão.
+ */
+export type NivelConta = "sku" | "linha";
+
 /** O que a tela grava (por empresa × ano). Ausente = premissa de fábrica. */
 export interface PremissasProjecao {
+  /** Ausente = o padrão da empresa (perfil). */
+  nivel?: NivelConta | null;
   /** Crescimento por canal × mês (12), 0.1 = +10%. */
   crescimento?: Partial<Record<CanalProjecao, (number | null)[]>> | null;
   /** Verba de compras por mês (substitui o CMV caixa do budget mês a mês). */

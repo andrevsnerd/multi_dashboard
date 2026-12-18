@@ -648,10 +648,10 @@
     "semantic_hash": "1bcfb90c5071a356b7cf39769e9353bd"
   },
   "app/api/controle-estoque/route.ts": {
-    "mtime": 1782733638.4320972,
-    "seen": 1797006860.6044178,
-    "ast_hash": "e852605571195b7f7564e5923515f8a2",
-    "semantic_hash": "e852605571195b7f7564e5923515f8a2"
+    "mtime": 1797588943.320774,
+    "seen": 1797591873.5555153,
+    "ast_hash": "9ab064759973d16d446e5d7905534bfe",
+    "semantic_hash": ""
   },
   "app/api/controle-estoque/vendas-por-filial-item/route.ts": {
     "mtime": 1782733638.433456,
@@ -1710,9 +1710,9 @@
     "semantic_hash": "7a672d31b6ac254cb25f6a420501049d"
   },
   "components/layout/Sidebar.tsx": {
-    "mtime": 1796981360.2699893,
-    "seen": 1797006860.6044178,
-    "ast_hash": "3c2edf73c22d151928443468e3f76390",
+    "mtime": 1797588943.3834994,
+    "seen": 1797591873.5555153,
+    "ast_hash": "8178c8873ec0cb1c2ef22ae4f227950b",
     "semantic_hash": ""
   },
   "components/layout/SidebarContext.tsx": {
@@ -1902,9 +1902,9 @@
     "semantic_hash": ""
   },
   "components/relatorios/GeradorRelatoriosPage.tsx": {
-    "mtime": 1796981360.2699893,
-    "seen": 1797006860.6044178,
-    "ast_hash": "439e7b56f2c9b656e682fca128b1b493",
+    "mtime": 1797588943.3892436,
+    "seen": 1797591873.5555153,
+    "ast_hash": "bf481ef2f49944bcd7c3bb3d80dedf8d",
     "semantic_hash": ""
   },
   "components/romaneios/RomaneioDetalhePage.tsx": {
@@ -1932,9 +1932,9 @@
     "semantic_hash": ""
   },
   "components/saidas-entradas-produtos/SaidasEntradasProdutosPage.tsx": {
-    "mtime": 1796981360.2978868,
-    "seen": 1797006860.6044178,
-    "ast_hash": "5e41eaeedd64702999a9fbeb6879b045",
+    "mtime": 1797588943.3985944,
+    "seen": 1797591873.5555153,
+    "ast_hash": "0becb683ac70ff7913ed3f60d38598a1",
     "semantic_hash": ""
   },
   "components/shared/CompraIdealCell.tsx": {
@@ -1974,9 +1974,9 @@
     "semantic_hash": "5b21b7819087a6e0b75f02e1d0da817e"
   },
   "components/stock/ControleEstoquePage.tsx": {
-    "mtime": 1787934340.3523183,
-    "seen": 1797006860.6044178,
-    "ast_hash": "190d547f367c8051ccadbbce642c0f37",
+    "mtime": 1797588943.452733,
+    "seen": 1797591873.5555153,
+    "ast_hash": "249a021c2f0fac70e917ef429798d73c",
     "semantic_hash": ""
   },
   "components/stock/ControleGiroPage.tsx": {
@@ -2478,9 +2478,9 @@
     "semantic_hash": ""
   },
   "lib/auth/permissions.ts": {
-    "mtime": 1796981360.8256896,
-    "seen": 1797006860.6054156,
-    "ast_hash": "3d3c533c03bc1b64ece9e73162cd0961",
+    "mtime": 1797588943.5430107,
+    "seen": 1797591873.5565152,
+    "ast_hash": "b6de889d7e25ae99d4f049096e97e01f",
     "semantic_hash": ""
   },
   "lib/auth/users-store-neon.ts": {
@@ -2574,9 +2574,9 @@
     "semantic_hash": "29590f1b0f773ebbcd60e9dc314eec58"
   },
   "lib/config/page-permissions.ts": {
-    "mtime": 1796981360.8256896,
-    "seen": 1797006860.6054156,
-    "ast_hash": "27a925e843a26e806ca41faa176e5c86",
+    "mtime": 1797588943.5430107,
+    "seen": 1797591873.5565152,
+    "ast_hash": "78feb6680a93be69663cdff8f4364a2c",
     "semantic_hash": ""
   },
   "lib/constants/columns.ts": {
@@ -2616,9 +2616,9 @@
     "semantic_hash": ""
   },
   "lib/mcp/registry.ts": {
-    "mtime": 1795777933.4926841,
-    "seen": 1797006860.6054156,
-    "ast_hash": "69c9786523972a085fa85a6a54a369f5",
+    "mtime": 1797588943.5567975,
+    "seen": 1797591873.5565152,
+    "ast_hash": "e0fc318773d7d75eb8d7e573b17a3b8d",
     "semantic_hash": ""
   },
   "lib/mcp/shared.ts": {
@@ -2682,9 +2682,9 @@
     "semantic_hash": ""
   },
   "lib/mcp/tools/produto.ts": {
-    "mtime": 1782733645.790632,
-    "seen": 1797006860.6054156,
-    "ast_hash": "f8c5124c7385a257e5a14f2d0256ebca",
+    "mtime": 1797588943.5776372,
+    "seen": 1797591873.5565152,
+    "ast_hash": "a75b28764e3848904586b36b58f97291",
     "semantic_hash": ""
   },
   "lib/mcp/tools/produtos-parados.ts": {
@@ -2694,9 +2694,9 @@
     "semantic_hash": ""
   },
   "lib/mcp/tools/produtos-vendidos.ts": {
-    "mtime": 1790964670.83401,
-    "seen": 1797006860.6054156,
-    "ast_hash": "78ed991616402fff0c2acf3d646c2743",
+    "mtime": 1797588943.5776372,
+    "seen": 1797591873.5565152,
+    "ast_hash": "e4a445dc027c85095183cf7826ee15be",
     "semantic_hash": ""
   },
   "lib/mcp/tools/relatorios.ts": {
@@ -2826,9 +2826,9 @@
     "semantic_hash": ""
   },
   "lib/reports/types.ts": {
-    "mtime": 1796981360.8413217,
-    "seen": 1797006860.6054156,
-    "ast_hash": "fcc450a63897f4c9551520bef9f8d4a9",
+    "mtime": 1797588943.6124077,
+    "seen": 1797591873.5565152,
+    "ast_hash": "9dcccba336a1841bfb14659a586be489",
     "semantic_hash": ""
   },
   "lib/reports/vendas-faturamento.ts": {
@@ -2910,9 +2910,9 @@
     "semantic_hash": ""
   },
   "lib/repositories/controleEstoque.ts": {
-    "mtime": 1796392413.3997095,
-    "seen": 1797006860.6054156,
-    "ast_hash": "a7ae152e1be537f2023803e864fb34d3",
+    "mtime": 1797588943.6124077,
+    "seen": 1797591873.5565152,
+    "ast_hash": "d0dd3c46e9daf2bf0084f0cf819ed8bd",
     "semantic_hash": ""
   },
   "lib/repositories/controleMovimento.ts": {
@@ -4020,9 +4020,9 @@
     "semantic_hash": "7ee29f13d487b1a58e9356a9780aaeae"
   },
   "docs/mcp-guia.md": {
-    "mtime": 1795777932.8405983,
-    "seen": 1797006860.6054156,
-    "ast_hash": "b763cb55303908b1058fb281f874618f",
+    "mtime": 1797588943.4764807,
+    "seen": 1797591873.5565152,
+    "ast_hash": "95f1aff848db380684a43640868d1912",
     "semantic_hash": ""
   },
   "docs/mcp-server.md": {
@@ -5262,9 +5262,9 @@
     "semantic_hash": ""
   },
   "components/stock/ProjecaoCompraPage.tsx": {
-    "mtime": 1793979481.074423,
-    "seen": 1797006860.6044178,
-    "ast_hash": "b95063f4ddfa141d066fc038f350a669",
+    "mtime": 1797588943.4596622,
+    "seen": 1797591873.5555153,
+    "ast_hash": "5768f85b8fa0f62a096ba5cffc64cf1b",
     "semantic_hash": ""
   },
   "lib/config/saida-estoque-negativo.ts": {
@@ -5370,15 +5370,15 @@
     "semantic_hash": ""
   },
   "components/stock/ProjecaoComoFunciona.tsx": {
-    "mtime": 1790964670.1540847,
-    "seen": 1797006860.6044178,
-    "ast_hash": "bfefd0bb4a70b57c93f4dfe16e7f26d7",
+    "mtime": 1797588943.4584503,
+    "seen": 1797591873.5555153,
+    "ast_hash": "ecff66ec8110bec4df2566ae86f9a8b8",
     "semantic_hash": ""
   },
   "components/stock/ProjecaoEmbalagensPanel.tsx": {
-    "mtime": 1793979481.074423,
-    "seen": 1797006860.6044178,
-    "ast_hash": "6b2c8792ec2c1b077725c9ad8854d61c",
+    "mtime": 1797588943.4596622,
+    "seen": 1797591873.5555153,
+    "ast_hash": "c907a71f0ff4aeaf5031252ebe27e441",
     "semantic_hash": ""
   },
   "components/stock/ProjecaoItensMensais.tsx": {
@@ -5388,15 +5388,15 @@
     "semantic_hash": ""
   },
   "lib/config/embalagens.ts": {
-    "mtime": 1790964670.8290093,
-    "seen": 1797006860.6054156,
-    "ast_hash": "a0e5aefdbea52395a7e49d1cd09ff213",
+    "mtime": 1797588943.5430107,
+    "seen": 1797591873.5565152,
+    "ast_hash": "b956a1262cb32ad5d409ffab1e6c8f44",
     "semantic_hash": ""
   },
   "lib/repositories/projecaoEmbalagens.ts": {
-    "mtime": 1795777933.59613,
-    "seen": 1797006860.6054156,
-    "ast_hash": "e3f280ec6b450c095dcbbbc52f2eaf9d",
+    "mtime": 1797588943.6124077,
+    "seen": 1797591873.5565152,
+    "ast_hash": "eee87343a04541b404496d64055b0a94",
     "semantic_hash": ""
   },
   "lib/utils/embalagens-estoque-store.ts": {
@@ -5406,15 +5406,15 @@
     "semantic_hash": ""
   },
   "lib/utils/projecao-realista.ts": {
-    "mtime": 1790964670.884008,
-    "seen": 1797006860.6054156,
-    "ast_hash": "8dcd98503d5e2b45377819fd125fc56a",
+    "mtime": 1797588943.6401398,
+    "seen": 1797591873.5565152,
+    "ast_hash": "d3855280dcd75f73d0ce87549c975b6c",
     "semantic_hash": ""
   },
   "lib/utils/projecao-regras.ts": {
-    "mtime": 1790964670.884008,
-    "seen": 1797006860.6054156,
-    "ast_hash": "913e8bb7cef6253594dcfcf041577e09",
+    "mtime": 1797588943.6401398,
+    "seen": 1797591873.5565152,
+    "ast_hash": "df2dc77081937a84cb4c1083f8dc477c",
     "semantic_hash": ""
   },
   "lib/repositories/projecaoSazonalCategoria.ts": {
@@ -6036,15 +6036,15 @@
     "semantic_hash": ""
   },
   "lib/reports/ranking-vendedores.ts": {
-    "mtime": 1793979484.2410343,
-    "seen": 1797006860.6054156,
-    "ast_hash": "3e75b0c9cad00a2cd4b3b301e852bdd2",
+    "mtime": 1797588943.6124077,
+    "seen": 1797591873.5565152,
+    "ast_hash": "025f9a30f673708b14487ab90536fbf1",
     "semantic_hash": ""
   },
   "lib/repositories/reportRankingVendedores.ts": {
-    "mtime": 1793979484.2617068,
-    "seen": 1797006860.6054156,
-    "ast_hash": "aa2561fc44ee59fb0c0a8554d1a79ca9",
+    "mtime": 1797588943.6194267,
+    "seen": 1797591873.5565152,
+    "ast_hash": "91135903299371ee78f377218dac55a1",
     "semantic_hash": ""
   },
   "lib/utils/exportRankingVendedoresXlsx.ts": {
@@ -6312,9 +6312,9 @@
     "semantic_hash": ""
   },
   "lib/presentations/export-mensal-colecoes.ts": {
-    "mtime": 1796388769.723065,
-    "seen": 1797006860.6054156,
-    "ast_hash": "1eebd7199727e99052912d724fe883e0",
+    "mtime": 1797588943.605408,
+    "seen": 1797591873.5565152,
+    "ast_hash": "1f281e351635da2516afabf2f6f6408f",
     "semantic_hash": ""
   },
   "app/api/black-friday/lojas/route.ts": {
@@ -6540,15 +6540,15 @@
     "semantic_hash": ""
   },
   "lib/mcp/tools/shopify.ts": {
-    "mtime": 1795777933.4926841,
-    "seen": 1797006860.6054156,
-    "ast_hash": "3961592e15833c3e5ef20f033e44f886",
+    "mtime": 1797588943.5844529,
+    "seen": 1797591873.5565152,
+    "ast_hash": "7ae57743b93bee7aad3ef41bb771172d",
     "semantic_hash": ""
   },
   "lib/shopify/consultas.ts": {
-    "mtime": 1795777933.6103408,
-    "seen": 1797006860.6054156,
-    "ast_hash": "169d41f61a8dbcbc53048e84d219a19e",
+    "mtime": 1797588943.6401398,
+    "seen": 1797591873.5565152,
+    "ast_hash": "d591c17dd60dc1812c4a72f77ca70d4d",
     "semantic_hash": ""
   },
   "lib/shopify/dashboard-principal.ts": {
@@ -6750,9 +6750,9 @@
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/FaturamentoAba.tsx": {
-    "mtime": 1796981360.2490802,
-    "seen": 1797006860.6044178,
-    "ast_hash": "cbcff3466abaaa9af0fd77e756fe1748",
+    "mtime": 1797588943.3488522,
+    "seen": 1797591873.5555153,
+    "ast_hash": "67a0a6bf41919b8340c1144cb5a176af",
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/FaturamentoEcommercePage.tsx": {
@@ -6762,15 +6762,15 @@
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/MonitorAba.tsx": {
-    "mtime": 1795777932.7698722,
-    "seen": 1797006860.6044178,
-    "ast_hash": "035fd8dcca9ffd1257d8861794c650d1",
+    "mtime": 1797588943.3624542,
+    "seen": 1797591873.5555153,
+    "ast_hash": "5554c197578b7e26f2706ffde188f9f4",
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/NotaDetalheModal.tsx": {
-    "mtime": 1795777932.7698722,
-    "seen": 1797006860.6044178,
-    "ast_hash": "e3b3bbaf9a986c863adade88773618c7",
+    "mtime": 1797588943.3624542,
+    "seen": 1797591873.5555153,
+    "ast_hash": "9829e430fee17778c7ec1e84c79cb615",
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/api.ts": {
@@ -6786,9 +6786,9 @@
     "semantic_hash": ""
   },
   "lib/faturamento-ecommerce/config.ts": {
-    "mtime": 1795777933.4779801,
-    "seen": 1797006860.6054156,
-    "ast_hash": "bc9bcb38207bb88f2db1c81effa1fa49",
+    "mtime": 1797588943.5567975,
+    "seen": 1797591873.5565152,
+    "ast_hash": "5b206911306fa48cb3e59eb693e88b5c",
     "semantic_hash": ""
   },
   "lib/faturamento-ecommerce/types.ts": {
@@ -6846,9 +6846,9 @@
     "semantic_hash": ""
   },
   "app/api/faturamento-ecommerce/notas/enviar/route.ts": {
-    "mtime": 1795777932.6996136,
-    "seen": 1797006860.6044178,
-    "ast_hash": "ba22a841dc17e5e7d780bcfa960f48b7",
+    "mtime": 1797588943.320774,
+    "seen": 1797591873.5555153,
+    "ast_hash": "6dff381511853ad6698865f3df8908ce",
     "semantic_hash": ""
   },
   "app/api/faturamento-ecommerce/notas/verificar/route.ts": {
@@ -6864,9 +6864,9 @@
     "semantic_hash": ""
   },
   "components/faturamento-ecommerce/SefazPainel.tsx": {
-    "mtime": 1795777932.7763999,
-    "seen": 1797006860.6044178,
-    "ast_hash": "185f29ea30c49eec258757330ab69f93",
+    "mtime": 1797588943.3624542,
+    "seen": 1797591873.5555153,
+    "ast_hash": "38d04a5a08b06a342354bd3da60e97b0",
     "semantic_hash": ""
   },
   "lib/faturamento-ecommerce/fiscal-flow.ts": {
@@ -7122,9 +7122,9 @@
     "semantic_hash": ""
   },
   "lib/repositories/perfilRedePresentation.ts": {
-    "mtime": 1796981360.9097705,
-    "seen": 1797006860.6054156,
-    "ast_hash": "ed12cc352a0fcabf5b357b2bafe1287c",
+    "mtime": 1797588943.6124077,
+    "seen": 1797591873.5565152,
+    "ast_hash": "6b05a0a274db8637045afb5f6d8caa04",
     "semantic_hash": ""
   },
   "app/(companies)/[company]/romaneios/furto/[id]/page.tsx": {
@@ -7395,6 +7395,156 @@
     "mtime": 1796981360.075607,
     "seen": 1797006860.6044178,
     "ast_hash": "7473d00622e945f89271ca1dab2dfb66",
+    "semantic_hash": ""
+  },
+  "app/(companies)/[company]/projecao-financeira/page.tsx": {
+    "mtime": 1797591477.312204,
+    "seen": 1797591873.5545146,
+    "ast_hash": "a14b4076caa918c3b21ed7eb1b033275",
+    "semantic_hash": ""
+  },
+  "app/api/projecao-financeira/fornecedores/route.ts": {
+    "mtime": 1797591442.2659936,
+    "seen": 1797591873.5555153,
+    "ast_hash": "1df648fc1c21c1b9644b0b7a4c1edba1",
+    "semantic_hash": ""
+  },
+  "app/api/projecao-financeira/premissas/route.ts": {
+    "mtime": 1797592294.294884,
+    "seen": 1797592599.6817696,
+    "ast_hash": "495e1f3930a4dd921b5e252de6806872",
+    "semantic_hash": ""
+  },
+  "app/api/projecao-financeira/receita/route.ts": {
+    "mtime": 1797591437.685645,
+    "seen": 1797591873.5555153,
+    "ast_hash": "d1d1f8878b77210600c0788c2f675bd6",
+    "semantic_hash": ""
+  },
+  "app/api/projecao-financeira/route.ts": {
+    "mtime": 1797591437.6846452,
+    "seen": 1797591873.5555153,
+    "ast_hash": "5ce228bc3b247ce0fd0de90a97dbd40f",
+    "semantic_hash": ""
+  },
+  "app/api/transferencia-produtos/custos/route.ts": {
+    "mtime": 1797588943.3278422,
+    "seen": 1797591873.5555153,
+    "ast_hash": "c4ff9de14f468672d8ce007c6466d8d4",
+    "semantic_hash": ""
+  },
+  "components/projecao-financeira/FluxoCaixa.tsx": {
+    "mtime": 1797591499.4619677,
+    "seen": 1797591873.5555153,
+    "ast_hash": "9b54c45255c05b8f23261988b1729f75",
+    "semantic_hash": ""
+  },
+  "components/projecao-financeira/LinhasProjecao.tsx": {
+    "mtime": 1797592545.5997994,
+    "seen": 1797592599.6817696,
+    "ast_hash": "9745c53a8fe86a13a53e29eb36cc2736",
+    "semantic_hash": ""
+  },
+  "components/projecao-financeira/PremissasPainel.tsx": {
+    "mtime": 1797592794.258967,
+    "seen": 1797592942.4241114,
+    "ast_hash": "8cbb36263ca8ac4621f00066019f1987",
+    "semantic_hash": ""
+  },
+  "components/projecao-financeira/ProjecaoFinanceiraEmpresas.tsx": {
+    "mtime": 1797591469.2702687,
+    "seen": 1797591873.5555153,
+    "ast_hash": "026419960a650c4dfa7196bdc814d06b",
+    "semantic_hash": ""
+  },
+  "components/projecao-financeira/ProjecaoFinanceiraPage.tsx": {
+    "mtime": 1797592294.294884,
+    "seen": 1797592599.6817696,
+    "ast_hash": "3e2d0556e575302ee9116f355c42e039",
+    "semantic_hash": ""
+  },
+  "components/projecao-financeira/format.ts": {
+    "mtime": 1797588943.3865118,
+    "seen": 1797591873.5555153,
+    "ast_hash": "07173520b48a0becc38bc3689d163cbd",
+    "semantic_hash": ""
+  },
+  "components/stock/VisaoFaturamentoPanel.tsx": {
+    "mtime": 1797588943.4596622,
+    "seen": 1797591873.5555153,
+    "ast_hash": "7030fe7ef7c1067a95517481ed0b4f74",
+    "semantic_hash": ""
+  },
+  "lib/auth/projecao-financeira-guard.ts": {
+    "mtime": 1797591437.5160782,
+    "seen": 1797591873.5565152,
+    "ast_hash": "699580fbc5f914e3589043cc63db4752",
+    "semantic_hash": ""
+  },
+  "lib/config/projecao-financeira.ts": {
+    "mtime": 1797592794.2569656,
+    "seen": 1797592942.4241114,
+    "ast_hash": "56d4483b5bb3d6c17ea09796fd2c9bba",
+    "semantic_hash": ""
+  },
+  "lib/custos/custo-atual.ts": {
+    "mtime": 1797588943.5430107,
+    "seen": 1797591873.5565152,
+    "ast_hash": "3284466d516012392ea7670d198fdb22",
+    "semantic_hash": ""
+  },
+  "lib/mcp/tools/custos.ts": {
+    "mtime": 1797588943.5567975,
+    "seen": 1797591873.5565152,
+    "ast_hash": "2183a7bd3e43e6a7ee4858503622b0c7",
+    "semantic_hash": ""
+  },
+  "lib/projecao-financeira/fornecedor-planilha.ts": {
+    "mtime": 1797588943.605408,
+    "seen": 1797591873.5565152,
+    "ast_hash": "584b9f4ca1934dbc45906d78aaba753c",
+    "semantic_hash": ""
+  },
+  "lib/projecao-financeira/motor.ts": {
+    "mtime": 1797592277.5510705,
+    "seen": 1797592599.6817696,
+    "ast_hash": "a6d0bf6def9529d27abacfb8b52be1c0",
+    "semantic_hash": ""
+  },
+  "lib/projecao-financeira/store.ts": {
+    "mtime": 1797588943.605408,
+    "seen": 1797591873.5565152,
+    "ast_hash": "d0abc3a53ad75e7e7fb09f38ceb4bb8a",
+    "semantic_hash": ""
+  },
+  "lib/projecao-financeira/tipos.ts": {
+    "mtime": 1797592794.257966,
+    "seen": 1797592942.4241114,
+    "ast_hash": "54434469fa7405b0c4a7a874e2367868",
+    "semantic_hash": ""
+  },
+  "lib/repositories/controleEstoqueFaturamento.ts": {
+    "mtime": 1797588943.6124077,
+    "seen": 1797591873.5565152,
+    "ast_hash": "3778c5e099404d25d2483bfeace408ed",
+    "semantic_hash": ""
+  },
+  "lib/repositories/projecaoFinanceira.ts": {
+    "mtime": 1797592223.34455,
+    "seen": 1797592599.6817696,
+    "ast_hash": "6876d0742033acf25fe83a1e792a1560",
+    "semantic_hash": ""
+  },
+  "lib/shopify/custo-variantes.ts": {
+    "mtime": 1797588943.6401398,
+    "seen": 1797591873.5565152,
+    "ast_hash": "34992f234bd6164b95a3921232284761",
+    "semantic_hash": ""
+  },
+  "lib/utils/exportRankingSimplesXlsx.ts": {
+    "mtime": 1797588943.6401398,
+    "seen": 1797591873.5565152,
+    "ast_hash": "9f1cc90ba6b9493821dcaea229aab707",
     "semantic_hash": ""
   },
   "package-lock.json": {

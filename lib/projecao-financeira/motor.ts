@@ -27,14 +27,16 @@
  */
 
 import { gerarParcelasModelo } from "@/lib/utils/compra-gastos-agregacao";
-import type { OrcamentoAnoFinanceiro } from "@/lib/config/projecao-financeira";
+import { crescimentoOrcadoMes, type OrcamentoAnoFinanceiro } from "@/lib/config/projecao-financeira";
 
 import type {
   AbaProjecao,
   CanalProjecao,
   LinhaProjecaoDados,
+  NivelConta,
   PremissasProjecao,
   ProjecaoFinanceiraDados,
+  SkuDados,
 } from "./tipos";
 import type { CompraGastoFornecedor } from "@/lib/types/compra-gasto";
 
@@ -77,19 +79,23 @@ export interface PremissasResolvidas {
   crescimentoEditado: Record<CanalProjecao, boolean[]>;
   orcadoCompras: number[];
   orcadoComprasEditado: boolean[];
+  nivel: NivelConta;
+  nivelEditado: boolean;
 }
 
 export function resolverPremissas(
   orcamento: OrcamentoAnoFinanceiro,
-  premissas: PremissasProjecao | null
+  premissas: PremissasProjecao | null,
+  nivelPadrao: NivelConta = "linha"
 ): PremissasResolvidas {
+  const nivelEd = premissas?.nivel === "sku" || premissas?.nivel === "linha" ? premissas.nivel : null;
   const crescimento = {} as Record<CanalProjecao, number[]>;
   const crescimentoEditado = {} as Record<CanalProjecao, boolean[]>;
   for (const canal of CANAIS) {
     const edit = premissas?.crescimento?.[canal] ?? [];
     crescimento[canal] = Array.from({ length: 12 }, (_, i) => {
       const v = edit[i];
-      return typeof v === "number" && Number.isFinite(v) ? v : orcamento.crescimento[canal];
+      return typeof v === "number" && Number.isFinite(v) ? v : crescimentoOrcadoMes(orcamento, canal, i);
     });
     crescimentoEditado[canal] = Array.from({ length: 12 }, (_, i) => {
       const v = edit[i];
@@ -98,6 +104,8 @@ export function resolverPremissas(
   }
   const editCompras = premissas?.orcadoCompras ?? [];
   return {
+    nivel: nivelEd ?? nivelPadrao,
+    nivelEditado: nivelEd !== null && nivelEd !== nivelPadrao,
     crescimento,
     crescimentoEditado,
     orcadoCompras: orcamento.compras.map((v, i) => {
@@ -259,8 +267,27 @@ export interface MesProjecaoLinha {
   desembolsoAnterior: number;
 }
 
+/** Resultado de um SKU (só na conta por SKU). */
+export interface ProjecaoSku {
+  sku: SkuDados;
+  custo: number;
+  /** Demanda projetada no ano analisado (peças). */
+  demandaAno: number;
+  /** Último dia com estoque sem nenhuma compra nova. null = passa do horizonte. */
+  duraAte: string | null;
+  compraQtd: number;
+  compraValor: number;
+  /** Estoque que sobra em 31/12 do ano analisado. */
+  sobraFimAno: number;
+  /** Peças que faltaram (demanda sem estoque) no ano, mesmo comprando. */
+  faltaAno: number;
+}
+
 export interface ProjecaoLinha {
   linha: LinhaResolvida;
+  nivel: NivelConta;
+  /** Na conta por SKU: um por SKU ativo; na conta pela linha: vazio. */
+  skus: ProjecaoSku[];
   meses: MesProjecaoLinha[];
   /** Compras com data antes do ano analisado (hoje → 31/12 do ano anterior). */
   antes: { compraQtd: number; compraValor: number; desembolso: number };
@@ -283,6 +310,86 @@ export interface ProjecaoLinha {
 
 const EPS = 1e-6;
 
+interface ResultadoSimulacao {
+  /** Compras: dia do pedido (índice) e peças (inteiras). */
+  compras: { t: number; qtd: number }[];
+  estoqueFim: Float64Array;
+  chegou: Float64Array;
+  vendido: Float64Array;
+  faltou: Float64Array;
+  faltouSemCompra: Float64Array;
+  /** Índice do último dia com estoque sem compra nova (null = passa do horizonte). */
+  duraAte: number | null;
+}
+
+/**
+ * Estoque dia a dia de UMA unidade de conta (a linha inteira ou um SKU), com a régua do
+ * modo ciclo: compra-se no dia em que, sem comprar, o saldo na chegada (hoje + produção) não
+ * cobre a venda daquele dia; a quantidade cobre a venda da cobertura a partir da chegada,
+ * menos o saldo na chegada e o que já vem dentro da cobertura.
+ *
+ * `S[k]` = estoque no começo do dia k já com o que chega nele. Sem compra nova, ele é
+ * determinado; uma compra só mexe de `chegada` em diante, então basta refazer esse trecho —
+ * O(dias) por compra em vez de O(dias × produção), o que importa quando são milhares de SKUs.
+ */
+function simularEstoque(
+  dem: Float64Array,
+  chegadasIniciais: Float64Array,
+  estoque0: number,
+  P: number,
+  C: number,
+  comprar: boolean,
+  ultimoDiaDeCompra: number
+): ResultadoSimulacao {
+  const n = dem.length;
+  const pipe = Float64Array.from(chegadasIniciais);
+  const S = new Float64Array(n);
+  const refazer = (de: number) => {
+    for (let k = Math.max(1, de); k < n; k += 1) S[k] = Math.max(0, S[k - 1] - dem[k - 1]) + pipe[k];
+  };
+  S[0] = Math.max(0, estoque0) + pipe[0];
+  refazer(1);
+
+  const faltouSemCompra = new Float64Array(n);
+  let duraAte: number | null = null;
+  for (let k = 0; k < n; k += 1) {
+    faltouSemCompra[k] = Math.max(0, dem[k] - S[k]);
+    if (duraAte === null && dem[k] > EPS && S[k] + EPS < dem[k]) duraAte = Math.max(0, k - 1);
+  }
+
+  const compras: { t: number; qtd: number }[] = [];
+  if (comprar) {
+    const ultimo = Math.min(ultimoDiaDeCompra, n - 1 - P);
+    for (let t = 0; t <= ultimo; t += 1) {
+      const c = t + P;
+      if (!(dem[c] > EPS && S[c] + EPS < dem[c])) continue;
+      let necessidade = 0;
+      let vindo = 0;
+      for (let k = c; k < Math.min(n, c + C); k += 1) {
+        necessidade += dem[k];
+        if (k > c) vindo += pipe[k];
+      }
+      const qtd = Math.ceil(Math.max(0, necessidade - S[c] - vindo) - EPS);
+      if (qtd <= 0) continue;
+      pipe[c] += qtd;
+      S[c] += qtd;
+      refazer(c + 1);
+      compras.push({ t, qtd });
+    }
+  }
+
+  const estoqueFim = new Float64Array(n);
+  const vendido = new Float64Array(n);
+  const faltou = new Float64Array(n);
+  for (let k = 0; k < n; k += 1) {
+    vendido[k] = Math.min(S[k], dem[k]);
+    faltou[k] = Math.max(0, dem[k] - S[k]);
+    estoqueFim[k] = Math.max(0, S[k] - dem[k]);
+  }
+  // pipe[n] (chegada além do horizonte) fica fora, como antes.
+  return { compras, estoqueFim, chegou: pipe.subarray(0, n), vendido, faltou, faltouSemCompra, duraAte };
+}
+
 export function projetarLinha(
   linha: LinhaResolvida,
   dados: Pick<ProjecaoFinanceiraDados, "ano" | "hoje" | "mesParcial" | "diasFechadosMesParcial">,
@@ -304,106 +411,176 @@ export function projetarLinha(
   const fimHorizonte = Math.max(fimAno, inicio) + P + C + 2;
   const n = fimHorizonte - inicio + 1;
 
-  // Demanda diária (rateio do mês pelos dias; no mês em curso, só o que falta dele).
-  const demDia = new Float64Array(n);
-  const ymCache = new Map<string, number>();
+  // Demanda diária por canal (rateio do mês pelos dias; no mês em curso, só o que falta dele).
+  const demLojas = new Float64Array(n);
+  const demWeb = new Float64Array(n);
+  const ymCache = new Map<string, [number, number]>();
   for (let i = 0; i < n; i += 1) {
     const ym = isoDoIndex(inicio + i).slice(0, 7);
     let porDia = ymCache.get(ym);
     if (porDia === undefined) {
-      const total = dem.demandaMes(ym, "lojas") + dem.demandaMes(ym, "web");
-      if (ym === dados.mesParcial) {
-        const real = dem.venda(ym, "lojas") + dem.venda(ym, "web");
-        const restoDias = Math.max(1, diasNoMes(ym) - dados.diasFechadosMesParcial);
-        porDia = Math.max(0, total - real) / restoDias;
-      } else {
-        porDia = total / diasNoMes(ym);
-      }
+      const par: [number, number] = [0, 0];
+      CANAIS.forEach((canal, ci) => {
+        const total = dem.demandaMes(ym, canal);
+        if (ym === dados.mesParcial) {
+          const restoDias = Math.max(1, diasNoMes(ym) - dados.diasFechadosMesParcial);
+          par[ci] = Math.max(0, total - dem.venda(ym, canal)) / restoDias;
+        } else {
+          par[ci] = total / diasNoMes(ym);
+        }
+      });
+      porDia = par;
       ymCache.set(ym, porDia);
     }
-    demDia[i] = porDia;
+    demLojas[i] = porDia[0];
+    demWeb[i] = porDia[1];
   }
+  const demDia = new Float64Array(n);
+  for (let i = 0; i < n; i += 1) demDia[i] = demLojas[i] + demWeb[i];
 
-  // Trânsito entra no dia da chegada (no passado = hoje).
-  const chegadas = new Float64Array(n + 1);
-  for (const t of linha.transito) {
-    const idx = Math.min(n, Math.max(0, diaIndex(t.data) - inicio));
-    chegadas[idx] += Math.max(0, t.qtd);
-  }
+  const idxChegada = (data: string) => Math.min(n, Math.max(0, diaIndex(data) - inicio));
+  const ultimoDiaDeCompra = fimAno - inicio;
+  const idxFimAno = Math.min(n - 1, fimAno - inicio);
+  const comprar = linha.ativa;
 
-  // "Dura até": sem nenhuma compra nova.
-  let duraAte: string | null = null;
-  {
-    let s = Math.max(0, linha.estoque.considerado);
-    for (let i = 0; i < n; i += 1) {
-      s += chegadas[i];
-      if (demDia[i] > EPS && s + EPS < demDia[i]) {
-        duraAte = isoDoIndex(inicio + Math.max(0, i - 1));
-        break;
-      }
-      s -= demDia[i];
-    }
-  }
-
-  const pipe = Float64Array.from(chegadas);
-  const compras: CompraProjetada[] = [];
+  // Resultado agregado da linha, dia a dia.
   const estoqueFimDia = new Float64Array(n);
   const chegouDia = new Float64Array(n);
   const vendidoDia = new Float64Array(n);
-  const ruptura = new Uint8Array(n);
-  let estoque = Math.max(0, linha.estoque.considerado);
-  const ultimoDiaDeCompra = fimAno - inicio;
+  const faltouDia = new Float64Array(n);
+  /** Falta SEM nenhuma compra nova — é o que define o "dura até" da linha. */
+  const faltouSemCompraDia = new Float64Array(n);
+  /** Peças × valor compradas por dia (somadas entre SKUs). */
+  const compraQtdDia = new Float64Array(n);
+  const compraValorDia = new Float64Array(n);
+  const skusOut: ProjecaoSku[] = [];
+  let estoqueInicial = 0;
 
-  for (let t = 0; t < n; t += 1) {
-    estoque += pipe[t];
-    chegouDia[t] += pipe[t];
+  const somar = (res: ResultadoSimulacao, custo: number) => {
+    for (let k = 0; k < n; k += 1) {
+      estoqueFimDia[k] += res.estoqueFim[k];
+      chegouDia[k] += res.chegou[k];
+      vendidoDia[k] += res.vendido[k];
+      faltouDia[k] += res.faltou[k];
+      faltouSemCompraDia[k] += res.faltouSemCompra[k];
+    }
+    for (const c of res.compras) {
+      compraQtdDia[c.t] += c.qtd;
+      compraValorDia[c.t] += c.qtd * custo;
+    }
+  };
 
-    if (linha.ativa && t <= ultimoDiaDeCompra) {
-      const chegada = t + P;
-      if (chegada < n) {
-        // Saldo no começo do dia da chegada, sem comprar nada agora.
-        let s = estoque;
-        for (let k = t; k < chegada; k += 1) {
-          s = Math.max(0, s - demDia[k]);
-          s += pipe[k + 1];
-        }
-        if (P === 0) s = estoque;
-        if (demDia[chegada] > EPS && s + EPS < demDia[chegada]) {
-          let necessidade = 0;
-          let vindo = 0;
-          for (let k = chegada; k < Math.min(n, chegada + C); k += 1) {
-            necessidade += demDia[k];
-            if (k > chegada) vindo += pipe[k];
-          }
-          const qtd = Math.ceil(Math.max(0, necessidade - s - vindo) - EPS);
-          if (qtd > 0) {
-            pipe[chegada] += qtd;
-            if (P === 0) {
-              estoque += qtd;
-              chegouDia[t] += qtd;
-            }
-            const data = isoDoIndex(inicio + t);
-            const valor = qtd * linha.custo;
-            const parcelas = valor > 0 ? gerarParcelasModelo(valor, data, linha.fornecedor) : [];
-            compras.push({
-              data,
-              chegada: isoDoIndex(inicio + chegada),
-              qtd,
-              valor,
-              antesDoAno: inicio + t < inicioAno,
-              parcelas: (parcelas.length > 0 ? parcelas : valor > 0 ? [{ vencimento: data, valor }] : []).map(
-                (p) => ({ vencimento: p.vencimento, valor: p.valor })
-              ),
-            });
-          }
-        }
+  const nivel: NivelConta = premissas.nivel === "sku" && linha.skus.length > 0 ? "sku" : "linha";
+
+  if (nivel === "linha") {
+    const chegadas = new Float64Array(n + 1);
+    for (const t of linha.transito) chegadas[idxChegada(t.data)] += Math.max(0, t.qtd);
+    estoqueInicial = Math.max(0, linha.estoque.considerado);
+    somar(simularEstoque(demDia, chegadas, estoqueInicial, P, C, comprar, ultimoDiaDeCompra), linha.custo);
+  } else {
+    // Trânsito por SKU: casa pela cor; sem cor, reparte entre as cores do produto pelo mix;
+    // produto que ainda não vendeu (lançamento), reparte pela linha toda.
+    const chegadasSku = linha.skus.map(() => new Float64Array(n + 1));
+    const idxSku = new Map(linha.skus.map((sk, i) => [sk.key, i]));
+    const peso = (sk: SkuDados) => sk.mixLojas + sk.mixWeb;
+    const reparte = (alvo: number[], idx: number, qtd: number) => {
+      const tot = alvo.reduce((a, i) => a + peso(linha.skus[i]), 0);
+      for (const i of alvo) chegadasSku[i][idx] += tot > 0 ? (qtd * peso(linha.skus[i])) / tot : qtd / alvo.length;
+    };
+    const todos = linha.skus.map((_, i) => i);
+    for (const it of linha.transitoItens ?? []) {
+      const qtd = Math.max(0, it.qtd);
+      if (qtd <= 0) continue;
+      const idx = idxChegada(it.data);
+      const direto = it.sku ? idxSku.get(it.sku) : undefined;
+      if (direto !== undefined) {
+        chegadasSku[direto][idx] += qtd;
+        continue;
       }
+      const doProduto = todos.filter((i) => linha.skus[i].produto === it.produto);
+      reparte(doProduto.length > 0 ? doProduto : todos, idx, qtd);
     }
 
-    if (demDia[t] > EPS && estoque + EPS < demDia[t]) ruptura[t] = 1;
-    vendidoDia[t] = Math.min(estoque, demDia[t]);
-    estoque = Math.max(0, estoque - demDia[t]);
-    estoqueFimDia[t] = estoque;
+    const demSku = new Float64Array(n);
+    linha.skus.forEach((sk, i) => {
+      for (let k = 0; k < n; k += 1) demSku[k] = demLojas[k] * sk.mixLojas + demWeb[k] * sk.mixWeb;
+      const est = Math.max(0, sk.estoque);
+      estoqueInicial += est;
+      const custo = sk.custo > 0 ? sk.custo : linha.custo;
+      const res = simularEstoque(demSku, chegadasSku[i], est, P, C, comprar, ultimoDiaDeCompra);
+      somar(res, custo);
+
+      let demandaAno = 0;
+      let faltaAno = 0;
+      for (let k = Math.max(0, inicioAno - inicio); k <= idxFimAno; k += 1) {
+        demandaAno += demSku[k];
+        faltaAno += res.faltou[k];
+      }
+      let compraQtd = 0;
+      for (const c of res.compras) if (c.t <= ultimoDiaDeCompra) compraQtd += c.qtd;
+      skusOut.push({
+        sku: sk,
+        custo,
+        demandaAno,
+        duraAte: res.duraAte === null ? null : isoDoIndex(inicio + res.duraAte),
+        compraQtd,
+        compraValor: compraQtd * custo,
+        sobraFimAno: idxFimAno >= 0 ? res.estoqueFim[idxFimAno] : est,
+        faltaAno,
+      });
+    });
+  }
+
+  // "Dura até" da linha: último dia antes de faltar estoque para metade da venda do dia, sem
+  // comprar nada (na conta pela linha é o dia em que a linha zera).
+  let duraAte: string | null = null;
+  for (let k = 0; k < n; k += 1) {
+    if (demDia[k] > EPS && faltouSemCompraDia[k] > demDia[k] * (nivel === "sku" ? 0.5 : 0) + EPS) {
+      duraAte = isoDoIndex(inicio + Math.max(0, k - 1));
+      break;
+    }
+  }
+  /** Dia de ruptura: faltou estoque para mais da metade da venda do dia (na linha: qualquer falta). */
+  const ruptura = new Uint8Array(n);
+  for (let k = 0; k < n; k += 1) {
+    if (demDia[k] > EPS && faltouDia[k] > demDia[k] * (nivel === "sku" ? 0.5 : 0) + EPS) ruptura[k] = 1;
+  }
+
+  // Compras do dia viram pedidos. Na conta por SKU, os SKUs que pedem na mesma semana viram um
+  // pedido só (uma compra por semana por linha), para o parcelamento e a tela não terem 1
+  // pedido por dia.
+  const compras: CompraProjetada[] = [];
+  {
+    let atual: { t: number; qtd: number; valor: number } | null = null;
+    const fechar = () => {
+      if (!atual || atual.qtd <= 0) return;
+      const data = isoDoIndex(inicio + atual.t);
+      const valor = atual.valor;
+      const parcelas = valor > 0 ? gerarParcelasModelo(valor, data, linha.fornecedor) : [];
+      compras.push({
+        data,
+        chegada: isoDoIndex(inicio + Math.min(n - 1, atual.t + P)),
+        qtd: atual.qtd,
+        valor,
+        antesDoAno: inicio + atual.t < inicioAno,
+        parcelas: (parcelas.length > 0 ? parcelas : valor > 0 ? [{ vencimento: data, valor }] : []).map((p) => ({
+          vencimento: p.vencimento,
+          valor: p.valor,
+        })),
+      });
+    };
+    const semana = (t: number) => (nivel === "sku" ? Math.floor((inicio + t + 3) / 7) : t);
+    for (let t = 0; t < n; t += 1) {
+      if (compraQtdDia[t] <= EPS) continue;
+      if (atual && semana(atual.t) === semana(t)) {
+        atual.qtd += compraQtdDia[t];
+        atual.valor += compraValorDia[t];
+      } else {
+        fechar();
+        atual = { t, qtd: compraQtdDia[t], valor: compraValorDia[t] };
+      }
+    }
+    fechar();
   }
 
   // ── agregação mensal do ano analisado ──
@@ -427,9 +604,9 @@ export function projetarLinha(
     let diasRuptura = 0;
     for (let k = Math.max(0, iniMes); k <= Math.min(n - 1, fimMes); k += 1) diasRuptura += ruptura[k];
     const idxFim = Math.min(n - 1, fimMes);
-    const estoqueFim = idxFim >= 0 ? estoqueFimDia[idxFim] : Math.max(0, linha.estoque.considerado);
+    const estoqueFim = idxFim >= 0 ? estoqueFimDia[idxFim] : estoqueInicial;
     // Mês que começa antes de hoje (o em curso) parte do estoque de hoje.
-    const estoqueInicio = iniMes > 0 ? estoqueFimDia[Math.min(n - 1, iniMes - 1)] : Math.max(0, linha.estoque.considerado);
+    const estoqueInicio = iniMes > 0 ? estoqueFimDia[Math.min(n - 1, iniMes - 1)] : estoqueInicial;
     let chegou = 0;
     let vendido = 0;
     for (let k = Math.max(0, iniMes); k <= Math.min(n - 1, fimMes); k += 1) {
@@ -493,7 +670,8 @@ export function projetarLinha(
   const hojeIso = dados.hoje;
   const proximaCompra = compras.find((c) => c.data >= hojeIso) ?? null;
 
-  return { linha, meses, antes, compras, duraAte, proximaCompra, totais, indice: dem.indice };
+  skusOut.sort((a, b) => b.compraValor - a.compraValor || b.sku.vendaMes - a.sku.vendaMes);
+  return { linha, nivel, skus: skusOut, meses, antes, compras, duraAte, proximaCompra, totais, indice: dem.indice };
 }
 
 // ───────────────────────── totais por aba ─────────────────────────

@@ -2,20 +2,22 @@
 
 import { useRef } from "react";
 
-import type { OrcamentoAnoFinanceiro } from "@/lib/config/projecao-financeira";
+import type { OrcamentoAnoFinanceiro, PerfilProjecao } from "@/lib/config/projecao-financeira";
 import { CANAIS, MESES_ROTULO, type PremissasResolvidas } from "@/lib/projecao-financeira/motor";
 import type {
   CanalProjecao,
   ImportacaoFornecedor,
   LinhaManualFluxo,
+  NivelConta,
   PremissasProjecao,
 } from "@/lib/projecao-financeira/tipos";
 
-import { brl, dataBr, n0, pct } from "./format";
+import { brl, dataBr, n0 } from "./format";
 import styles from "./ProjecaoFinanceira.module.css";
 
 interface Props {
   ano: number;
+  perfil: PerfilProjecao;
   orcamento: OrcamentoAnoFinanceiro;
   premissas: PremissasProjecao;
   resolvidas: PremissasResolvidas;
@@ -32,6 +34,7 @@ const ROTULO_CANAL: Record<CanalProjecao, string> = { lojas: "Lojas", web: "Web 
 
 export default function PremissasPainel({
   ano,
+  perfil,
   orcamento,
   premissas,
   resolvidas,
@@ -94,14 +97,67 @@ export default function PremissasPainel({
   const somaVerba = resolvidas.orcadoCompras.reduce((a, b) => a + b, 0);
   const somaBudget = orcamento.compras.reduce((a, b) => a + b, 0);
 
+  const NIVEIS: { valor: NivelConta; rotulo: string; texto: string }[] = [
+    {
+      valor: "sku",
+      rotulo: "Por SKU (produto × cor)",
+      texto:
+        "Cada produto × cor (estampa × cor na Scarf Me, modelo × cor na NERD) tem o próprio estoque e a própria fatia da venda da linha. Sobra de um não abate a compra de outro: estampa encalhada não segura a venda da que acabou.",
+    },
+    {
+      valor: "linha",
+      rotulo: perfil.rotuloLinha === "grupo" ? "Pelo grupo (geral)" : "Pela linha de compra (geral)",
+      texto:
+        "Estoque somado na linha: o que sobra numa cor ou estampa cobre a venda de outra. Supõe que o cliente leva qualquer uma — serve para comparar com a conta por SKU.",
+    },
+  ];
+
   return (
     <div>
       <section className={styles.secao}>
+        <h3 className={styles.secaoTitulo}>Nível da conta de estoque × compra (padrão gravado)</h3>
+        <p className={styles.secaoNota}>
+          Nos dois casos a venda projetada da linha é a mesma e só entra estoque de SKU que vendeu nos últimos{" "}
+          {mesesCoresAtivas} meses. Muda onde o estoque é comparado com a venda. Padrão da {perfil.nome}:{" "}
+          <b>{NIVEIS.find((x) => x.valor === perfil.nivelPadrao)?.rotulo.toLowerCase()}</b>. Para só olhar o outro nível
+          sem gravar, use o &ldquo;Ver por&rdquo; no topo.
+        </p>
+        <div className={styles.opcoesNivel}>
+          {NIVEIS.map((nv) => (
+            <label
+              key={nv.valor}
+              className={`${styles.opcaoNivel} ${resolvidas.nivel === nv.valor ? styles.opcaoNivelAtiva : ""}`}
+              style={{ cursor: podeEditar ? "pointer" : "default" }}
+            >
+              <input
+                type="radio"
+                name={`nivel-${perfil.nome}`}
+                checked={resolvidas.nivel === nv.valor}
+                disabled={!podeEditar}
+                onChange={() =>
+                  onChange({ ...premissas, nivel: nv.valor === perfil.nivelPadrao ? null : nv.valor })
+                }
+              />
+              <span>
+                <b>{nv.rotulo}</b>
+                {nv.valor === perfil.nivelPadrao && <span className={styles.mut}> · padrão</span>}
+                {resolvidas.nivel === nv.valor && resolvidas.nivelEditado && (
+                  <span className={`${styles.tag} ${styles.tagEdit}`}>editado</span>
+                )}
+                <br />
+                <span className={styles.mut}>{nv.texto}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.secao}>
         <h3 className={styles.secaoTitulo}>Crescimento da venda (peças) por canal</h3>
         <p className={styles.secaoNota}>
-          Projeção {ano} = venda do mesmo mês de {ano - 1} × (1 + crescimento). Ponto de partida: o BP 5 Anos do
-          financeiro — lojas {pct(orcamento.crescimento.lojas)} e web {pct(orcamento.crescimento.web)} ({orcamento.fonte}).
-          Edite um mês ou aplique um valor ao ano inteiro; célula roxa = editada. Campo vazio volta ao budget.
+          Projeção {ano} = venda do mesmo mês de {ano - 1} × (1 + crescimento). Ponto de partida: {orcamento.crescimentoNota}{" "}
+          ({orcamento.fonte}). Edite um mês ou aplique um valor ao ano inteiro; célula roxa = editada. Campo vazio volta ao
+          budget.
         </p>
         <div className={styles.tabelaWrap}>
           <table className={styles.tabela}>
@@ -160,8 +216,7 @@ export default function PremissasPainel({
       <section className={styles.secao}>
         <h3 className={styles.secaoTitulo}>Verba para compras por mês (R$)</h3>
         <p className={styles.secaoNota}>
-          Linha &ldquo;(-) CMV (varejo+web+corp)&rdquo; do budget, na visão caixa: {brl(somaBudget)} no ano. É contra ela que o
-          fluxo mede o saldo. {Math.round(somaVerba) !== Math.round(somaBudget) && <>Com as edições: {brl(somaVerba)}.</>}
+          {orcamento.verbaNota}: {brl(somaBudget)} no ano. É contra ela que o fluxo mede o saldo. {Math.round(somaVerba) !== Math.round(somaBudget) && <>Com as edições: {brl(somaVerba)}.</>}
         </p>
         <div className={styles.tabelaWrap}>
           <table className={styles.tabela}>
@@ -193,9 +248,10 @@ export default function PremissasPainel({
       <section className={styles.secao}>
         <h3 className={styles.secaoTitulo}>Lançamentos manuais no fluxo</h3>
         <p className={styles.secaoNota}>
-          O que não vem do Linx nem da planilha de fornecedores: compra do corporativo / private label, frete e imposto de
-          importação, tecido de seda comprado em lote, sinal combinado fora do calendário. Entram como saída de compra e
-          aparecem no fluxo com a etiqueta &ldquo;manual&rdquo;.
+          {perfil.temSeda
+            ? "O que não vem do Linx nem da planilha de fornecedores: compra do corporativo / private label, frete e imposto de importação, tecido de seda comprado em lote, sinal combinado fora do calendário."
+            : "O que não vem do Linx: compra já fechada com fornecedor, frete e imposto de importação, sinal combinado fora do calendário."}{" "}
+          Entram como saída de compra e aparecem no fluxo com a etiqueta &ldquo;manual&rdquo;.
         </p>
         {manuais.length > 0 && (
           <div className={styles.tabelaWrap}>
@@ -273,6 +329,12 @@ export default function PremissasPainel({
       <section className={styles.secao}>
         <h3 className={styles.secaoTitulo}>Planilha de fornecedores (fornecedor-geral)</h3>
         <p className={styles.secaoNota}>
+          {!perfil.usaPlanilhaFornecedor && (
+            <>
+              A planilha fornecedor-geral do financeiro hoje é só da Scarf Me (matriz DRR) — a {perfil.nome} fica sem
+              &ldquo;pago&rdquo; e &ldquo;a pagar&rdquo; até ter uma planilha própria no mesmo formato.{" "}
+            </>
+          )}
           Envie o arquivo do jeito que o financeiro manda (aba &ldquo;Salete + Outros Fornecedores&rdquo;). Cada envio substitui o
           anterior. Status PAGO vira &ldquo;Pago&rdquo; e o resto vira &ldquo;A pagar já contratado&rdquo;, pela Data Caixa; coleção DIVIDA
           (acordo) fica numa linha própria, fora da verba.
@@ -311,8 +373,7 @@ export default function PremissasPainel({
         <h3 className={styles.secaoTitulo}>Como a conta é feita</h3>
         <ol className={styles.explica}>
           <li>
-            <b>Linha de compra</b> = tecido (subgrupo) + tamanho (grade), juntando Lenços, Aproveitamento e Descontinuado. Fora
-            dos tecidos (acessórios, perfumaria…) a linha é a própria LINHA do Linx.
+            <b>Linha de compra</b> = {perfil.explicaLinha}
           </li>
           <li>
             <b>Venda</b> pela regra canônica (com trocas), separada em lojas e web. O mês em curso de {ano - 1} é completado com
@@ -321,6 +382,13 @@ export default function PremissasPainel({
           <li>
             <b>Estoque considerado</b> = só das cores (produto × cor) que venderam nos últimos {mesesCoresAtivas} meses. Cor
             parada não sustenta a venda projetada e fica fora.
+            {resolvidas.nivel === "sku" && (
+              <>
+                {" "}
+                Na conta por SKU, a venda da linha é repartida entre os SKUs pela fatia de cada um na venda recente (6 meses,
+                os 3 últimos com peso dobrado), e cada SKU é simulado com o próprio estoque e o próprio custo.
+              </>
+            )}
           </li>
           <li>
             <b>Compra</b> na régua do Ciclo de Compra: compra-se no dia em que, sem comprar, o estoque acabaria antes de a
@@ -328,8 +396,9 @@ export default function PremissasPainel({
             saldo e o que já está em trânsito.
           </li>
           <li>
-            <b>Desembolso</b> pelo calendário do fornecedor (o mesmo de Gastos de Compra). No mês, o verde é a parcela da
-            compra feita ali e o cinza é o resto de compras anteriores.
+            <b>Desembolso</b> pelo calendário do fornecedor (o mesmo de Gastos de Compra)
+            {perfil.fornecedorFixo ? " — ponto de partida 30/60/90 dias para todas as linhas, troque por linha" : ""}. No mês,
+            o verde é a parcela da compra feita ali e o cinza é o resto de compras anteriores.
           </li>
           <li>
             <b>Saldo</b> = verba do budget − (pago + a pagar da planilha + novas compras projetadas + manuais).

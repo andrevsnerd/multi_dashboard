@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { autorizarProjecaoFinanceira } from "@/lib/auth/projecao-financeira-guard";
+import { autorizarProjecaoFinanceira, empresaNegada } from "@/lib/auth/projecao-financeira-guard";
 import {
   fornecedorPorMes,
   gravarCanalLancamento,
@@ -22,6 +22,8 @@ export async function GET(request: Request) {
   if ("erro" in autorizado) return autorizado.erro;
   const { searchParams } = new URL(request.url);
   const company = searchParams.get("company") ?? "";
+  const negada = empresaNegada(autorizado.auth, company);
+  if (negada) return negada;
   const ymOk = (v: string | null) => !!v && /^\d{4}-(0[1-9]|1[0-2])$/.test(v);
 
   try {
@@ -62,6 +64,8 @@ export async function POST(request: Request) {
     linhasIgnoradas?: number;
   } | null;
   const company = body?.company ?? "";
+  const negada = empresaNegada(autorizado.auth, company);
+  if (negada) return negada;
   if (!company || !Array.isArray(body?.lancamentos)) {
     return NextResponse.json({ error: "Envio sem lançamentos." }, { status: 400 });
   }
@@ -124,6 +128,8 @@ export async function PATCH(request: Request) {
     canal?: string | null;
   } | null;
   const company = body?.company ?? "";
+  const negada = empresaNegada(autorizado.auth, company);
+  if (negada) return negada;
   const chave = String(body?.chave ?? "");
   const canal = body?.canal === "corporativo" || body?.canal === "varejo" ? body.canal : null;
   if (!company || !/^[0-9a-f]{24}$/.test(chave) || (body?.canal != null && canal === null)) {

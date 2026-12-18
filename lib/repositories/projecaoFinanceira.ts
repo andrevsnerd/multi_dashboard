@@ -22,12 +22,12 @@ import type { CompanyKey } from "@/lib/config/company";
 import { ensureCompraCicloRuntime } from "@/lib/config/compra-ciclo-store";
 import { resolveCicloCompra } from "@/lib/config/compra-ciclo";
 import {
-  LINHAS_SEM_COMPRA,
   abaPadrao,
   fornecedorPadrao,
   linhaDeCompra,
   normalizarGrade,
   normalizarTexto,
+  perfilProjecao,
 } from "@/lib/config/projecao-financeira";
 import { listComprasTransitoFull } from "@/lib/utils/compra-transito-store";
 import { normalizeRangeForQuery } from "@/lib/utils/date";
@@ -35,6 +35,8 @@ import { ymDe, ymDeslocado } from "@/lib/projecao-financeira/motor";
 import type {
   LinhaProjecaoDados,
   ProjecaoFinanceiraDados,
+  SkuDados,
+  TransitoItem,
   TransitoLinha,
 } from "@/lib/projecao-financeira/tipos";
 
@@ -47,11 +49,23 @@ const MATRIZ_FILIAIS: Record<string, string[]> = {
 /** Cor ativa = vendeu em algum destes últimos meses (o mês em curso conta). */
 export const MESES_CORES_ATIVAS = 6;
 
+/**
+ * Peso de cada mês no MIX do SKU (fatia de cada produto × cor na venda da linha), do mais
+ * recente (mês em curso, levado a mês cheio) para o mais antigo. Os 3 mais recentes pesam o
+ * dobro: capa de celular troca de modelo rápido e o mix tem que acompanhar.
+ */
+const PESOS_MIX = [2, 2, 2, 1, 1, 1];
+
 // ───────────────────────── cache ─────────────────────────
 
 type MesVendas = VendasMesCompacto;
 
-function compactar(rows: FilialProdutoSalesRow[]): LinhaVendaCompacta[] {
+/**
+ * O 3º campo da linha compacta é a dimensão que vira linha de compra: LINHA do Linx na Scarf
+ * Me, GRUPO_PRODUTO na NERD (perfil da empresa). O cache mensal é por empresa, então cada uma
+ * guarda o seu.
+ */
+function compactar(rows: FilialProdutoSalesRow[], porGrupo: boolean): LinhaVendaCompacta[] {
   // Soma por produto × cor (o mesmo produto pode vir em mais de uma linha da consulta).
   const m = new Map<string, LinhaVendaCompacta>();
   for (const r of rows) {
@@ -64,7 +78,8 @@ function compactar(rows: FilialProdutoSalesRow[]): LinhaVendaCompacta[] {
       ex[5] += qtde;
       if (!ex[6] && r.custo > 0) ex[6] = r.custo;
     } else {
-      m.set(k, [produto, cor, (r.linha || r.categoria || "").trim(), (r.subgrupo ?? "").trim(), (r.grade ?? "").trim(), qtde, Number(r.custo) || 0]);
+      const dimensao = porGrupo ? r.grupo || r.categoria : r.linha || r.categoria;
+      m.set(k, [produto, cor, (dimensao || "").trim(), (r.subgrupo ?? "").trim(), (r.grade ?? "").trim(), qtde, Number(r.custo) || 0]);
     }
   }
   return Array.from(m.values());
@@ -145,6 +160,8 @@ export async function fetchProjecaoFinanceiraDados(
 
   const company = await resolveCompanyDynamic(companyKey);
   if (!company) throw new Error("Empresa não encontrada");
+  const perfil = perfilProjecao(companyKey);
+  const porGrupo = perfil.dimensaoLinha === "grupo";
 
   const ecommerce = new Set(company.ecommerceFilials ?? []);
   const matriz = new Set(MATRIZ_FILIAIS[companyKey] ?? []);
@@ -191,7 +208,7 @@ export async function fetchProjecaoFinanceiraDados(
           fetchFilialProdutoSales(companyKey, [], ecomMembers, range, "month", op)
         ),
       ]);
-      const dados: MesVendas = { pos: compactar(pos), ecom: compactar(ecom) };
+      const dados: MesVendas = { pos: compactar(pos, porGrupo), ecom: compactar(ecom, porGrupo) };
       cacheMes.set(chave, { em: Date.now(), dados });
       if (!parcial) await gravarVendasMesCache(companyKey, ym, dados);
       return { ym, ...dados };
@@ -223,8 +240,24 @@ export async function fetchProjecaoFinanceiraDados(
     skusAtivos: Set<string>;
     skusComEstoque: Set<string>;
     transito: TransitoLinha[];
+    transitoItens: TransitoItem[];
+  }
+  /** Um produto × cor na janela do mix. */
+  interface AccSku {
+    produto: string;
+    cor: string;
+    linhaKey: string;
+    /** Venda ponderada pelos PESOS_MIX, por canal. */
+    pesoLojas: number;
+    pesoWeb: number;
+    custoQtd: number;
+    custoSoma: number;
+    estoque: number;
+    descricao: string;
+    corDescricao: string;
   }
   const linhas = new Map<string, Acc>();
+  const skus = new Map<string, AccSku>();
   const produtoLinha = new Map<string, string>();
 
   const acc = (linhaLinx: string, subgrupo: string, grade: string): Acc => {
@@ -247,6 +280,7 @@ export async function fetchProjecaoFinanceiraDados(
         skusAtivos: new Set(),
         skusComEstoque: new Set(),
         transito: [],
+        transitoItens: [],
       };
       linhas.set(key, a);
     }
@@ -254,8 +288,18 @@ export async function fetchProjecaoFinanceiraDados(
   };
 
   const inicioAtivas = ymDeslocado(mesParcial, -(MESES_CORES_ATIVAS - 1));
-  /** produto||cor que venderam na janela das cores ativas (líquido > 0). */
-  const qtdAtiva = new Map<string, number>();
+  /** Peso do mês no mix (0 fora da janela). O mês em curso vale como mês cheio. */
+  const pesoMix = (ym: string): number => {
+    for (let k = 0; k < PESOS_MIX.length; k += 1) {
+      if (ymDeslocado(mesParcial, -k) !== ym) continue;
+      if (k > 0) return PESOS_MIX[k];
+      if (diasFechados <= 0) return 0;
+      const [aa, mm] = mesParcial.split("-").map(Number);
+      const dias = new Date(Date.UTC(aa, mm, 0)).getUTCDate();
+      return PESOS_MIX[0] * (dias / diasFechados);
+    }
+    return 0;
+  };
 
   for (const { ym, pos, ecom } of vendasPorMes) {
     for (const [rows, canal] of [
@@ -277,29 +321,59 @@ export async function fetchProjecaoFinanceiraDados(
             a.custoSoma += qtde * custo;
           }
         }
-        if (ym >= inicioAtivas) {
+        const w = pesoMix(ym);
+        if (w > 0) {
           const k = chaveCor(produto, cor);
-          qtdAtiva.set(k, (qtdAtiva.get(k) ?? 0) + qtde);
+          let sk = skus.get(k);
+          if (!sk) {
+            sk = {
+              produto: produto.trim(),
+              cor: String(cor ?? "").trim(),
+              linhaKey: a.key,
+              pesoLojas: 0,
+              pesoWeb: 0,
+              custoQtd: 0,
+              custoSoma: 0,
+              estoque: 0,
+              descricao: "",
+              corDescricao: "",
+            };
+            skus.set(k, sk);
+          }
+          if (canal === "lojas") sk.pesoLojas += w * qtde;
+          else sk.pesoWeb += w * qtde;
+          if (qtde > 0 && custo > 0) {
+            sk.custoQtd += qtde;
+            sk.custoSoma += qtde * custo;
+          }
         }
       }
     }
   }
 
+  /** SKU ativo = venda líquida ponderada positiva na janela (mesma ideia das "cores ativas"). */
+  const skuAtivo = (sk: AccSku) => sk.pesoLojas + sk.pesoWeb > 0;
+
   // Estoque: rede inteira (inclui a Matriz, que é onde a compra chega). Só positivo conta.
-  const atributos = (r: EstoqueRedeItemRow) => acc(normalizarTexto(r.linha), r.subgrupo, r.grade);
+  const dimensao = (r: EstoqueRedeItemRow) => (porGrupo ? r.grupo : r.linha);
+  const atributos = (r: EstoqueRedeItemRow) => acc(normalizarTexto(dimensao(r)), r.subgrupo, r.grade);
   for (const r of estoqueRows) {
     const pos = Math.max(0, Number(r.positiveStock) || 0);
     if (pos <= 0) continue;
-    const key = linhaDeCompra(r.linha, r.subgrupo, r.grade).key;
+    const key = linhaDeCompra(dimensao(r), r.subgrupo, r.grade).key;
     if (!linhas.has(key)) continue; // linha sem venda no período: não há o que projetar
     const a = atributos(r);
     produtoLinha.set(r.produto.trim(), a.key);
     const k = chaveCor(r.produto, r.corCodigo);
     a.estoqueTotal += pos;
     a.skusComEstoque.add(k);
-    if ((qtdAtiva.get(k) ?? 0) > 0) {
+    const sk = skus.get(k);
+    if (sk && skuAtivo(sk)) {
       a.estoqueConsiderado += pos;
       a.skusAtivos.add(k);
+      sk.estoque += pos;
+      if (!sk.descricao) sk.descricao = (r.descricao ?? "").trim();
+      if (!sk.corDescricao) sk.corDescricao = (r.cor ?? "").trim();
     }
   }
 
@@ -321,7 +395,7 @@ export async function fetchProjecaoFinanceiraDados(
         incluirZerados: true,
       }).catch(() => [] as EstoqueRedeItemRow[]);
       for (const r of extra) {
-        const key = linhaDeCompra(r.linha, r.subgrupo, r.grade).key;
+        const key = linhaDeCompra(dimensao(r), r.subgrupo, r.grade).key;
         if (linhas.has(key)) produtoLinha.set(r.produto.trim(), key);
       }
     }
@@ -335,16 +409,75 @@ export async function fetchProjecaoFinanceiraDados(
           continue;
         }
         const data = (it.dataRecebimento || hoje.iso).slice(0, 10);
-        linhas.get(key)!.transito.push({
-          data: data < hoje.iso ? hoje.iso : data,
+        const dataEfetiva = data < hoje.iso ? hoje.iso : data;
+        const linhaAcc = linhas.get(key)!;
+        linhaAcc.transito.push({ data: dataEfetiva, qtd, titulo: t.title });
+        const skuK = it.corProduto ? chaveCor(it.produto, it.corProduto) : null;
+        linhaAcc.transitoItens.push({
+          data: dataEfetiva,
           qtd,
-          titulo: t.title,
+          produto: it.produto.trim(),
+          sku: skuK && skus.get(skuK)?.linhaKey === key && skuAtivo(skus.get(skuK)!) ? skuK : null,
         });
       }
     }
   }
   if (transitoSemLinha > 0) {
     console.warn(`Projeção financeira: ${transitoSemLinha} un em trânsito sem linha identificada`);
+  }
+
+  // Nome de SKU ativo sem estoque (o nome vem da linha de estoque; zerado não aparece nela).
+  const semNome = new Set<string>();
+  for (const sk of skus.values()) if (skuAtivo(sk) && !sk.descricao) semNome.add(sk.produto);
+  if (semNome.size > 0) {
+    const nomes = await fetchEstoqueRedePorProduto({
+      company: companyKey,
+      produtoIds: Array.from(semNome).slice(0, 3000),
+      incluirZerados: true,
+    }).catch(() => [] as EstoqueRedeItemRow[]);
+    for (const r of nomes) {
+      const sk = skus.get(chaveCor(r.produto, r.corCodigo));
+      if (!sk) continue;
+      if (!sk.descricao) sk.descricao = (r.descricao ?? "").trim();
+      if (!sk.corDescricao) sk.corDescricao = (r.cor ?? "").trim();
+    }
+  }
+
+  // SKUs ativos por linha, com o mix (fatia da venda ponderada) por canal.
+  const skusPorLinha = new Map<string, SkuDados[]>();
+  {
+    const somaLinha = new Map<string, { lojas: number; web: number }>();
+    for (const sk of skus.values()) {
+      if (!skuAtivo(sk)) continue;
+      const t = somaLinha.get(sk.linhaKey) ?? { lojas: 0, web: 0 };
+      t.lojas += Math.max(0, sk.pesoLojas);
+      t.web += Math.max(0, sk.pesoWeb);
+      somaLinha.set(sk.linhaKey, t);
+    }
+    const somaPesos = PESOS_MIX.reduce((x, y) => x + y, 0);
+    for (const [k, sk] of skus) {
+      if (!skuAtivo(sk)) continue;
+      const t = somaLinha.get(sk.linhaKey)!;
+      const total = t.lojas + t.web;
+      const pesoTotal = Math.max(0, sk.pesoLojas) + Math.max(0, sk.pesoWeb);
+      // Canal sem venda na linha: usa a fatia do total (o SKU que mais vende na loja vende no site).
+      const mixTotal = total > 0 ? pesoTotal / total : 0;
+      const lista = skusPorLinha.get(sk.linhaKey) ?? [];
+      lista.push({
+        key: k,
+        produto: sk.produto,
+        cor: sk.cor,
+        descricao: sk.descricao,
+        corDescricao: sk.corDescricao,
+        estoque: sk.estoque,
+        mixLojas: t.lojas > 0 ? Math.max(0, sk.pesoLojas) / t.lojas : mixTotal,
+        mixWeb: t.web > 0 ? Math.max(0, sk.pesoWeb) / t.web : mixTotal,
+        vendaMes: Math.round((pesoTotal / somaPesos) * 100) / 100,
+        custo: sk.custoQtd > 0 ? Math.round((sk.custoSoma / sk.custoQtd) * 100) / 100 : 0,
+      });
+      skusPorLinha.set(sk.linhaKey, lista);
+    }
+    for (const lista of skusPorLinha.values()) lista.sort((x, y) => y.vendaMes - x.vendaMes);
   }
 
   const saida: LinhaProjecaoDados[] = [];
@@ -359,7 +492,7 @@ export async function fetchProjecaoFinanceiraDados(
     const custoUnit =
       a.custoQtd > 0 ? a.custoSoma / a.custoQtd : a.custoQtdTodos > 0 ? a.custoSomaTodos / a.custoQtdTodos : 0;
     // A linha só nasce desligada quando TODA a venda dela é de linha que não se compra mais.
-    const ativaPadrao = linhasOrdenadas.some((l) => !LINHAS_SEM_COMPRA.has(l));
+    const ativaPadrao = linhasOrdenadas.some((l) => !perfil.linhasSemCompra.has(l));
     // Os transitos do mesmo dia somam (vários itens da mesma compra).
     const porData = new Map<string, TransitoLinha>();
     for (const t of a.transito) {
@@ -374,8 +507,8 @@ export async function fetchProjecaoFinanceiraDados(
       subgrupo: a.subgrupo,
       grade: a.grade,
       linhas: linhasOrdenadas,
-      abaPadrao: abaPadrao(linhaPrincipal, a.subgrupo),
-      fornecedorPadrao: fornecedorPadrao(linhaPrincipal, a.subgrupo),
+      abaPadrao: abaPadrao(linhaPrincipal, a.subgrupo, companyKey),
+      fornecedorPadrao: fornecedorPadrao(linhaPrincipal, a.subgrupo, companyKey),
       ativaPadrao,
       coberturaDias: ciclo.coberturaDias,
       producaoDias: ciclo.producaoDias,
@@ -388,6 +521,8 @@ export async function fetchProjecaoFinanceiraDados(
         skusComEstoque: a.skusComEstoque.size,
       },
       transito: Array.from(porData.values()).sort((x, y) => x.data.localeCompare(y.data)),
+      transitoItens: a.transitoItens,
+      skus: skusPorLinha.get(a.key) ?? [],
       vendas: a.vendas,
     });
   }

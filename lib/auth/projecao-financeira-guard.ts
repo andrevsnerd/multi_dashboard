@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { findUserByUsername } from "@/lib/auth/users-store";
-import { normalizeRole, userHasPagePermission } from "@/lib/auth/permissions";
+import { canAccessCompany, hasFullPageAccess, normalizeRole, userHasPagePermission } from "@/lib/auth/permissions";
 import type { RoleKey, UserSession } from "@/types/auth";
 
 /**
@@ -18,6 +18,14 @@ export interface ProjecaoFinanceiraAuth {
   username: string;
   role: RoleKey;
   podeEditar: boolean;
+  /** A tela tem uma aba por empresa: cada rota confere se o usuário vê a empresa pedida. */
+  podeVerEmpresa: (company: string) => boolean;
+}
+
+/** 403 se o usuário não vê a empresa (allowedCompanies); null se pode seguir. */
+export function empresaNegada(auth: ProjecaoFinanceiraAuth, company: string): NextResponse | null {
+  if (auth.podeVerEmpresa(company)) return null;
+  return NextResponse.json({ error: "Sem acesso a esta empresa." }, { status: 403 });
 }
 
 export async function autorizarProjecaoFinanceira(
@@ -54,5 +62,6 @@ export async function autorizarProjecaoFinanceira(
     };
   }
 
-  return { auth: { username, role, podeEditar } };
+  const podeVerEmpresa = (company: string) => hasFullPageAccess(role) || canAccessCompany(session, company);
+  return { auth: { username, role, podeEditar, podeVerEmpresa } };
 }

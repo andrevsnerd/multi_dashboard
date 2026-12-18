@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import PageLayout from "@/components/layout/PageLayout";
-import ProjecaoFinanceiraPage from "@/components/projecao-financeira/ProjecaoFinanceiraPage";
+import ProjecaoFinanceiraEmpresas, {
+  type EmpresaProjecao,
+} from "@/components/projecao-financeira/ProjecaoFinanceiraEmpresas";
 import { resolveCompany } from "@/lib/config/company";
-import { anosProjecaoFinanceira } from "@/lib/config/projecao-financeira";
+import {
+  ORCAMENTO_FINANCEIRO,
+  anosProjecaoFinanceira,
+  perfilProjecao,
+} from "@/lib/config/projecao-financeira";
 
 import styles from "../page.module.css";
 
@@ -23,10 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjecaoFinanceiraRoute({ params }: Props) {
   const { company: companySlug } = await params;
   const company = resolveCompany(companySlug);
-  const anos = company ? anosProjecaoFinanceira(company.key) : [];
+  // Uma aba por empresa com budget cadastrado em lib/config/projecao-financeira.ts (Scarf Me
+  // e NERD). A da rota abre; as outras só carregam quando clicadas.
+  const empresas: EmpresaProjecao[] = Object.keys(ORCAMENTO_FINANCEIRO)
+    .map((key) => ({ key, nome: perfilProjecao(key).nome, anos: anosProjecaoFinanceira(key) }))
+    .filter((e) => e.anos.length > 0);
 
-  // Só empresa com budget cadastrado em lib/config/projecao-financeira.ts (hoje, a Scarf Me).
-  if (!company || anos.length === 0) {
+  if (!company || !empresas.some((e) => e.key === company.key)) {
     notFound();
   }
 
@@ -35,7 +44,7 @@ export default async function ProjecaoFinanceiraRoute({ params }: Props) {
       <div className={styles.page}>
         {/* minWidth 0: sem isso as tabelas largas esticam a coluna e a página inteira rola de lado. */}
         <div className={styles.content} style={{ minWidth: 0 }}>
-          <ProjecaoFinanceiraPage companyKey={company.key} anos={anos} />
+          <ProjecaoFinanceiraEmpresas inicial={company.key} empresas={empresas} />
         </div>
       </div>
     </PageLayout>

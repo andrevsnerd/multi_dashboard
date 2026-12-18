@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { autorizarProjecaoFinanceira } from "@/lib/auth/projecao-financeira-guard";
+import { autorizarProjecaoFinanceira, empresaNegada } from "@/lib/auth/projecao-financeira-guard";
 import { getOrcamentoFinanceiro } from "@/lib/config/projecao-financeira";
 import { COMPRA_GASTO_FORNECEDORES } from "@/lib/utils/compra-gastos-agregacao";
 import { gravarPremissas, lerPremissas } from "@/lib/projecao-financeira/store";
@@ -17,6 +17,8 @@ export async function GET(request: Request) {
   if ("erro" in autorizado) return autorizado.erro;
   const { searchParams } = new URL(request.url);
   const company = searchParams.get("company") ?? "";
+  const negada = empresaNegada(autorizado.auth, company);
+  if (negada) return negada;
   const ano = Number(searchParams.get("ano"));
   if (!getOrcamentoFinanceiro(company, ano)) {
     return NextResponse.json({ error: "Sem orçamento para esse ano." }, { status: 404 });
@@ -38,6 +40,8 @@ export async function PUT(request: Request) {
     | { company?: string; ano?: number; premissas?: unknown }
     | null;
   const company = body?.company ?? "";
+  const negada = empresaNegada(autorizado.auth, company);
+  if (negada) return negada;
   const ano = Number(body?.ano);
   if (!getOrcamentoFinanceiro(company, ano)) {
     return NextResponse.json({ error: "Sem orçamento para esse ano." }, { status: 404 });
@@ -74,6 +78,8 @@ function lista12(v: unknown, min: number, max: number): (number | null)[] | null
 function sanear(raw: unknown): PremissasProjecao {
   const p = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const out: PremissasProjecao = {};
+
+  if (p.nivel === "sku" || p.nivel === "linha") out.nivel = p.nivel;
 
   const cres = p.crescimento as Record<string, unknown> | undefined;
   if (cres && typeof cres === "object") {
