@@ -7446,9 +7446,9 @@
     "semantic_hash": ""
   },
   "components/projecao-financeira/PremissasPainel.tsx": {
-    "mtime": 1797592350.2020547,
-    "seen": 1797592599.6817696,
-    "ast_hash": "e2d70a14de1f67262c753fc2c13ee468",
+    "mtime": 1797592794.258967,
+    "seen": 1797592942.4241114,
+    "ast_hash": "8cbb36263ca8ac4621f00066019f1987",
     "semantic_hash": ""
   },
   "components/projecao-financeira/ProjecaoFinanceiraEmpresas.tsx": {
@@ -7482,9 +7482,9 @@
     "semantic_hash": ""
   },
   "lib/config/projecao-financeira.ts": {
-    "mtime": 1797592294.294884,
-    "seen": 1797592599.6817696,
-    "ast_hash": "4eebc60271e9d4b8515bd8698aaba39b",
+    "mtime": 1797592794.2569656,
+    "seen": 1797592942.4241114,
+    "ast_hash": "56d4483b5bb3d6c17ea09796fd2c9bba",
     "semantic_hash": ""
   },
   "lib/custos/custo-atual.ts": {
@@ -7518,9 +7518,9 @@
     "semantic_hash": ""
   },
   "lib/projecao-financeira/tipos.ts": {
-    "mtime": 1797592223.34455,
-    "seen": 1797592599.6817696,
-    "ast_hash": "67952d2877ba30ca1eb8d2dfe8e92c2e",
+    "mtime": 1797592794.257966,
+    "seen": 1797592942.4241114,
+    "ast_hash": "54434469fa7405b0c4a7a874e2367868",
     "semantic_hash": ""
   },
   "lib/repositories/controleEstoqueFaturamento.ts": {

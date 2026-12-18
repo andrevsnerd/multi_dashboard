@@ -5,7 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSidebar } from "./SidebarContext";
 import { useAuth } from "@/components/auth/AuthContext";
-import { userHasPagePermission, roleAllowsPermission, hasFullPageAccess } from "@/lib/auth/permissions";
+import {
+  userHasPagePermission,
+  roleAllowsPermission,
+  hasFullPageAccess,
+  passesPageLoginLock,
+} from "@/lib/auth/permissions";
 import type { PermissionKey } from "@/types/auth";
 
 import styles from "./Sidebar.module.css";
@@ -898,6 +903,9 @@ export default function Sidebar({ companyName }: SidebarProps) {
     if (!user) return permission !== "admin";
 
     if (permission === "admin") return user.role === "admin";
+
+    // Trava por login (Controle Financeiro, Planejamento de Receita) barra ate o diretor.
+    if (permission && !passesPageLoginLock(user, permission)) return false;
 
     // admin e diretor veem tudo (menos o item Admin, tratado acima).
     if (hasFullPageAccess(user.role)) return true;

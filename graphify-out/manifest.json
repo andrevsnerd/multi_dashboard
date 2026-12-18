@@ -1710,9 +1710,9 @@
     "semantic_hash": "7a672d31b6ac254cb25f6a420501049d"
   },
   "components/layout/Sidebar.tsx": {
-    "mtime": 1797588943.3834994,
-    "seen": 1797591873.5555153,
-    "ast_hash": "8178c8873ec0cb1c2ef22ae4f227950b",
+    "mtime": 1797597110.7612858,
+    "seen": 1797597166.3636382,
+    "ast_hash": "044b8312a4ece3124af11d681bf5310c",
     "semantic_hash": ""
   },
   "components/layout/SidebarContext.tsx": {
@@ -2478,9 +2478,9 @@
     "semantic_hash": ""
   },
   "lib/auth/permissions.ts": {
-    "mtime": 1797588943.5430107,
-    "seen": 1797591873.5565152,
-    "ast_hash": "b6de889d7e25ae99d4f049096e97e01f",
+    "mtime": 1797597106.4205172,
+    "seen": 1797597166.3636382,
+    "ast_hash": "be8f43fd13b09d8d6e08e24db44f4dd6",
     "semantic_hash": ""
   },
   "lib/auth/users-store-neon.ts": {
@@ -7440,15 +7440,15 @@
     "semantic_hash": ""
   },
   "components/projecao-financeira/LinhasProjecao.tsx": {
-    "mtime": 1797592545.5997994,
-    "seen": 1797592599.6817696,
-    "ast_hash": "9745c53a8fe86a13a53e29eb36cc2736",
+    "mtime": 1797594440.1688437,
+    "seen": 1797597166.3636382,
+    "ast_hash": "233da3336bf675a274343a95d7e12769",
     "semantic_hash": ""
   },
   "components/projecao-financeira/PremissasPainel.tsx": {
-    "mtime": 1797592794.258967,
-    "seen": 1797592942.4241114,
-    "ast_hash": "8cbb36263ca8ac4621f00066019f1987",
+    "mtime": 1797593804.9934692,
+    "seen": 1797597166.3636382,
+    "ast_hash": "eac4e68d6f74fa00941771b43f170f47",
     "semantic_hash": ""
   },
   "components/projecao-financeira/ProjecaoFinanceiraEmpresas.tsx": {
@@ -7458,9 +7458,9 @@
     "semantic_hash": ""
   },
   "components/projecao-financeira/ProjecaoFinanceiraPage.tsx": {
-    "mtime": 1797592294.294884,
-    "seen": 1797592599.6817696,
-    "ast_hash": "3e2d0556e575302ee9116f355c42e039",
+    "mtime": 1797593753.3420475,
+    "seen": 1797597166.3636382,
+    "ast_hash": "6892ddcd36ba3dd0bbedfe3d657c125b",
     "semantic_hash": ""
   },
   "components/projecao-financeira/format.ts": {
@@ -7482,9 +7482,9 @@
     "semantic_hash": ""
   },
   "lib/config/projecao-financeira.ts": {
-    "mtime": 1797592794.2569656,
-    "seen": 1797592942.4241114,
-    "ast_hash": "56d4483b5bb3d6c17ea09796fd2c9bba",
+    "mtime": 1797593457.6107287,
+    "seen": 1797597166.3636382,
+    "ast_hash": "aa6146e44b319f2103e1680eca72614a",
     "semantic_hash": ""
   },
   "lib/custos/custo-atual.ts": {
@@ -7506,9 +7506,9 @@
     "semantic_hash": ""
   },
   "lib/projecao-financeira/motor.ts": {
-    "mtime": 1797592277.5510705,
-    "seen": 1797592599.6817696,
-    "ast_hash": "a6d0bf6def9529d27abacfb8b52be1c0",
+    "mtime": 1797594417.4415083,
+    "seen": 1797597166.3636382,
+    "ast_hash": "ed6dde929f5c4f779186a14306343b39",
     "semantic_hash": ""
   },
   "lib/projecao-financeira/store.ts": {

@@ -368,9 +368,11 @@ export const ROLE_RESTRICTED_PERMISSIONS: Partial<Record<PermissionKey, RoleKey[
   // enviar a planilha de fornecedores fica com admin/logística/financeiro (guarda da API).
   "projecao-financeira": ["admin", "diretor", "logistica", "financeiro"],
   // Controle Financeiro: folha, fornecedores, impostos e resultado da empresa inteira.
-  // Admin, diretor, a funcao financeiro e a logistica (com a pagina marcada — liberado para a
-  // bruna em 17/12/2026, pedido do dono); importar a planilha e so do admin/financeiro.
-  "controle-financeiro": ["admin", "diretor", "financeiro", "logistica"],
+  // SO o admin (pedido do dono, 18/12/2026) — ver PAGE_LOGIN_LOCK, que barra ate o diretor.
+  "controle-financeiro": ["admin"],
+  // Planejamento de Receita: admin e a giovana (funcao financeiro) — ver PAGE_LOGIN_LOCK.
+  // A funcao aqui so serve para o checkbox do admin aparecer apenas no cadastro financeiro.
+  "planejamento-receita": ["admin", "financeiro"],
   // Ciclo de Compra define cobertura e lead time da rede: mexer ali muda a quantidade
   // sugerida e a data de compra de TODA loja. Politica de reposicao, nao operacao de loja —
   // mesmo conjunto restrito, com diretor entrando somente-leitura.
@@ -388,6 +390,31 @@ export const ROLE_RESTRICTED_PERMISSIONS: Partial<Record<PermissionKey, RoleKey[
   // pedidos e NF do ML): mesmo conjunto restrito de preço/cadastro, diretor somente-leitura.
   "mercado-livre": ["admin", "diretor", "logistica"],
 };
+
+/**
+ * Paginas travadas por LOGIN (pedido do dono, 18/12/2026). O admin sempre entra; alem dele,
+ * so os logins listados. A trava vale ANTES do acesso total (o diretor tambem fica de fora)
+ * e antes do checkbox do admin (pagina marcada para outro login nao abre).
+ *  - Controle Financeiro: so admin.
+ *  - Planejamento de Receita: admin e giovana.
+ */
+export const PAGE_LOGIN_LOCK: Partial<Record<PermissionKey, string[]>> = {
+  "controle-financeiro": [],
+  "planejamento-receita": ["giovana"],
+};
+
+/** True se o usuario passa pela trava por login da pagina (pagina sem trava: sempre true). */
+export function passesPageLoginLock(
+  user: Pick<UserSession, "role" | "username"> | null | undefined,
+  key: PermissionKey
+): boolean {
+  const logins = PAGE_LOGIN_LOCK[key];
+  if (!logins) return true;
+  if (!user) return false;
+  if (user.role === "admin") return true;
+  const u = (user.username || "").trim().toLowerCase();
+  return !!u && logins.includes(u);
+}
 
 /** True se a funcao do usuario pode, em tese, receber/usar essa permissao. */
 export function roleAllowsPermission(role: RoleKey, key: PermissionKey): boolean {
@@ -444,6 +471,8 @@ export function pathnameToPermission(pathname: string | null): PermissionKey | "
  */
 export function userHasPagePermission(user: UserSession | null, key: PermissionKey): boolean {
   if (!user) return false;
+  // Trava por login vem antes de tudo (barra ate o diretor).
+  if (!passesPageLoginLock(user, key)) return false;
   // admin e diretor veem todas as paginas (nao dependem da lista de permissoes).
   if (hasFullPageAccess(user.role)) return true;
   // Permissoes restritas por funcao: supervisor/gerente nunca acessam, mesmo se marcada.
@@ -487,6 +516,7 @@ export function canAccessPath(user: UserSession | null, pathname: string | null)
     return false;
   }
 
+  if (!passesPageLoginLock(user, perm as PermissionKey)) return false;
   if (hasFullPageAccess(user.role)) return true;
   return userHasPagePermission(user, perm as PermissionKey);
 }
@@ -503,15 +533,18 @@ export function getFirstAllowedPath(user: UserSession | null, company: string): 
   if (company === "corporativo") return "/corporativo";
   // admin e diretor veem tudo → caem no dashboard da empresa.
   if (hasFullPageAccess(user.role)) return `/${company}`;
-  if (user.role === "financeiro" && company === "scarfme" && user.permissions.includes("controle-financeiro"))
-    return `/${company}/controle-financeiro`;
+  if (user.role === "financeiro" && company === "scarfme") {
+    if (userHasPagePermission(user, "controle-financeiro")) return `/${company}/controle-financeiro`;
+    if (userHasPagePermission(user, "planejamento-receita")) return `/${company}/planejamento-receita`;
+  }
   if (user.permissions.includes("controle-transferencias")) return `/${company}/controle-transferencias`;
   if (user.permissions.includes("saidas-entradas-produtos")) return `/${company}/saidas-entradas-produtos`;
   if (user.permissions.includes("transferencia-produtos")) return `/${company}/transferencia-produtos`;
   if (user.permissions.includes("destino-romaneio")) return `/${company}/romaneios`;
   if (user.permissions.includes("dashboard")) return `/${company}`;
 
-  const first = user.permissions[0];
+  // Primeira pagina marcada que o usuario realmente abre (trava por login evita loop de redirect).
+  const first = user.permissions.find((p) => userHasPagePermission(user, p));
   if (first) return `/${company}/${first}`;
   return `/${company}`;
 }
