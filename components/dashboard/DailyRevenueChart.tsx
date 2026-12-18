@@ -28,6 +28,8 @@ interface DailyRevenueChartProps {
   filial?: string | null;
   linhas?: string[] | null;
   initialData?: DailyRevenueData[];
+  /** Vai no header: o servidor aplica o escopo de filial do usuário. */
+  username?: string | null;
 }
 
 async function fetchDailyRevenue(
@@ -36,6 +38,7 @@ async function fetchDailyRevenue(
   endDate: Date,
   filial: string | null,
   linhas: string[] | null,
+  username: string | null = null,
 ): Promise<DailyRevenueData[]> {
   const searchParams = new URLSearchParams({
     company,
@@ -53,6 +56,7 @@ async function fetchDailyRevenue(
 
   const response = await fetch(`/api/daily-revenue?${searchParams.toString()}`, {
     cache: "no-store",
+    headers: username ? { "x-auth-username": username } : undefined,
   });
 
   if (!response.ok) {
@@ -88,6 +92,7 @@ export default function DailyRevenueChart({
   filial = null,
   linhas = null,
   initialData,
+  username = null,
 }: DailyRevenueChartProps) {
   const [data, setData] = useState<DailyRevenueData[]>(initialData ?? []);
   const [loading, setLoading] = useState(initialData === undefined);
@@ -143,7 +148,7 @@ export default function DailyRevenueChart({
       setError(null);
 
       try {
-        const revenue = await fetchDailyRevenue(companyKey, startDate, endDate, filial, linhas);
+        const revenue = await fetchDailyRevenue(companyKey, startDate, endDate, filial, linhas, username);
         if (active) {
           setData(revenue);
         }
@@ -165,7 +170,7 @@ export default function DailyRevenueChart({
     return () => {
       active = false;
     };
-  }, [companyKey, rangeKey, startDate, endDate, filial, linhas, mounted, initialData]);
+  }, [companyKey, rangeKey, startDate, endDate, filial, linhas, mounted, initialData, username]);
 
   const maxRevenue = useMemo(() => {
     if (data.length === 0) return 0;

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { fetchClienteProdutosList } from '@/lib/repositories/vendedores-v2';
+import { escopoDaRequest, escopoPermiteFilial, respostaForaDoEscopo, respostaSemFilial } from '@/lib/auth/escopo-filial-vendas';
 
 export const maxDuration = 60;
 
@@ -10,6 +11,11 @@ export async function GET(
   const { searchParams } = new URL(request.url);
   const company = searchParams.get('company') ?? undefined;
   const filial = searchParams.get('filial');
+  // Gerente com filial atribuída: o detalhe só abre para a própria loja.
+  const escopo = await escopoDaRequest(request, company);
+  if (escopo.restrita && !(await escopoPermiteFilial(escopo, filial))) {
+    return escopo.filial ? respostaForaDoEscopo() : respostaSemFilial();
+  }
   const startParam = searchParams.get('start');
   const endParam = searchParams.get('end');
   const range = startParam && endParam ? { start: startParam, end: endParam } : undefined;

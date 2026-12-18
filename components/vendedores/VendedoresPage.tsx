@@ -14,6 +14,7 @@ import DateRangeFilter, {
   type DateRangeValue,
 } from "@/components/filters/DateRangeFilter";
 import FilialFilter from "@/components/filters/FilialFilter";
+import { useEscopoFilialVendas } from "@/lib/hooks/useEscopoFilialVendas";
 import VendedoresTable from "@/components/vendedores/VendedoresTable";
 import MultiSelectFilter from "@/components/filters/MultiSelectFilter";
 import type { VendedorItem } from "@/lib/repositories/vendedores-v2";
@@ -64,6 +65,7 @@ async function fetchVendedores(
   grades: string[],
   produtoId?: string | null,
   produtoSearchTerm?: string | null,
+  headers?: Record<string, string>,
 ): Promise<VendedorItem[]> {
   const searchParams = new URLSearchParams({
     company,
@@ -105,6 +107,7 @@ async function fetchVendedores(
 
   const response = await fetch(`/api/vendedores?${searchParams.toString()}`, {
     cache: "no-store",
+    headers,
   });
 
   if (!response.ok) {
@@ -150,7 +153,10 @@ export default function VendedoresPage({
 
   const [range, setRange] = useState<DateRangeValue>(initialRange);
 
-  const [selectedFilial, setSelectedFilial] = useState<string | null>(null);
+  const [filialEscolhida, setSelectedFilial] = useState<string | null>(null);
+  // Gerente com filial atribuída: só a própria loja (o servidor também força).
+  const escopo = useEscopoFilialVendas(companyKey);
+  const selectedFilial = escopo.restrita ? escopo.filial : filialEscolhida;
 
   useLayoutEffect(() => {
     const fromUrl = parseDateRangeFromSearchParams(searchParams);
@@ -368,6 +374,7 @@ export default function VendedoresPage({
   );
 
   useEffect(() => {
+    if (!escopo.pronto) return;
     let active = true;
 
     async function load() {
@@ -384,7 +391,8 @@ export default function VendedoresPage({
           selectedSubgrupos,
           selectedGrades,
           selectedProductId,
-          selectedProductId ? null : (searchTerm && searchTerm.trim().length >= 2 ? searchTerm.trim() : null)
+          selectedProductId ? null : (searchTerm && searchTerm.trim().length >= 2 ? searchTerm.trim() : null),
+          escopo.authHeaders
         );
         if (active) {
           setData(vendedoresData);
@@ -409,7 +417,7 @@ export default function VendedoresPage({
     return () => {
       active = false;
     };
-  }, [companyKey, range, rangeKey, selectedFilial]);
+  }, [companyKey, range, rangeKey, selectedFilial, escopo.pronto, escopo.authHeaders]);
 
   return (
     <div className={styles.wrapper}>
@@ -421,6 +429,7 @@ export default function VendedoresPage({
             companyKey={companyKey}
             value={selectedFilial}
             onChange={setSelectedFilial}
+            lockedLabel={escopo.restrita ? (escopo.rotulo ?? "Sua loja") : null}
           />
           {companyKey === "nerd" && (
             <MultiSelectFilter

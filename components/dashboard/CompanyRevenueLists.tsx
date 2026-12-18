@@ -22,6 +22,8 @@ export interface CompanyRevenueListsProps {
   subtitle?: string;
   initialProducts?: ProductRevenue[];
   initialCategories?: CategoryRevenue[];
+  /** Vai no header: o servidor aplica o escopo de filial do usuário. */
+  username?: string | null;
 }
 
 interface RevenueState {
@@ -77,7 +79,9 @@ async function fetchRevenue(
   endDate: Date,
   filial: string | null,
   linhas: string[] | null,
+  username: string | null = null,
 ): Promise<RevenueState> {
+  const headers = username ? { "x-auth-username": username } : undefined;
   const searchParams = new URLSearchParams({
     company,
     start: startDate.toISOString(),
@@ -93,9 +97,10 @@ async function fetchRevenue(
   });
 
   const [productsResponse, categoriesResponse] = await Promise.all([
-    fetch(`/api/top-products?${searchParams.toString()}`, { cache: "no-store" }),
+    fetch(`/api/top-products?${searchParams.toString()}`, { cache: "no-store", headers }),
     fetch(`/api/top-categories?${searchParams.toString()}`, {
       cache: "no-store",
+      headers,
     }),
   ]);
 
@@ -129,6 +134,7 @@ export default function CompanyRevenueLists({
   subtitle = "Produtos e categorias com maior faturamento no período selecionado.",
   initialProducts,
   initialCategories,
+  username = null,
 }: CompanyRevenueListsProps) {
   const [state, setState] = useState<RevenueState>({
     products: initialProducts ?? [],
@@ -163,7 +169,7 @@ export default function CompanyRevenueLists({
       setError(null);
 
       try {
-        const revenue = await fetchRevenue(companyKey, startDate, endDate, filial, linhas);
+        const revenue = await fetchRevenue(companyKey, startDate, endDate, filial, linhas, username);
         if (active) {
           setState(revenue);
         }
@@ -185,7 +191,7 @@ export default function CompanyRevenueLists({
     return () => {
       active = false;
     };
-  }, [companyKey, rangeKey, startDate, endDate, filial, linhas, initialProducts]);
+  }, [companyKey, rangeKey, startDate, endDate, filial, linhas, initialProducts, username]);
 
   // SCARFME: adicionar "VAREJO" agregado e agregar filiais com mesmo displayName (PAULISTA, E-COMMERCE)
   const filialPerformanceWithVarejo = useMemo(() => {
@@ -200,6 +206,10 @@ export default function CompanyRevenueLists({
 
     if (varejoFiliais.length === 0) {
       return filialPerformanceProp;
+    }
+    // Uma loja só (gerente preso à própria filial): VAREJO seria a mesma linha repetida.
+    if (aggregateByDisplayName(varejoFiliais).length <= 1) {
+      return aggregateByDisplayName(filialPerformanceProp);
     }
 
     // Agregação de VAREJO (soma de todas as lojas físicas)

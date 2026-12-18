@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthContext";
+import { useEscopoFilialVendas } from "@/lib/hooks/useEscopoFilialVendas";
 import { hidesEcommerceDashboard } from "@/lib/auth/permissions";
 import {
   getEcommerceSalesFilials,
@@ -149,6 +150,8 @@ export default function CompanyDashboard({
   // nem venda somada em "Todas", nem meta. O servidor aplica a mesma regra.
   const semEcommerce = !isLoadingAuth && hidesEcommerceDashboard(user, companyKey);
   const username = user?.username ?? null;
+  // Gerente com filial atribuída: tela presa à loja dele (o servidor também força).
+  const escopo = useEscopoFilialVendas(companyKey);
 
   // Aplica o padrão Varejo uma vez quando o usuário é carregado
   useEffect(() => {
@@ -187,8 +190,9 @@ export default function CompanyDashboard({
   );
 
   // Scarf Me sem e-commerce: "Todas" = VAREJO (lojas físicas).
-  const effectiveFilial =
-    isSomenteVarejo || (semEcommerce && companyKey === "scarfme" && selectedFilial === null)
+  const effectiveFilial = escopo.restrita
+    ? escopo.filial
+    : isSomenteVarejo || (semEcommerce && companyKey === "scarfme" && selectedFilial === null)
       ? VAREJO_VALUE
       : selectedFilial;
 
@@ -200,7 +204,7 @@ export default function CompanyDashboard({
 
   useEffect(() => {
     // Espera saber quem é o usuário: senão a 1ª carga vem com e-commerce para quem não pode.
-    if (isLoadingAuth) return;
+    if (isLoadingAuth || !escopo.pronto) return;
     let active = true;
 
     async function load() {
@@ -236,7 +240,7 @@ export default function CompanyDashboard({
     return () => {
       active = false;
     };
-  }, [companyKey, rangeKey, retryKey, range, effectiveFilial, monthYear.month, monthYear.year, linhas, comFrete, isLoadingAuth, username]);
+  }, [companyKey, rangeKey, retryKey, range, effectiveFilial, monthYear.month, monthYear.year, linhas, comFrete, isLoadingAuth, username, escopo.pronto]);
 
   // Depois de salvar no modal, o card de meta já reflete o valor novo (sem recarregar
   // o dashboard) — só se o mês salvo for o mês que o dashboard está mostrando.
@@ -358,6 +362,7 @@ export default function CompanyDashboard({
             {!isSomenteVarejo && (
               <FilialFilter
                 companyKey={companyKey}
+                lockedLabel={escopo.restrita ? (escopo.rotulo ?? "Sua loja") : null}
                 value={semEcommerce ? effectiveFilial : selectedFilial}
                 onChange={setSelectedFilial}
                 compact
@@ -453,6 +458,7 @@ export default function CompanyDashboard({
                 filial={effectiveFilial}
                 linhas={linhas}
                 initialData={dashboardData?.dailyRevenue}
+                username={username}
               />
             </div>
           </div>
@@ -463,6 +469,7 @@ export default function CompanyDashboard({
             endDate={range.endDate}
             filial={effectiveFilial}
             linhas={linhas}
+            username={username}
             filialPerformance={dashboardData?.filialPerformance ?? []}
             summaryRevenue={summary.totalRevenue}
             initialProducts={dashboardData?.topProducts}

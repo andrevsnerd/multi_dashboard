@@ -9,6 +9,7 @@ import { buildDescontinuadoKeySet, isProdutoDescontinuado } from '@/lib/utils/pr
 import { listProdutosAposta } from '@/lib/utils/produto-aposta-store';
 import { buildApostaKeySet, isProdutoAposta } from '@/lib/utils/produtos-aposta';
 import type { CompanyKey } from '@/lib/config/company';
+import { escopoDaRequest, filialDoEscopo, respostaSemFilial } from '@/lib/auth/escopo-filial-vendas';
 
 // Evita timeout em produção (proxy/túnel); padrão seria 10s no Hobby.
 export const maxDuration = 300;
@@ -16,7 +17,10 @@ export const maxDuration = 300;
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const company = searchParams.get('company') ?? undefined;
-  const filial = searchParams.get('filial');
+  // Gerente com filial atribuída: só a própria loja, venha o que vier na URL.
+  const escopo = await escopoDaRequest(request, company);
+  if (escopo.restrita && !escopo.filial) return respostaSemFilial();
+  const filial = filialDoEscopo(escopo, searchParams.get('filial'));
   
   // Obter todos os valores para cada filtro (suporta múltiplos)
   const grupos = searchParams.getAll('grupo');

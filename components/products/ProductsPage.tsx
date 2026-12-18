@@ -6,6 +6,7 @@ import DateRangeFilter, {
   type DateRangeValue,
 } from "@/components/filters/DateRangeFilter";
 import FilialFilter from "@/components/filters/FilialFilter";
+import { useEscopoFilialVendas } from "@/lib/hooks/useEscopoFilialVendas";
 import MultiSelectFilter, { type MultiSelectOption } from "@/components/filters/MultiSelectFilter";
 import SummaryCards from "@/components/dashboard/SummaryCards";
 import ProductsTable from "@/components/products/ProductsTable";
@@ -44,6 +45,7 @@ async function fetchProducts(
   acimaDoTicket: boolean,
   produtoId?: string | null,
   produtoSearchTerm?: string | null,
+  headers?: Record<string, string>,
 ): Promise<ProductDetail[]> {
   const searchParams = new URLSearchParams({
     company,
@@ -91,6 +93,7 @@ async function fetchProducts(
 
   const response = await fetch(`/api/products?${searchParams.toString()}`, {
     cache: "no-store",
+    headers,
   });
 
   if (!response.ok) {
@@ -116,6 +119,7 @@ async function fetchSummary(
   acimaDoTicket: boolean,
   produtoId?: string | null,
   produtoSearchTerm?: string | null,
+  headers?: Record<string, string>,
 ): Promise<SalesSummary> {
   const searchParams = new URLSearchParams({
     company,
@@ -159,6 +163,7 @@ async function fetchSummary(
 
   const response = await fetch(`/api/sales-summary?${searchParams.toString()}`, {
     cache: "no-store",
+    headers,
   });
 
   if (!response.ok) {
@@ -213,7 +218,10 @@ export default function ProductsPage({
   }, []);
 
   const [range, setRange] = useState<DateRangeValue>(initialRange);
-  const [selectedFilial, setSelectedFilial] = useState<string | null>(null);
+  const [filialEscolhida, setSelectedFilial] = useState<string | null>(null);
+  // Gerente com filial atribuída: só a própria loja (o servidor também força).
+  const escopo = useEscopoFilialVendas(companyKey);
+  const selectedFilial = escopo.restrita ? escopo.filial : filialEscolhida;
   const [selectedGrupos, setSelectedGrupos] = useState<string[]>([]);
   const [selectedLinhas, setSelectedLinhas] = useState<string[]>([]);
   const [selectedColecoes, setSelectedColecoes] = useState<string[]>([]);
@@ -569,6 +577,7 @@ export default function ProductsPage({
   );
 
   useEffect(() => {
+    if (!escopo.pronto) return;
     let active = true;
 
     async function load() {
@@ -576,8 +585,8 @@ export default function ProductsPage({
       setError(null);
       try {
         const [productsData, summaryData] = await Promise.all([
-          fetchProducts(companyKey, range, selectedFilial, selectedGrupos, effectiveLinhas, selectedColecoes, selectedSubgrupos, selectedGrades, groupByColor, acimaDoTicket, selectedProductId, selectedProductId ? null : (searchTerm && searchTerm.trim().length >= 2 ? searchTerm.trim() : null)),
-          fetchSummary(companyKey, range, selectedFilial, selectedGrupos, effectiveLinhas, selectedColecoes, selectedSubgrupos, selectedGrades, acimaDoTicket, selectedProductId, selectedProductId ? null : (searchTerm && searchTerm.trim().length >= 2 ? searchTerm.trim() : null)),
+          fetchProducts(companyKey, range, selectedFilial, selectedGrupos, effectiveLinhas, selectedColecoes, selectedSubgrupos, selectedGrades, groupByColor, acimaDoTicket, selectedProductId, selectedProductId ? null : (searchTerm && searchTerm.trim().length >= 2 ? searchTerm.trim() : null), escopo.authHeaders),
+          fetchSummary(companyKey, range, selectedFilial, selectedGrupos, effectiveLinhas, selectedColecoes, selectedSubgrupos, selectedGrades, acimaDoTicket, selectedProductId, selectedProductId ? null : (searchTerm && searchTerm.trim().length >= 2 ? searchTerm.trim() : null), escopo.authHeaders),
         ]);
         if (active) {
           setData(productsData);
@@ -603,7 +612,7 @@ export default function ProductsPage({
     return () => {
       active = false;
     };
-  }, [companyKey, range, rangeKey, selectedFilial, selectedGrupos, effectiveLinhas, selectedColecoes, selectedSubgrupos, selectedGrades, acimaDoTicket]);
+  }, [companyKey, range, rangeKey, selectedFilial, selectedGrupos, effectiveLinhas, selectedColecoes, selectedSubgrupos, selectedGrades, acimaDoTicket, escopo.pronto, escopo.authHeaders]);
 
   return (
     <div className={styles.wrapper}>
@@ -615,6 +624,7 @@ export default function ProductsPage({
             companyKey={companyKey}
             value={selectedFilial}
             onChange={setSelectedFilial}
+            lockedLabel={escopo.restrita ? (escopo.rotulo ?? "Sua loja") : null}
           />
           {companyKey === "nerd" && (
             <MultiSelectFilter

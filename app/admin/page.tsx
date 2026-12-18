@@ -10,7 +10,7 @@ import {
   type RoleKey,
   type PermissionKey,
 } from "@/types/auth";
-import { FINANCEIRO_PERMISSOES_PADRAO, roleAllowsPermission } from "@/lib/auth/permissions";
+import { FINANCEIRO_PERMISSOES_PADRAO, roleAllowsPermission, usaEscopoFilialVendas } from "@/lib/auth/permissions";
 import { filiaisEspeciaisOptions } from "@/lib/config/filiais-especiais";
 import styles from "./page.module.css";
 const _filialLabelOverrides: Record<string, string> = {
@@ -1202,6 +1202,15 @@ export default function AdminPage() {
                     <div className={styles.infoNote}>
                       Sem filial atribuída o usuário <strong>vê o quadro completo</strong> de
                       transferências, mas <strong>não executa</strong> saídas nem entradas (somente leitura).
+                    </div>
+                  )}
+
+                  {/* Escopo de venda (lib/auth/escopo-filial-vendas.ts): gerente com filial
+                      atribuída vê venda só da própria loja nas telas de venda. */}
+                  {formFilialPrincipal && usaEscopoFilialVendas(formRole) && (
+                    <div className={styles.infoNote}>
+                      Gerente com filial: em <strong>Dashboard, Produtos por Venda e Vendedores</strong> vê
+                      a venda <strong>somente desta loja</strong> (filtro de filial travado).
                     </div>
                   )}
 

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { fetchSalesSummary } from '@/lib/repositories/sales';
+import { escopoDaRequest, filialDoEscopo, respostaSemFilial } from '@/lib/auth/escopo-filial-vendas';
 
 // Pro: até 300s. Evita "context canceled" no túnel quando vendas+estoque demoram.
 export const maxDuration = 300;
@@ -8,7 +9,10 @@ export const maxDuration = 300;
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const company = searchParams.get('company') ?? undefined;
-  const filial = searchParams.get('filial');
+  // Gerente com filial atribuída: só a própria loja, venha o que vier na URL.
+  const escopo = await escopoDaRequest(request, company);
+  if (escopo.restrita && !escopo.filial) return respostaSemFilial();
+  const filial = filialDoEscopo(escopo, searchParams.get('filial'));
   
   // Obter todos os valores para cada filtro (suporta múltiplos)
   const grupos = searchParams.getAll('grupo');

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
+import { useAuth } from "@/components/auth/AuthContext";
 import type { VendedorProdutoVendaItem } from "@/lib/repositories/vendedores-v2";
 import type { CompanyKey } from "@/lib/config/company";
 
@@ -23,15 +24,19 @@ async function fetchVendas(
   filial: string,
   produto: string,
   start: string,
-  end: string
+  end: string,
+  username: string | null
 ): Promise<VendedorProdutoVendaItem[]> {
   const searchParams = new URLSearchParams({ company, filial, produto, start, end });
   const vendedorEncoded = encodeURIComponent(vendedor);
   const response = await fetch(
     `/api/vendedores/${vendedorEncoded}/produto-vendas?${searchParams.toString()}`,
-    { cache: "no-store" }
+    { cache: "no-store", headers: username ? { "x-auth-username": username } : undefined }
   );
-  if (!response.ok) throw new Error("Erro ao carregar vendas");
+  if (!response.ok) {
+    const err = (await response.json().catch(() => ({}))) as { error?: string };
+    throw new Error(err.error || "Erro ao carregar vendas");
+  }
   const json = (await response.json()) as { data: VendedorProdutoVendaItem[] };
   return json.data ?? [];
 }
@@ -51,6 +56,9 @@ export default function VendedorProdutoDetalhePage({
   initialStart,
   initialEnd,
 }: VendedorProdutoDetalhePageProps) {
+  // O usuário vai no header: o servidor só abre o detalhe da loja do gerente.
+  const { user, isLoading: isLoadingAuth } = useAuth();
+  const username = user?.username ?? null;
   const [data, setData] = useState<VendedorProdutoVendaItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -66,10 +74,11 @@ export default function VendedorProdutoDetalhePage({
   }, [companyKey, vendedorNome, filial, initialStart, initialEnd]);
 
   useEffect(() => {
+    if (isLoadingAuth) return;
     let active = true;
     setLoading(true);
     setError(null);
-    fetchVendas(companyKey, vendedorNome, filial, produtoCodigo, initialStart, initialEnd)
+    fetchVendas(companyKey, vendedorNome, filial, produtoCodigo, initialStart, initialEnd, username)
       .then((list) => {
         if (active) setData(list);
       })
@@ -80,7 +89,7 @@ export default function VendedorProdutoDetalhePage({
         if (active) setLoading(false);
       });
     return () => { active = false; };
-  }, [companyKey, vendedorNome, filial, produtoCodigo, initialStart, initialEnd]);
+  }, [companyKey, vendedorNome, filial, produtoCodigo, initialStart, initialEnd, isLoadingAuth, username]);
 
   const formatCurrency = (value: number | null | undefined) => {
     if (value == null) return "R$ 0,00";

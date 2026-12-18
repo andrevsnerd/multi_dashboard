@@ -11,6 +11,7 @@ import { fetchEstoqueKPIs } from '@/lib/repositories/controleEstoque';
 import { fetchMultipleProductsStock } from '@/lib/repositories/inventory';
 import {
   getEcommerceSalesFilials,
+  getGoalMembers,
   normalizeFilialLookupKey,
   resolveCompany,
   SHOPIFY_LABEL,
@@ -24,6 +25,12 @@ import { runShopifyIncrementalSync } from '@/lib/shopify/sync';
 import { readGoals } from '@/lib/utils/goals-storage';
 import { findUserByUsername } from '@/lib/auth/users-store';
 import { hidesEcommerceDashboard } from '@/lib/auth/permissions';
+import {
+  escopoDaRequest,
+  filialDoEscopo,
+  linhaDoEscopo,
+  respostaSemFilial,
+} from '@/lib/auth/escopo-filial-vendas';
 import { MATRIZ_FILIAIS } from '@/lib/blackfriday/datas';
 import type { FilialPerformance, MetricSummary, ProductRevenue, SalesSummary } from '@/types/dashboard';
 
@@ -56,7 +63,10 @@ const metrica = (atual: number, anterior: number): MetricSummary => ({
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const company = searchParams.get('company') ?? undefined;
-  const filialPedida = searchParams.get('filial') || null;
+  // Gerente com filial atribuída: só a própria loja, venha o que vier na URL.
+  const escopo = await escopoDaRequest(request, company);
+  if (escopo.restrita && !escopo.filial) return respostaSemFilial();
+  const filialPedida = filialDoEscopo(escopo, searchParams.get('filial') || null);
   const linhasParam = searchParams.getAll('linha');
   const linhas = linhasParam.length > 0 ? linhasParam : null;
   const startParam = searchParams.get('start');
@@ -90,7 +100,9 @@ export async function GET(request: Request) {
   const usuario = username ? await findUserByUsername(username).catch(() => null) : null;
   const semEcommerce = hidesEcommerceDashboard(usuario, company);
   const pediuEcommerce = filialPedida === SHOPIFY_VALUE || ehEcommerceLinx(filialPedida);
-  const filialParam: string | null = !semEcommerce
+  // Escopo de filial vence a regra do e-commerce: a loja do gerente é a loja dele,
+  // nunca vira VAREJO (que somaria todas as lojas).
+  const filialParam: string | null = !semEcommerce || escopo.restrita
     ? filialPedida
     : filialPedida === null || pediuEcommerce
       ? company === 'scarfme'
@@ -157,17 +169,28 @@ export async function GET(request: Request) {
       company && month !== null && year !== null && !Number.isNaN(month) && !Number.isNaN(year)
         ? ((allGoals[company]?.[String(year)]?.[String(month)] as Record<string, number>) ?? {})
         : {};
-    const monthGoals = semEcommerce
-      ? Object.fromEntries(Object.entries(monthGoalsTodas).filter(([f]) => !ehMetaEcommerce(f)))
-      : monthGoalsTodas;
+    const metaDaLoja = new Set(
+      escopo.restrita && escopo.filial && companyConfig
+        ? getGoalMembers(companyConfig, escopo.filial).map(normalizeFilialLookupKey)
+        : [],
+    );
+    const monthGoals = escopo.restrita
+      ? Object.fromEntries(Object.entries(monthGoalsTodas).filter(([f]) => metaDaLoja.has(normalizeFilialLookupKey(f))))
+      : semEcommerce
+        ? Object.fromEntries(Object.entries(monthGoalsTodas).filter(([f]) => !ehMetaEcommerce(f)))
+        : monthGoalsTodas;
+    // Ranking de filiais: quem só vê a própria loja não vê a venda das outras.
+    const filialPerformanceVisivel = filialPerformanceLinx.filter((f) =>
+      linhaDoEscopo(escopo, companyConfig, f.filial, f.filialDisplayName),
+    );
 
     // Sem Shopify: exatamente como era (sem a linha do e-commerce para quem não pode vê-lo).
     if (!shopifyCompany) {
       return NextResponse.json(
         {
           filialPerformance: semEcommerce
-            ? filialPerformanceLinx.filter((f) => !ehEcommerceLinx(f.filial))
-            : filialPerformanceLinx,
+            ? filialPerformanceVisivel.filter((f) => !ehEcommerceLinx(f.filial))
+            : filialPerformanceVisivel,
           topProducts: topProductsLinx,
           topCategories: topCategoriesLinx,
           dailyRevenue: dailyRevenueLinx,
@@ -195,8 +218,8 @@ export async function GET(request: Request) {
       changePercentage: metrica(parteFilial.receita.atual, parteFilial.receita.anterior).changePercentage,
     };
     const filialPerformance = [
-      ...filialPerformanceLinx.filter((f) => !ehEcommerceLinx(f.filial)),
-      linhaShopify,
+      ...filialPerformanceVisivel.filter((f) => !ehEcommerceLinx(f.filial)),
+      ...(escopo.restrita ? [] : [linhaShopify]),
     ].sort((a, b) => b.currentRevenue - a.currentRevenue);
 
     // Filial física (ou VAREJO) selecionada: tudo do Linx, intocado.

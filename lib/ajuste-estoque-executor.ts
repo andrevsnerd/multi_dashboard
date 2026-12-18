@@ -86,7 +86,7 @@ function escapeLike(value: string): string {
   return value.replace(/'/g, "''");
 }
 
-interface ItemDelta {
+export interface ItemDelta {
   produto: string;
   cor: string;
   /** Delta por tamanho: índice 0..47 = A1..A48. */
@@ -300,8 +300,13 @@ function erroDoLinx(error: unknown, desfeito: boolean): Error {
  * Insere a contagem (header + itens com deltas por tamanho) tudo-ou-nada. A trigger
  * LXI_ESTOQUE_PROD_CTG_AJUSTE aplica o estoque a cada INSERT (A1..A48 → ESTOQUE/ESx).
  * QTDE_AJUSTE guarda o delta total = soma dos Ax.
+ *
+ * Exportada para ajuste por DIFERENÇA (não por alvo) numa filial que segue vendendo:
+ * o delta é somado ao saldo do momento pelo trigger, sem corrida com venda simultânea.
+ * Usada em 18/12/2026 para baixar na FFFR (000110) as vendas feitas pela 000062 depois
+ * da troca de CNPJ da Oscar Freire.
  */
-async function aplicarContagem(
+export async function aplicarContagem(
   pool: PoolLike,
   params: {
     filialNome: string;

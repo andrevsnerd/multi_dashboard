@@ -5,6 +5,7 @@ import {
 } from '@/lib/repositories/vendedores-v2';
 import { getFilialGroupMembers } from '@/lib/config/company';
 import { resolveCompanyDynamic } from '@/lib/config/company-server';
+import { escopoDaRequest, filialDoEscopo, respostaSemFilial } from '@/lib/auth/escopo-filial-vendas';
 
 /** Timeout menor: queries otimizadas com CTEs. */
 export const maxDuration = 120;
@@ -12,7 +13,10 @@ export const maxDuration = 120;
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const company = searchParams.get('company') ?? undefined;
-  const filial = searchParams.get('filial') ?? null;
+  // Gerente com filial atribuída: só a própria loja, venha o que vier na URL.
+  const escopo = await escopoDaRequest(request, company);
+  if (escopo.restrita && !escopo.filial) return respostaSemFilial();
+  const filial = filialDoEscopo(escopo, searchParams.get('filial') ?? null);
   const startParam = searchParams.get('start');
   const endParam = searchParams.get('end');
   const range =

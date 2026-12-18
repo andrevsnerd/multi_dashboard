@@ -136,6 +136,21 @@ Implementado em [lib/repositories/produtoNovo.ts](lib/repositories/produtoNovo.t
 (`STATUS_PRODUTO_NOVO`, forçado em `validarEntrada` e no modelo, e o SQL recusa com o
 erro 52031). O campo Status na tela fica travado. Não afrouxe nenhuma dessas travas.
 
+## ⛔ REGRA OBRIGATÓRIA — GERENTE COM FILIAL ATRIBUÍDA VÊ VENDA SÓ DA LOJA DELE
+
+Gerente (`ESCOPO_FILIAL_VENDAS_ROLES`, [lib/auth/permissions.ts](lib/auth/permissions.ts)) com
+filial atribuída em `transferencia_permissoes` vê **Dashboard, Produtos por Venda e Vendedores só da
+própria loja** (pedido do dono, 18/12/2026 — primeiro caso `scarfme.oscar`). Sem filial atribuída
+(ou "TODAS") continua vendo tudo. Aplicar a outro gerente = atribuir a filial + marcar as páginas no `/admin`.
+
+- **O servidor decide**: a rota chama `escopoDaRequest` e usa `filialDoEscopo(escopo, pedida)` (lista)
+  ou `escopoPermiteFilial` (detalhe de uma filial) — [lib/auth/escopo-filial-vendas.ts](lib/auth/escopo-filial-vendas.ts).
+  A loja de grupo sai inteira (Oscar = 000062 + 000110). Falha fechada: filial que não resolve → 403.
+- **A tela** usa `useEscopoFilialVendas` ([lib/hooks/useEscopoFilialVendas.ts](lib/hooks/useEscopoFilialVendas.ts)):
+  espera `pronto`, manda `authHeaders` em toda chamada de dados e trava o `FilialFilter` com `lockedLabel`.
+- Rota de venda nova usada por essas telas (ou tela de venda nova liberada a gerente) **precisa** aplicar
+  o escopo — senão vaza a venda das outras lojas.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

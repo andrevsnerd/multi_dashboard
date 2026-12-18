@@ -180,6 +180,26 @@ export function seesAllFiliais(role: RoleKey | undefined | null): boolean {
 }
 
 /**
+ * ESCOPO DE FILIAL NAS TELAS DE VENDA (pedido do dono, 18/12/2026 — primeiro caso: scarfme.oscar).
+ *
+ * Usuario destas funcoes COM filial atribuida (admin > Permissoes de transferencia >
+ * "Filial atribuida") ve venda SO da propria loja nas paginas de VENDAS_ESCOPO_FILIAL_PAGINAS:
+ * o filtro de filial fica travado na loja e o SERVIDOR ignora a filial pedida e usa a dele
+ * (lib/auth/escopo-filial-vendas.ts). Sem filial atribuida (ou "TODAS") = ve tudo, como antes.
+ *
+ * Para aplicar a outro gerente: atribua a filial dele e marque as paginas no /admin. Nada mais.
+ */
+export const ESCOPO_FILIAL_VENDAS_ROLES: RoleKey[] = ["gerente"];
+
+/** Paginas de venda que respeitam o escopo de filial (documentacao + aviso no admin). */
+export const VENDAS_ESCOPO_FILIAL_PAGINAS: PermissionKey[] = ["dashboard", "produtos", "vendedores"];
+
+/** True se a funcao fica presa a filial atribuida nas telas de venda. */
+export function usaEscopoFilialVendas(role: RoleKey | undefined | null): boolean {
+  return !!role && ESCOPO_FILIAL_VENDAS_ROLES.includes(role);
+}
+
+/**
  * Romaneio de AJUSTE DE ESTOQUE e movimento interno (logistica/controladoria):
  * so aparece de logistica pra cima. O gerente nunca enxerga esse tipo em Romaneios.
  */

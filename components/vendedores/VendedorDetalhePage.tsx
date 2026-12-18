@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo, useCallback } from "react";
 import Link from "next/link";
+import { useAuth } from "@/components/auth/AuthContext";
 import type { VendedorProdutoItem, VendedorClienteItem } from "@/lib/repositories/vendedores-v2";
 import type { DateRangeValue } from "@/components/filters/DateRangeFilter";
 import DateRangeFilter from "@/components/filters/DateRangeFilter";
@@ -25,15 +26,19 @@ async function fetchProdutos(
   vendedor: string,
   filial: string,
   start: string,
-  end: string
+  end: string,
+  username: string | null
 ): Promise<VendedorProdutoItem[]> {
   const searchParams = new URLSearchParams({ company, filial, start, end });
   const vendedorEncoded = encodeURIComponent(vendedor);
   const response = await fetch(
     `/api/vendedores/${vendedorEncoded}/produtos?${searchParams.toString()}`,
-    { cache: "no-store" }
+    { cache: "no-store", headers: username ? { "x-auth-username": username } : undefined }
   );
-  if (!response.ok) throw new Error("Erro ao carregar produtos");
+  if (!response.ok) {
+    const err = (await response.json().catch(() => ({}))) as { error?: string };
+    throw new Error(err.error || "Erro ao carregar produtos");
+  }
   const json = (await response.json()) as { data: VendedorProdutoItem[] };
   return json.data ?? [];
 }
@@ -43,15 +48,19 @@ async function fetchClientes(
   vendedor: string,
   filial: string,
   start: string,
-  end: string
+  end: string,
+  username: string | null
 ): Promise<VendedorClienteItem[]> {
   const searchParams = new URLSearchParams({ company, filial, start, end });
   const vendedorEncoded = encodeURIComponent(vendedor);
   const response = await fetch(
     `/api/vendedores/${vendedorEncoded}/clientes?${searchParams.toString()}`,
-    { cache: "no-store" }
+    { cache: "no-store", headers: username ? { "x-auth-username": username } : undefined }
   );
-  if (!response.ok) throw new Error("Erro ao carregar clientes");
+  if (!response.ok) {
+    const err = (await response.json().catch(() => ({}))) as { error?: string };
+    throw new Error(err.error || "Erro ao carregar clientes");
+  }
   const json = (await response.json()) as { data: VendedorClienteItem[] };
   return json.data ?? [];
 }
@@ -66,6 +75,9 @@ export default function VendedorDetalhePage({
   initialStart,
   initialEnd,
 }: VendedorDetalhePageProps) {
+  // O usuário vai no header: o servidor só abre o detalhe da loja do gerente.
+  const { user, isLoading: isLoadingAuth } = useAuth();
+  const username = user?.username ?? null;
   const initialRange = useMemo(() => {
     try {
       return {
@@ -93,6 +105,7 @@ export default function VendedorDetalhePage({
   const [clientesFetched, setClientesFetched] = useState(false);
 
   useEffect(() => {
+    if (isLoadingAuth) return;
     let active = true;
     setLoadingProdutos(true);
     setErrorProdutos(null);
@@ -101,13 +114,14 @@ export default function VendedorDetalhePage({
       vendedorNome,
       filial,
       range.startDate.toISOString(),
-      range.endDate.toISOString()
+      range.endDate.toISOString(),
+      username
     )
       .then((list) => { if (active) setProdutos(list); })
       .catch((err) => { if (active) setErrorProdutos(err instanceof Error ? err.message : "Erro ao carregar"); })
       .finally(() => { if (active) setLoadingProdutos(false); });
     return () => { active = false; };
-  }, [companyKey, vendedorNome, filial, range.startDate, range.endDate]);
+  }, [companyKey, vendedorNome, filial, range.startDate, range.endDate, isLoadingAuth, username]);
 
   // Reset clientes fetch when range changes
   useEffect(() => {
@@ -117,7 +131,7 @@ export default function VendedorDetalhePage({
 
   // Fetch clientes when tab is opened (lazy)
   useEffect(() => {
-    if (activeTab !== "clientes" || clientesFetched) return;
+    if (activeTab !== "clientes" || clientesFetched || isLoadingAuth) return;
     let active = true;
     setLoadingClientes(true);
     setErrorClientes(null);
@@ -126,13 +140,14 @@ export default function VendedorDetalhePage({
       vendedorNome,
       filial,
       range.startDate.toISOString(),
-      range.endDate.toISOString()
+      range.endDate.toISOString(),
+      username
     )
       .then((list) => { if (active) { setClientes(list); setClientesFetched(true); } })
       .catch((err) => { if (active) setErrorClientes(err instanceof Error ? err.message : "Erro ao carregar"); })
       .finally(() => { if (active) setLoadingClientes(false); });
     return () => { active = false; };
-  }, [activeTab, clientesFetched, companyKey, vendedorNome, filial, range.startDate, range.endDate]);
+  }, [activeTab, clientesFetched, companyKey, vendedorNome, filial, range.startDate, range.endDate, isLoadingAuth, username]);
 
   const formatCurrency = (value: number | null | undefined) => {
     if (value == null) return "R$ 0,00";

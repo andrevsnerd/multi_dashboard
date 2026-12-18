@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
+import { useAuth } from "@/components/auth/AuthContext";
 import type { ClienteProdutoItem } from "@/lib/repositories/vendedores-v2";
 import type { CompanyKey } from "@/lib/config/company";
 
@@ -23,16 +24,20 @@ async function fetchProdutos(
   cpf: string | undefined,
   start: string,
   end: string,
-  company: string
+  company: string,
+  username: string | null
 ): Promise<ClienteProdutoItem[]> {
   const searchParams = new URLSearchParams({ filial, start, end, company });
   if (cpf) searchParams.set('cpf', cpf);
   const clienteEncoded = encodeURIComponent(clienteNome);
   const response = await fetch(
     `/api/clientes/${clienteEncoded}/produtos?${searchParams.toString()}`,
-    { cache: 'no-store' }
+    { cache: 'no-store', headers: username ? { 'x-auth-username': username } : undefined }
   );
-  if (!response.ok) throw new Error('Erro ao carregar produtos');
+  if (!response.ok) {
+    const err = (await response.json().catch(() => ({}))) as { error?: string };
+    throw new Error(err.error || 'Erro ao carregar produtos');
+  }
   const json = (await response.json()) as { data: ClienteProdutoItem[] };
   return json.data ?? [];
 }
@@ -46,6 +51,9 @@ export default function ClienteDetalhePage({
   initialStart,
   initialEnd,
 }: ClienteDetalhePageProps) {
+  // O usuário vai no header: o servidor só abre o detalhe da loja do gerente.
+  const { user, isLoading: isLoadingAuth } = useAuth();
+  const username = user?.username ?? null;
   const [produtos, setProdutos] = useState<ClienteProdutoItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -56,15 +64,16 @@ export default function ClienteDetalhePage({
   }, [companyKey, vendedorNome, filial, initialStart, initialEnd]);
 
   useEffect(() => {
+    if (isLoadingAuth) return;
     let active = true;
     setLoading(true);
     setError(null);
-    fetchProdutos(clienteNome, filial, cpf, initialStart, initialEnd, companyKey)
+    fetchProdutos(clienteNome, filial, cpf, initialStart, initialEnd, companyKey, username)
       .then((list) => { if (active) setProdutos(list); })
       .catch((err) => { if (active) setError(err instanceof Error ? err.message : 'Erro ao carregar'); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [clienteNome, filial, cpf, initialStart, initialEnd, companyKey]);
+  }, [clienteNome, filial, cpf, initialStart, initialEnd, companyKey, isLoadingAuth, username]);
 
   const formatCurrency = (value: number | null | undefined) => {
     if (value == null) return "R$ 0,00";

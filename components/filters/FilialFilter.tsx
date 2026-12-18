@@ -42,6 +42,11 @@ interface FilialFilterProps {
   shopifyOption?: { value: string; label: string } | null;
   /** Esconde a opção E-COMMERCE do Linx (ex.: supervisor/gerente na tela inicial). */
   hideEcommerce?: boolean;
+  /**
+   * Filial TRAVADA (gerente presa à própria loja — ver useEscopoFilialVendas): mostra só
+   * o nome, sem menu. O servidor também força a filial; isto é só a tela.
+   */
+  lockedLabel?: string | null;
   companyConfigOverride?: Pick<
     CompanyConfig,
     "filialFilters" | "filialDisplayNames" | "filialGroups" | "activeFilials" | "ecommerceFilials"
@@ -61,9 +66,29 @@ export default function FilialFilter({
   compact = false,
   shopifyOption = null,
   hideEcommerce = false,
+  lockedLabel = null,
   companyConfigOverride = null,
 }: FilialFilterProps) {
   const [isOpen, setIsOpen] = useState(false);
+
+  if (lockedLabel) {
+    return (
+      <div className={styles.container}>
+        {label ? <span className={styles.label}>{label}</span> : null}
+        <button
+          type="button"
+          className={`${styles.button} ${compact ? styles.buttonCompact : ""}`}
+          disabled
+          title="Seu usuário vê apenas a sua loja"
+          style={{ cursor: "default" }}
+        >
+          <span className={styles.buttonValue}>
+            <span className={styles.valuePrimary}>{lockedLabel}</span>
+          </span>
+        </button>
+      </div>
+    );
+  }
 
   const company = companyConfigOverride ?? resolveCompany(companyKey);
   const filiais = company?.filialFilters[module] ?? [];
