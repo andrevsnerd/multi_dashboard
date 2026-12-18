@@ -769,3 +769,42 @@
   overflow: auto;
   padding: 0 16px 16px;
 }
+
+/* ── dica de SKUs por mês (detalhe da linha) ── */
+.dicaAlvo {
+  cursor: help;
+  border-bottom: 1px dotted currentColor;
+}
+.dicaSkus {
+  position: fixed;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 380px;
+  padding: 10px 12px;
+  border: 1px solid var(--b-200);
+  border-radius: var(--pf-raio-sm);
+  background: var(--s-white);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  color: var(--t-900);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+}
+.dicaSkus > b:first-child {
+  margin-bottom: 3px;
+}
+.dicaSkusLinha {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dicaSkusNome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

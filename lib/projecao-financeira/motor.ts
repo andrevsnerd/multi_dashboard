@@ -281,6 +281,10 @@ export interface ProjecaoSku {
   sobraFimAno: number;
   /** Peças que faltaram (demanda sem estoque) no ano, mesmo comprando. */
   faltaAno: number;
+  /** Venda projetada de cada mês do ano analisado (12, jan..dez). */
+  demandaMeses: number[];
+  /** Peças compradas (data do pedido) em cada mês do ano analisado (12). */
+  compraMeses: number[];
 }
 
 export interface ProjecaoLinha {
@@ -502,6 +506,10 @@ export function projetarLinha(
     }
 
     const demSku = new Float64Array(n);
+    /** Mês (0..11) de cada dia — feito uma vez por linha, não por SKU. */
+    const mesDia = new Int8Array(n);
+    for (let k = 0; k < n; k += 1) mesDia[k] = Number(isoDoIndex(inicio + k).slice(5, 7)) - 1;
+    const mesDoIndice = (k: number) => mesDia[k];
     linha.skus.forEach((sk, i) => {
       for (let k = 0; k < n; k += 1) demSku[k] = demLojas[k] * sk.mixLojas + demWeb[k] * sk.mixWeb;
       const est = Math.max(0, sk.estoque);
@@ -512,12 +520,19 @@ export function projetarLinha(
 
       let demandaAno = 0;
       let faltaAno = 0;
+      const demandaMeses = new Array<number>(12).fill(0);
+      const compraMeses = new Array<number>(12).fill(0);
       for (let k = Math.max(0, inicioAno - inicio); k <= idxFimAno; k += 1) {
         demandaAno += demSku[k];
         faltaAno += res.faltou[k];
+        demandaMeses[mesDoIndice(k)] += demSku[k];
       }
       let compraQtd = 0;
-      for (const c of res.compras) if (c.t <= ultimoDiaDeCompra) compraQtd += c.qtd;
+      for (const c of res.compras) {
+        if (c.t > ultimoDiaDeCompra) continue;
+        compraQtd += c.qtd;
+        if (inicio + c.t >= inicioAno) compraMeses[mesDoIndice(c.t)] += c.qtd;
+      }
       skusOut.push({
         sku: sk,
         custo,
@@ -527,6 +542,8 @@ export function projetarLinha(
         compraValor: compraQtd * custo,
         sobraFimAno: idxFimAno >= 0 ? res.estoqueFim[idxFimAno] : est,
         faltaAno,
+        demandaMeses,
+        compraMeses,
       });
     });
   }

@@ -464,7 +464,11 @@ function DetalheLinha({
             {linhaMeses(
               "Venda projetada",
               "",
-              (m) => <b className={styles.celProj}>{n0(m.total)}</b>,
+              (m) => (
+                <DicaSkus p={p} ym={m.ym} tipo="venda">
+                  <b className={styles.celProj}>{n0(m.total)}</b>
+                </DicaSkus>
+              ),
               n0(p.totais.demanda),
               styles.linhaForte
             )}
@@ -491,7 +495,14 @@ function DetalheLinha({
             {linhaMeses(
               "Compra (peças)",
               p.antes.compraQtd > 0 ? <b>{n0(p.antes.compraQtd)}</b> : "",
-              (m) => (m.compraQtd > 0 ? <span className={`${styles.tag} ${styles.tagCompra}`}>{n0(m.compraQtd)}</span> : ""),
+              (m) =>
+                m.compraQtd > 0 ? (
+                  <DicaSkus p={p} ym={m.ym} tipo="compra">
+                    <span className={`${styles.tag} ${styles.tagCompra}`}>{n0(m.compraQtd)}</span>
+                  </DicaSkus>
+                ) : (
+                  ""
+                ),
               n0(p.totais.compraQtd)
             )}
             {linhaMeses(
@@ -541,6 +552,82 @@ function DetalheLinha({
   );
 }
 
+const SKUS_NA_DICA = 12;
+
+function qtdCurta(v: number): string {
+  if (v >= 9.95) return n0(v);
+  return v.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+}
+
+/**
+ * Passar o mouse na venda projetada (ou na compra) de um mês: quais SKUs formam o número e
+ * quanto de cada. Só na conta por SKU — na conta pela linha o número não vem de SKU.
+ */
+function DicaSkus({
+  p,
+  ym,
+  tipo,
+  children,
+}: {
+  p: ProjecaoLinha;
+  ym: string;
+  tipo: "venda" | "compra";
+  children: React.ReactNode;
+}) {
+  const [pos, setPos] = useState<{ left: number; top: number; acima: boolean } | null>(null);
+  if (p.nivel !== "sku" || p.skus.length === 0) return <>{children}</>;
+
+  const mes = Number(ym.slice(5, 7)) - 1;
+  const lista = pos
+    ? p.skus
+        .map((x) => ({ x, q: (tipo === "venda" ? x.demandaMeses[mes] : x.compraMeses[mes]) ?? 0 }))
+        .filter((i) => i.q >= 0.05)
+        .sort((a, b) => b.q - a.q)
+    : [];
+  const total = lista.reduce((a, i) => a + i.q, 0);
+  const resto = lista.slice(SKUS_NA_DICA);
+
+  return (
+    <span
+      className={styles.dicaAlvo}
+      onMouseEnter={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const acima = r.bottom + 340 > window.innerHeight;
+        setPos({ left: Math.max(8, Math.min(r.left - 120, window.innerWidth - 400)), top: acima ? r.top - 6 : r.bottom + 6, acima });
+      }}
+      onMouseLeave={() => setPos(null)}
+    >
+      {children}
+      {pos && (
+        <span
+          className={styles.dicaSkus}
+          style={{ left: pos.left, top: pos.top, transform: pos.acima ? "translateY(-100%)" : undefined }}
+        >
+          <b>
+            {tipo === "venda" ? "Venda projetada" : "Compra"} {mesAno(ym)}: {qtdCurta(total)} pç em {n0(lista.length, "0")} SKUs
+          </b>
+          {lista.slice(0, SKUS_NA_DICA).map(({ x, q }) => (
+            <span key={x.sku.key} className={styles.dicaSkusLinha}>
+              <span className={styles.dicaSkusNome}>
+                {x.sku.descricao || x.sku.produto}
+                {(x.sku.corDescricao || x.sku.cor) && <span className={styles.mut}> · {x.sku.corDescricao || x.sku.cor}</span>}
+              </span>
+              <b>{qtdCurta(q)}</b>
+            </span>
+          ))}
+          {resto.length > 0 && (
+            <span className={`${styles.dicaSkusLinha} ${styles.mut}`}>
+              <span>+ {n0(resto.length)} SKUs</span>
+              <span>{qtdCurta(resto.reduce((a, i) => a + i.q, 0))}</span>
+            </span>
+          )}
+          {tipo === "venda" && <span className={styles.mut}>fração = venda média baixa repartida no mês</span>}
+        </span>
+      )}
+    </span>
+  );
+}
+
 const SKUS_VISIVEIS = 25;
 const PEDIDOS_VISIVEIS = 8;
 
@@ -556,7 +643,7 @@ function TabelaSkus({ p, ano }: { p: ProjecaoLinha; ano: number }) {
 
   const linhasSku = porSku
     ? p.skus
-    : skus.map((sku) => ({ sku, custo: sku.custo, demandaAno: 0, duraAte: null, compraQtd: 0, compraValor: 0, sobraFimAno: 0, faltaAno: 0 }));
+    : skus.map((sku) => ({ sku, custo: sku.custo, demandaAno: 0, duraAte: null, compraQtd: 0, compraValor: 0, sobraFimAno: 0, faltaAno: 0, demandaMeses: [], compraMeses: [] }));
   const visiveis = todos ? linhasSku : linhasSku.slice(0, SKUS_VISIVEIS);
   const cobertura = (est: number, vm: number) => (vm > 0 ? est / vm : est > 0 ? Infinity : 0);
   const sobraTotal = porSku ? p.skus.reduce((a, x) => a + x.sobraFimAno, 0) : 0;
