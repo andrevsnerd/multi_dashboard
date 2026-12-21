@@ -1710,9 +1710,9 @@
     "semantic_hash": "7a672d31b6ac254cb25f6a420501049d"
   },
   "components/layout/Sidebar.tsx": {
-    "mtime": 1797597110.7612858,
-    "seen": 1797597166.3636382,
-    "ast_hash": "044b8312a4ece3124af11d681bf5310c",
+    "mtime": 1797632325.4589834,
+    "seen": 1797860878.109458,
+    "ast_hash": "e14967c80fca55727393415657fc3f18",
     "semantic_hash": ""
   },
   "components/layout/SidebarContext.tsx": {
@@ -7434,9 +7434,9 @@
     "semantic_hash": ""
   },
   "components/projecao-financeira/FluxoCaixa.tsx": {
-    "mtime": 1797605978.0447648,
-    "seen": 1797606203.4456296,
-    "ast_hash": "beae2236260a975fc75bbc187e083fb5",
+    "mtime": 1797860803.2272928,
+    "seen": 1797860878.109458,
+    "ast_hash": "edb9146b1f59e69a55432185f89a12df",
     "semantic_hash": ""
   },
   "components/projecao-financeira/LinhasProjecao.tsx": {

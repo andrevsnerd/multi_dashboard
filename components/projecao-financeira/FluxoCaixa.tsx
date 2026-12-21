@@ -144,12 +144,12 @@ export default function FluxoCaixa({ meses, perfil, manuais, temPlanilha, onAbri
   const escala = Math.max(1, ...meses.map((m) => Math.max(m.saidas, m.verba)));
   const ALTURA = 138;
   const soma = (f: (m: MesFluxo) => number) => meses.reduce((a, m) => a + f(m), 0);
-  const classificacoes = Array.from(
-    new Set(meses.flatMap((m) => Object.keys(m.porClassificacao)))
-  ).sort((a, b) => {
-    const t = (c: string) => soma((m) => (m.porClassificacao[c]?.pago ?? 0) + (m.porClassificacao[c]?.pendente ?? 0));
-    return t(b) - t(a);
-  });
+  // Classificações do a pagar que não têm linha própria (Salete e Embalagens têm).
+  const aPagarDe = (m: MesFluxo, c: string) => m.porClassificacao[c]?.pendente ?? 0;
+  const ehDestacada = (c: string) => CLASSIFICACOES_A_PAGAR.some(([, chave]) => c.toLowerCase().includes(chave));
+  const classificacoes = Array.from(new Set(meses.flatMap((m) => Object.keys(m.porClassificacao))))
+    .filter((c) => !ehDestacada(c) && soma((m) => aPagarDe(m, c)) > 0.5)
+    .sort((a, b) => soma((m) => aPagarDe(m, b)) - soma((m) => aPagarDe(m, a)));
   const temDivida = meses.some((m) => m.divida !== 0);
 
   const linha = (
@@ -326,7 +326,7 @@ export default function FluxoCaixa({ meses, perfil, manuais, temPlanilha, onAbri
               CLASSIFICACOES_A_PAGAR.map(([rotulo, chave]) => (
                 <Fragment key={chave}>
                   {linha(
-                    `${rotulo} (coluna Classificação)`,
+                    `${rotulo} (classificação)`,
                     (m) =>
                       Object.entries(m.porClassificacao).reduce(
                         (a, [c, v]) => a + (c.toLowerCase().includes(chave) ? v.pendente : 0),
@@ -339,17 +339,15 @@ export default function FluxoCaixa({ meses, perfil, manuais, temPlanilha, onAbri
             {classificacoes.length > 0 &&
               linha(
                 <button type="button" className={styles.btnLink} onClick={() => setAbrirClassif((v) => !v)}>
-                  {abrirClassif ? "▾" : "▸"} por classificação (pago + a pagar)
+                  {abrirClassif ? "▾" : "▸"} outras classificações
                 </button>,
-                () => null,
-                { total: false, className: styles.sub }
+                (m) => classificacoes.reduce((a, c) => a + aPagarDe(m, c), 0),
+                { className: styles.sub }
               )}
             {abrirClassif &&
               classificacoes.map((c) => (
                 <Fragment key={c}>
-                  {linha(c, (m) => (m.porClassificacao[c]?.pago ?? 0) + (m.porClassificacao[c]?.pendente ?? 0), {
-                    className: styles.sub,
-                  })}
+                  {linha(<span style={{ paddingLeft: 14 }}>{c}</span>, (m) => aPagarDe(m, c), { className: styles.sub })}
                 </Fragment>
               ))}
             {linha(
