@@ -390,7 +390,6 @@ export default function FluxoCaixa({ meses, perfil, manuais, temPlanilha, onAbri
                 )}
               </Fragment>
             ))}
-            {linha("Total de saídas de compra", (m) => m.saidas, { className: styles.linhaForte })}
             {linha("Saldo do mês (verba − saídas)", (m) => m.saldo, { className: styles.linhaSaldo, corValor: corSaldo })}
             {temDivida && (
               <>
