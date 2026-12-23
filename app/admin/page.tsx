@@ -14,8 +14,8 @@ import { FINANCEIRO_PERMISSOES_PADRAO, roleAllowsPermission, usaEscopoFilialVend
 import { filiaisEspeciaisOptions } from "@/lib/config/filiais-especiais";
 import styles from "./page.module.css";
 const _filialLabelOverrides: Record<string, string> = {
-  'NERD MORUMBI RDRRRJ': 'NERD MORUMBI RDRRRJ',
-  'NERD MORUMBI RDRX': 'NERD MORUMBI RDRRRJ',
+  'NERD MORUMBI RDRRRJ': 'NERD MORUMBI 1 (RDRRRJ, antiga)',
+  'NERD MORUMBI RDRX': 'NERD MORUMBI 1 (RDRX)',
   'NERD MORUMBI RDRRX': 'NERD MORUMBI 2 (RRX)',
 };
 function getFilialLabel(filial: string): string {

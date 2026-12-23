@@ -44,6 +44,8 @@ const AUTH_USER = process.env.EXTRATO_USER || 'andre.sabetta';
 const FILIAIS = [
   ['NERD', '000069'],
   ['NERD MORUMBI RDRRRJ', '000099'],
+  // Morumbi 1 fatura pela RDRX desde 22/12/2026 (estoque transferido em 23/12: 034856 → 837138).
+  ['NERD MORUMBI RDRX', '000116'],
   ['NERD CENTER NORTE', '000089'],
   ['NERD HIGIENOPOLIS', '000073'],
   ['NERD MORUMBI RDRRX', '000115'],

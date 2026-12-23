@@ -79,8 +79,15 @@ export const FILIAIS: FilialDef[] = [
   { id: '000089', company: 'nerd', display: 'CENTER NORTE', dbNameFallback: 'NERD CENTER NORTE',   modules: ['sales', 'inventory'] },
   { id: '000073', company: 'nerd', display: 'HIGIENOPOLIS', dbNameFallback: 'NERD HIGIENOPOLIS',   modules: ['sales', 'inventory'] },
   { id: '000095', company: 'nerd', display: 'LEBLON',       dbNameFallback: 'NERD LEBLON',         modules: ['sales', 'inventory'] },
+  // MORUMBI 1: o PDV passou a faturar pela RDRX (000116, mesmo CNPJ da MORUMBI 2 — série
+  // NFC-e própria, 9) em 22/12/2026. Estoque transferido em 23/12 (saída 034856 na 000099 →
+  // entrada 837138 na 000116; resíduo zerado em RDRRRJ-ZERADA-23-12). A 000099 segue no grupo
+  // só pelo histórico de venda; o `since` fixa a 000116 como ativa e tira a 000099 das listas
+  // operacionais (filialSubstituidaNoGrupo). A 000116 já tinha vendido de 25/04 a 15/05/2026 —
+  // também como MORUMBI 1 (mesmo papel), então essa venda É desta loja e fica no histórico:
+  // o aviso do conferir-filiais-por-periodo para a 000116 nesse período é esperado.
   { id: '000099', company: 'nerd', display: 'MORUMBI 1',    dbNameFallback: 'NERD MORUMBI RDRRRJ', modules: ['sales', 'inventory'], group: 'morumbi-1' },
-  { id: '000116', company: 'nerd', display: 'MORUMBI 1',    dbNameFallback: 'NERD MORUMBI RDRX',   modules: ['sales', 'inventory'], group: 'morumbi-1' },
+  { id: '000116', company: 'nerd', display: 'MORUMBI 1',    dbNameFallback: 'NERD MORUMBI RDRX',   modules: ['sales', 'inventory'], group: 'morumbi-1', since: '2026-12-22' },
   { id: '000115', company: 'nerd', display: 'MORUMBI 2',    dbNameFallback: 'NERD MORUMBI RDRRX',  modules: ['sales', 'inventory'], group: 'morumbi-2' },
   { id: '000114', company: 'nerd', display: 'ELDORADO',     dbNameFallback: 'NERD ELDORADO',       modules: ['sales', 'inventory'] },
   { id: '000076', company: 'nerd', display: 'VILLA LOBOS',  dbNameFallback: 'NERD VILLA LOBOS',    modules: ['sales', 'inventory'] },
@@ -135,7 +142,7 @@ export const LEGACY_ACTIVE_SELF_MAP_IDS: Record<CompanyKey, string[]> = {
 // ── Grupos lógicos (tratados como uma loja só) ─────────────────────────────────
 
 export const FILIAL_GROUPS: FilialGroupDef[] = [
-  { id: 'morumbi-1',         company: 'nerd',    display: 'MORUMBI 1',  memberIds: ['000099', '000116'],                     activeId: '000099' },
+  { id: 'morumbi-1',         company: 'nerd',    display: 'MORUMBI 1',  memberIds: ['000099', '000116'],                     activeId: '000116' },
   { id: 'morumbi-2',         company: 'nerd',    display: 'MORUMBI 2',  memberIds: ['000115'],                               activeId: '000115' },
   { id: 'paulista',          company: 'scarfme', display: 'PAULISTA',   memberIds: ['000088', '000046', '000112', '000117'], activeId: '000117' },
   // Troca de CNPJ em 19/11/2026: a nova (000110 FFFR / 000111 MSC) vira a ativa sozinha na

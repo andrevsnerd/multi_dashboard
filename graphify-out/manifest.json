@@ -390,9 +390,9 @@
     "semantic_hash": ""
   },
   "app/admin/page.tsx": {
-    "mtime": 1797631619.394523,
-    "seen": 1797631656.0510938,
-    "ast_hash": "4aed0d2084546037fc1c042c54cc6c08",
+    "mtime": 1798031593.144114,
+    "seen": 1798031862.9037483,
+    "ast_hash": "b55b37f9ee959cd4686396ee6f0fefcd",
     "semantic_hash": ""
   },
   "app/admin/transferencia-permissoes/page.tsx": {
@@ -2562,9 +2562,9 @@
     "semantic_hash": ""
   },
   "lib/config/filial-registry.ts": {
-    "mtime": 1795777933.4779801,
-    "seen": 1797006860.6054156,
-    "ast_hash": "cc603d8da48923213612573a686a43ad",
+    "mtime": 1798031611.28585,
+    "seen": 1798031862.9037483,
+    "ast_hash": "c31b3240a2a06585edb982e8bdfe2556",
     "semantic_hash": ""
   },
   "lib/config/nav-route-map.ts": {
@@ -5358,9 +5358,9 @@
     "semantic_hash": ""
   },
   "scripts/conferir-movimento-estoque.mjs": {
-    "mtime": 1790964670.8900113,
-    "seen": 1797006860.6054156,
-    "ast_hash": "3b9a6df314f353acc101d700153783da",
+    "mtime": 1798031563.611972,
+    "seen": 1798031862.9037483,
+    "ast_hash": "9785887df9f7ce9254f59aef4446a79d",
     "semantic_hash": ""
   },
   "app/api/projecao-embalagens/route.ts": {
